@@ -1,0 +1,12 @@
+{
+  "agentdock_version": "0.8.3",
+  "nexusdock_image": "ghcr.io/uvwt/nexusdock@sha256:3880e0b138d53679b6c9c695a6c5505cc06876c8dc6dbe4e7aa08793cc6aa730",
+  "assets": {
+    "darwin-amd64": {"name":"agentdock_darwin_amd64.tar.gz","sha256":"29e34febf12fbaaf932248010f22d873edf39d0c415784769b43e3a2113e8e19"},
+    "darwin-arm64": {"name":"agentdock_darwin_arm64.tar.gz","sha256":"230504e2da5e9229870a5a68cae9a45c1f52c09b918aee03392f8298aabe84d8"},
+    "linux-amd64": {"name":"agentdock_linux_amd64.tar.gz","sha256":"daf5aaeb26e263027f040869a51652a6575b09862cd1951fda8cda80ef8fb3b6"},
+    "linux-arm64": {"name":"agentdock_linux_arm64.tar.gz","sha256":"ebd375048c30fbe7c58d19af1bd5454ffbfd8d8c13d16cca90ee6c8f9a57ead0"},
+    "windows-amd64": {"name":"agentdock_windows_amd64.zip","sha256":"b25770682411ea7050b6e7189bd0a7fedaf0693b86a59d73ff3a273b45483c2e"},
+    "windows-arm64": {"name":"agentdock_windows_arm64.zip","sha256":"2b8628a44a545c963ba60d6522f4d6402fb24bb6a16b9a9b7b330e0428c235bb"}
+  }
+}
