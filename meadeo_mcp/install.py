@@ -94,7 +94,7 @@ def install_agent(home: Path) -> Path:
         if digest(archive) != asset["sha256"]: raise SafetyError("Release SHA-256 mismatch")
         tree = tmp/"tree"; tree.mkdir(); extract(archive, tree)
         name = "agentdock.exe" if key.startswith("windows") else "agentdock"
-        candidates = list(tree.rglob(name))
+        candidates = [p for p in tree.rglob(name) if p.is_file()]
         if len(candidates) != 1: raise SafetyError("Unexpected release layout")
         binary = candidates[0]
         if os.name != "nt": binary.chmod(0o755)

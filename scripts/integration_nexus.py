@@ -36,7 +36,7 @@ def main():
     volumes=[name+"-data",name+"-recall"]
     api_token=secrets.token_urlsafe(40);password=secrets.token_urlsafe(30)
     env=os.environ.copy();env["NEXUS_AUTH_TOKEN"]=api_token
-    v=Verification();agent=None;client=None
+    v=Verification();agent=None;client=None;temp=None
     def docker(*args,stdin=None):
         r=subprocess.run(["docker",*args],env=env,input=stdin,capture_output=True,text=True,timeout=150)
         if r.returncode:raise RuntimeError("Docker fixture operation failed: "+args[0]+" (no credentials logged)")
@@ -49,7 +49,7 @@ def main():
         assert urllib.parse.urlsplit(base).hostname=="127.0.0.1"
         docker("run","-d","--name",name,"--network","host","--read-only","--cap-drop","ALL",
                "--security-opt","no-new-privileges","--tmpfs","/tmp:rw,nosuid,size=64m,uid=10001,gid=10001,mode=0700",
-               "-e","NEXUS_HOST=127.0.0.1","-e","NEXUS_PORT="+str(port),"-e","NEXUS_AUTH_TOKEN","-e","NEXUS_REQUIRE_AUTH=true",
+               "-e","NEXUS_HOST=127.0.0.1","-e","NEXUS_PORT="+str(port),"-e","NEXUS_AUTH_TOKEN","-e","NEXUS_REQUIRE_AUTH=true","-e","NEXUS_AUTH_ALLOW_INSECURE_HTTP=true",
                "-v",volumes[0]+":/var/lib/nexus","-v",volumes[1]+":/recall",LOCK["nexusdock_image"])
         jar=http.cookiejar.CookieJar()
         op=urllib.request.build_opener(NoRedirect(),urllib.request.HTTPCookieProcessor(jar))
@@ -113,28 +113,28 @@ def main():
         status,_,body=raw("/v1/runtime/nodes/pairing-codes",{},token=api_token)
         v.check("device pairing code issued",status==201);pair=json.loads(body)["pairing"]
         code=pair.get("code") or pair.get("pairing_code")
-        with tempfile.TemporaryDirectory(prefix="meadeo-gateway-") as tmp:
-            root=Path(tmp);binary=install_agent(state_dir(root/"package"))
-            node_env=os.environ.copy();node_env.update(AGENTDOCK_HOME=str(root/"state"),AGENTDOCK_DEFAULT_DIR=str(root/"work"),AGENTDOCK_HOST="127.0.0.1",AGENTDOCK_PORT=str(free_port()),AGENTDOCK_AUTH_TOKEN=secrets.token_urlsafe(32))
-            paired=subprocess.run([str(binary),"nexus","pair","--endpoint",base,"--code",code,"--name","CI disposable node"],env=node_env,capture_output=True,text=True,timeout=30)
-            v.check("device paired",paired.returncode==0)
-            def start():return subprocess.Popen([str(binary)],env=node_env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-            def nodes():return json.loads(raw("/v1/runtime/nodes",token=api_token)[2])["nodes"]
-            agent=start();wait(lambda:any(n.get("online") for n in nodes()))
-            node_id=nodes()[0]["id"];v.check("device online",True)
-            client=HttpMCP(base,mcp_token);client.initialize();exercise(client,v,str(root/"work"),node_id)
-            result=client.rpc("tools/call",{"name":"exec_command","arguments":{"cmd":"echo should-not-run"}})
-            v.check("missing target refused",bool(result.get("isError")))
-            client.close();client=None
-            agent.terminate();agent.wait(timeout=15);agent=start()
-            wait(lambda:any(n.get("online") and n["id"]==node_id for n in nodes()))
-            v.check("device restart preserves identity",True)
-            docker("restart",name)
-            wait(lambda:any(n.get("online") and n["id"]==node_id for n in nodes()))
-            client=HttpMCP(base,mcp_token);client.initialize()
-            result=structured(client.call("exec_command",{"node_id":node_id,"cmd":"echo MEADEO_RECONNECT","execution_mode":"sync"}))
-            v.check("gateway restart and routed command",result.get("exit_code")==0 and "MEADEO_RECONNECT" in result.get("stdout",""))
-            agent.terminate();agent.wait(timeout=15);agent=None
+        temp=tempfile.TemporaryDirectory(prefix="meadeo-gateway-");tmp=temp.name
+        root=Path(tmp);binary=install_agent(state_dir(root/"package"))
+        node_env=os.environ.copy();node_env.update(AGENTDOCK_HOME=str(root/"state"),AGENTDOCK_DEFAULT_DIR=str(root/"work"),AGENTDOCK_HOST="127.0.0.1",AGENTDOCK_PORT=str(free_port()),AGENTDOCK_AUTH_TOKEN=secrets.token_urlsafe(32))
+        paired=subprocess.run([str(binary),"nexus","pair","--endpoint",base,"--code",code,"--name","CI disposable node"],env=node_env,capture_output=True,text=True,timeout=30)
+        v.check("device paired",paired.returncode==0)
+        def start():return subprocess.Popen([str(binary)],env=node_env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        def nodes():return json.loads(raw("/v1/runtime/nodes",token=api_token)[2])["nodes"]
+        agent=start();wait(lambda:any(n.get("online") for n in nodes()))
+        node_id=nodes()[0]["id"];v.check("device online",True)
+        client=HttpMCP(base,mcp_token);client.initialize();exercise(client,v,str(root/"work"),node_id)
+        result=client.rpc("tools/call",{"name":"exec_command","arguments":{"cmd":"echo should-not-run"}})
+        v.check("missing target refused",bool(result.get("isError")))
+        client.close();client=None
+        agent.terminate();agent.wait(timeout=15);agent=start()
+        wait(lambda:any(n.get("online") and n["id"]==node_id for n in nodes()))
+        v.check("device restart preserves identity",True)
+        docker("restart",name)
+        wait(lambda:any(n.get("online") and n["id"]==node_id for n in nodes()))
+        client=HttpMCP(base,mcp_token);client.initialize()
+        result=structured(client.call("exec_command",{"node_id":node_id,"cmd":"echo MEADEO_RECONNECT","execution_mode":"sync"}))
+        v.check("gateway restart and routed command",result.get("exit_code")==0 and "MEADEO_RECONNECT" in result.get("stdout",""))
+        agent.terminate();agent.wait(timeout=15);agent=None
         report={**v.report(),"scope":"ISOLATED_DOCKER_GATEWAY_NOT_PRODUCTION"}
     except Exception as e:
         report={**v.report(),"passed":False,"scope":"ISOLATED_DOCKER_GATEWAY_NOT_PRODUCTION","failure":str(e)}
@@ -144,6 +144,7 @@ def main():
             agent.terminate()
             try:agent.wait(timeout=15)
             except subprocess.TimeoutExpired:agent.kill();agent.wait()
+        if temp:temp.cleanup()
         subprocess.run(["docker","rm","-f",name],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
         for volume in volumes:subprocess.run(["docker","volume","rm",volume],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     Path("reports").mkdir(exist_ok=True)

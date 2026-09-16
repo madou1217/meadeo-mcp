@@ -130,7 +130,8 @@ class StdioMCP:
         self.p.stdin.flush()
         deadline = time.monotonic()+40
         while time.monotonic() < deadline:
-            result = self.q.get(timeout=max(0.1, deadline-time.monotonic()))
+            try: result = self.q.get(timeout=max(0.1, deadline-time.monotonic()))
+            except queue.Empty: raise ProtocolError("stdio timed out") from None
             if isinstance(result, Exception): raise result
             if result.get("id") == self.sequence:
                 if "error" in result: raise ProtocolError("stdio JSON-RPC error")

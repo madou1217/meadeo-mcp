@@ -104,7 +104,7 @@ def live(base: str, token: str, node_id: str | None, workdir: str | None):
         online=[n for n in context.get("nodes",[]) if n.get("online")]
         v.check("at least one online node",bool(online))
         if not node_id or not workdir:
-            return {**v.report(),"device_io":"NOT_TESTED: --node and --workdir required", "nodes":[{"node_id":n["node_id"],"name":n["name"]} for n in online]}
+            return {**v.report(),"passed":False,"scope":"DISCOVERY_ONLY","device_io":"NOT_TESTED: --node and --workdir required", "nodes":[{"node_id":n["node_id"],"name":n["name"]} for n in online]}
         v.check("explicit selected node",any(n["node_id"]==node_id for n in online))
         exercise(client,v,workdir,node_id)
         # New MCP session checks reconnect, not just reuse of the first HTTP request.
