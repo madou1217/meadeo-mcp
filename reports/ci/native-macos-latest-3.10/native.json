@@ -1,0 +1,52 @@
+{
+  "generated_at": "2026-09-16T17:00:54.940543+00:00",
+  "checks": [
+    {
+      "check": "native agent initialize",
+      "status": "PASS",
+      "note": "macOS-26.6.2-arm64-arm-64bit"
+    },
+    {
+      "check": "required tools",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "file add/read",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "dry-run unchanged",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "file edit",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "command execution",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "async session identifier",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "async session completes",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "test file cleanup",
+      "status": "PASS",
+      "note": ""
+    }
+  ],
+  "passed": true,
+  "chatgpt_native_connector": "NOT_TESTED_BY_THIS_SCRIPT"
+}

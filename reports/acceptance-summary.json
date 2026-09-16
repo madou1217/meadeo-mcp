@@ -1,0 +1,51 @@
+{
+  "run_id": 35125473874,
+  "url": "https://github.com/madou1217/meadeo-mcp/actions/runs/35125473874",
+  "commit": "2f93fe0",
+  "production_authenticated_e2e": "BLOCKED_NOT_TESTED",
+  "chatgpt_native_connector": "NOT_TESTED",
+  "jobs": [
+    {
+      "job": "isolated-gateway",
+      "passed": true,
+      "checks": 39,
+      "scope": "ISOLATED_DOCKER_GATEWAY_NOT_PRODUCTION"
+    },
+    {
+      "job": "native-macos-latest-3.10",
+      "passed": true,
+      "checks": 9,
+      "scope": "NATIVE_AGENT_ONLY"
+    },
+    {
+      "job": "native-macos-latest-3.13",
+      "passed": true,
+      "checks": 9,
+      "scope": "NATIVE_AGENT_ONLY"
+    },
+    {
+      "job": "native-ubuntu-latest-3.10",
+      "passed": true,
+      "checks": 9,
+      "scope": "NATIVE_AGENT_ONLY"
+    },
+    {
+      "job": "native-ubuntu-latest-3.13",
+      "passed": true,
+      "checks": 9,
+      "scope": "NATIVE_AGENT_ONLY"
+    },
+    {
+      "job": "native-windows-latest-3.10",
+      "passed": true,
+      "checks": 9,
+      "scope": "NATIVE_AGENT_ONLY"
+    },
+    {
+      "job": "native-windows-latest-3.13",
+      "passed": true,
+      "checks": 9,
+      "scope": "NATIVE_AGENT_ONLY"
+    }
+  ]
+}

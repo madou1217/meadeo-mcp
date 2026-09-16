@@ -1,0 +1,203 @@
+{
+  "generated_at": "2026-09-16T17:00:50.815165+00:00",
+  "checks": [
+    {
+      "check": "public /health",
+      "status": "PASS",
+      "note": "HTTP 200"
+    },
+    {
+      "check": "public /login",
+      "status": "PASS",
+      "note": "HTTP 200"
+    },
+    {
+      "check": "public /mcp",
+      "status": "PASS",
+      "note": "HTTP 401"
+    },
+    {
+      "check": "public /v1/system/status",
+      "status": "PASS",
+      "note": "HTTP 401"
+    },
+    {
+      "check": "public /v1/nodes/connect",
+      "status": "PASS",
+      "note": "HTTP 401"
+    },
+    {
+      "check": "public /.well-known/oauth-authorization-server",
+      "status": "PASS",
+      "note": "HTTP 200"
+    },
+    {
+      "check": "OAuth issuer",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "public /.well-known/oauth-protected-resource/mcp",
+      "status": "PASS",
+      "note": "HTTP 200"
+    },
+    {
+      "check": "OAuth resource",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "management token not accepted as MCP token",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "MCP token provisioned",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "MCP token cannot manage server",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "login origin rejected",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "isolated admin login",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "isolated admin ready",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "OAuth client registration",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "OAuth approval page",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "OAuth approval redirect",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "OAuth exact callback",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "OAuth state",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "OAuth PKCE code exchange",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "OAuth authenticated MCP",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "OAuth token cannot manage server",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "OAuth refresh rotation",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "OAuth code replay denied",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "device pairing code issued",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "device paired",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "device online",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "required tools",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "file add/read",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "dry-run unchanged",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "file edit",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "command execution",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "async session identifier",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "async session completes",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "test file cleanup",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "missing target refused",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "device restart preserves identity",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "gateway restart and routed command",
+      "status": "PASS",
+      "note": ""
+    }
+  ],
+  "passed": true,
+  "chatgpt_native_connector": "NOT_TESTED_BY_THIS_SCRIPT",
+  "scope": "ISOLATED_DOCKER_GATEWAY_NOT_PRODUCTION"
+}
