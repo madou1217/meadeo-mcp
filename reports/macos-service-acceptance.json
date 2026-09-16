@@ -1,0 +1,80 @@
+{
+  "generated_at": "2026-09-16T22:32:47.080312+00:00",
+  "checks": [
+    {
+      "check": "loopback unauthenticated MCP rejected",
+      "status": "PASS",
+      "note": "HTTP 401"
+    },
+    {
+      "check": "persistent service authenticated MCP",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "persistent service tool discovery",
+      "status": "PASS",
+      "note": "16 tools"
+    },
+    {
+      "check": "required tools",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "file add/read",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "dry-run unchanged",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "file edit",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "command execution",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "async session identifier",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "async session completes",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "test file cleanup",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "persistent service restart and authenticated command",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "local configuration preserved on restart",
+      "status": "PASS",
+      "note": ""
+    }
+  ],
+  "passed": true,
+  "chatgpt_native_connector": "NOT_TESTED_BY_THIS_SCRIPT",
+  "scope": "MAC_PERSISTENT_LOCAL_SERVICE_ONLY",
+  "pairing": {
+    "paired": false,
+    "device_token_stored": false
+  },
+  "public_routed_node_test": "NOT_RUN_REQUIRES_PAIRING",
+  "service": "com.meadeo.mcp-agent",
+  "workspace": "/Users/model/MeadeoWorkspace"
+}
