@@ -1,0 +1,105 @@
+{
+  "generated_at": "2026-09-17T02:10:11.656270+00:00",
+  "checks": [
+    {
+      "check": "device paired to expected production server",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "expected node identity",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "device token persisted without disclosure",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "authenticated persistent local tool discovery",
+      "status": "PASS",
+      "note": "23 tools"
+    },
+    {
+      "check": "Nexus Recall integration enabled",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "node reconnects after service restart",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "node identity retained after restart",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "production device-authenticated Recall read after restart",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "diagnostic read did not access existing documents",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "public /health",
+      "status": "PASS",
+      "note": "HTTP 200"
+    },
+    {
+      "check": "public /login",
+      "status": "PASS",
+      "note": "HTTP 200"
+    },
+    {
+      "check": "public /mcp",
+      "status": "PASS",
+      "note": "HTTP 401"
+    },
+    {
+      "check": "public /v1/system/status",
+      "status": "PASS",
+      "note": "HTTP 401"
+    },
+    {
+      "check": "public /v1/nodes/connect",
+      "status": "PASS",
+      "note": "HTTP 401"
+    },
+    {
+      "check": "public /.well-known/oauth-authorization-server",
+      "status": "PASS",
+      "note": "HTTP 200"
+    },
+    {
+      "check": "OAuth issuer",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "public /.well-known/oauth-protected-resource/mcp",
+      "status": "PASS",
+      "note": "HTTP 200"
+    },
+    {
+      "check": "OAuth resource",
+      "status": "PASS",
+      "note": ""
+    }
+  ],
+  "passed": true,
+  "chatgpt_native_connector": "NOT_TESTED_BY_THIS_SCRIPT",
+  "scope": "MAC_PAIRED_NODE_AND_DEVICE_TO_PRODUCTION_READ",
+  "node_id": "node_f0c8906eb3fa29ab7092d892a79b6a32",
+  "name": "Meadeo Mac mini",
+  "endpoint": "https://mcp.meadeo.com",
+  "local_tool_count": 23,
+  "public_mcp_to_device": "NOT_TESTED_NO_MCP_CLIENT_AUTHORIZATION",
+  "production_recall_write": "NOT_TESTED_TOOL_EXECUTION_BLOCKED",
+  "existing_remote_desktop_commander": "unchanged"
+}

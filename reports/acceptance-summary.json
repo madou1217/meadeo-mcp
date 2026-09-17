@@ -2,7 +2,7 @@
   "run_id": 35125473874,
   "url": "https://github.com/madou1217/meadeo-mcp/actions/runs/35125473874",
   "commit": "2f93fe0",
-  "production_authenticated_e2e": "BLOCKED_NOT_TESTED",
+  "production_authenticated_e2e": "NOT_TESTED_MCP_CLIENT_AUTHORIZATION_REQUIRED",
   "chatgpt_native_connector": "NOT_TESTED",
   "jobs": [
     {
@@ -47,5 +47,13 @@
       "checks": 9,
       "scope": "NATIVE_AGENT_ONLY"
     }
-  ]
+  ],
+  "production_node_acceptance": {
+    "checked_at": "2026-09-17T02:10:11.656270+00:00",
+    "node_id": "node_f0c8906eb3fa29ab7092d892a79b6a32",
+    "passed": true,
+    "checks": 18,
+    "scope": "MAC_PAIRED_NODE_AND_DEVICE_TO_PRODUCTION_READ",
+    "report": "reports/macos-node-acceptance.json"
+  }
 }
