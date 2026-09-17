@@ -1,0 +1,58 @@
+{
+  "checked_at": "2026-09-17T15:16:14.275165+00:00",
+  "scope": "CHATGPT_NATIVE_OAUTH_AND_TOOL_DISCOVERY",
+  "endpoint": "https://mcp.meadeo.com/mcp",
+  "app_name": "Meadeo MCP",
+  "app_id": "asdk_app_6aabff90d9388191b05a7e561a86869c",
+  "plugin_id": "plugin_asdk_app_6aabff90d9388191b05a7e561a86869c",
+  "checks": [
+    {
+      "check": "Custom app created through signed-in Chrome UI",
+      "status": "PASS"
+    },
+    {
+      "check": "ChatGPT OAuth approval on the expected Nexus domain",
+      "status": "PASS"
+    },
+    {
+      "check": "ChatGPT settings shows connected using OAuth",
+      "status": "PASS"
+    },
+    {
+      "check": "ChatGPT refresh_actions after ingress repair",
+      "status": "PASS",
+      "http_status": 200
+    },
+    {
+      "check": "ChatGPT settings renders actual MCP tools and input schemas",
+      "status": "PASS"
+    },
+    {
+      "check": "Ingress rejects unexpected Host",
+      "status": "PASS",
+      "http_status": 403
+    },
+    {
+      "check": "Unauthenticated MCP remains rejected",
+      "status": "PASS",
+      "http_status": 401
+    },
+    {
+      "check": "Spoofed forwarded Host cannot change OAuth resource",
+      "status": "PASS"
+    },
+    {
+      "check": "Authenticated browser GET reaches stateless MCP handler",
+      "status": "PASS",
+      "http_status": 405
+    }
+  ],
+  "root_cause": "Go MCP SDK localhost Host validation rejected the public Host after successful OAuth. Anonymous 401 checks did not reach that handler.",
+  "fix": "Strict-host loopback Caddy ingress normalizes backend Host and fixes canonical forwarded host/scheme; all original authentication remains enabled.",
+  "native_tool_execution": "NOT_TESTED_IN_THIS_TURN",
+  "current_turn_tool_namespace": "NOT_RELOADED",
+  "current_conversation_app_selection": "NOT_CONFIRMED",
+  "no_browser_credentials_exported": true,
+  "cloudflare_security_settings": "UNCHANGED",
+  "existing_rdc": "UNCHANGED"
+}

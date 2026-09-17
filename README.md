@@ -1,5 +1,8 @@
 # Meadeo MCP
 
+> **2026-09-17 连接更新：**ChatGPT 的 Meadeo MCP 应用已实际创建并完成 OAuth，已修复认证后 `invalid Host header` 造成的 403，原生工具发现通过。实际 Mac 工具执行和本轮会话切换仍需独立确认。详见 [ChatGPT 连接状态](docs/chatgpt-connection-status.md)。
+
+
 自托管多设备 MCP 接入工具、可重复验收与操作手册。AWS 运行 NexusDock 服务端，各设备运行 AgentDock；不是官方 Remote Desktop Commander 云服务。
 
 **管理后台：** https://mcp.meadeo.com/login  

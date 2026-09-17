@@ -1,0 +1,14 @@
+[Unit]
+Description=Meadeo Nexus strict-host loopback reverse proxy
+After=network.target
+[Service]
+ExecStart=/home/ubuntu/.local/share/meadeo-ingress/caddy run --config /home/ubuntu/.local/share/meadeo-ingress/Caddyfile --adapter caddyfile
+WorkingDirectory=/home/ubuntu/.local/share/meadeo-ingress
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+UMask=0077
+MemoryMax=128M
+TasksMax=64
+[Install]
+WantedBy=default.target
