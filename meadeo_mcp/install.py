@@ -125,6 +125,20 @@ def agent_env(config):
                AGENTDOCK_AUTH_TOKEN=config["token"], AGENTDOCK_HOST="127.0.0.1",
                AGENTDOCK_PORT=str(config["port"]), AGENTDOCK_BROWSER_ENABLED="false",
                AGENTDOCK_ACP_ENABLED="false")
+    # Go on macOS may reject an otherwise valid public chain when the process
+    # runs outside the interactive login trust context. Use a PEM bundle as
+    # fallback roots instead of disabling TLS verification.
+    if sys.platform == "darwin":
+        cert = next((p for p in (
+            "/etc/ssl/cert.pem",
+            "/opt/homebrew/etc/openssl@4/cert.pem",
+            "/opt/homebrew/etc/openssl@3/cert.pem",
+        ) if Path(p).is_file()), None)
+        if cert:
+            env.setdefault("SSL_CERT_FILE", cert)
+            godebug = env.get("GODEBUG", "")
+            if "x509usefallbackroots=" not in godebug:
+                env["GODEBUG"] = (godebug + "," if godebug else "") + "x509usefallbackroots=1"
     return env
 
 def install_service(home: Path):
