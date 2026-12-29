@@ -1,0 +1,225 @@
+{
+  "requirement": "req_b807705719a45c11",
+  "revision": 3,
+  "stage": "do",
+  "reviewBaseline": "661aa3b8c0d8b1ec9d77ff8abaf1382fac5035e4",
+  "acceptedM3": "fd425b3291b08f29b2082135b4bb8f6402ef41cd",
+  "accountRef": "acct_a02b6010ad8185f9b2d8",
+  "modelReceipt": "待验证",
+  "reasoningReceipt": "待验证",
+  "serviceTierReceipt": "待验证",
+  "build": {
+    "service": "meadeo-server",
+    "version": "0.1.0",
+    "buildSha": "08d73d5067f4fadd187d49ef4e62a059c027ea99542442d633c187614bf5e9f9",
+    "buildShaType": "python-source-sha256"
+  },
+  "runtime": {
+    "python": "3.13.17",
+    "node": "v26.14.0",
+    "mcp": "2.3.0",
+    "uvicorn": "0.55.0",
+    "websockets": "17.4"
+  },
+  "preservedSteps0and1": [
+    {
+      "path": "runtime/m4-evidence-3qgs33rw/checks.json",
+      "sha256": "670c1704ee1f3936558b379efa9bcf27930289d59f44732c10a26c629e2c27bb"
+    },
+    {
+      "path": "runtime/m4-do.YU9kBx19/upgrade.json",
+      "sha256": "c428d9c706439b8bd6553c95b87b548eb6773432f80aa5ff99f9efabcdc1c544"
+    }
+  ],
+  "discoveryOnMac": {
+    "path": "runtime/m4-r3.HSCUEJiH/discovery-mac.json",
+    "sha256": "d0b9db2ea00dcd7eba23dbebade9df4d07250eff8573a9754b2e934898623769"
+  },
+  "installation": {
+    "log": {
+      "path": "runtime/m4-r3.HSCUEJiH/install.log",
+      "sha256": "066e5055917ef113c505bc365b4529ae190326ee4c03c69b796a58b01604b638"
+    },
+    "command": "uv --no-config pip sync --python <private-venv>/bin/python --require-hashes --only-binary :all: locks/m0/sdk.txt locks/m4/websockets.txt",
+    "exit": 0,
+    "locks": {
+      "locks/m0/sdk.txt": "4124f01d2135004efb647fa7e488731f5baf05a7cc6b7598fea0c086719ea0ab",
+      "locks/m4/websockets.txt": "7121c777d4260672f95a481a48c43211bd6fa6f5a76c9e4155b987ee73b08f7c"
+    }
+  },
+  "unittest": {
+    "command": "python3 -m unittest discover -s tests -v",
+    "log": {
+      "path": "runtime/m4-r3.HSCUEJiH/unit.log",
+      "sha256": "2c079df0edf1400b564290ed9a2c2e49d910603933bd7d8b71c7415b88711af4"
+    },
+    "exit": 0,
+    "tests": 50,
+    "skipped": 0
+  },
+  "m2": {
+    "command": "python3 scripts/accept_m2.py",
+    "exit": 0,
+    "report": {
+      "path": "runtime/m4-r3.HSCUEJiH/regression/runtime/m2-evidence.zswk68qj/m2-acceptance.json",
+      "sha256": "60d4adca6b183d97fdcc15fc3206649136fe822633c24a2199df247935bd70e0"
+    },
+    "commands": 19,
+    "httpExchanges": 24,
+    "elapsedGrantHttp": 401,
+    "executed": false,
+    "lifetimeSeconds": 300,
+    "expiresAt": 1796304735,
+    "retriedAt": 1796304735.11376,
+    "serverExit": 0
+  },
+  "m3": {
+    "command": "python3 scripts/accept_m3.py --stage 4",
+    "exit": 0,
+    "report": {
+      "path": "runtime/m4-r3.HSCUEJiH/m3-evidence/checks.json",
+      "sha256": "eeb1c5d5db01efa614a925512d418fa0c96a1c742f3fef77608be3d601835d73"
+    },
+    "checks": 63,
+    "commands": 29,
+    "storageRefusals": 21,
+    "suite": "Ran 50 tests in 55.995s",
+    "serverExit": 0,
+    "issuerExit": 0
+  },
+  "m4": {
+    "command": "python3 scripts/accept_m4.py --through 4 --report reports/m4-acceptance-r3.json",
+    "exit": 0,
+    "report": {
+      "path": "reports/m4-acceptance-r3.json",
+      "sha256": "120583838bb94b57bccd9db2adc6ac94c3813bf51d085fda15b39c4c7e1ad033"
+    },
+    "checks": 53,
+    "commands": 46,
+    "serverExit": 0,
+    "issuerExit": 0
+  },
+  "isolation": {
+    "command": "python3 scripts/accept_m4_isolation.py --report reports/m4-isolation-r3.json",
+    "exit": 0,
+    "report": {
+      "path": "reports/m4-isolation-r3.json",
+      "sha256": "cacbc5418fc07f7e596b6b25512d44f72c01f52f4e123d56ae2dba1b98c3198e"
+    },
+    "locallyRejected": 16,
+    "positiveCounterDeltas": [
+      2,
+      2,
+      2
+    ]
+  },
+  "upgrade": {
+    "fixture": {
+      "path": "runtime/m4-r3.HSCUEJiH/upgrade.py",
+      "sha256": "e83d9653251613e903ec3ad406ef05d1ec6402cc1bb5d8210c3f47078092bdb8"
+    },
+    "install": {
+      "path": "runtime/m4-r3.HSCUEJiH/upgrade-install.log",
+      "sha256": "e5f71745edc04520c1dd5ed53754a69e71bbc75506a1abcd90abb3d58a1376b5"
+    },
+    "report": {
+      "path": "runtime/m4-r3.HSCUEJiH/upgrade.json",
+      "sha256": "75d1589afe7f13e1131b9e9b1458445ffa8a40222e7d2ad851d3d642978337f0"
+    },
+    "checks": [
+      {
+        "check": "M3 to M4 migrations",
+        "at": "2026-12-03T13:27:38.697116+00:00",
+        "before": {
+          "dbInode": 1212268031,
+          "schema": 1,
+          "instance": [
+            "aa70e679-4b7c-4ca4-aa7b-dc31a11be84c",
+            "revoked"
+          ],
+          "level": "debug",
+          "integrity": "ok"
+        },
+        "after": {
+          "dbInode": 1212268031,
+          "schema": 2,
+          "instance": [
+            "aa70e679-4b7c-4ca4-aa7b-dc31a11be84c",
+            "revoked"
+          ],
+          "level": "debug",
+          "integrity": "ok"
+        },
+        "responses": [
+          {
+            "schemaVersion": 2,
+            "instanceId": "aa70e679-4b7c-4ca4-aa7b-dc31a11be84c",
+            "origin": "http://127.0.0.1:49436",
+            "migration": "upgraded"
+          },
+          {
+            "schemaVersion": 2,
+            "instanceId": "aa70e679-4b7c-4ca4-aa7b-dc31a11be84c",
+            "origin": "http://127.0.0.1:49436",
+            "migration": "verified"
+          }
+        ]
+      },
+      {
+        "check": "reused existing OAuth credentials",
+        "at": "2026-12-03T13:27:42.554041+00:00",
+        "roles": [
+          "client",
+          "admin"
+        ],
+        "unchanged": true
+      }
+    ],
+    "exit": 0
+  },
+  "unchangedArtifacts": [
+    "docs/M0-architecture.md",
+    "docs/M0-protocol.md",
+    "docs/M0-rollout.md",
+    "docs/M0-target-contract.md",
+    "locks/m0/package-lock.json",
+    "locks/m0/package.json",
+    "locks/m0/sdk.in",
+    "locks/m0/sdk.txt",
+    "reports/acceptance-summary.json",
+    "reports/chatgpt-connection-acceptance.json",
+    "reports/ci/isolated-gateway/gateway.json",
+    "reports/ci/native-macos-latest-3.10/native.json",
+    "reports/ci/native-macos-latest-3.13/native.json",
+    "reports/ci/native-ubuntu-latest-3.10/native.json",
+    "reports/ci/native-ubuntu-latest-3.13/native.json",
+    "reports/ci/native-windows-latest-3.10/native.json",
+    "reports/ci/native-windows-latest-3.13/native.json",
+    "reports/m0-baseline.json",
+    "reports/m0-environment.json",
+    "reports/m0-protocol-check.json",
+    "reports/m0-revision-3.json",
+    "reports/m1-acceptance-r2.json",
+    "reports/m1-acceptance.json",
+    "reports/m2-acceptance.json",
+    "reports/m3-acceptance-r2.json",
+    "reports/m3-acceptance.json",
+    "reports/m4-acceptance-r2-final.json",
+    "reports/m4-acceptance-r2.json",
+    "reports/m4-regression-r2.json",
+    "reports/mac-live-local-20261202.json",
+    "reports/macos-install-acceptance.json",
+    "reports/macos-native.json",
+    "reports/macos-node-acceptance.json",
+    "reports/macos-service-acceptance.json",
+    "reports/production-public-after-ingress.json",
+    "reports/production-public.json",
+    "reports/requirements-management-batch-meadeo-mcp.json"
+  ],
+  "notRun": [
+    "Windows 3.13 native discovery",
+    "Linux CI execution",
+    "cross-machine WSS/TLS",
+    "managed independent Review and source commit"
+  ]
+}

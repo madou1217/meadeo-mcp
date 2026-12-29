@@ -1,0 +1,239 @@
+{
+  "acceptance": {
+    "businessCommandsExecuted": 0,
+    "commands": [
+      {
+        "availability": "planned",
+        "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"start_process\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"$DEVICE_ID\\\",\\\"workspaceId\\\":\\\"$WORKSPACE_ID\\\",\\\"command\\\":\\\"python3 -u -c 'import sys; print(\\\\\\\"ready\\\\\\\",flush=True); s=input(); print(\\\\\\\"echo:\\\\\\\"+s,flush=True); print(\\\\\\\"err\\\\\\\",file=sys.stderr,flush=True)'\\\",\\\"timeout_ms\\\":1000}}\"",
+        "executed": false,
+        "expect": "返回真实 session ID，先可见 ready，进程保持等待stdin。",
+        "params": {
+          "arguments": {
+            "command": "python3 -u -c 'import sys; print(\"ready\",flush=True); s=input(); print(\"echo:\"+s,flush=True); print(\"err\",file=sys.stderr,flush=True)'",
+            "deviceId": "$DEVICE_ID",
+            "timeout_ms": 1000,
+            "workspaceId": "$WORKSPACE_ID"
+          },
+          "name": "start_process"
+        }
+      },
+      {
+        "availability": "planned",
+        "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"interact_with_process\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"$DEVICE_ID\\\",\\\"workspaceId\\\":\\\"$WORKSPACE_ID\\\",\\\"session_id\\\":\\\"$SESSION_ID\\\",\\\"input\\\":\\\"hello\\\\n\\\",\\\"timeout_ms\\\":1000}}\"",
+        "executed": false,
+        "expect": "进程收到真实stdin，输出 echo:hello 与stderr，最终 exit_code=0。",
+        "params": {
+          "arguments": {
+            "deviceId": "$DEVICE_ID",
+            "input": "hello\n",
+            "session_id": "$SESSION_ID",
+            "timeout_ms": 1000,
+            "workspaceId": "$WORKSPACE_ID"
+          },
+          "name": "interact_with_process"
+        }
+      },
+      {
+        "availability": "planned",
+        "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"read_process_output\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"$DEVICE_ID\\\",\\\"workspaceId\\\":\\\"$WORKSPACE_ID\\\",\\\"session_id\\\":\\\"$SESSION_ID\\\",\\\"offset\\\":0,\\\"length\\\":100}}\"",
+        "executed": false,
+        "expect": "游标读取无混入其它会话，最终状态与实际进程相符。",
+        "params": {
+          "arguments": {
+            "deviceId": "$DEVICE_ID",
+            "length": 100,
+            "offset": 0,
+            "session_id": "$SESSION_ID",
+            "workspaceId": "$WORKSPACE_ID"
+          },
+          "name": "read_process_output"
+        }
+      },
+      {
+        "availability": "planned",
+        "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"start_process\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"$DEVICE_ID\\\",\\\"workspaceId\\\":\\\"$WORKSPACE_ID\\\",\\\"command\\\":\\\"python3 -c 'raise SystemExit(7)'\\\",\\\"timeout_ms\\\":3000}}\"",
+        "executed": false,
+        "expect": "真实 exit_code=7，MCP工具明确失败，不能仅以HTTP 200成功。",
+        "params": {
+          "arguments": {
+            "command": "python3 -c 'raise SystemExit(7)'",
+            "deviceId": "$DEVICE_ID",
+            "timeout_ms": 3000,
+            "workspaceId": "$WORKSPACE_ID"
+          },
+          "name": "start_process"
+        }
+      }
+    ],
+    "evidence": [],
+    "fixtureExecuted": false,
+    "independentAdmission": false,
+    "independentRuntimeObserver": false,
+    "linux": "not_run",
+    "mac": "not_run",
+    "requiredEvidence": [
+      "进程PID/session/call ID映射、stdout/stderr游标和退出码",
+      "stdin往返及信号/超时/非零退出证据",
+      "取消后的进程组清理结果"
+    ],
+    "reviewChecks": [
+      "workspace cwd不是 OS sandbox；权限模型必须明确反映shell能访问的实际边界",
+      "不能用本地验收shell代替远程 start_process 执行被测命令"
+    ],
+    "state": "not_run"
+  },
+  "actualLocalVerification": {
+    "commands": [
+      {
+        "command": "/private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -B runtime/m6-r24-do07/ops/inspect_candidate.py --preflight",
+        "exitCode": 0
+      },
+      {
+        "command": "/private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -B runtime/m6-r24-do07/ops/inspect_candidate.py --freeze",
+        "exitCode": 0
+      },
+      {
+        "command": "/private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -B runtime/m6-r24-do07/ops/inspect_candidate.py",
+        "exitCode": 0
+      }
+    ],
+    "dependencies": {
+      "M2": {
+        "receiptObject": "5aaa06913328b60620f719fa371c8d0fca99a127",
+        "source": "389a158d58d1253e4449954dfbafac2e703c37bd"
+      },
+      "M7": {
+        "receiptObject": "329b0853c45cb72b267175839a21daf01a4d8ad3",
+        "source": "b2bce694005e40043eb09b066ba6dc3af48e1edd"
+      },
+      "M8": {
+        "receiptObject": "b33eb50f8ad82bb22476090668733aff1e2c91c8",
+        "source": "5e34dceb83f4a92d4db47526d22989a02e500cec"
+      }
+    },
+    "details": "runtime/m6-r24-do07/evidence/static-check.json",
+    "media": {
+      "debianMembers": 155,
+      "local": 7,
+      "manifest": "bce065c6117f334b89ba0c82eceb664bee64a882c86d3b6bde0be6f1ee67bb10",
+      "provenance": "Supplied offline index and locks; no online signature or environment execution.",
+      "published": 8,
+      "uvicornSources": {
+        "config": "e408eb850d02b6501816adbc80c6f1c8aa0fb34a19ab9e041d162c15ba8e1285",
+        "websockets": "6694705fa9d290cae88c268082a0198de028331640a095bd6df52fbf238bb141"
+      },
+      "warningLine": 41,
+      "wheelMembers": 29
+    },
+    "node": "v26.14.0",
+    "python": "3.13.18"
+  },
+  "archiveDigests": {
+    "host": "322cdc0362f1d05203069ad5eba92f77b5997402a1a746c4be4ef9fa9a6b88b1",
+    "ops": "2c8382bf6ef8264059fedd293c8b8c345ea480cc4a9003aa17d1c5fc959df1a2",
+    "product": "cf99689102cfb48e590cd3461b51ea22c2a5f61c3259837b9c7caa1979cbee57"
+  },
+  "attempt": 7,
+  "buildSha": "c0a1090774c9453fcfceabba20eb654a4df1f4278b842a3e717eb2603d8323e7",
+  "evidenceBoundary": "Only local checks and freeze. No device or volume operations, no service, fixture, auth, business, OS process observation or git submission. No current media or business approval. Filesystem cwd and same UID are not OS sandboxes.",
+  "guestLabelChangesOnly": [
+    "process_flow.py",
+    "summarize.py"
+  ],
+  "handoff": "runtime/m6-r24-do07/evidence/reviewer-handoff.md",
+  "historicalInput": {
+    "indexSha256": "7a602821184086f672e5cd33e66a1fdc483d4cfe3ce18a1eaab89e51ff6573a8",
+    "managementObservation": "Do06 mount stage exit 1; no errno; no controller, login, business or Linux. Management separately confirmed the two empty directories removed. The separate blank RAM creation/ejection did not prove writing, mounting or teardown of an HFS+ role volume.",
+    "reportSha256": "a22483879a6920b309a8ae269f56631bdf50453416716e5c0c3d3d5acede39bb",
+    "sealSha256": "bda6f9d8cfce9546666b2899329203330778a06a52a04878ab1259c066758132",
+    "verified": {
+      "index": "7a602821184086f672e5cd33e66a1fdc483d4cfe3ce18a1eaab89e51ff6573a8",
+      "postIndex": {
+        "evidence/mac-control.json": "5bc95d6c958a359f237cc471671dcdeabe5be1d5fd47cea8bd75bc79cb777da0",
+        "evidence/mac-mount-intent.json": "21f9cef27f1322e335d6468e6c3fee5e04eb2e153369863550ee1c491602dd68",
+        "mac-launch-once": "56a2ab32495d6a7f3e3aa85f66cc6355846f2d6244d22b0e1d512b6ff0c8d0e1"
+      },
+      "report": "a22483879a6920b309a8ae269f56631bdf50453416716e5c0c3d3d5acede39bb",
+      "verifiedMembers": 38
+    }
+  },
+  "index": "runtime/m6-r24-do07/evidence-index.json",
+  "linuxLauncherAndSetupByteIdenticalToDo06": true,
+  "linuxSetupSha256": "f939e463a8c01b506705288be1485468e4be003110cbfc7643ab95e1a60db3a2",
+  "native": {
+    "accountProjectionMatchesSession": true,
+    "nativeVersion": "0.177.3",
+    "observedEffort": null,
+    "observedModel": null,
+    "observedTier": null
+  },
+  "operationsChanged": [
+    "inspect_candidate.py",
+    "mac.py",
+    "process_flow.py",
+    "ram_da.py",
+    "ram_media.py",
+    "seal.py",
+    "summarize.py",
+    "workspace_check.py"
+  ],
+  "productTarByteIdenticalToDo06": true,
+  "regularMembers": {
+    "host": 32,
+    "ops": 19,
+    "product": 59
+  },
+  "requirement": "req_7cefd134e230a72c",
+  "revision": 24,
+  "runId": "stage_70de22c2c4edd740",
+  "sealSha256": "66a907ec43a78cc3a5f270493ccff9b4835579eb0ab3b62230e99a83ca43dd7d",
+  "stage": "do",
+  "state": "frozen_not_admitted",
+  "steps": [
+    {
+      "blockedReason": "无本轮经 MCP 启动的 call/SID/PID/PGID/UID 对应。",
+      "localOutput": "固定输入 204 个路径、模式、内容与可见路径集合吻合；M2/M7/M8 发布引用与祖先核对。",
+      "nextGate": "Management independent media decision, then separately authorized same-build Mac and offline Linux MCP business and independent observation.",
+      "status": "blocked",
+      "stepIndex": 0
+    },
+    {
+      "blockedReason": "无双流分页、游标、退出 7、信号与超时回执。",
+      "localOutput": "反读 Do06 三包；锁定 Python 实际导入 CAP=262144、PAGE=8192。",
+      "nextGate": "Management independent media decision, then separately authorized same-build Mac and offline Linux MCP business and independent observation.",
+      "status": "blocked",
+      "stepIndex": 1
+    },
+    {
+      "blockedReason": "无 stdin 往返、短等待 handle、会话/进程列表回执。",
+      "localOutput": "仅从 Do06 的独立清单建立新运维；Do06 索引、额外 3 件及各自权限、SHA 已核。",
+      "nextGate": "Management independent media decision, then separately authorized same-build Mac and offline Linux MCP business and independent observation.",
+      "status": "blocked",
+      "stepIndex": 2
+    },
+    {
+      "blockedReason": "无实际挂卸载、角色/组消失、业务 TERM/KILL 或受控早退实证。",
+      "localOutput": "Do07 Mac 单次 RAM 入口与身份绑定/安全清退静态修复，绑定符号与无副作用预检通过，未创建介质或角色。",
+      "nextGate": "Management independent media decision, then separately authorized same-build Mac and offline Linux MCP business and independent observation.",
+      "status": "blocked",
+      "stepIndex": 3
+    },
+    {
+      "blockedReason": "无 Mac/Linux 双端真实业务、稳定终态、输出归属或独立 OS 观察。",
+      "localOutput": "Do07 三包、同构建、装包反读、Linux 组装入口和原件一致性核对；非业务介质及正式业务均未执行。",
+      "nextGate": "Management independent media decision, then separately authorized same-build Mac and offline Linux MCP business and independent observation.",
+      "status": "blocked",
+      "stepIndex": 4
+    }
+  ],
+  "utc": "2026-12-15T10:21:04.582029+00:00",
+  "worktree": {
+    "additionalSource": [],
+    "checkpointPaths": 204,
+    "input": "b1862a95a14b0b3b1ce8245fd1b44112c250084c",
+    "modifiedAndAdded": {},
+    "parent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+    "sharedHead": "75d60feaa047e3c5bd90d552a229f6a042340d00",
+    "tree": "592ad25de4fbddf733444f28222bf9f7dc348716"
+  }
+}

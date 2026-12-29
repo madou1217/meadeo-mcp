@@ -1,0 +1,203 @@
+{
+  "requirement": "req_7cefd134e230a72c",
+  "revision": 30,
+  "stage": "do",
+  "reportUtc": "2026-12-17T05:01:07.740171+00:00",
+  "status": "blocked",
+  "scope": "Mac only; single authorized attempt used; no Linux authorization",
+  "requestedNative": {
+    "account": "#41",
+    "model": "gpt-6.2-astra",
+    "effort": "xhigh",
+    "tier": "fast",
+    "actual": "not independently attested in this report"
+  },
+  "inputs": {
+    "checkpoint": "b83662429d0b7057d60c2a3fbc2b6cc49b0161bc",
+    "checkpointTree": "92d7740b79a3406a168ba71fa198c9a8c4de2fda",
+    "parent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+    "sharedHead": "75d60feaa047e3c5bd90d552a229f6a042340d00",
+    "sealedInput": "9ee0d40f24dc2da2ccbd579cd34eba72466030b6",
+    "checkpointVerification": "217 blobs and Git modes; exact nonignored path set; sole addition over sealed input is prior Do07 report",
+    "dependencies": "M2/M7/M8 source refs, publication refs and ancestry to M13 checked locally; not deployment",
+    "previousIndexSha256": "9f1e85c223e357788e5c0a91b3455b061a6fa824181e288c1e616905e7a2b644",
+    "previousReportSha256": "5abdf140119ad6f1246132bc7f110a849ca6b72a8e8a00e99d0a9d298d66d884",
+    "oldIndexEntriesRechecked": 42,
+    "extraBeforeLaunch": 0,
+    "seal": "d130d559ce17a2934352415c321b56f6f49ef22d8cc4a1929f62f9db6b8b293f",
+    "preflight": "de4d2e18f7e60016059826fade8e0683cb785a9b9a31b354f3055609f24d457d",
+    "directoryClosure": "514e4a82e5c2e43c877896f47bc800c77c7c011a6d18e54b9688d100d02c3a60",
+    "buildSha": "5d9bc137b994266ac7f5ac7eb3ea5121b7339f33ffdbf0eeb3078f4af8754ed5",
+    "archives": {
+      "host": "1396f2c515bd9828b1731e081a1320ce944f570eea81dde1e9904ba8c4fb4e13",
+      "ops": "ef063fde386f980345bf1922f02446d37a2f425cfdbd5c4e123fcc2bd03da39b",
+      "product": "855ba5b0e726143a09cbc1f3a8d126ca402386a9d9ba04277ebce3988f4734e3"
+    },
+    "archiveMembers": {
+      "product": 59,
+      "guest": 19,
+      "operations": 31
+    },
+    "python": "3.13.18",
+    "macNodeLock": {
+      "binSha256": "d43ee9b814f9cfa96b87fb42325cedeecd7f16d4e3883f823dcf3f4073241cc9",
+      "execPath": "/opt/homebrew/Cellar/node/26.15.0/bin/node",
+      "libSha256": "7f00017e783da288ca1830c064c7beebc5ed3e7ddf6bf7bf81101baa54364d78",
+      "loadedLib": "/opt/homebrew/Cellar/node/26.15.0/lib/libnode.147.dylib",
+      "version": "v26.15.0"
+    },
+    "inspectorExit": 0
+  },
+  "actualExecution": {
+    "executor": "runtime/m6-r29-do07/ops/mac.py",
+    "mode": "--independently-reviewed-seal",
+    "attempts": 1,
+    "managementExit": 1,
+    "controllerExit": 1,
+    "controller": {
+      "controller": 38547,
+      "expectedGroup": 38547
+    },
+    "roleEntry": "entered",
+    "managementFirst": "rejected_or_unconfirmed",
+    "phase": "control",
+    "first": {
+      "stage": "control",
+      "error": "other",
+      "errno": null
+    },
+    "controllerStage": [
+      "admin_login",
+      "started",
+      "not_started"
+    ],
+    "firstDiagnostic": {
+      "rowOrdinal": 8,
+      "source": "background",
+      "operation": "lifecycle",
+      "substage": "admin_login",
+      "acceptance": "unknown",
+      "isError": "unknown",
+      "linked": "unknown",
+      "fieldClass": "stdout",
+      "reason": "classification",
+      "decision": "stop"
+    },
+    "adapterObservations": [],
+    "signal": [],
+    "interpretation": "Background lifecycle stdout classification at admin_login, client stage not_started. Role, stdout contents, HTTP status, authorization outcome and underlying error not established. No business receipt bundle; no local replacement, retry, fixture or Linux run."
+  },
+  "cleanup": {
+    "executorErrors": [
+      "role_cleanup_unconfirmed",
+      "storage_cleanup_unconfirmed"
+    ],
+    "rolesConfirmed": false,
+    "portsReleased": false,
+    "storageRemoved": false,
+    "parentDevIno": [
+      16777233,
+      265310
+    ],
+    "childDevIno": [
+      16777233,
+      1243903967
+    ],
+    "ownersDevIno": [
+      16777233,
+      1243903969
+    ],
+    "meaning": "Missing proof; not a claim that the ports or groups were still live."
+  },
+  "independentReadOnly": {
+    "subject": "Recorded controller only",
+    "pid": 38547,
+    "pgid": 38547,
+    "pidProbe": "signal 0: ESRCH (3)",
+    "pgidProbe": "signal 0: ESRCH (3)",
+    "limits": "No other group, port or private file investigated; no cleanup attempted."
+  },
+  "newFiles": {
+    "runtime/m6-r29-do07/evidence/mac-control.json": {
+      "bytes": 816,
+      "mode": "0o600",
+      "sha256": "f6ac3699a062d20385933d6a2351274ea60311a329b781c5f9ddb8072402d458",
+      "mtimeUtc": "2026-12-17T04:58:48.437812+00:00"
+    },
+    "runtime/m6-r29-do07/evidence/mac-controller-entry.json": {
+      "bytes": 132,
+      "mode": "0o600",
+      "sha256": "211e04dbf619ef1a2f9ac96a10d14d1305503fe6d45384ef80fe8e5a9fc2d6a2",
+      "mtimeUtc": "2026-12-17T04:58:48.435047+00:00"
+    },
+    "runtime/m6-r29-do07/evidence/mac-controller-owner.json": {
+      "bytes": 52,
+      "mode": "0o600",
+      "sha256": "62a33d4fe474cff455f83afb0256806ae61a716baa97819bae17ffb9e1178044",
+      "mtimeUtc": "2026-12-17T04:58:44.798413+00:00"
+    },
+    "runtime/m6-r29-do07/evidence/mac-directory-owner.json": {
+      "bytes": 514,
+      "mode": "0o600",
+      "sha256": "e18566d549796b1d74889092cd6d3ec1886798a5bfa5fe0deb705ddc61b7643b",
+      "mtimeUtc": "2026-12-17T04:58:43.434972+00:00"
+    },
+    "runtime/m6-r29-do07/evidence/mac-failure-stage.json": {
+      "bytes": 409,
+      "mode": "0o600",
+      "sha256": "94450d84cb66337ec524b0e472c35fa6b91cc84c5470b779b6cb1721844006f4",
+      "mtimeUtc": "2026-12-17T04:58:48.437638+00:00"
+    },
+    "runtime/m6-r29-do07/evidence/mac-owners-identity.json": {
+      "bytes": 232,
+      "mode": "0o600",
+      "sha256": "b8edaccfea241ae3509744c7b6efc21ed7da0be1dfe470f79f14364c80ec26ac",
+      "mtimeUtc": "2026-12-17T04:58:43.435138+00:00"
+    },
+    "runtime/m6-r29-do07/evidence/mac-provision-fds.json": {
+      "bytes": 279,
+      "mode": "0o600",
+      "sha256": "8fdb590ad0c20dd1aafacdbc3c415f372f45af8fad0eeb456e402a0030975829",
+      "mtimeUtc": "2026-12-17T04:58:44.485951+00:00"
+    },
+    "runtime/m6-r29-do07/mac-launch-once": {
+      "bytes": 222,
+      "mode": "0o600",
+      "sha256": "cb0bede1411486f071de97d2969061a70c8ef77fa4f8c37e548894a164ce023f",
+      "mtimeUtc": "2026-12-17T04:58:43.432647+00:00"
+    }
+  },
+  "steps": [
+    {
+      "stepIndex": 0,
+      "stepStatus": "blocked",
+      "item": "启动及 cwd/租期/进程归属",
+      "blockedReason": "无可核对的 start_process 回执，不能提供设备 call/SID/PID/PGID/UID、epoch 或登记代次。"
+    },
+    {
+      "stepIndex": 1,
+      "stepStatus": "blocked",
+      "item": "双流分页及失败终态",
+      "blockedReason": "无业务输出页、游标、截断或 EOF；非零 7、超时及信号终态未观测。生命周期 stdout 不是设备 stdout。"
+    },
+    {
+      "stepIndex": 2,
+      "stepStatus": "blocked",
+      "item": "stdin、列表、短等待和 SSE",
+      "blockedReason": "无业务 handle、writtenBytes、列表、双会话或持久事件回执。控制器 PID 不作为设备 PID。"
+    },
+    {
+      "stepIndex": 3,
+      "stepStatus": "blocked",
+      "item": "取消与清理",
+      "blockedReason": "无按 SID 取消的 TERM/KILL 或设备组消失证明。控制器的存在性观察不能替代角色组或设备组清理。"
+    },
+    {
+      "stepIndex": 4,
+      "stepStatus": "blocked",
+      "item": "七组、越界和独立对账",
+      "blockedReason": "无完整业务包或审计；未观测 invalid_cursor、收到回执后严格超过 12 秒的同 SID 操作、进程退出及会话不串流。"
+    }
+  ],
+  "nextGate": "Management to verify the ticket-bound directory, owners, role groups and listeners and diagnose the first lifecycle stdout classification without disclosing private material. No replay of this ticket; any further action requires separate authorization. Linux requires separately reviewed Mac success. No review approval, commit, push or release."
+}

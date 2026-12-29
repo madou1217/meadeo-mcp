@@ -1,0 +1,139 @@
+{
+  "account": {
+    "actualEffort": null,
+    "actualModel": null,
+    "actualTier": null,
+    "nativeVersion": "0.177.3",
+    "projectionMatches": true,
+    "requested": "#41 native Mac gpt-6.2-astra / xhigh / fast"
+  },
+  "archives": {
+    "host": "b0dd502f0efd7e0137ffa35b09f3894376e2cc43777ab87bb47cd9ee32f4d02d",
+    "ops": "e09e6f4133b18029c6707138d35f077cfa3fb492bfefa63905b6b92f6816feed",
+    "product": "855ba5b0e726143a09cbc1f3a8d126ca402386a9d9ba04277ebce3988f4734e3"
+  },
+  "build": "5d9bc137b994266ac7f5ac7eb3ea5121b7339f33ffdbf0eeb3078f4af8754ed5",
+  "businessEvidence": [],
+  "dependencies": {
+    "M2": {
+      "receiptObject": "5aaa06913328b60620f719fa371c8d0fca99a127",
+      "source": "389a158d58d1253e4449954dfbafac2e703c37bd"
+    },
+    "M7": {
+      "receiptObject": "329b0853c45cb72b267175839a21daf01a4d8ad3",
+      "source": "b2bce694005e40043eb09b066ba6dc3af48e1edd"
+    },
+    "M8": {
+      "receiptObject": "b33eb50f8ad82bb22476090668733aff1e2c91c8",
+      "source": "5e34dceb83f4a92d4db47526d22989a02e500cec"
+    }
+  },
+  "evidenceIndex": "runtime/m6-r29-do01/evidence-index.json",
+  "fixtureCases": [],
+  "handoff": "runtime/m6-r29-do01/evidence/reviewer-handoff.md",
+  "history": "M13 is the unique accepted parent; adds search lifecycle, drains and shared device channels (24 changed paths). Retained, not a process acceptance result.",
+  "independentBusinessObservations": [],
+  "issuedBusinessTickets": 0,
+  "linuxBusiness": "not_authorized_not_run",
+  "macBusiness": "not_run",
+  "managementExecution": [
+    {
+      "action": "initial workspace/modes and three Do03 packages",
+      "exit": 0,
+      "indexMembers": 39,
+      "paths": 210
+    },
+    {
+      "action": "--preflight (earlier policy only)",
+      "exit": 0
+    },
+    {
+      "action": "--preflight (final policy)",
+      "evidence": "runtime/m6-r29-do01/evidence/preflight-stop.json",
+      "exit": 1
+    },
+    {
+      "action": "--package-blocked",
+      "exit": 0,
+      "meaning": "packaged rejected executor; does not issue tickets"
+    },
+    {
+      "action": "--directory-only",
+      "evidence": "runtime/m6-r29-do01/evidence/mac-directory-failure.json",
+      "exit": 1,
+      "result": {
+        "first": "retire",
+        "removed": false,
+        "roles": 0
+      }
+    },
+    {
+      "action": "no-argument package readback",
+      "exit": 0,
+      "meaning": "package integrity only"
+    }
+  ],
+  "nextCondition": "Management independently resolve and admit directory retirement and restricted network policy before new Mac execution. Linux requires separate approval after independently verified Mac closure.",
+  "opsDifference": {
+    "added": [
+      "private_directory.py"
+    ],
+    "changed": [
+      "guest.py",
+      "inspect_candidate.py",
+      "mac.py",
+      "platform_roles.py",
+      "private_parent.py",
+      "process_flow.py",
+      "seal.py",
+      "summarize.py",
+      "workspace_check.py"
+    ],
+    "removed": [
+      "tmpfs_witness.py"
+    ]
+  },
+  "requirement": "req_7cefd134e230a72c",
+  "revision": 29,
+  "seal": "c9383e21072cfba8cacdc831a6f29e8d1b6d6f08949818d26294c02c3faf5cd5",
+  "sourceChanges": [],
+  "stage": "do",
+  "status": "blocked",
+  "steps": [
+    {
+      "blockedReason": "无双端启动及 call/SID/PID/PGID 映射",
+      "stepIndex": 0,
+      "stepStatus": "blocked"
+    },
+    {
+      "blockedReason": "无实际双流页、非零/超时终态；越界后的 12 秒同 SID 未核查",
+      "stepIndex": 1,
+      "stepStatus": "blocked"
+    },
+    {
+      "blockedReason": "无 stdin、会话列表、查询短等待或 SSE 业务回执",
+      "stepIndex": 2,
+      "stepStatus": "blocked"
+    },
+    {
+      "blockedReason": "无自有运行组、取消、信号或独立 ESRCH",
+      "stepIndex": 3,
+      "stepStatus": "blocked"
+    },
+    {
+      "blockedReason": "无七组双端关账、终态审计与不串流证据",
+      "stepIndex": 4,
+      "stepStatus": "blocked"
+    }
+  ],
+  "timeUtc": "2026-12-17T00:36:14.475190+00:00",
+  "worktree": {
+    "additionalSource": [],
+    "checkpointPaths": 210,
+    "input": "88d216f1081508f7202b18dfbd370a910924a292",
+    "modifiedAndAdded": {},
+    "parent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+    "sharedHead": "75d60feaa047e3c5bd90d552a229f6a042340d00",
+    "tree": "818b731243f6b3ec0c374e9ef2c0ab0c7f46a018"
+  }
+}

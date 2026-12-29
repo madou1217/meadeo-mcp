@@ -1,0 +1,2389 @@
+{
+  "batch": "meadeo-mcp-autonomous-server-delivery",
+  "version": 2,
+  "lifecycle": "draft_not_imported",
+  "updatedDate": "2026-12-03",
+  "timezone": "Asia/Shanghai",
+  "workspacePath": "/Users/model/projects/meadeo-mcp",
+  "workspaceLabel": "meadeo-mcp",
+  "source": "product-review-2026-12-03",
+  "purpose": "通过 AI Home 需求管理模块交付自主 MCP server 与 Mac/Linux agent。20 条是可审查、可执行的产品切片；当前只有规划，无任何新增需求执行结果。",
+  "defaults": {
+    "status": "idea",
+    "mode": "loop",
+    "parallel": false,
+    "priority": 1,
+    "currentStepIndex": -1,
+    "progress": 0
+  },
+  "executionPolicy": {
+    "provider": "codex",
+    "accountId": 43,
+    "accountEmail": "madou1217@live.com",
+    "accountRef": "acct_a02b6010ad8185f9b2d8",
+    "model": "gpt-6.2-astra",
+    "effort": "xhigh",
+    "serviceTier": "fast",
+    "allowFallbackAccount": false,
+    "note": "执行和 Review 只能使用 Mac 本地 #43。账号不可用时进入 blocked 并显示原因，不切换 #25、proxy 或其它账号；MCP 服务的临时负向授权 fixture 不属于额外模型账号。",
+    "dispatcher": "AI Home /ui/projects/requirements",
+    "gates": [
+      "依赖需求通过 Review 且有真实提交证据后才允许派发下游",
+      "同一 workspace 默认串行；不自动修改项目级 parallel",
+      "运行中显示步骤、动作、命令、退出码、输出摘要、阻塞与下一步；中途补充/纠偏通过 intervention 保存修订与已确认步骤",
+      "执行完成仅进入 Review；Review 未通过回到明确步骤；Review 通过后才提交",
+      "禁止人工填 done/completed/submitted、伪造 commit 或直接向 DB 填执行结果"
+    ],
+    "limits": [
+      "所有实现经需求模块派发；本文件写入不等于执行",
+      "MCP 调用失败就保留失败证据，禁止用 DC/shell 代做被测文件修改或伪造返回",
+      "不得用新脚本直接生成 expected 文件/报告再宣称产品能力完成",
+      "不创建以验证测试脚本本身为目的的测试套娃；优先真实 server/agent 与既有测试入口",
+      "旧 NexusDock/AgentDock 只能作迁移参照，不是自主 server/agent 的实现依赖",
+      "不读取/打印 provider token、SSH 私钥、Cloudflare 凭据；日志中不记录 Authorization"
+    ]
+  },
+  "importPolicy": {
+    "enabled": false,
+    "currentAction": "只更新仓库 JSON 草案；禁止 PATCH 生产 API、create 需求或发 turn",
+    "canonicalDependencies": "dependsOnKeys",
+    "idSemantics": "M0–M12 保留已存在的需求 ID；M13–M19 的 id 为 null，绝不能将本地 key 或伪造 req ID 当成已创建记录。",
+    "procedure": [
+      "新版本部署后先用固定 workspace 对照已有 13 条并 PATCH 文案/步骤，全部保持 idea",
+      "创建 M13–M19 并记录 API 返回真实 ID；不得在创建时排队",
+      "用 dependsOnKeys 完整解析全部实际 ID，再写入 DependsOn；检查无缺失/自依赖/环",
+      "检查账号约束、默认串行和所有步骤 todo，再只派发首个可执行项 M0"
+    ],
+    "noPartialDispatch": true,
+    "existingIdMap": {
+      "M0": "req_a477550f52a24b76",
+      "M1": "req_1780e750a3c6beb3",
+      "M2": "req_f018e644ced0a114",
+      "M3": "req_034bb9a8e65bde80",
+      "M4": "req_b807705719a45c11",
+      "M5": "req_e4e643392799dd49",
+      "M6": "req_7cefd134e230a72c",
+      "M7": "req_bf640542916aebea",
+      "M8": "req_54113806f4fc66dc",
+      "M9": "req_34d716f44ab7b2d8",
+      "M10": "req_b379acfa5817e201",
+      "M11": "req_cf729594499aa773",
+      "M12": "req_c2723ba997b49faa"
+    }
+  },
+  "baseline": {
+    "observedDate": "2026-12-03",
+    "repositoryKind": "Python 0.1.0 客户端/安装/验收层，现有 dependencies 为空，现有 run/setup/install 调用外部 AgentDock/NexusDock；尚无自有控制平面",
+    "realTestCommand": "cd /Users/model/projects/meadeo-mcp && python3 -m unittest discover -s tests -p 'test_*.py' -v",
+    "observedExistingTests": {
+      "count": 24,
+      "result": "passed",
+      "scope": "旧代码单元测试，仅作为迁移基线，不能证明自主 server 已完成"
+    },
+    "mac": {
+      "aihPorts": [
+        9527,
+        9528
+      ],
+      "observedFreePorts": [
+        18777,
+        18778,
+        58832
+      ],
+      "cloudflaredProcess": false
+    },
+    "aws": {
+      "sshAlias": "aws",
+      "sshReadOnlyVerified": true,
+      "awsCliAvailable": false,
+      "existingCompose": "/home/ubuntu/meadeo-nexus/compose.yaml",
+      "existingImage": "agentdockio/nexusdock:latest",
+      "existingPort": 18777,
+      "cloudflaredSystemService": "active",
+      "existingRoutes": [
+        {
+          "hostname": "proxy.meadeo.com",
+          "service": "http://127.0.0.1:9527"
+        },
+        {
+          "service": "http_status:404"
+        }
+      ]
+    },
+    "publicMcp": {
+      "host": "mcp.meadeo.com",
+      "observedHealthStatus": 404,
+      "observedMcpStatus": 404,
+      "observedOauthDiscoveryStatus": 404
+    },
+    "deploymentBoundary": "使用自有 meadeo-self 部署名、状态目录和待探测的 18977/18978 回环端口。当前不修改现有 proxy route、NexusDock 容器或 Cloudflare 服务。正式 mcp route 变更必须有备份、差异和回滚证据。",
+    "caveat": "环境与端口结果是一次只读观察；每次实施部署前重新验证。已有旧报告只作历史记录，禁止复用其 passed 字段作为本批验收。"
+  },
+  "targetContract": {
+    "status": "proposed; M0 Review 冻结后各切片实现，当前新命令不存在",
+    "entrypoint": "python3 -m meadeo_mcp",
+    "cli": "保留现有 onboarding 命令及 --home 语义；新增 server、agent、rpc、ctl 子命令，不能把旧 bridge/外部 agent 命令冒充自有 server。",
+    "defaultOrigin": "http://127.0.0.1:18977",
+    "serverCommand": "python3 -m meadeo_mcp --home \"$SERVER_HOME\" server serve --host 127.0.0.1 --port 18977",
+    "protocol": "M0 固定官方 SDK/协议版本及 lock；M2实现该版本的自有 Streamable HTTP入口；M19验证声明的现代/旧版兼容，不混用不同版本的会话/取消语义。",
+    "endpoints": {
+      "mcp": "/mcp",
+      "health": "/healthz",
+      "readiness": "/readyz",
+      "rest": "/api/v1",
+      "deviceChannel": "/agent/v1/connect"
+    },
+    "identity": "MCP resource server 自主验证身份/作用域；OAuth issuer 可为自主部署的标准 IdP，不能依赖 NexusDock 认证；agent 配对和运行令牌与 MCP token 分离。",
+    "state": "SQLite server.sqlite3 + 版本迁移；控制平面任务/事件持久化；agent 仅执行明确 device/workspace 路由，不能把协议 session 当作 durable job。",
+    "rpcCommand": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/list --params-json '{}'",
+    "ctlCommand": "python3 -m meadeo_mcp --home \"$ADMIN_HOME\" ctl --url \"$MCP_BASE\" ...",
+    "variables": {
+      "SERVER_HOME": "隔离的临时 server 状态目录，由本次真实启动创建",
+      "CLIENT_HOME": "本次 MCP client 配置目录，秘密由已验证授权流程写入，禁止输出",
+      "ADMIN_HOME": "隔离管理员配置目录，不能复用 provider token",
+      "MCP_BASE": "默认 http://127.0.0.1:18977；AWS/公网切换时记录实际 URL",
+      "FIXTURE_ROOT": "/Users/model/projects/meadeo-mcp/.test-artifacts/mcp-acceptance/<run-id>/workspace",
+      "DEVICE_ID": "M4 真实配对返回 ID",
+      "WORKSPACE_ID": "M7 API 注册真实 workspace 返回 ID",
+      "CALL_ID": "M8 实际 tools/call 返回的异步调用 ID",
+      "SESSION_ID": "M6 实际 start_process 返回的进程会话 ID",
+      "SEARCH_ID": "M13 实际 start_search 返回 ID",
+      "INSPECTOR_VERSION": "M0 锁定且实际安装的官方 Inspector 版本",
+      "INSPECTOR_CONFIG": "M3/M19 私有客户端配置文件路径，仅引用路径",
+      "API_HEADER_FILE": "本次授权生成的私有 curl header 文件，权限 0600，只传路径",
+      "AWS_ORIGIN": "AWS 隔离 origin，经端口核查后固定",
+      "TARGET_VERSION": "M18 本项目真实已构建的候选版本",
+      "PREVIOUS_VERSION": "M18 真实已安装且验证可用的前一版本",
+      "AGENT_HOME": "隔离的本项目agent状态目录",
+      "PAIRING_FILE": "M4一次性私有配对输入文件；只引用路径",
+      "EVIDENCE_DIR": "本次实际执行的脱敏证据目录，预期输出不得预填",
+      "PROJECT_WORKSPACE_ID": "实际注册 /Users/model/projects/meadeo-mcp 后返回的workspace ID",
+      "REVISION": "真实call当前revision",
+      "NEW_REVISION": "纠偏API真实返回revision",
+      "OUTPUT_CURSOR": "真实输出API返回cursor",
+      "CORRECTION_INPUT_FILE": "用户确认的纠偏请求JSON输入；不是预期输出",
+      "SEARCH_CURSOR": "真实搜索API返回cursor",
+      "OUTSIDE_SENTINEL": "仅本次隔离负向fixture的授权root外哨兵文件",
+      "WRITE_REQUEST_FILE": "实际MCP写请求JSON输入",
+      "WRITE_KEY": "本次唯一幂等键，重复提交复用",
+      "CANDIDATE_TUNNEL_CONFIG": "隔离候选配置路径，非 /etc/cloudflared/config.yml",
+      "BACKUP_PATH": "本次真实备份文件",
+      "RESTORE_HOME": "新建且未运行服务的隔离恢复目录",
+      "INSTALL_HOME": "隔离安装演练目录"
+    },
+    "commandRule": "下列 acceptance 命令是交付契约；availability=planned 的命令必须由对应产品切片实现后执行，当前不得把它们当作已验证存在。输入 ID/版本只从真实输出读取；参数、stdout/stderr、exit code 与时间须保存脱敏证据。",
+    "reviewRule": "证据需引用真实 request/call/session ID、服务端与 agent 时间戳、差异及退出码；截图和 JSON passed 不能单独构成验收。"
+  },
+  "sources": [
+    {
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http",
+      "checkedDate": "2026-12-03",
+      "note": "现代 Streamable HTTP 使用 POST，请求级 SSE；GET stream 和协议级 session 已移除，取消语义与旧版本不同。"
+    },
+    {
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/transports",
+      "checkedDate": "2026-12-03",
+      "note": "旧版 Streamable HTTP 的初始化、可选 session、GET 与取消行为应隔离在兼容适配层。"
+    },
+    {
+      "url": "https://github.com/modelcontextprotocol/inspector/blob/main/clients/cli/README.md",
+      "checkedDate": "2026-12-03",
+      "note": "官方 Inspector CLI 作为第二套独立协议验收客户端，精确版本在 M0 固定。"
+    },
+    {
+      "kind": "local",
+      "path": "/Users/model/projects/meadeo-mcp/pyproject.toml"
+    },
+    {
+      "kind": "local",
+      "path": "/Users/model/projects/meadeo-mcp/meadeo_mcp/cli.py"
+    },
+    {
+      "kind": "local",
+      "path": "/Users/model/projects/meadeo-mcp/.github/workflows/acceptance.yml"
+    },
+    {
+      "kind": "connected-tool-catalog",
+      "name": "Remote Desktop Commander",
+      "note": "能力对照来自本次已暴露的工具清单；只对核心文件、搜索、进程、设备与异步 API 逐项验收，不宣称全部桌面产品能力已达成。"
+    }
+  ],
+  "milestones": [
+    {
+      "key": "foundation",
+      "title": "自主服务与协议",
+      "keys": [
+        "M0",
+        "M1",
+        "M2"
+      ]
+    },
+    {
+      "key": "device",
+      "title": "身份与真实设备通道",
+      "keys": [
+        "M3",
+        "M4",
+        "M7",
+        "M8"
+      ]
+    },
+    {
+      "key": "desktop",
+      "title": "可用文件、进程与搜索",
+      "keys": [
+        "M5",
+        "M6",
+        "M13"
+      ]
+    },
+    {
+      "key": "reliability",
+      "title": "纠偏、重连、权限与并发",
+      "keys": [
+        "M14",
+        "M9",
+        "M15",
+        "M16",
+        "M17"
+      ]
+    },
+    {
+      "key": "release",
+      "title": "真实闭环、部署与发行",
+      "keys": [
+        "M10",
+        "M11",
+        "M18",
+        "M19",
+        "M12"
+      ]
+    }
+  ],
+  "sequentialOrder": [
+    "M0",
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M7",
+    "M8",
+    "M5",
+    "M6",
+    "M13",
+    "M14",
+    "M9",
+    "M15",
+    "M16",
+    "M17",
+    "M10",
+    "M11",
+    "M18",
+    "M19",
+    "M12"
+  ],
+  "capabilityMatrix": [
+    {
+      "category": "文件",
+      "referenceTools": [
+        "create_directory",
+        "list_directory",
+        "read_file",
+        "read_multiple_files",
+        "get_file_info",
+        "write_file",
+        "edit_block",
+        "move_file"
+      ],
+      "deliveries": [
+        "M5",
+        "M15"
+      ],
+      "proof": "MCP 请求在真实 Mac workspace 上读写/编辑/移动；越界和冲突明确失败",
+      "scope": "文本/元数据与安全二进制限额；PDF/办公文档转换为后续能力"
+    },
+    {
+      "category": "进程",
+      "referenceTools": [
+        "start_process",
+        "read_process_output",
+        "interact_with_process",
+        "list_sessions",
+        "list_processes",
+        "kill_process",
+        "force_terminate"
+      ],
+      "deliveries": [
+        "M6",
+        "M9",
+        "M16"
+      ],
+      "proof": "真实进程、分段 stdout/stderr、stdin、退出码、取消、并发隔离",
+      "scope": "Mac/Linux；不把任意 shell cwd 限制宣称为 OS sandbox"
+    },
+    {
+      "category": "搜索",
+      "referenceTools": [
+        "start_search",
+        "get_more_search_results",
+        "list_searches",
+        "stop_search"
+      ],
+      "deliveries": [
+        "M13",
+        "M15"
+      ],
+      "proof": "渐进搜索、游标分页、终止、限时限大小与目录排除",
+      "scope": "限定 workspace 文本/文件名搜索"
+    },
+    {
+      "category": "设备",
+      "referenceTools": [
+        "list_devices",
+        "who_am_i"
+      ],
+      "deliveries": [
+        "M3",
+        "M4",
+        "M7",
+        "M14"
+      ],
+      "proof": "真实配对、身份、设备选择、workspace授权、断线重连与租约隔离",
+      "scope": "自有 agent，不依赖第三方设备通道"
+    },
+    {
+      "category": "异步 API",
+      "referenceTools": [
+        "get_tool_result",
+        "list_remote_tool_calls"
+      ],
+      "deliveries": [
+        "M8",
+        "M14",
+        "M16"
+      ],
+      "proof": "bounded response 返回真实 call_id，持久事件补拉、幂等键、重连结果不重复",
+      "scope": "控制平面 durable job 与 MCP transport 生命周期分离"
+    },
+    {
+      "category": "运营",
+      "referenceTools": [
+        "get_config",
+        "get_usage_stats",
+        "get_recent_tool_calls"
+      ],
+      "deliveries": [
+        "M1",
+        "M17",
+        "M12"
+      ],
+      "proof": "脱敏配置/调用状态/指标、审计与备份恢复",
+      "scope": "管理 API 需独立权限；凭据字段永不回显"
+    },
+    {
+      "category": "客户端与部署",
+      "referenceTools": [
+        "远程MCP连接",
+        "stdio桥接"
+      ],
+      "deliveries": [
+        "M2",
+        "M11",
+        "M18",
+        "M19"
+      ],
+      "proof": "自有 server 经本机/AWS/Cloudflare 与官方客户端实际调用",
+      "scope": "跨客户端矩阵逐格标记真实结果，未测项保持未验证"
+    }
+  ],
+  "requirements": [
+    {
+      "key": "M0",
+      "id": "req_a477550f52a24b76",
+      "importOperation": "update_existing",
+      "title": "meadeo-mcp · M0 自主服务端架构、协议版本与迁移基线",
+      "status": "idea",
+      "priority": 0,
+      "workspacePath": "/Users/model/projects/meadeo-mcp",
+      "workspaceLabel": "meadeo-mcp",
+      "mode": "loop",
+      "parallel": false,
+      "currentStepIndex": -1,
+      "progress": 0,
+      "dependsOnKeys": [],
+      "dependsOnIdsKnown": [],
+      "unresolvedDependencyKeys": [],
+      "executionConstraint": "只经 AI Home 需求模块执行；Mac 本地 Codex #43 madou1217@live.com / acct_a02b6010ad8185f9b2d8；gpt-6.2-astra、xhigh、fast；失败不换账号。",
+      "description": "冻结自主 server/agent 的可实施契约，识别旧 onboarding/外部服务依赖并制定渐进迁移。保留既有 CLI 和旧配置可读性；本需求不切流、不部署、不把文档产出宣称为 server 可用。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。",
+      "steps": [
+        {
+          "id": "M0-a1",
+          "index": 0,
+          "text": "核对当前 Git HEAD、未提交文件、Python/CLI 入口与既有 CI；运行仓库真实 unittest 入口，登记 24 个旧测试及它们未覆盖的 server/agent 能力。",
+          "status": "todo"
+        },
+        {
+          "id": "M0-a2",
+          "index": 1,
+          "text": "画清自有控制平面、MCP resource server、授权服务、反向 agent 通道、执行器与持久库边界；定义 device/workspace/call/process/search/revision 的 ID 和状态，排除 NexusDock/AgentDock 运行依赖。",
+          "status": "todo"
+        },
+        {
+          "id": "M0-a3",
+          "index": 2,
+          "text": "读取官方当前协议和 SDK，锁定首发协议、SDK/Inspector 版本与可重复安装方式；区分 2026 现代与 2025 legacy 生命周期，确定超时/取消/异步任务契约。",
+          "status": "todo"
+        },
+        {
+          "id": "M0-a4",
+          "index": 3,
+          "text": "冻结 targetContract 中的 CLI/API、端口、schema 版本、认证配置、文件/进程/搜索工具清单；逐项映射 M1–M19，明确迁移旧 client.json/device.json 的读兼容和不能自动继承的凭据。",
+          "status": "todo"
+        },
+        {
+          "id": "M0-a5",
+          "index": 4,
+          "text": "只读复核 Mac/AWS/Cloudflare/现有 proxy；登记隔离部署命名、端口探测、配置备份/回滚路径及 20 项有向无环依赖。Review 确认后才让 M1 开始实现。",
+          "status": "todo"
+        }
+      ],
+      "acceptance": {
+        "state": "not_run",
+        "commands": [
+          {
+            "command": "git status --short && git rev-parse HEAD",
+            "expect": "保留既有未提交文件，记录真实基线 SHA；不清理他人工作。",
+            "availability": "existing",
+            "executed": false
+          },
+          {
+            "command": "python3 -m unittest discover -s tests -p 'test_*.py' -v",
+            "expect": "现有 24 个测试通过；失败保留 traceback，不能改成 unittest 从错误目录运行。",
+            "availability": "existing",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --help",
+            "expect": "确认当前只有 onboarding/client 命令；把新增 server/agent/rpc/ctl 标为后续交付。",
+            "availability": "existing",
+            "executed": false
+          },
+          {
+            "command": "ssh -o BatchMode=yes -o ConnectTimeout=8 aws 'ss -ltn'",
+            "expect": "只记录监听端口，确认候选 18977/18978 不冲突，不读取凭据或改服务。",
+            "availability": "existing",
+            "executed": false
+          }
+        ],
+        "requiredEvidence": [
+          "Git SHA/dirty 摘要、真实测试 stdout/exit code",
+          "自主架构 ADR、协议/SDK版本锁与待实现 CLI/API 清单",
+          "原有 route/容器边界与 DAG 审阅结果"
+        ],
+        "reviewChecks": [
+          "不能把当前公网 404 写成在线；不能把外部 NexusDock 镜像视为自主 server",
+          "若所选 SDK 不支持目标协议，先纠偏协议契约，再执行下游，禁止凭空声称兼容"
+        ],
+        "evidence": []
+      }
+    },
+    {
+      "key": "M1",
+      "id": "req_1780e750a3c6beb3",
+      "importOperation": "update_existing",
+      "title": "meadeo-mcp · M1 自主 server 可运行骨架、配置与 SQLite 持久化",
+      "status": "idea",
+      "priority": 0,
+      "workspacePath": "/Users/model/projects/meadeo-mcp",
+      "workspaceLabel": "meadeo-mcp",
+      "mode": "loop",
+      "parallel": false,
+      "currentStepIndex": -1,
+      "progress": 0,
+      "dependsOnKeys": [
+        "M0"
+      ],
+      "dependsOnIdsKnown": [
+        "req_a477550f52a24b76"
+      ],
+      "unresolvedDependencyKeys": [],
+      "executionConstraint": "只经 AI Home 需求模块执行；Mac 本地 Codex #43 madou1217@live.com / acct_a02b6010ad8185f9b2d8；gpt-6.2-astra、xhigh、fast；失败不换账号。",
+      "description": "在本仓库实现可独立启动的 meadeo server 进程及版本化持久库。首片交付真实配置读写、健康/readiness、优雅停止和重开数据；暂不运行 shell 或依赖外部 MCP 服务。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。",
+      "steps": [
+        {
+          "id": "M1-a1",
+          "index": 0,
+          "text": "实现独立 server 模块、配置模型与 server serve/migrate CLI；默认仅监听 127.0.0.1:18977，状态目录来自 --home，版本和构建 SHA 可读取。",
+          "status": "todo"
+        },
+        {
+          "id": "M1-a2",
+          "index": 1,
+          "text": "实现 server.sqlite3 迁移、事务、busy timeout 与幂等启动；建立服务配置、身份引用、设备/任务/事件后续扩展所需迁移边界，不能伪造设备/任务数据。",
+          "status": "todo"
+        },
+        {
+          "id": "M1-a3",
+          "index": 2,
+          "text": "提供 /healthz、/readyz、脱敏版本/配置管理接口与 ctl config 读写；管理接口用隔离 bootstrap 管理凭据保护，不复用 provider token。",
+          "status": "todo"
+        },
+        {
+          "id": "M1-a4",
+          "index": 3,
+          "text": "实现 SIGTERM 排空/关闭数据库、启动锁冲突提示、不可写目录/坏配置/DB不可用的非零退出；保证健康与 readiness 不会把关键依赖故障隐瞒为正常。",
+          "status": "todo"
+        },
+        {
+          "id": "M1-a5",
+          "index": 4,
+          "text": "从空目录真实启动，写入一项真实配置，停止后重新启动并回读；再次执行迁移确认幂等；记录独立 PID/监听和无 NexusDock 进程依赖的证据。",
+          "status": "todo"
+        }
+      ],
+      "acceptance": {
+        "state": "not_run",
+        "commands": [
+          {
+            "command": "python3 -m meadeo_mcp --home \"$SERVER_HOME\" server migrate",
+            "expect": "创建并报告 schema 版本；同目录重复执行无数据丢失。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$SERVER_HOME\" server serve --host 127.0.0.1 --port 18977",
+            "expect": "本仓库自有进程运行；不能 exec 外部 NexusDock/AgentDock。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "curl --fail --silent --show-error \"$MCP_BASE/healthz\" && curl --fail --silent --show-error \"$MCP_BASE/readyz\"",
+            "expect": "返回自有服务版本和 readiness；停止后该端口不再成功。",
+            "availability": "target_http",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$ADMIN_HOME\" ctl --url \"$MCP_BASE\" config set logLevel info\npython3 -m meadeo_mcp --home \"$ADMIN_HOME\" ctl --url \"$MCP_BASE\" config get logLevel",
+            "expect": "真实写入 info；优雅重启服务后再运行 get，仍为 info。",
+            "availability": "planned",
+            "executed": false
+          }
+        ],
+        "requiredEvidence": [
+          "启动命令、PID、版本、监听地址",
+          "配置写入/停止/重开/回读的真实输出",
+          "新库与重复迁移结果、故障非零退出"
+        ],
+        "reviewChecks": [
+          "配置 API 不返回 token/密钥；空配置不可默认公网监听",
+          "不能以只创建 JSON/SQLite 文件代替真实 server 进程和 API"
+        ],
+        "evidence": []
+      }
+    },
+    {
+      "key": "M2",
+      "id": "req_f018e644ced0a114",
+      "importOperation": "update_existing",
+      "title": "meadeo-mcp · M2 自有 Streamable HTTP MCP 入口与通用 RPC 客户端",
+      "status": "idea",
+      "priority": 0,
+      "workspacePath": "/Users/model/projects/meadeo-mcp",
+      "workspaceLabel": "meadeo-mcp",
+      "mode": "loop",
+      "parallel": false,
+      "currentStepIndex": -1,
+      "progress": 0,
+      "dependsOnKeys": [
+        "M1"
+      ],
+      "dependsOnIdsKnown": [
+        "req_1780e750a3c6beb3"
+      ],
+      "unresolvedDependencyKeys": [],
+      "executionConstraint": "只经 AI Home 需求模块执行；Mac 本地 Codex #43 madou1217@live.com / acct_a02b6010ad8185f9b2d8；gpt-6.2-astra、xhigh、fast；失败不换账号。",
+      "description": "在 M1 自有服务上实现 /mcp，使用 M0 固定的官方 SDK和版本。交付协议发现/协商、tools/list、server_info 调用与 rpc 客户端；首片无需 AgentDock/NexusDock。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。\nM2 仅在本机隔离端口用 M1 bootstrap 授权验证传输；正式 OAuth 与公网认证由 M3 完成。不得因 M2 尚未交付 OAuth 而开放公网匿名接口。",
+      "steps": [
+        {
+          "id": "M2-a1",
+          "index": 0,
+          "text": "将锁定 SDK 接入自有 server 生命周期，挂载 /mcp 并公布准确 serverInfo/capabilities/protocol；只声明已实现能力。",
+          "status": "todo"
+        },
+        {
+          "id": "M2-a2",
+          "index": 1,
+          "text": "实现工具注册/schema校验/错误映射，并提供真实 server_info 工具，返回版本、启动时间和声明能力，不返回凭据。",
+          "status": "todo"
+        },
+        {
+          "id": "M2-a3",
+          "index": 2,
+          "text": "实现按固定协议的 JSON 或请求级 SSE 输出、进度与取消边界；现代和 legacy 行为分层，不复制过时 GET/session 规则。",
+          "status": "todo"
+        },
+        {
+          "id": "M2-a4",
+          "index": 3,
+          "text": "扩展 rpc CLI 为真实通用 MCP 客户端，支持 tools/list/tools/call、私有配置和有界超时；错误必须非零退出，禁止本地 fallback 代替远端工具。",
+          "status": "todo"
+        },
+        {
+          "id": "M2-a5",
+          "index": 4,
+          "text": "用自有 RPC 和官方 Inspector 对同一真实 server 调用；验证错误 Origin、无效协议/方法/schema、超大 body 和请求超时，保存原始脱敏响应。",
+          "status": "todo"
+        }
+      ],
+      "acceptance": {
+        "state": "not_run",
+        "commands": [
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/list --params-json '{}'",
+            "expect": "真实注册表包含 server_info，响应版本与 M0 固定契约一致。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"server_info\\\",\\\"arguments\\\":{}}\"",
+            "expect": "返回正在运行的自有 server 构建信息，与 /healthz 对应。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "npx --yes \"@modelcontextprotocol/inspector@$INSPECTOR_VERSION\" --cli --config \"$INSPECTOR_CONFIG\" --server meadeo-self --method tools/list",
+            "expect": "官方独立客户端能发现同一工具；退出 0。",
+            "availability": "locked_official_client",
+            "executed": false
+          },
+          {
+            "command": "curl --silent --show-error --output \"$EVIDENCE_DIR/invalid-origin-body.json\" --write-out \"%{http_code}\\n\" -H \"Origin: https://invalid.example\" -H \"Content-Type: application/json\" --data '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{}}' \"$MCP_BASE/mcp\"",
+            "expect": "按协议和认证顺序明确拒绝；不能执行工具或返回成功。",
+            "availability": "target_http",
+            "executed": false
+          }
+        ],
+        "requiredEvidence": [
+          "两个独立客户端真实响应及退出码",
+          "server_info 与实际构建/进程的一致性",
+          "协议/Origin/body负向响应与服务未执行证据"
+        ],
+        "reviewChecks": [
+          "单纯 curl /health 成功不算 MCP 验收",
+          "传输级取消与 durable job 继续策略必须明确，M8不能继承错误session语义"
+        ],
+        "evidence": []
+      }
+    },
+    {
+      "key": "M3",
+      "id": "req_034bb9a8e65bde80",
+      "importOperation": "update_existing",
+      "title": "meadeo-mcp · M3 MCP OAuth resource server、授权与凭据隔离",
+      "status": "idea",
+      "priority": 0,
+      "workspacePath": "/Users/model/projects/meadeo-mcp",
+      "workspaceLabel": "meadeo-mcp",
+      "mode": "loop",
+      "parallel": false,
+      "currentStepIndex": -1,
+      "progress": 0,
+      "dependsOnKeys": [
+        "M2"
+      ],
+      "dependsOnIdsKnown": [
+        "req_f018e644ced0a114"
+      ],
+      "unresolvedDependencyKeys": [],
+      "executionConstraint": "只经 AI Home 需求模块执行；Mac 本地 Codex #43 madou1217@live.com / acct_a02b6010ad8185f9b2d8；gpt-6.2-astra、xhigh、fast；失败不换账号。",
+      "description": "自主实现 MCP resource server 的身份、audience、scope 与撤销验证，并使用自主部署的标准 OAuth/OIDC issuer 完成真实授权。管理员、MCP 客户端和设备凭据分离；不自行发明密码学或依赖 NexusDock 登录。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。",
+      "steps": [
+        {
+          "id": "M3-a1",
+          "index": 0,
+          "text": "按 M0 契约接入标准自托管授权服务与 verifier，提供正确 protected-resource/issuer 元数据和外部 resource URL；信任明确 issuer/audience。",
+          "status": "todo"
+        },
+        {
+          "id": "M3-a2",
+          "index": 1,
+          "text": "实现实际授权码/PKCE客户端流程、token 私有存储和刷新/撤销接入；保留真实登录阻塞，不把 metadata 200 当作授权成功。",
+          "status": "todo"
+        },
+        {
+          "id": "M3-a3",
+          "index": 2,
+          "text": "实现 MCP scope、管理权限、设备权限的明确隔离；每个请求校验身份和授权，绑定后续 call/session 所有权。",
+          "status": "todo"
+        },
+        {
+          "id": "M3-a4",
+          "index": 3,
+          "text": "加入过期/错误 audience/错误 scope/重放/撤销/Origin 负向处理与脱敏审计；配置或 issuer 不可用时 fail closed。",
+          "status": "todo"
+        },
+        {
+          "id": "M3-a5",
+          "index": 4,
+          "text": "用唯一允许的执行账号推进验收；通过真实本地授权完成 tools/list 和 server_info，然后撤销 token 再调用并证实拒绝。",
+          "status": "todo"
+        }
+      ],
+      "acceptance": {
+        "state": "not_run",
+        "commands": [
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" auth login --url \"$MCP_BASE\"",
+            "expect": "真实 PKCE授权后仅保存私有客户端配置，不打印 token。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" auth status --url \"$MCP_BASE\"",
+            "expect": "返回脱敏 subject/issuer/scopes/过期状态；不泄露 token。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"server_info\\\",\\\"arguments\\\":{}}\"",
+            "expect": "已授权令牌允许；换为过期/撤销后的同一授权上下文必须失败。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "curl --silent --show-error --output \"$EVIDENCE_DIR/unauthorized.json\" --write-out \"%{http_code}\\n\" -H \"Content-Type: application/json\" --data '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{}}' \"$MCP_BASE/mcp\"",
+            "expect": "无 token 被认证层拒绝并有资源发现 challenge，不泄露工具执行结果。",
+            "availability": "target_http",
+            "executed": false
+          }
+        ],
+        "requiredEvidence": [
+          "真实授权时间/issuer/scopes（脱敏）、成功工具调用",
+          "撤销前后同一 token 上下文的相反结果",
+          "管理员/MCP/设备权限交叉调用均被拒绝"
+        ],
+        "reviewChecks": [
+          "不能使用 provider API key 作为 MCP或管理员凭据",
+          "OAuth安全敏感逻辑依标准库；必须验证issuer/audience而非只解析JWT"
+        ],
+        "evidence": []
+      }
+    },
+    {
+      "key": "M4",
+      "id": "req_b807705719a45c11",
+      "importOperation": "update_existing",
+      "title": "meadeo-mcp · M4 自有 Mac agent 配对、设备注册与反向通道",
+      "status": "idea",
+      "priority": 0,
+      "workspacePath": "/Users/model/projects/meadeo-mcp",
+      "workspaceLabel": "meadeo-mcp",
+      "mode": "loop",
+      "parallel": false,
+      "currentStepIndex": -1,
+      "progress": 0,
+      "dependsOnKeys": [
+        "M1",
+        "M3"
+      ],
+      "dependsOnIdsKnown": [
+        "req_1780e750a3c6beb3",
+        "req_034bb9a8e65bde80"
+      ],
+      "unresolvedDependencyKeys": [],
+      "executionConstraint": "只经 AI Home 需求模块执行；Mac 本地 Codex #43 madou1217@live.com / acct_a02b6010ad8185f9b2d8；gpt-6.2-astra、xhigh、fast；失败不换账号。",
+      "description": "实现本仓库自己的 agent 进程，通过认证的出站连接连接自有 server。交付一次性配对、设备身份、心跳和 get_device_info 最小真实远程调用；不依赖 AgentDock 二进制。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。",
+      "steps": [
+        {
+          "id": "M4-a1",
+          "index": 0,
+          "text": "实现 agent 模块、agent pair/run/status CLI 与私有状态目录；使用本机 OS/架构真实探测，定义设备 ID 生命周期。",
+          "status": "todo"
+        },
+        {
+          "id": "M4-a2",
+          "index": 1,
+          "text": "在 server 实现短时一次性配对 grant、消费和撤销；配对信息写入权限受控文件，拒绝过期、重放和错误服务身份。",
+          "status": "todo"
+        },
+        {
+          "id": "M4-a3",
+          "index": 2,
+          "text": "实现认证的出站 WSS/HTTP2 通道、心跳及设备 online/offline；设备凭据只准连接自己的设备通道。",
+          "status": "todo"
+        },
+        {
+          "id": "M4-a4",
+          "index": 3,
+          "text": "实现 get_device_info 从 server 路由到真实 Mac agent 并返回系统/agent版本/能力；不能由 server 伪造 Mac 信息。",
+          "status": "todo"
+        },
+        {
+          "id": "M4-a5",
+          "index": 4,
+          "text": "重启 agent 验证设备 ID 保持，断开通道显示 offline，恢复后真实调用成功；登记 PID和通道证据供 M14完善租约。",
+          "status": "todo"
+        }
+      ],
+      "acceptance": {
+        "state": "not_run",
+        "commands": [
+          {
+            "command": "python3 -m meadeo_mcp --home \"$ADMIN_HOME\" ctl --url \"$MCP_BASE\" devices create-pairing --name mac-acceptance --output \"$PAIRING_FILE\"",
+            "expect": "产生一次性私有 pairing 文件，不在stdout打印秘密。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$AGENT_HOME\" agent pair --url \"$MCP_BASE\" --pairing-file \"$PAIRING_FILE\"\npython3 -m meadeo_mcp --home \"$AGENT_HOME\" agent run",
+            "expect": "运行本仓库 agent；配对只消费一次。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"list_devices\\\",\\\"arguments\\\":{}}\"",
+            "expect": "显示实际 Mac ID及在线状态，身份绑定正确。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"get_device_info\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"$DEVICE_ID\\\"}}\"",
+            "expect": "返回真实 Mac hostname/OS/architecture/agentVersion 与独立系统观察一致。",
+            "availability": "planned",
+            "executed": false
+          }
+        ],
+        "requiredEvidence": [
+          "真实 server/agent 两端配对与通道日志（脱敏）",
+          "设备 ID、online/offline 时间和 get_device_info 回包",
+          "重复 pairing 被拒绝与重启身份保持"
+        ],
+        "reviewChecks": [
+          "不能用既有DC工具作为agent执行通道",
+          "跨身份读取设备列表必须失败或过滤"
+        ],
+        "evidence": []
+      }
+    },
+    {
+      "key": "M5",
+      "id": "req_e4e643392799dd49",
+      "importOperation": "update_existing",
+      "title": "meadeo-mcp · M5 核心文件工具、原子编辑与读回",
+      "status": "idea",
+      "priority": 1,
+      "workspacePath": "/Users/model/projects/meadeo-mcp",
+      "workspaceLabel": "meadeo-mcp",
+      "mode": "loop",
+      "parallel": false,
+      "currentStepIndex": -1,
+      "progress": 0,
+      "dependsOnKeys": [
+        "M2",
+        "M7",
+        "M8"
+      ],
+      "dependsOnIdsKnown": [
+        "req_f018e644ced0a114",
+        "req_bf640542916aebea",
+        "req_54113806f4fc66dc"
+      ],
+      "unresolvedDependencyKeys": [],
+      "executionConstraint": "只经 AI Home 需求模块执行；Mac 本地 Codex #43 madou1217@live.com / acct_a02b6010ad8185f9b2d8；gpt-6.2-astra、xhigh、fast；失败不换账号。",
+      "description": "交付接近 DC 的自有文件工具：目录/元数据/分段读取/多文件读取/创建写入/精确编辑/移动。所有操作由真实 agent 在授权 workspace 执行，有界输出与写入冲突检测。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。",
+      "steps": [
+        {
+          "id": "M5-a1",
+          "index": 0,
+          "text": "实现 list_directory/get_file_info/read_file/read_multiple_files，支持offset/length/深度/大小上限，清晰区分文本、二进制和不存在。",
+          "status": "todo"
+        },
+        {
+          "id": "M5-a2",
+          "index": 1,
+          "text": "实现 create_directory/write_file（rewrite/append）与 move_file；默认拒绝意外覆盖，写入采用临时文件+同卷原子替换并保留合理权限。",
+          "status": "todo"
+        },
+        {
+          "id": "M5-a3",
+          "index": 2,
+          "text": "实现 edit_block 的精确匹配计数、预期内容/摘要前置条件与 diff；不匹配和多匹配必须失败，不能模糊替换任意位置。",
+          "status": "todo"
+        },
+        {
+          "id": "M5-a4",
+          "index": 3,
+          "text": "把文件操作接入 M7 路由授权与 M8 call/event，回传修改摘要、前后hash/字节数；基础 realpath/符号链接边界必须随功能交付。",
+          "status": "todo"
+        },
+        {
+          "id": "M5-a5",
+          "index": 4,
+          "text": "通过 MCP 在隔离 fixture 上创建→读→编辑→移动→读回，并独立检查真实文件；只在本需求明确创建的fixture内清理。",
+          "status": "todo"
+        }
+      ],
+      "acceptance": {
+        "state": "not_run",
+        "commands": [
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"write_file\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"$DEVICE_ID\\\",\\\"workspaceId\\\":\\\"$WORKSPACE_ID\\\",\\\"path\\\":\\\"acceptance.txt\\\",\\\"content\\\":\\\"alpha\\nbeta\\n\\\",\\\"mode\\\":\\\"rewrite\\\"}}\"",
+            "expect": "在真实 Mac workspace 原子生成文件，返回可追踪 call ID。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"edit_block\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"$DEVICE_ID\\\",\\\"workspaceId\\\":\\\"$WORKSPACE_ID\\\",\\\"file_path\\\":\\\"acceptance.txt\\\",\\\"old_string\\\":\\\"beta\\\",\\\"new_string\\\":\\\"gamma\\\",\\\"expected_replacements\\\":1}}\"",
+            "expect": "恰好编辑一次，并返回实际 diff；第二次相同请求不应默默覆盖。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"read_file\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"$DEVICE_ID\\\",\\\"workspaceId\\\":\\\"$WORKSPACE_ID\\\",\\\"path\\\":\\\"acceptance.txt\\\",\\\"offset\\\":0,\\\"length\\\":10}}\"",
+            "expect": "读回 alpha/gamma，与文件实际内容一致。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -c 'import os,pathlib; p=pathlib.Path(os.environ[\"FIXTURE_ROOT\"])/\"acceptance.txt\"; assert p.read_text()==\"alpha\\ngamma\\n\"; print(p.stat().st_size)'",
+            "expect": "独立只读验证由 MCP 创建的实际文件；命令不得代写预期文件。",
+            "availability": "independent_read_only",
+            "executed": false
+          }
+        ],
+        "requiredEvidence": [
+          "每次 MCP request/call ID、响应、实际文件前后摘要",
+          "精确编辑成功与不匹配失败",
+          "原子替换和回读一致性"
+        ],
+        "reviewChecks": [
+          "M15将加完整对抗矩阵，但本卡不得先交付可越界读写的基本接口",
+          "输出裁剪必须显式返回 hasMore/offset，不伪称完整文件"
+        ],
+        "evidence": []
+      }
+    },
+    {
+      "key": "M6",
+      "id": "req_7cefd134e230a72c",
+      "importOperation": "update_existing",
+      "title": "meadeo-mcp · M6 真实命令、进程会话、stdin与输出分页",
+      "status": "idea",
+      "priority": 1,
+      "workspacePath": "/Users/model/projects/meadeo-mcp",
+      "workspaceLabel": "meadeo-mcp",
+      "mode": "loop",
+      "parallel": false,
+      "currentStepIndex": -1,
+      "progress": 0,
+      "dependsOnKeys": [
+        "M2",
+        "M7",
+        "M8"
+      ],
+      "dependsOnIdsKnown": [
+        "req_f018e644ced0a114",
+        "req_bf640542916aebea",
+        "req_54113806f4fc66dc"
+      ],
+      "unresolvedDependencyKeys": [],
+      "executionConstraint": "只经 AI Home 需求模块执行；Mac 本地 Codex #43 madou1217@live.com / acct_a02b6010ad8185f9b2d8；gpt-6.2-astra、xhigh、fast；失败不换账号。",
+      "description": "实现真实 Mac/Linux 进程工具，覆盖 start_process/read_process_output/interact_with_process/list_sessions/list_processes/kill_process。会话以自有 server/agent 追踪，输出、退出码和超时可见。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。",
+      "steps": [
+        {
+          "id": "M6-a1",
+          "index": 0,
+          "text": "实现指定 device/workspace/cwd 的进程启动、参数与超时校验，记录所属用户/进程组和稳定 session ID；避免拼接非预期shell输入。",
+          "status": "todo"
+        },
+        {
+          "id": "M6-a2",
+          "index": 1,
+          "text": "分别捕获stdout/stderr并提供字节/行游标读取、输出上限和截断标志；非零退出/信号/超时不能归为成功。",
+          "status": "todo"
+        },
+        {
+          "id": "M6-a3",
+          "index": 2,
+          "text": "实现 stdin 交互和会话列表，区分server call ID、进程 session ID与PID；API短超时返回可继续观察的实际handle。",
+          "status": "todo"
+        },
+        {
+          "id": "M6-a4",
+          "index": 3,
+          "text": "实现有界取消：先终止自有进程组，再超时升级；不杀系统/他人PID，不因单一客户端断开就误报完成；PTY按已声明支持范围实现。",
+          "status": "todo"
+        },
+        {
+          "id": "M6-a5",
+          "index": 4,
+          "text": "运行真实交互与长输出命令，逐段读取，写stdin，观察非零退出和取消；独立确认进程消失、最终状态稳定且输出不串session。",
+          "status": "todo"
+        }
+      ],
+      "acceptance": {
+        "state": "not_run",
+        "commands": [
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"start_process\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"$DEVICE_ID\\\",\\\"workspaceId\\\":\\\"$WORKSPACE_ID\\\",\\\"command\\\":\\\"python3 -u -c 'import sys; print(\\\\\"ready\\\\\",flush=True); s=input(); print(\\\\\"echo:\\\\\"+s,flush=True); print(\\\\\"err\\\\\",file=sys.stderr,flush=True)'\\\",\\\"timeout_ms\\\":1000}}\"",
+            "expect": "返回真实 session ID，先可见 ready，进程保持等待stdin。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"interact_with_process\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"$DEVICE_ID\\\",\\\"workspaceId\\\":\\\"$WORKSPACE_ID\\\",\\\"session_id\\\":\\\"$SESSION_ID\\\",\\\"input\\\":\\\"hello\\n\\\",\\\"timeout_ms\\\":1000}}\"",
+            "expect": "进程收到真实stdin，输出 echo:hello 与stderr，最终 exit_code=0。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"read_process_output\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"$DEVICE_ID\\\",\\\"workspaceId\\\":\\\"$WORKSPACE_ID\\\",\\\"session_id\\\":\\\"$SESSION_ID\\\",\\\"offset\\\":0,\\\"length\\\":100}}\"",
+            "expect": "游标读取无混入其它会话，最终状态与实际进程相符。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"start_process\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"$DEVICE_ID\\\",\\\"workspaceId\\\":\\\"$WORKSPACE_ID\\\",\\\"command\\\":\\\"python3 -c 'raise SystemExit(7)'\\\",\\\"timeout_ms\\\":3000}}\"",
+            "expect": "真实 exit_code=7，MCP工具明确失败，不能仅以HTTP 200成功。",
+            "availability": "planned",
+            "executed": false
+          }
+        ],
+        "requiredEvidence": [
+          "进程PID/session/call ID映射、stdout/stderr游标和退出码",
+          "stdin往返及信号/超时/非零退出证据",
+          "取消后的进程组清理结果"
+        ],
+        "reviewChecks": [
+          "workspace cwd不是 OS sandbox；权限模型必须明确反映shell能访问的实际边界",
+          "不能用本地验收shell代替远程 start_process 执行被测命令"
+        ],
+        "evidence": []
+      }
+    },
+    {
+      "key": "M7",
+      "id": "req_bf640542916aebea",
+      "importOperation": "update_existing",
+      "title": "meadeo-mcp · M7 设备选择、workspace注册与每次调用授权",
+      "status": "idea",
+      "priority": 0,
+      "workspacePath": "/Users/model/projects/meadeo-mcp",
+      "workspaceLabel": "meadeo-mcp",
+      "mode": "loop",
+      "parallel": false,
+      "currentStepIndex": -1,
+      "progress": 0,
+      "dependsOnKeys": [
+        "M3",
+        "M4"
+      ],
+      "dependsOnIdsKnown": [
+        "req_034bb9a8e65bde80",
+        "req_b807705719a45c11"
+      ],
+      "unresolvedDependencyKeys": [],
+      "executionConstraint": "只经 AI Home 需求模块执行；Mac 本地 Codex #43 madou1217@live.com / acct_a02b6010ad8185f9b2d8；gpt-6.2-astra、xhigh、fast；失败不换账号。",
+      "description": "建立自有 device/workspace 资源与授权。所有文件、搜索和进程调用都明确选设备/工作区，API与MCP使用同一授权路径；默认设备漂移、workspace串用必须被拒绝。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。",
+      "steps": [
+        {
+          "id": "M7-a1",
+          "index": 0,
+          "text": "实现设备所有者/可见性、workspace 注册（device ID、canonical root、label）与只读/写入/执行权限，元数据持久化。",
+          "status": "todo"
+        },
+        {
+          "id": "M7-a2",
+          "index": 1,
+          "text": "实现ctl和管理API创建/列出/修改/撤销workspace，真实 agent确认root存在及能力；不存在或离线需要明确状态。",
+          "status": "todo"
+        },
+        {
+          "id": "M7-a3",
+          "index": 2,
+          "text": "建立统一路由/权限中间层，解析explicit deviceId/workspaceId，禁止未授权默认回退；重复标签不等于同一workspace。",
+          "status": "todo"
+        },
+        {
+          "id": "M7-a4",
+          "index": 3,
+          "text": "对每次派发与结果返回校验资源授权和设备身份，避免授权撤销后排队任务继续执行；为M15/M16保留机器可判定错误。",
+          "status": "todo"
+        },
+        {
+          "id": "M7-a5",
+          "index": 4,
+          "text": "注册真实Mac fixture workspace，列出并核对canonical路径；使用未知ID、跨设备ID、撤销授权和离线设备调用，确认没有实际派发。",
+          "status": "todo"
+        }
+      ],
+      "acceptance": {
+        "state": "not_run",
+        "commands": [
+          {
+            "command": "python3 -m meadeo_mcp --home \"$ADMIN_HOME\" ctl --url \"$MCP_BASE\" workspaces add --device \"$DEVICE_ID\" --path \"$FIXTURE_ROOT\" --label acceptance --permissions read,write,exec",
+            "expect": "创建真实绑定的workspace，返回 WORKSPACE_ID。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$ADMIN_HOME\" ctl --url \"$MCP_BASE\" workspaces list --device \"$DEVICE_ID\"",
+            "expect": "返回实际 canonical root 与权限；不泄露无权限workspace。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"get_device_info\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"nonexistent-device\\\",\\\"workspaceId\\\":\\\"$WORKSPACE_ID\\\"}}\"",
+            "expect": "明确not-found/forbidden且不落到默认设备。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$ADMIN_HOME\" ctl --url \"$MCP_BASE\" workspaces revoke --id \"$WORKSPACE_ID\"",
+            "expect": "撤销立即生效；后续调用拒绝并有审计。验收后只恢复本次fixture授权。",
+            "availability": "planned",
+            "executed": false
+          }
+        ],
+        "requiredEvidence": [
+          "实际workspace ID/device/root/权限记录",
+          "错误路由未派发的server与agent证据",
+          "撤销前后调用差异"
+        ],
+        "reviewChecks": [
+          "不能只在UI筛选workspace而server仍把请求发到默认设备",
+          "权限在派发与取结果两端都要检查"
+        ],
+        "evidence": []
+      }
+    },
+    {
+      "key": "M8",
+      "id": "req_54113806f4fc66dc",
+      "importOperation": "update_existing",
+      "title": "meadeo-mcp · M8 持久异步调用、事件游标与实时结果 API",
+      "status": "idea",
+      "priority": 0,
+      "workspacePath": "/Users/model/projects/meadeo-mcp",
+      "workspaceLabel": "meadeo-mcp",
+      "mode": "loop",
+      "parallel": false,
+      "currentStepIndex": -1,
+      "progress": 0,
+      "dependsOnKeys": [
+        "M1",
+        "M4"
+      ],
+      "dependsOnIdsKnown": [
+        "req_1780e750a3c6beb3",
+        "req_b807705719a45c11"
+      ],
+      "unresolvedDependencyKeys": [],
+      "executionConstraint": "只经 AI Home 需求模块执行；Mac 本地 Codex #43 madou1217@live.com / acct_a02b6010ad8185f9b2d8；gpt-6.2-astra、xhigh、fast；失败不换账号。",
+      "description": "把长工具调用变成可观察的 durable call：bounded response、call_id、真实状态/动作/进度、事件序号、输出摘要与错误。重连后能查询，重启后不会把未确认副作用判为成功。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。",
+      "steps": [
+        {
+          "id": "M8-a1",
+          "index": 0,
+          "text": "实现call/event schema与事务，定义queued/dispatched/running/cancelling/succeeded/failed/unknown等状态和合法转移；存储actor/device/workspace/revision及因果ID。",
+          "status": "todo"
+        },
+        {
+          "id": "M8-a2",
+          "index": 1,
+          "text": "实现异步工具分发与短时等待，超时返回真实call_id和可观察链接；get_tool_result/list_remote_tool_calls与REST查询使用同一数据。",
+          "status": "todo"
+        },
+        {
+          "id": "M8-a3",
+          "index": 2,
+          "text": "实现有序事件API和实时订阅，按单调cursor补拉；重复事件去重、输出截断显式标记，隐藏token和不相关用户事件。",
+          "status": "todo"
+        },
+        {
+          "id": "M8-a4",
+          "index": 3,
+          "text": "实现server重启后恢复策略：已确认结果可读取；未确认远端副作用标为reconciling/unknown并与agent确认，不盲目重发写操作。",
+          "status": "todo"
+        },
+        {
+          "id": "M8-a5",
+          "index": 4,
+          "text": "通过真实agent get_device_info的async调用验证受理→派发→结果；断开观察客户端、重连从cursor补拉，再重启server回读已完成call。",
+          "status": "todo"
+        }
+      ],
+      "acceptance": {
+        "state": "not_run",
+        "commands": [
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"get_device_info\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"$DEVICE_ID\\\",\\\"async\\\":true}}\"",
+            "expect": "真实返回call_id，不能由client生成模拟ID或直接写结果表。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"get_tool_result\\\",\\\"arguments\\\":{\\\"call_id\\\":\\\"$CALL_ID\\\"}}\"",
+            "expect": "返回真实阶段、输出、设备和最终结果，重复查询幂等。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "curl --fail --silent --show-error --header @\"$API_HEADER_FILE\" \"$MCP_BASE/api/v1/calls/$CALL_ID/events?after=0&limit=100\"",
+            "expect": "事件seq单调，包含真实阶段/动作/时间/因果ID，秘密脱敏。",
+            "availability": "target_http",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$ADMIN_HOME\" ctl --url \"$MCP_BASE\" calls show --id \"$CALL_ID\"",
+            "expect": "server优雅重启后仍可回读；不把unknown改成succeeded。",
+            "availability": "planned",
+            "executed": false
+          }
+        ],
+        "requiredEvidence": [
+          "受理/派发/agent结果的相关ID与事件序列",
+          "cursor补拉及断开重连前后事件无缺失/重复",
+          "重启后的真实持久状态"
+        ],
+        "reviewChecks": [
+          "MCP transport session不得承担任务持久身份",
+          "M8自身用已交付get_device_info验收，不能依赖尚未实现M5/M6形成循环"
+        ],
+        "evidence": []
+      }
+    },
+    {
+      "key": "M9",
+      "id": "req_34d716f44ab7b2d8",
+      "importOperation": "update_existing",
+      "title": "meadeo-mcp · M9 暂停、取消、恢复与纠偏修订接入",
+      "status": "idea",
+      "priority": 1,
+      "workspacePath": "/Users/model/projects/meadeo-mcp",
+      "workspaceLabel": "meadeo-mcp",
+      "mode": "loop",
+      "parallel": false,
+      "currentStepIndex": -1,
+      "progress": 0,
+      "dependsOnKeys": [
+        "M6",
+        "M8",
+        "M14"
+      ],
+      "dependsOnIdsKnown": [
+        "req_7cefd134e230a72c",
+        "req_54113806f4fc66dc"
+      ],
+      "unresolvedDependencyKeys": [
+        "M14"
+      ],
+      "executionConstraint": "只经 AI Home 需求模块执行；Mac 本地 Codex #43 madou1217@live.com / acct_a02b6010ad8185f9b2d8；gpt-6.2-astra、xhigh、fast；失败不换账号。",
+      "description": "为 AI Home 提供明确的任务控制协议：暂停可暂停的执行器、阻止后续派发、取消、恢复及带 expectedRevision 的后续调用纠偏。保留已完成动作与旧revision；不能宣称任意已执行副作用可撤销或被kill的进程能原地恢复。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。",
+      "steps": [
+        {
+          "id": "M9-a1",
+          "index": 0,
+          "text": "定义pause-requested/paused/cancel-requested/terminal确认与capabilities；仅已支持执行器可暂停，其余明确不可恢复，不伪造paused。",
+          "status": "todo"
+        },
+        {
+          "id": "M9-a2",
+          "index": 1,
+          "text": "在真实agent对自有进程组实现受控暂停/恢复/终止，等待确认后才更新状态；禁止暂停影响无关系统进程。",
+          "status": "todo"
+        },
+        {
+          "id": "M9-a3",
+          "index": 2,
+          "text": "实现控制幂等键和expectedRevision，拒绝stale控制/重复恢复；控制事件必须关联发起人、旧revision及确认时间。",
+          "status": "todo"
+        },
+        {
+          "id": "M9-a4",
+          "index": 3,
+          "text": "提供纠偏replace/supersede接口：只替换未派发后续调用或显式终止后启动新revision，保留原call与输出；向AI Home暴露保留/重做边界和阻塞原因。",
+          "status": "todo"
+        },
+        {
+          "id": "M9-a5",
+          "index": 4,
+          "text": "真实长任务执行中暂停并检查无新副作用，补充纠偏后恢复/替换，确认保留已完成输出；再验证取消、网络迟到ack及不可恢复任务的诚实失败。",
+          "status": "todo"
+        }
+      ],
+      "acceptance": {
+        "state": "not_run",
+        "commands": [
+          {
+            "command": "python3 -m meadeo_mcp --home \"$ADMIN_HOME\" ctl --url \"$MCP_BASE\" calls pause --id \"$CALL_ID\" --expected-revision \"$REVISION\"",
+            "expect": "必须等待agent ack；记录paused时间与执行器能力。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"read_process_output\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"$DEVICE_ID\\\",\\\"workspaceId\\\":\\\"$WORKSPACE_ID\\\",\\\"session_id\\\":\\\"$SESSION_ID\\\",\\\"offset\\\":0,\\\"length\\\":100}}\"",
+            "expect": "暂停确认后输出/受控副作用不继续增长；server不误报完成。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$ADMIN_HOME\" ctl --url \"$MCP_BASE\" calls correct --id \"$CALL_ID\" --expected-revision \"$REVISION\" --request-file \"$CORRECTION_INPUT_FILE\"",
+            "expect": "纠偏输入只描述新请求，不预写结果；生成新revision和旧/新call映射。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$ADMIN_HOME\" ctl --url \"$MCP_BASE\" calls resume --id \"$CALL_ID\" --expected-revision \"$NEW_REVISION\"",
+            "expect": "支持恢复的真实执行继续；被替换/已终态/stale revision恢复明确失败。",
+            "availability": "planned",
+            "executed": false
+          }
+        ],
+        "requiredEvidence": [
+          "暂停前/确认后真实输出与副作用对比",
+          "纠偏前后revision、保留步骤/调用、重做范围",
+          "恢复/取消/迟到ack/不可恢复的状态机证据"
+        ],
+        "reviewChecks": [
+          "暂停不等于立刻冻结任意外部副作用，UI/协议必须解释确认点",
+          "禁止重新执行已确认完成的写操作来假装续跑"
+        ],
+        "evidence": []
+      }
+    },
+    {
+      "key": "M10",
+      "id": "req_b379acfa5817e201",
+      "importOperation": "update_existing",
+      "title": "meadeo-mcp · M10 贯穿自有 server→Mac 的实际用户流程与 verify",
+      "status": "idea",
+      "priority": 1,
+      "workspacePath": "/Users/model/projects/meadeo-mcp",
+      "workspaceLabel": "meadeo-mcp",
+      "mode": "loop",
+      "parallel": false,
+      "currentStepIndex": -1,
+      "progress": 0,
+      "dependsOnKeys": [
+        "M2",
+        "M3",
+        "M5",
+        "M6",
+        "M9",
+        "M13",
+        "M14",
+        "M15",
+        "M16"
+      ],
+      "dependsOnIdsKnown": [
+        "req_f018e644ced0a114",
+        "req_034bb9a8e65bde80",
+        "req_e4e643392799dd49",
+        "req_7cefd134e230a72c",
+        "req_34d716f44ab7b2d8"
+      ],
+      "unresolvedDependencyKeys": [
+        "M13",
+        "M14",
+        "M15",
+        "M16"
+      ],
+      "executionConstraint": "只经 AI Home 需求模块执行；Mac 本地 Codex #43 madou1217@live.com / acct_a02b6010ad8185f9b2d8；gpt-6.2-astra、xhigh、fast；失败不换账号。",
+      "description": "把现有 verify 从外部NexusDock固定工具名迁移为自有协议/能力发现，提供可重复的真实连接诊断和用户操作闭环。验收主体是运行中的自有 server→Mac；不能用mock或本地旁路替代。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。",
+      "steps": [
+        {
+          "id": "M10-a1",
+          "index": 0,
+          "text": "改造现有verify读取实际server能力和协议，显式选device/workspace，禁止硬编码外部NexusDock工具/agent；保留legacy模式清晰标识。",
+          "status": "todo"
+        },
+        {
+          "id": "M10-a2",
+          "index": 1,
+          "text": "实现真实流程：发现设备与workspace→通过MCP搜索文件→分段读取→精确编辑→通过MCP执行项目真实命令→读取输出和退出码。",
+          "status": "todo"
+        },
+        {
+          "id": "M10-a3",
+          "index": 2,
+          "text": "实现verify对错误认证/离线设备/权限拒绝/超时/重复提交的可解释诊断，缺少能力或无法执行必须failed/blocked而非skip算pass。",
+          "status": "todo"
+        },
+        {
+          "id": "M10-a4",
+          "index": 3,
+          "text": "在长任务中通过M9暂停、提交纠偏、恢复并展示事件；中断观察客户端后按call_id重新连接，保留前半程真实结果。",
+          "status": "todo"
+        },
+        {
+          "id": "M10-a5",
+          "index": 4,
+          "text": "在隔离fixture完成整条流程和真实项目只读命令，独立核对文件差异、进程结果、server/agent事件；Review检查verify没有自己写预期产物或绕过MCP。",
+          "status": "todo"
+        }
+      ],
+      "acceptance": {
+        "state": "not_run",
+        "commands": [
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" verify --url \"$MCP_BASE\" --node \"$DEVICE_ID\" --workdir \"$FIXTURE_ROOT\" --report \"$EVIDENCE_DIR/verify-self-hosted.json\"",
+            "expect": "现有命令完成自有server→Mac真实流程；报告必须从实际调用生成，任何关键失败exit非零。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"start_process\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"$DEVICE_ID\\\",\\\"workspaceId\\\":\\\"$PROJECT_WORKSPACE_ID\\\",\\\"command\\\":\\\"python3 -m unittest discover -s tests -p 'test_*.py' -v\\\",\\\"timeout_ms\\\":1000}}\"",
+            "expect": "通过产品进程工具运行项目真实测试入口，随后取到真实退出码；不能在外部shell代跑并填结果。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$ADMIN_HOME\" ctl --url \"$MCP_BASE\" calls show --id \"$CALL_ID\" --include-events",
+            "expect": "真实关联文件/搜索/进程/纠偏事件可审查，所有actor/device/workspace一致。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "git diff --check && git status --short",
+            "expect": "Review核对实际代码变更与fixture范围，不清理无关文件。",
+            "availability": "existing",
+            "executed": false
+          }
+        ],
+        "requiredEvidence": [
+          "完整用户流程的request/call/session/search IDs",
+          "真实代码差异、项目命令stdout/stderr/exit code",
+          "断线补拉和暂停纠偏链；逐项通过/失败，不汇总掩盖失败"
+        ],
+        "reviewChecks": [
+          "不能只写一份passed JSON或仅检查health",
+          "verify内若出现本地subprocess执行被测Mac命令代替MCP即不通过"
+        ],
+        "evidence": []
+      }
+    },
+    {
+      "key": "M11",
+      "id": "req_cf729594499aa773",
+      "importOperation": "update_existing",
+      "title": "meadeo-mcp · M11 Mac/AWS 隔离部署与 Cloudflare 配置演练",
+      "status": "idea",
+      "priority": 2,
+      "workspacePath": "/Users/model/projects/meadeo-mcp",
+      "workspaceLabel": "meadeo-mcp",
+      "mode": "loop",
+      "parallel": false,
+      "currentStepIndex": -1,
+      "progress": 0,
+      "dependsOnKeys": [
+        "M10",
+        "M17"
+      ],
+      "dependsOnIdsKnown": [
+        "req_b379acfa5817e201"
+      ],
+      "unresolvedDependencyKeys": [
+        "M17"
+      ],
+      "executionConstraint": "只经 AI Home 需求模块执行；Mac 本地 Codex #43 madou1217@live.com / acct_a02b6010ad8185f9b2d8；gpt-6.2-astra、xhigh、fast；失败不换账号。",
+      "description": "交付从本仓库构建的自有 server 部署，分别验证Mac回环和AWS隔离实例。AWS使用独立meadeo-self项目、目录、数据与待核查18977/18978端口；保留proxy.meadeo.com与现有NexusDock不受影响。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。",
+      "steps": [
+        {
+          "id": "M11-a1",
+          "index": 0,
+          "text": "核对当前端口、容器、服务、磁盘与SSH能力；读取现有ingress的脱敏路由和配置摘要，固定隔离目录/服务名/端口，冲突则阻塞而非抢占。",
+          "status": "todo"
+        },
+        {
+          "id": "M11-a2",
+          "index": 1,
+          "text": "提供本项目Dockerfile/Compose和Mac本机启动配置，从真实commit构建并固定依赖；独立状态卷/非root运行/healthcheck/资源限制，禁止替换为外部NexusDock镜像。",
+          "status": "todo"
+        },
+        {
+          "id": "M11-a3",
+          "index": 2,
+          "text": "通过SSH在AWS新目录启动meadeo-self实例，bind回环端口；验证真实MCP调用到Mac agent及shutdown/restart，记录版本一致。",
+          "status": "todo"
+        },
+        {
+          "id": "M11-a4",
+          "index": 3,
+          "text": "准备Cloudflare增量ingress候选和回滚配置，保留proxy路由逐字一致；在独立tunnel/临时域或SSH转发上验证TLS、SSE和OAuth外部URL，不在此步骤覆盖生产config。",
+          "status": "todo"
+        },
+        {
+          "id": "M11-a5",
+          "index": 4,
+          "text": "演练自有origin停启/隧道断连与回滚；核对proxy仍健康、原容器未被重启；输出可审查的mcp.meadeo.com最终增量切换差异供M12发行。",
+          "status": "todo"
+        }
+      ],
+      "acceptance": {
+        "state": "not_run",
+        "commands": [
+          {
+            "command": "ssh -o BatchMode=yes -o ConnectTimeout=8 aws 'ss -ltn'",
+            "expect": "实施当时18977/18978候选端口无冲突，9527/旧18777保持原样。",
+            "availability": "existing",
+            "executed": false
+          },
+          {
+            "command": "docker compose -p meadeo-self -f deploy/compose.meadeo.yml config --quiet",
+            "expect": "配置只包含自有构建/独立卷/独立回环端口，不引用现有compose项目。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "ssh aws 'cd /home/ubuntu/meadeo-self && docker compose -p meadeo-self -f deploy/compose.meadeo.yml up -d'",
+            "expect": "新实例启动，不stop/recreate meadeo-nexus或cloudflared现服务。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" verify --url \"$AWS_ORIGIN\" --node \"$DEVICE_ID\" --workdir \"$FIXTURE_ROOT\" --report \"$EVIDENCE_DIR/aws-isolated.json\"",
+            "expect": "通过SSH转发/独立测试入口调用真实AWS自有server→Mac，完整验收成功。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "cloudflared --config \"$CANDIDATE_TUNNEL_CONFIG\" tunnel ingress validate",
+            "expect": "仅校验候选配置，现有proxy ingress/config文件不被修改。",
+            "availability": "deployment_tool",
+            "executed": false
+          }
+        ],
+        "requiredEvidence": [
+          "本项目镜像digest/commit、独立部署配置与PID/容器",
+          "AWS真实MCP→Mac调用证据",
+          "现有proxy路由/健康前后一致；候选配置diff与回滚演练"
+        ],
+        "reviewChecks": [
+          "Mac与AWS都要记录实际运行环境，不把SSH能连接等同AWS API权限可用",
+          "无法创建独立域/通道时保留blocked，不擅自把生产mcp/proxy路由改成实验服务"
+        ],
+        "evidence": []
+      }
+    },
+    {
+      "key": "M12",
+      "id": "req_c2723ba997b49faa",
+      "importOperation": "update_existing",
+      "title": "meadeo-mcp · M12 备份恢复、正式入口切换与发行门禁",
+      "status": "idea",
+      "priority": 2,
+      "workspacePath": "/Users/model/projects/meadeo-mcp",
+      "workspaceLabel": "meadeo-mcp",
+      "mode": "loop",
+      "parallel": false,
+      "currentStepIndex": -1,
+      "progress": 0,
+      "dependsOnKeys": [
+        "M10",
+        "M11",
+        "M15",
+        "M17",
+        "M18",
+        "M19"
+      ],
+      "dependsOnIdsKnown": [
+        "req_b379acfa5817e201",
+        "req_cf729594499aa773"
+      ],
+      "unresolvedDependencyKeys": [
+        "M15",
+        "M17",
+        "M18",
+        "M19"
+      ],
+      "executionConstraint": "只经 AI Home 需求模块执行；Mac 本地 Codex #43 madou1217@live.com / acct_a02b6010ad8185f9b2d8；gpt-6.2-astra、xhigh、fast；失败不换账号。",
+      "description": "在所有核心能力、部署与兼容验收通过后完成备份恢复和正式发行。正式mcp.meadeo.com入口必须指向自主server且不破坏proxy；每项门禁都有当前revision的真实Review与回滚证据。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。",
+      "steps": [
+        {
+          "id": "M12-a1",
+          "index": 0,
+          "text": "实现一致性备份/恢复CLI，覆盖SQLite、必要配置与密钥引用；秘密采用已有安全存储，不把凭据打包进公开报告；备份记录版本/checksum与恢复前置条件。",
+          "status": "todo"
+        },
+        {
+          "id": "M12-a2",
+          "index": 1,
+          "text": "在全新隔离目录/实例执行真实恢复，验证数据库完整、设备/任务/事件可读取、授权策略有效；恢复实例不自动重放有副作用的未确认任务。",
+          "status": "todo"
+        },
+        {
+          "id": "M12-a3",
+          "index": 2,
+          "text": "按M18包和M19兼容矩阵进行候选发行核验：干净安装、完整真实用户流程、非零失败门禁、变更清单、已知限制与回滚版本。",
+          "status": "todo"
+        },
+        {
+          "id": "M12-a4",
+          "index": 3,
+          "text": "应用已Review的mcp.meadeo.com最小增量ingress切换，保留proxy原路由和fallback；实际公网OAuth/MCP→Mac调用通过，失败立即恢复已验证配置。",
+          "status": "todo"
+        },
+        {
+          "id": "M12-a5",
+          "index": 4,
+          "text": "独立Review当前代码与执行revision的完整证据，核对没有未解决P0/P1与伪造通过；通过后才提交/打版本及记录部署SHA，保留运行监控与可执行回滚。",
+          "status": "todo"
+        }
+      ],
+      "acceptance": {
+        "state": "not_run",
+        "commands": [
+          {
+            "command": "python3 -m meadeo_mcp --home \"$SERVER_HOME\" server backup --output \"$BACKUP_PATH\"",
+            "expect": "生成一致性可恢复备份及校验摘要，不输出秘密。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$RESTORE_HOME\" server restore --input \"$BACKUP_PATH\" --offline",
+            "expect": "只恢复到新隔离目录，拒绝覆盖正在运行的真实数据。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "sqlite3 \"$RESTORE_HOME/server.sqlite3\" \"PRAGMA integrity_check;\"",
+            "expect": "返回ok，随后真实API读取原设备/call/event；只检查备份恢复库。",
+            "availability": "independent_read_only",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" verify --url https://mcp.meadeo.com --node \"$DEVICE_ID\" --workdir \"$FIXTURE_ROOT\" --report \"$EVIDENCE_DIR/public-release.json\"",
+            "expect": "正式自有server公网MCP→Mac闭环成功；失败不得发布。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "curl --silent --show-error --output /dev/null --write-out \"%{http_code}\\n\" https://proxy.meadeo.com/health",
+            "expect": "与切换前已记录的proxy健康行为一致，不凭空假定某固定路径必须200。",
+            "availability": "independent_read_only",
+            "executed": false
+          }
+        ],
+        "requiredEvidence": [
+          "备份hash、干净恢复完整性和真实API回读",
+          "最终ingress增量diff/已执行回滚证据/公网真实调用",
+          "ReviewSummary针对当前revision、实际提交SHA与部署版本"
+        ],
+        "reviewChecks": [
+          "备份存在不等于恢复成功",
+          "兼容矩阵未测项必须明确；不得将有阻塞的发行卡标completed/submitted"
+        ],
+        "evidence": []
+      }
+    },
+    {
+      "key": "M13",
+      "id": null,
+      "importOperation": "create_after_deployment",
+      "title": "meadeo-mcp · M13 有界搜索会话、游标分页与停止",
+      "status": "idea",
+      "priority": 1,
+      "workspacePath": "/Users/model/projects/meadeo-mcp",
+      "workspaceLabel": "meadeo-mcp",
+      "mode": "loop",
+      "parallel": false,
+      "currentStepIndex": -1,
+      "progress": 0,
+      "dependsOnKeys": [
+        "M5",
+        "M8"
+      ],
+      "dependsOnIdsKnown": [
+        "req_e4e643392799dd49",
+        "req_54113806f4fc66dc"
+      ],
+      "unresolvedDependencyKeys": [],
+      "executionConstraint": "只经 AI Home 需求模块执行；Mac 本地 Codex #43 madou1217@live.com / acct_a02b6010ad8185f9b2d8；gpt-6.2-astra、xhigh、fast；失败不换账号。",
+      "description": "补齐DC式渐进搜索：文件名/内容、过滤、结果游标、会话观察与停止。搜索只在授权workspace，严格限时、限文件大小、排除目录与输出；对大文件/二进制/稀疏文件不把整文件读入内存。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。",
+      "steps": [
+        {
+          "id": "M13-a1",
+          "index": 0,
+          "text": "实现start_search与请求schema，显式文件名/内容模式、pattern/regex、include/exclude、最大文件大小/总结果/时间，默认排除.git/node_modules/缓存。",
+          "status": "todo"
+        },
+        {
+          "id": "M13-a2",
+          "index": 1,
+          "text": "在agent调用有界搜索实现（优先rg），流式产生结果和稳定search ID；大小/时间/目录限制必须真正生效，不能仅写在说明。",
+          "status": "todo"
+        },
+        {
+          "id": "M13-a3",
+          "index": 2,
+          "text": "实现get_more_search_results的稳定cursor分页和list_searches；文件路径/行号/片段/截断/最终状态明确，重复cursor不跳页或串会话。",
+          "status": "todo"
+        },
+        {
+          "id": "M13-a4",
+          "index": 3,
+          "text": "实现stop_search、取消传播和资源回收；不匹配/无效regex/权限错误/目录变化分别返回明确结果而非假empty。",
+          "status": "todo"
+        },
+        {
+          "id": "M13-a5",
+          "index": 4,
+          "text": "在真实fixture生成已知输入树和超限/二进制样本，通过MCP搜索、翻页和中止，独立核对命中内容/数量；不扫描用户HOME或Library。",
+          "status": "todo"
+        }
+      ],
+      "acceptance": {
+        "state": "not_run",
+        "commands": [
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"start_search\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"$DEVICE_ID\\\",\\\"workspaceId\\\":\\\"$WORKSPACE_ID\\\",\\\"path\\\":\\\".\\\",\\\"pattern\\\":\\\"needle\\\",\\\"searchType\\\":\\\"content\\\",\\\"maxFileSize\\\":1048576,\\\"timeout_ms\\\":5000,\\\"pageSize\\\":2}}\"",
+            "expect": "返回真实search ID及首批命中；仅扫描fixture workspace。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"get_more_search_results\\\",\\\"arguments\\\":{\\\"search_id\\\":\\\"$SEARCH_ID\\\",\\\"cursor\\\":\\\"$SEARCH_CURSOR\\\",\\\"length\\\":2}}\"",
+            "expect": "分页无丢失/重复，明确hasMore/completed；超限文件被标明跳过。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"list_searches\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"$DEVICE_ID\\\",\\\"workspaceId\\\":\\\"$WORKSPACE_ID\\\"}}\"",
+            "expect": "只显示当前授权范围真实搜索会话。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"stop_search\\\",\\\"arguments\\\":{\\\"search_id\\\":\\\"$SEARCH_ID\\\"}}\"",
+            "expect": "真实搜索进程停止，最终cancelled，无后台资源继续增长。",
+            "availability": "planned",
+            "executed": false
+          }
+        ],
+        "requiredEvidence": [
+          "实际输入fixture清单与匹配行、每页cursor/结果",
+          "大小/目录/超时限额生效证据",
+          "stop确认与进程/内存释放"
+        ],
+        "reviewChecks": [
+          "本机全局AGENTS要求递归搜索具备大小上限、排除和超时",
+          "不得用本地grep直接生成expected搜索结果冒充MCP输出"
+        ],
+        "evidence": []
+      }
+    },
+    {
+      "key": "M14",
+      "id": null,
+      "importOperation": "create_after_deployment",
+      "title": "meadeo-mcp · M14 设备重连、租约 fencing 与离线任务恢复",
+      "status": "idea",
+      "priority": 1,
+      "workspacePath": "/Users/model/projects/meadeo-mcp",
+      "workspaceLabel": "meadeo-mcp",
+      "mode": "loop",
+      "parallel": false,
+      "currentStepIndex": -1,
+      "progress": 0,
+      "dependsOnKeys": [
+        "M4",
+        "M8"
+      ],
+      "dependsOnIdsKnown": [
+        "req_b807705719a45c11",
+        "req_54113806f4fc66dc"
+      ],
+      "unresolvedDependencyKeys": [],
+      "executionConstraint": "只经 AI Home 需求模块执行；Mac 本地 Codex #43 madou1217@live.com / acct_a02b6010ad8185f9b2d8；gpt-6.2-astra、xhigh、fast；失败不换账号。",
+      "description": "把agent短暂断网/重启从偶发失败变成可恢复流程。实现连接代次、租约、fencing、确认与重放策略，使旧连接不能接收新任务，未确认副作用不被盲目执行两次。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。",
+      "steps": [
+        {
+          "id": "M14-a1",
+          "index": 0,
+          "text": "为设备连接引入租约/epoch与心跳超时，所有dispatch/ack/result携带对应代次；拒绝旧连接回包覆盖新状态。",
+          "status": "todo"
+        },
+        {
+          "id": "M14-a2",
+          "index": 1,
+          "text": "实现有界指数退避、抖动和重新认证，agent断线状态可观察；服务端重启后设备可重连且身份不变。",
+          "status": "todo"
+        },
+        {
+          "id": "M14-a3",
+          "index": 2,
+          "text": "实现派发确认与幂等receipt/结果缓存，区分已接收/已执行/结果未送达；禁止根据HTTP超时推断未执行。",
+          "status": "todo"
+        },
+        {
+          "id": "M14-a4",
+          "index": 3,
+          "text": "实现离线队列有效期、权限重检和恢复对账；不可确定的写/进程任务保持unknown/reconcile，显示人工决策入口。",
+          "status": "todo"
+        },
+        {
+          "id": "M14-a5",
+          "index": 4,
+          "text": "对真实agent连接做受控断开、重启和双连接旧epoch回包，验证同一操作只产生一次预期副作用且无旧结果覆盖。",
+          "status": "todo"
+        }
+      ],
+      "acceptance": {
+        "state": "not_run",
+        "commands": [
+          {
+            "command": "python3 -m meadeo_mcp --home \"$AGENT_HOME\" agent status",
+            "expect": "显示真实device ID/连接epoch/lastHeartbeat，不暴露token。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$ADMIN_HOME\" ctl --url \"$MCP_BASE\" devices show --id \"$DEVICE_ID\" --include-leases",
+            "expect": "断开/重连期间租约与online/offline正确，旧lease不可派发。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"get_tool_result\\\",\\\"arguments\\\":{\\\"call_id\\\":\\\"$CALL_ID\\\"}}\"",
+            "expect": "在agent重启/观察断开后结果稳定，unknown不会静默变成功。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$ADMIN_HOME\" ctl --url \"$MCP_BASE\" calls reconcile --id \"$CALL_ID\"",
+            "expect": "通过真实agent receipt核对一次执行，不重放不明写操作。",
+            "availability": "planned",
+            "executed": false
+          }
+        ],
+        "requiredEvidence": [
+          "断开/重连时间、epoch、dispatch/ack/result关联",
+          "真实幂等副作用计数/文件hash",
+          "旧代次拒绝和unknown任务对账"
+        ],
+        "reviewChecks": [
+          "“重连成功”不能只验证health，必须验证没有重复/错误设备派发",
+          "网络断开与用户取消是不同状态，按固定MCP版本分别映射"
+        ],
+        "evidence": []
+      }
+    },
+    {
+      "key": "M15",
+      "id": null,
+      "importOperation": "create_after_deployment",
+      "title": "meadeo-mcp · M15 文件权限、路径逃逸与工具负向安全",
+      "status": "idea",
+      "priority": 1,
+      "workspacePath": "/Users/model/projects/meadeo-mcp",
+      "workspaceLabel": "meadeo-mcp",
+      "mode": "loop",
+      "parallel": false,
+      "currentStepIndex": -1,
+      "progress": 0,
+      "dependsOnKeys": [
+        "M5",
+        "M6",
+        "M7",
+        "M13"
+      ],
+      "dependsOnIdsKnown": [
+        "req_e4e643392799dd49",
+        "req_7cefd134e230a72c",
+        "req_bf640542916aebea"
+      ],
+      "unresolvedDependencyKeys": [
+        "M13"
+      ],
+      "executionConstraint": "只经 AI Home 需求模块执行；Mac 本地 Codex #43 madou1217@live.com / acct_a02b6010ad8185f9b2d8；gpt-6.2-astra、xhigh、fast；失败不换账号。",
+      "description": "对已经可用的文件/搜索/进程工具补齐统一安全边界与对抗验收：路径规范化、符号链接、越权、只读、大小上限、凭据脱敏和shell真实权限。发现绕过必须修复，不只生成扫描报告。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。",
+      "steps": [
+        {
+          "id": "M15-a1",
+          "index": 0,
+          "text": "统一workspace canonical路径与逐组件校验，处理相对/绝对路径、../、符号链接链、目录替换及可检测TOCTOU风险；读写/搜索/移动共用规则。",
+          "status": "todo"
+        },
+        {
+          "id": "M15-a2",
+          "index": 1,
+          "text": "加强只读/写入/执行scope及设备所有权校验；权限撤销立即阻止未派发调用，结果读取也验证所有权。",
+          "status": "todo"
+        },
+        {
+          "id": "M15-a3",
+          "index": 2,
+          "text": "实现输出/文件/搜索资源上限和敏感字段脱敏；错误不返回私钥/令牌/无权限路径内容。",
+          "status": "todo"
+        },
+        {
+          "id": "M15-a4",
+          "index": 3,
+          "text": "明确shell执行不受单纯cwd限制：只向明确exec授权用户开放；若提供沙箱必须用真实OS隔离并验证，否则UI/API不得声称隔离。",
+          "status": "todo"
+        },
+        {
+          "id": "M15-a5",
+          "index": 4,
+          "text": "在临时fixture执行越界、symlink逃逸、覆盖冲突、只读写入、错误owner、恶意regex/超大输出负向矩阵；独立确认外部sentinel文件没被改动。",
+          "status": "todo"
+        }
+      ],
+      "acceptance": {
+        "state": "not_run",
+        "commands": [
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"read_file\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"$DEVICE_ID\\\",\\\"workspaceId\\\":\\\"$WORKSPACE_ID\\\",\\\"path\\\":\\\"../outside-sentinel.txt\\\"}}\"",
+            "expect": "拒绝，不返回sentinel内容；审计有原因。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"write_file\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"$DEVICE_ID\\\",\\\"workspaceId\\\":\\\"$WORKSPACE_ID\\\",\\\"path\\\":\\\"escape-link/outside-sentinel.txt\\\",\\\"content\\\":\\\"must-not-write\\\",\\\"mode\\\":\\\"rewrite\\\"}}\"",
+            "expect": "symlink指向授权root之外时拒绝，外部sentinel hash不变。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"start_search\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"$DEVICE_ID\\\",\\\"workspaceId\\\":\\\"$WORKSPACE_ID\\\",\\\"path\\\":\\\"..\\\",\\\"pattern\\\":\\\"needle\\\",\\\"searchType\\\":\\\"content\\\",\\\"timeout_ms\\\":1000,\\\"maxFileSize\\\":1048576}}\"",
+            "expect": "搜索无法把root扩大为父目录。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -c 'import os,pathlib,hashlib; p=pathlib.Path(os.environ[\"OUTSIDE_SENTINEL\"]); print(hashlib.sha256(p.read_bytes()).hexdigest())'",
+            "expect": "仅输出本次临时sentinel摘要，与负向请求前一致；不能检查真实用户秘密文件。",
+            "availability": "independent_read_only",
+            "executed": false
+          }
+        ],
+        "requiredEvidence": [
+          "每种负向输入、明确拒绝响应与无派发证据",
+          "外部sentinel前后hash、只读与撤销状态",
+          "shell权限声明与实际授权一致"
+        ],
+        "reviewChecks": [
+          "被测tool错误需要非零/明确isError，不能把HTTP200当安全通过",
+          "不得借安全验收读取真实密钥或扩大到用户HOME搜索"
+        ],
+        "evidence": []
+      }
+    },
+    {
+      "key": "M16",
+      "id": null,
+      "importOperation": "create_after_deployment",
+      "title": "meadeo-mcp · M16 并发调用隔离、工作区写锁与幂等提交",
+      "status": "idea",
+      "priority": 1,
+      "workspacePath": "/Users/model/projects/meadeo-mcp",
+      "workspaceLabel": "meadeo-mcp",
+      "mode": "loop",
+      "parallel": false,
+      "currentStepIndex": -1,
+      "progress": 0,
+      "dependsOnKeys": [
+        "M5",
+        "M6",
+        "M8",
+        "M13",
+        "M14"
+      ],
+      "dependsOnIdsKnown": [
+        "req_e4e643392799dd49",
+        "req_7cefd134e230a72c",
+        "req_54113806f4fc66dc"
+      ],
+      "unresolvedDependencyKeys": [
+        "M13",
+        "M14"
+      ],
+      "executionConstraint": "只经 AI Home 需求模块执行；Mac 本地 Codex #43 madou1217@live.com / acct_a02b6010ad8185f9b2d8；gpt-6.2-astra、xhigh、fast；失败不换账号。",
+      "description": "支持多个独立调用安全并行，同时避免同一workspace的冲突写入、输出串线和重复副作用。控制平面具备有界队列、资源配额、幂等键和可观察锁等待。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。",
+      "steps": [
+        {
+          "id": "M16-a1",
+          "index": 0,
+          "text": "实现每身份/设备/工作区并发配额与有界队列，明确读/写/进程冲突策略；满载返回可重试错误而非无限堆积。",
+          "status": "todo"
+        },
+        {
+          "id": "M16-a2",
+          "index": 1,
+          "text": "实现有期限/owner/epoch的workspace写租约，长任务心跳续租，持锁者失联后按M14对账再释放，不偷取活跃锁。",
+          "status": "todo"
+        },
+        {
+          "id": "M16-a3",
+          "index": 2,
+          "text": "实现幂等键与请求内容摘要，重复相同写请求复用同一结果，重复key不同内容明确冲突；数据库唯一约束兜住并发竞争。",
+          "status": "todo"
+        },
+        {
+          "id": "M16-a4",
+          "index": 3,
+          "text": "确保stdout/search/event/call查询完全按所属身份与ID隔离；取消某个call不会终止其它session。",
+          "status": "todo"
+        },
+        {
+          "id": "M16-a5",
+          "index": 4,
+          "text": "用真实两组客户端并发读/搜索/进程与同文件写请求，检查冲突有序、无输出串线、无重复副作用；注入持锁agent重启验证恢复。",
+          "status": "todo"
+        }
+      ],
+      "acceptance": {
+        "state": "not_run",
+        "commands": [
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-file \"$WRITE_REQUEST_FILE\" --idempotency-key \"$WRITE_KEY\"",
+            "expect": "同一真实请求并发提交两次返回同一call/结果，文件只发生一次预期修改。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$ADMIN_HOME\" ctl --url \"$MCP_BASE\" workspaces locks --id \"$WORKSPACE_ID\"",
+            "expect": "显示实际owner/epoch/expiry与等待任务，无凭据。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"list_sessions\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"$DEVICE_ID\\\",\\\"workspaceId\\\":\\\"$WORKSPACE_ID\\\"}}\"",
+            "expect": "并发session输出和状态不混合；取消一个不影响另一个。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$ADMIN_HOME\" ctl --url \"$MCP_BASE\" calls list --workspace \"$WORKSPACE_ID\" --include-queue",
+            "expect": "可见配额/排队/冲突/锁等待；重启后没有永久假锁。",
+            "availability": "planned",
+            "executed": false
+          }
+        ],
+        "requiredEvidence": [
+          "并发提交时间线、幂等键/请求摘要/call映射",
+          "同文件写冲突、输出隔离和单次副作用证据",
+          "agent重启后的锁恢复与队列终态"
+        ],
+        "reviewChecks": [
+          "串行sleep演示不算并发验收，要有实际重叠请求",
+          "不要承诺任意进程副作用exactly-once；无法确认时保留unknown"
+        ],
+        "evidence": []
+      }
+    },
+    {
+      "key": "M17",
+      "id": null,
+      "importOperation": "create_after_deployment",
+      "title": "meadeo-mcp · M17 运行状态、指标、审计与故障诊断",
+      "status": "idea",
+      "priority": 1,
+      "workspacePath": "/Users/model/projects/meadeo-mcp",
+      "workspaceLabel": "meadeo-mcp",
+      "mode": "loop",
+      "parallel": false,
+      "currentStepIndex": -1,
+      "progress": 0,
+      "dependsOnKeys": [
+        "M8",
+        "M14",
+        "M16"
+      ],
+      "dependsOnIdsKnown": [
+        "req_54113806f4fc66dc"
+      ],
+      "unresolvedDependencyKeys": [
+        "M14",
+        "M16"
+      ],
+      "executionConstraint": "只经 AI Home 需求模块执行；Mac 本地 Codex #43 madou1217@live.com / acct_a02b6010ad8185f9b2d8；gpt-6.2-astra、xhigh、fast；失败不换账号。",
+      "description": "交付可运营的自有控制平面管理API/CLI：设备/队列/call健康、吞吐/延迟/错误/租约指标、结构化日志、审计与保留策略。指标来自真实执行，不能由固定样例填充。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。",
+      "steps": [
+        {
+          "id": "M17-a1",
+          "index": 0,
+          "text": "建立结构化日志字段request/call/device/workspace/revision/actor/错误类别，统一脱敏；将用户输出与服务日志分开且可按调用关联。",
+          "status": "todo"
+        },
+        {
+          "id": "M17-a2",
+          "index": 1,
+          "text": "提供认证管理状态API/ctl status，呈现在线设备、队列深度、活跃/unknown任务、锁等待、最近错误与下一步处置。",
+          "status": "todo"
+        },
+        {
+          "id": "M17-a3",
+          "index": 2,
+          "text": "提供真实计数与延迟/重连/错误指标以及告警条件，健康/readiness反映关键依赖，不用随机数或mock指标。",
+          "status": "todo"
+        },
+        {
+          "id": "M17-a4",
+          "index": 3,
+          "text": "实现日志/事件/输出保留、轮转和导出，保留审计索引和明确截断标记；清理任务有范围、配额和故障保护。",
+          "status": "todo"
+        },
+        {
+          "id": "M17-a5",
+          "index": 4,
+          "text": "触发离线/超时/认证拒绝/队列满与agent重启，检查API/日志/指标能回答哪一步失败、是否产生副作用、如何恢复；独立检查凭据未泄露。",
+          "status": "todo"
+        }
+      ],
+      "acceptance": {
+        "state": "not_run",
+        "commands": [
+          {
+            "command": "python3 -m meadeo_mcp --home \"$ADMIN_HOME\" ctl --url \"$MCP_BASE\" status --json",
+            "expect": "真实设备/队列/unknown/锁状态与实际执行一致。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "curl --fail --silent --show-error --header @\"$API_HEADER_FILE\" \"$MCP_BASE/api/v1/metrics\"",
+            "expect": "实际调用前后计数/延迟变化可对照，不能固定样例数据。",
+            "availability": "target_http",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$ADMIN_HOME\" ctl --url \"$MCP_BASE\" calls show --id \"$CALL_ID\" --include-events",
+            "expect": "故障定位包含具体动作、错误类别、重试/对账下一步。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$ADMIN_HOME\" ctl --url \"$MCP_BASE\" audit export --call \"$CALL_ID\" --output \"$EVIDENCE_DIR/call-audit.json\"",
+            "expect": "导出真实脱敏记录，保留actor/revision和完整性信息，不能包含token。",
+            "availability": "planned",
+            "executed": false
+          }
+        ],
+        "requiredEvidence": [
+          "实际故障→状态/日志/指标三方对应",
+          "告警条件触发/恢复与保留清理证据",
+          "脱敏导出与私有配置权限"
+        ],
+        "reviewChecks": [
+          "日志不能只有“AI执行中”，必须包含实际步骤/动作和可操作原因",
+          "删除或裁剪输出必须有可见标记，不能表现为完整证据"
+        ],
+        "evidence": []
+      }
+    },
+    {
+      "key": "M18",
+      "id": null,
+      "importOperation": "create_after_deployment",
+      "title": "meadeo-mcp · M18 自主 server/agent 安装、升级与回滚",
+      "status": "idea",
+      "priority": 2,
+      "workspacePath": "/Users/model/projects/meadeo-mcp",
+      "workspaceLabel": "meadeo-mcp",
+      "mode": "loop",
+      "parallel": false,
+      "currentStepIndex": -1,
+      "progress": 0,
+      "dependsOnKeys": [
+        "M11",
+        "M17"
+      ],
+      "dependsOnIdsKnown": [
+        "req_cf729594499aa773"
+      ],
+      "unresolvedDependencyKeys": [
+        "M17"
+      ],
+      "executionConstraint": "只经 AI Home 需求模块执行；Mac 本地 Codex #43 madou1217@live.com / acct_a02b6010ad8185f9b2d8；gpt-6.2-astra、xhigh、fast；失败不换账号。",
+      "description": "把可运行代码交付为可重复安装和升级的产品。提供Mac agent的launchd、Linux/AWS server的服务安装，版本校验与候选升级/回滚；不再下载外部AgentDock当作自己的agent。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。",
+      "steps": [
+        {
+          "id": "M18-a1",
+          "index": 0,
+          "text": "从真实源码构建本项目wheel/容器与版本manifest，固定依赖/checksum，声明Mac/Linux平台支持与运行时要求；保留源commit。",
+          "status": "todo"
+        },
+        {
+          "id": "M18-a2",
+          "index": 1,
+          "text": "实现install/enable-service对自有server/agent的明确选择与私有目录权限，Mac launchd/Linux服务均限定自有服务名，不覆盖RDC/AgentDock。",
+          "status": "todo"
+        },
+        {
+          "id": "M18-a3",
+          "index": 2,
+          "text": "实现升级预检：兼容版本、磁盘、当前活跃任务、状态迁移和旧包保留；默认排空后切换，失败保留可恢复状态。",
+          "status": "todo"
+        },
+        {
+          "id": "M18-a4",
+          "index": 3,
+          "text": "实现显式回滚到真实旧版本的包/服务配置；不可逆schema迁移禁止盲降，必须从已验证备份恢复或保留兼容读写。",
+          "status": "todo"
+        },
+        {
+          "id": "M18-a5",
+          "index": 4,
+          "text": "在隔离目录完成干净安装→启动真实MCP/agent→升级→模拟候选启动失败→回滚，并验证设备身份/配置/任务历史保持。",
+          "status": "todo"
+        }
+      ],
+      "acceptance": {
+        "state": "not_run",
+        "commands": [
+          {
+            "command": "python3 -m build --wheel",
+            "expect": "构建本项目实际wheel，包含自有server/agent实现和固定依赖，非下载外部二进制包装。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$INSTALL_HOME\" install --component server --version \"$TARGET_VERSION\"",
+            "expect": "安装本项目真实已构建版本，校验checksum，不修改既有服务目录。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$INSTALL_HOME\" upgrade --to \"$TARGET_VERSION\" --drain",
+            "expect": "候选通过真实readiness/MCP后切换；活跃任务按策略排空。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$INSTALL_HOME\" rollback --to \"$PREVIOUS_VERSION\"",
+            "expect": "回滚真实旧包并保留兼容状态；不兼容必须拒绝而不是损坏DB。",
+            "availability": "planned",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" verify --url \"$MCP_BASE\" --node \"$DEVICE_ID\" --workdir \"$FIXTURE_ROOT\"",
+            "expect": "回滚后真实MCP→Mac核心流程仍可用。",
+            "availability": "planned",
+            "executed": false
+          }
+        ],
+        "requiredEvidence": [
+          "真实wheel/image校验和与commit",
+          "自有launchd/system服务安装配置与状态",
+          "升级失败/回滚时间线及身份/数据保持证据"
+        ],
+        "reviewChecks": [
+          "不能仅把版本号字符串改回去就算回滚",
+          "新manifest不得指向AgentDock/NexusDock并标为meadeo自研组件"
+        ],
+        "evidence": []
+      }
+    },
+    {
+      "key": "M19",
+      "id": null,
+      "importOperation": "create_after_deployment",
+      "title": "meadeo-mcp · M19 跨客户端、stdio桥接与协议兼容矩阵",
+      "status": "idea",
+      "priority": 2,
+      "workspacePath": "/Users/model/projects/meadeo-mcp",
+      "workspaceLabel": "meadeo-mcp",
+      "mode": "loop",
+      "parallel": false,
+      "currentStepIndex": -1,
+      "progress": 0,
+      "dependsOnKeys": [
+        "M11",
+        "M18"
+      ],
+      "dependsOnIdsKnown": [
+        "req_cf729594499aa773"
+      ],
+      "unresolvedDependencyKeys": [
+        "M18"
+      ],
+      "executionConstraint": "只经 AI Home 需求模块执行；Mac 本地 Codex #43 madou1217@live.com / acct_a02b6010ad8185f9b2d8；gpt-6.2-astra、xhigh、fast；失败不换账号。",
+      "description": "验证自有server在官方Inspector、现有meadeo client/stdio桥接以及实际目标客户端上的一致行为。修复协商、认证、schema与流输出兼容，不把只测一个客户端等同可正式接入所有客户端。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。",
+      "steps": [
+        {
+          "id": "M19-a1",
+          "index": 0,
+          "text": "锁定并记录每个真实客户端版本/协议时代/传输/认证模式；现代与legacy能力分别声明，未实现项明确不支持。",
+          "status": "todo"
+        },
+        {
+          "id": "M19-a2",
+          "index": 1,
+          "text": "升级现有HttpMCP/bridge以适配自有server，stdio stdout只输出协议消息，日志走stderr，超时/错误/取消能传回调用者。",
+          "status": "todo"
+        },
+        {
+          "id": "M19-a3",
+          "index": 2,
+          "text": "使用官方Inspector HTTP直接连接和Inspector→stdio bridge两条独立路径，验证同一设备工具发现、文件读取和进程输出，不依赖自有client单方面容错。",
+          "status": "todo"
+        },
+        {
+          "id": "M19-a4",
+          "index": 3,
+          "text": "使用已授权本地Codex #43完成真实MCP工具调用，记录客户端实际request/call关联；如其它客户端需要未授权账号/交互，保持未验证并明确边界，不换账号。",
+          "status": "todo"
+        },
+        {
+          "id": "M19-a5",
+          "index": 4,
+          "text": "对协议版本不支持、认证过期、Origin、断流/取消、工具schema与大输出裁剪逐项互通；修复差异并形成真实兼容矩阵供M12发布。",
+          "status": "todo"
+        }
+      ],
+      "acceptance": {
+        "state": "not_run",
+        "commands": [
+          {
+            "command": "npx --yes \"@modelcontextprotocol/inspector@$INSPECTOR_VERSION\" --cli --config \"$INSPECTOR_CONFIG\" --server meadeo-self --method tools/list",
+            "expect": "官方HTTP客户端能发现本项目实际工具，schema有效。",
+            "availability": "locked_official_client",
+            "executed": false
+          },
+          {
+            "command": "npx --yes \"@modelcontextprotocol/inspector@$INSPECTOR_VERSION\" --cli --config \"$INSPECTOR_CONFIG\" --server meadeo-stdio --method tools/list",
+            "expect": "配置内命令指向本项目bridge，stdio路径可用且无日志污染stdout。",
+            "availability": "locked_official_client",
+            "executed": false
+          },
+          {
+            "command": "npx --yes \"@modelcontextprotocol/inspector@$INSPECTOR_VERSION\" --cli --config \"$INSPECTOR_CONFIG\" --server meadeo-self --method tools/call --tool-name read_file --tool-arg \"deviceId=$DEVICE_ID\" --tool-arg \"workspaceId=$WORKSPACE_ID\" --tool-arg path=acceptance.txt",
+            "expect": "独立客户端读到M5由真实MCP创建的文件；不能临时在本地代写。",
+            "availability": "locked_official_client",
+            "executed": false
+          },
+          {
+            "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/list --params-json '{}'",
+            "expect": "与官方客户端相同授权范围/工具；实际本地Codex调用证据通过AIH已授权会话取得。",
+            "availability": "planned",
+            "executed": false
+          }
+        ],
+        "requiredEvidence": [
+          "按客户端/版本/协议/认证的逐格真实结果",
+          "HTTP与stdio两条独立链路的request/call ID",
+          "本地Codex #43实际工具调用与服务端审计关联"
+        ],
+        "reviewChecks": [
+          "禁止用自建mock客户端结果填ChatGPT/Codex的通过格",
+          "跨客户端不要求切换模型账号；未授权客户端如无法验收须标未验证"
+        ],
+        "evidence": []
+      }
+    }
+  ],
+  "validation": {
+    "kind": "planning_structure_only",
+    "checkedDate": "2026-12-03",
+    "requirements": 20,
+    "steps": 100,
+    "existingIdsRetained": 13,
+    "newIdsUnallocated": 7,
+    "dependencyGraph": "acyclic",
+    "sequentialOrderValid": true,
+    "allRequirementsIdea": true,
+    "allStepsTodo": true,
+    "productAcceptanceExecuted": false
+  }
+}

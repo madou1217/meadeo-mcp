@@ -1,0 +1,127 @@
+{
+  "requirement": "req_7cefd134e230a72c",
+  "revision": 19,
+  "attempt": 2,
+  "stage": "do",
+  "state": "blocked",
+  "input": "76aa64a51341ff14da2b25df072aa87cab6a7bf2",
+  "parent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+  "evidenceIndex": "runtime/m6-r19-do02/evidence-index.json",
+  "indexSha256": "783fc011019c90472568e87587f8bf14ae9dd75ce87a59c79f2955c3483e9af1",
+  "build": {
+    "service": "meadeo-server",
+    "version": "0.1.0",
+    "buildSha": "0e664877cf4722ce5017d6c174a9464dfae6327f3f3944ae50b7989ed42b405e",
+    "buildShaType": "python-source-sha256"
+  },
+  "browserAdapter": {
+    "executed": "5cf9faee71c33063e9baadad886be7b70a6494a1bdc31c8a6c1fd3c593ee53c0",
+    "diagnosticChangeNotExecuted": "49bc2ea7ae458461cee41589e6117e51f2f4ee6eac99095a610ba6f39de7aadb"
+  },
+  "actualMac": {
+    "installedAndImported": {
+      "at": 1797228161.2384498,
+      "action": "dual-lock admission",
+      "python": "3.13.18",
+      "node": "v26.14.0",
+      "distributionCount": 29,
+      "websockets": "17.4",
+      "mcp": "2.3.0",
+      "lockSha256": {
+        "locks/m0/sdk.txt": "4124f01d2135004efb647fa7e488731f5baf05a7cc6b7598fea0c086719ea0ab",
+        "locks/m4/websockets.txt": "7121c777d4260672f95a481a48c43211bd6fa6f5a76c9e4155b987ee73b08f7c"
+      },
+      "build": {
+        "service": "meadeo-server",
+        "version": "0.1.0",
+        "buildSha": "0e664877cf4722ce5017d6c174a9464dfae6327f3f3944ae50b7989ed42b405e",
+        "buildShaType": "python-source-sha256"
+      },
+      "transports": [
+        "WebSocketProtocol",
+        "websockets.asyncio.client.connect"
+      ],
+      "rc": 0
+    },
+    "formalLogin": {
+      "at": 1797228165.63244,
+      "action": "formal admin login",
+      "rc": 1,
+      "phase": "sandbox",
+      "category": "browser-not-complete",
+      "sandbox": null,
+      "version": null,
+      "responses": []
+    },
+    "services": [
+      {
+        "at": 1797228161.664006,
+        "action": "issuer started",
+        "pid": 87294
+      },
+      {
+        "at": 1797228162.161942,
+        "action": "server started",
+        "pid": 87296
+      },
+      {
+        "at": 1797228166.0105531,
+        "action": "server stopped",
+        "rc": 0,
+        "pid": 87296
+      },
+      {
+        "at": 1797228166.0157042,
+        "action": "issuer stopped",
+        "rc": 0,
+        "pid": 87294
+      }
+    ],
+    "cleanup": [
+      {
+        "at": 1797228166.0173922,
+        "action": "removed run private tree"
+      },
+      {
+        "at": 1797228166.159214,
+        "action": "regular detach",
+        "rc": 0,
+        "device": "/dev/disk7"
+      }
+    ],
+    "offDeviceOperations": "Private storage setup, provisioning, scope upgrades, migration, issuer/server startup, formal admin login. No user browser profile and no product process call."
+  },
+  "linux": "External source pins verified; guest not booted after Mac sandbox admission failed. No Linux business results.",
+  "historical": "do01 missing dependency remains historical. No R18 or other earlier device receipts imported.",
+  "fixtureNegatives": [],
+  "sourceOnly": "Sandbox failure includes launch through page setup; current evidence cannot distinguish those checks. Only diagnostic phase granularity was changed after this failure; no fallback or login replay.",
+  "steps": [
+    {
+      "stepIndex": 0,
+      "state": "blocked",
+      "blockedReason": "Mac sandbox admission unresolved before admin authorization. No device, workspace, call or session IDs."
+    },
+    {
+      "stepIndex": 1,
+      "state": "pending",
+      "blockedReason": "No paired devices; no live stdout/stderr pages, nonzero or timeout."
+    },
+    {
+      "stepIndex": 2,
+      "state": "pending",
+      "blockedReason": "No SID or server call for stdin, list, or continuation."
+    },
+    {
+      "stepIndex": 3,
+      "state": "pending",
+      "blockedReason": "No product cancellation, observed signals, or independent group disappearance."
+    },
+    {
+      "stepIndex": 4,
+      "state": "pending",
+      "blockedReason": "No same-build dual-platform process evidence, stable final or session isolation."
+    }
+  ],
+  "resumeRequires": "Independently verify the sandbox of a newly launched, nonprivileged, isolated headless Mac Chromium and identify the failing check with fixed, nonsecret diagnostics, without an OAuth request. Resolve the identified issue before fresh authorized dual-platform execution; never reuse failed roles or relax sandbox checks.",
+  "review": "Not ready for Review; no submission, push or publication."
+}

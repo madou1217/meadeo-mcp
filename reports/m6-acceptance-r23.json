@@ -1,0 +1,117 @@
+{
+  "requirement": "req_7cefd134e230a72c",
+  "revision": 23,
+  "stage": "do",
+  "state": "blocked",
+  "utc": "2026-12-14T12:45:10.552626+00:00",
+  "input": "799a58560a9c9a49ab3378673a3f06ecd46f8b17",
+  "inputTree": "506bcb334e360d68368bf8f64e401b45f75c8413",
+  "parentM13": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+  "originalAdmission": {
+    "checkpointPathsAndModes": 189,
+    "untrackedInsideTree": 149,
+    "extraNonIgnored": 0,
+    "dependencySourceAndReceiptRefsChecked": [
+      "req_f018e644ced0a114",
+      "req_bf640542916aebea",
+      "req_54113806f4fc66dc"
+    ],
+    "dependencyBoundary": "local Git only, not deployment"
+  },
+  "changes": [
+    "docs/M6-processes.md",
+    "meadeo_mcp/server/call_api.py",
+    "meadeo_mcp/server/calls.py",
+    "meadeo_mcp/server/channels.py",
+    "meadeo_mcp/server/dispatch.py",
+    "meadeo_mcp/server/httpd.py",
+    "meadeo_mcp/server/observation_io.py",
+    "meadeo_mcp/server/protocol.py",
+    "meadeo_mcp/server/registration_proofs.py",
+    "meadeo_mcp/server/start_receipts.py"
+  ],
+  "build": {
+    "service": "meadeo-server",
+    "version": "0.1.0",
+    "buildSha": "26b6d48aba62d7c388898fbd2cd89bfbeb2227da47d9fb73ac73a62dd5909a73",
+    "buildShaType": "python-source-sha256"
+  },
+  "commands": [
+    {
+      "command": "git ls-tree -rz <checkpoint>; git ls-files --cached --others --exclude-standard; git merge-base --is-ancestor <upstream> <checkpoint>; git show-ref --verify <receipt>",
+      "result": "checked on entry; no Git mutation"
+    },
+    {
+      "command": "<specified-duallock-python> -B -Werror::SyntaxWarning runtime/m6-r23-do01/ops/inspect_handoff.py",
+      "exitCode": 0,
+      "meaning": "source compilation, import, source-location and digest check; NOT acceptance"
+    },
+    {
+      "command": "git --no-optional-locks diff --check <checkpoint> -- <changed paths>",
+      "exitCode": 0,
+      "meaning": "Git diff whitespace only; new module separately compiled"
+    }
+  ],
+  "blockedReason": "Mac 正式 CLI 与已许可观察范围不足以完成两角色匿名挑战及每次查询的双向精确关联；Mac 在先，不启动 Linux。",
+  "minimumRecovery": "管理侧明确适用于全新隔离 Mac 实例的最小只读关联许可或等效正式接口。然后补齐冻结运维、产品与实际装包字节的独立准入。",
+  "steps": [
+    {
+      "stepIndex": 0,
+      "state": "blocked",
+      "input": "固定 Git 输入、R20 四项 P1、R22 回执路径",
+      "actionAndOutput": "核对树/模式与 7 件交接原件；修改回执、重证、派发、结果与心跳路径，编译、导入；未实跑启动。",
+      "blockedReason": "Mac 正式 CLI 与已许可观察范围不足以完成两角色匿名挑战及每次查询的双向精确关联；Mac 在先，不启动 Linux。",
+      "nextAction": "管理侧明确适用于全新隔离 Mac 实例的最小只读关联许可或等效正式接口。然后补齐冻结运维、产品与实际装包字节的独立准入。"
+    },
+    {
+      "stepIndex": 1,
+      "state": "blocked",
+      "input": "M6-a2 双流分页与失败语义",
+      "actionAndOutput": "已保留历史归档。未读取新 SID 的 stdout/stderr，无新游标、截断、exit 7 或超时证据。",
+      "blockedReason": "Mac 正式 CLI 与已许可观察范围不足以完成两角色匿名挑战及每次查询的双向精确关联；Mac 在先，不启动 Linux。",
+      "nextAction": "步骤 0 的准入解除后，依原顺序进行两端真实业务。"
+    },
+    {
+      "stepIndex": 2,
+      "state": "blocked",
+      "input": "M6-a3 stdin、列表、短等待及 SSE",
+      "actionAndOutput": "未写 stdin，未取得新 call、SID 或 PID，无查询映射、列表、SSE 或持久终态。",
+      "blockedReason": "Mac 正式 CLI 与已许可观察范围不足以完成两角色匿名挑战及每次查询的双向精确关联；Mac 在先，不启动 Linux。",
+      "nextAction": "步骤 0 的准入解除后，依原顺序进行两端真实业务。"
+    },
+    {
+      "stepIndex": 3,
+      "state": "blocked",
+      "input": "M6-a4 自有进程组取消",
+      "actionAndOutput": "未调用 kill_process、未向任何进程发信号，无 TERM/KILL、组清理或独立存活性观察。",
+      "blockedReason": "Mac 正式 CLI 与已许可观察范围不足以完成两角色匿名挑战及每次查询的双向精确关联；Mac 在先，不启动 Linux。",
+      "nextAction": "步骤 0 的准入解除后，依原顺序进行两端真实业务。"
+    },
+    {
+      "stepIndex": 4,
+      "state": "blocked",
+      "input": "M6-a5 同构建双端逐笔对账",
+      "actionAndOutput": "未启动 Mac 服务或 Linux VM，没有本轮进程事件或双端终态可对账。",
+      "blockedReason": "Mac 正式 CLI 与已许可观察范围不足以完成两角色匿名挑战及每次查询的双向精确关联；Mac 在先，不启动 Linux。",
+      "nextAction": "步骤 0 的准入解除后，依原顺序进行两端真实业务。"
+    }
+  ],
+  "archiveBoundary": "R21 Do01 archive checked by digest only, not rerun or counted. R21 Linux outcomes not reclassified. R22 Do01 startup only; Do02 no business.",
+  "runtime": {
+    "macStarted": false,
+    "linuxStarted": false,
+    "oauthAttempted": false,
+    "deviceCallsAttempted": false,
+    "faultFixtureRun": false,
+    "independentProcessObservation": false
+  },
+  "remainingRisks": [
+    "本轮源码修改尚未经真实运行或独立审查；普通磁盘慢路径、并发撤权/重证、部分 stdin 写入和终态乱序未实测。",
+    "不能将选定的异步路径解释为整个服务均无同步 I/O；管理事务及审计写入仍需定向核对。",
+    "需完成双端全套运维接线、双挑战同步、confirm/bind/file 三种关联、忙回执与最终记账、未交付页和列表对账的独立准入。",
+    "cwd 不是 OS sandbox，未证明 Linux/Mac 设备隔离或跨对话容量。"
+  ],
+  "review": "not submitted; no Git commit/push or release",
+  "evidenceIndex": "runtime/m6-r23-do01/evidence-index.json",
+  "evidenceIndexSha256": "833cc4c3e0cb20d3841860042be4ffb6d040111520d6eb9c28cb3c3e187111b6"
+}

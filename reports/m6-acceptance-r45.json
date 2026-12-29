@@ -1,0 +1,256 @@
+{
+  "requirement": "req_7cefd134e230a72c",
+  "revision": 45,
+  "stage": "do",
+  "reportUtc": "2026-12-18T19:12:28Z",
+  "status": "blocked",
+  "scope": "Mac only; the single authorized business attempt was executed once and stopped at the first failure; Linux was not run; no commit or push performed",
+  "requestedNative": {
+    "account": "#41",
+    "model": "gpt-6.2-astra",
+    "effort": "xhigh",
+    "tier": "fast",
+    "actual": "Not independently attested in this report; use the native runtime receipt."
+  },
+  "inputs": {
+    "checkpoint": "88b01f5e83dcf5e69e46c82a467c2d3ccaa7eab0",
+    "checkpointTree": "d50999fb839e330f363ee50c10f96035341c4cf9",
+    "parent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+    "sharedHead": "75d60feaa047e3c5bd90d552a229f6a042340d00",
+    "checkpointPaths": 219,
+    "additionalSource": [],
+    "modified": {},
+    "preservedHistorical": [
+      "reports/m6-acceptance-r43.json",
+      "runtime/m6-r43-do01",
+      "runtime/m6-r29-do07"
+    ],
+    "sourceChangeSummary": "No product or documentation source changed in R45; the R43 issuer/docs fixes are already contained in the fixed input. R45 added only runtime/m6-r45-do01 (operations copy with controlled background-event-code capture and sealed evidence) and this report; historical runs, reports, packages and tickets were left unchanged."
+  },
+  "sealedRun": {
+    "directory": "runtime/m6-r45-do01",
+    "seal": "e2a9f75b4938f9fcb7dde1b10b198a6c5773e7bf46d49f4acb7565c3e98782e0",
+    "preflight": "58c9fe8dfef7681898ba2244135e2d6c56a022511ea944a50ebce8e6f0891656",
+    "directoryClosure": "9e5716c655aabf979d5f385ad3f393089e714d435eec6dcc19950dc7d8fa1c53",
+    "buildSha": "5d9bc137b994266ac7f5ac7eb3ea5121b7339f33ffdbf0eeb3078f4af8754ed5",
+    "archives": {
+      "host": "1a2b7a8edc4189b7b1b21eb219542085a924bbc928f614804f15d42c9310bdf8",
+      "ops": "9e296bc080c7176dfeeaf921b47b3cf71498b66ecf8c5a98241faebe265af42c",
+      "product": "c0d64555b40f6ad603818032ce27dc69a298690152699a80b55e9ce32d12e133"
+    },
+    "archiveMembers": {
+      "product": 59,
+      "guest": 19,
+      "operations": 31
+    },
+    "macNodeLock": {
+      "version": "v26.15.0",
+      "execPath": "/opt/homebrew/Cellar/node/26.15.0/bin/node",
+      "binSha256": "d43ee9b814f9cfa96b87fb42325cedeecd7f16d4e3883f823dcf3f4073241cc9",
+      "libSha256": "7f00017e783da288ca1830c064c7beebc5ed3e7ddf6bf7bf81101baa54364d78",
+      "loadedLib": "/opt/homebrew/Cellar/node/26.15.0/lib/libnode.147.dylib"
+    },
+    "preflightChecks": "runtime/m6-r45-do01/evidence/static-check.json records rc 0, 19 checks, roles 0, platformScope mac-only, Mac Node lock v26.15.0, 29 locked Python distributions and compile guards; static checks are not business acceptance.",
+    "operationsDiagnostic": "R45 operations copy adds a fixed 25-tag EVENT_TAGS whitelist and records only the integer event code (M6EV NN) when the existing background-audit stop path fires; no stop decision, frame format, gate, protocol or authorization rule was changed. No payloads, credentials or dynamic strings are exported.",
+    "directoryAdmission": {
+      "executed": true,
+      "exitCode": 0,
+      "result": "directory-only admission created, verified and removed its private directory with zero roles and no business ticket",
+      "evidence": "runtime/m6-r45-do01/evidence/mac-directory.json"
+    }
+  },
+  "actualExecution": {
+    "executor": "runtime/m6-r45-do01/ops/mac.py",
+    "mode": "--independently-reviewed-seal",
+    "seal": "e2a9f75b4938f9fcb7dde1b10b198a6c5773e7bf46d49f4acb7565c3e98782e0",
+    "directoryClosure": "9e5716c655aabf979d5f385ad3f393089e714d435eec6dcc19950dc7d8fa1c53",
+    "attempts": 1,
+    "exitCode": 1,
+    "oneTimeMarker": "runtime/m6-r45-do01/mac-launch-once",
+    "oneTimeMarkerState": "consumed; no retry was performed",
+    "outputSummary": "Mac admission, execution or teardown unconfirmed",
+    "roleEntry": "entered",
+    "controller": {
+      "pid": 17362,
+      "pgid": 17362
+    },
+    "adapterObservations": [
+      {
+        "role": "admin",
+        "phase": "callback",
+        "steps": 8,
+        "ok": true
+      },
+      {
+        "role": "client",
+        "phase": "callback",
+        "steps": 8,
+        "ok": true
+      }
+    ],
+    "controllerStage": [
+      "process_calls",
+      "granted",
+      "granted"
+    ],
+    "managementFirst": "rejected_or_unconfirmed",
+    "phase": "control",
+    "first": {
+      "stage": "control",
+      "error": "other",
+      "errno": null
+    }
+  },
+  "diagnostic": {
+    "rowOrdinal": 23,
+    "backgroundFrame": {
+      "source": "background",
+      "operation": "audit",
+      "substage": "unattributed",
+      "fieldClass": "status",
+      "reason": "incomplete",
+      "decision": "stop"
+    },
+    "rpcFrame": {
+      "source": "rpc",
+      "operation": "start",
+      "substage": "cwd",
+      "acceptance": "call_handle",
+      "isError": "no",
+      "linked": "yes",
+      "fieldClass": "identity",
+      "reason": "incomplete",
+      "decision": "stop"
+    },
+    "eventCode": "13",
+    "eventName": "call.dispatch_uncertain",
+    "eventRecord": "runtime/m6-r45-do01/evidence/mac-background-event.json",
+    "interpretation": "The first latched failure was a background audit frame at row 23 with status/incomplete/stop. R45's controlled diagnostic captured only the fixed whitelist code 13, which maps to call.dispatch_uncertain in diagnosis.py. The raw event payload, reason and emitting branch were not recorded. The same row also shows a cwd start_process RPC frame carrying a call_handle with isError=no and linked=yes, but no business receipt database or accepted output was exported; this does not establish that the process call completed as a business operation. Prior read-only source inspection noted that call.dispatch_uncertain is emitted on certain post-send dispatch bookkeeping or dispatch-exception paths; that is source inference, not an observed R45 trigger, and no product defect or exact cause is asserted here."
+  },
+  "observedBusinessProgress": {
+    "stagesGranted": [
+      "admin_login",
+      "client_login",
+      "discovery",
+      "pairing",
+      "registration",
+      "process_calls"
+    ],
+    "receiptRows": 0,
+    "receiptRowsNote": "No mac-business.jsonl or mac-audit.json was exported before the harness exited. The controller diagnostic reached row 23 with a cwd start_process call_handle frame, but no business receipt rows or final tool results exist for acceptance.",
+    "serverCalls": [],
+    "stoppedAt": "process_calls at the first background audit stop (row 23), before any accepted business results were exported",
+    "notReached": [
+      "interactive ready output and cursor rejection/resume",
+      "long-output stdout/stderr pagination, caps and truncation",
+      "stdin round trip and writtenBytes",
+      "nonzero exit, signal and timeout failures",
+      "session/process listing and short-wait handles",
+      "SSE progress and durable cursor resume",
+      "kill_process, process-group cleanup and independent ESRCH confirmation",
+      "final observation and teardown of any launched process"
+    ]
+  },
+  "cleanup": {
+    "formal": {
+      "cleanupErrors": [
+        "role_cleanup_unconfirmed",
+        "storage_cleanup_unconfirmed"
+      ],
+      "rolesConfirmed": false,
+      "portsReleased": false,
+      "storageRemoved": false,
+      "macBusinessJsonlPresent": false,
+      "macAuditJsonPresent": false,
+      "macDirectoryRetireJsonPresent": false
+    },
+    "privateDirectory": {
+      "path": "/Users/model/m629-d48c8f43d15dff57",
+      "existsAtObservation": true,
+      "uid": 501,
+      "mode": "0o700",
+      "dev": 16777233,
+      "ino": 1246353065,
+      "nlink": 15,
+      "ownedPorts": [
+        58069,
+        58070
+      ],
+      "note": "Retained in place for management-side verification; no deletion or retry was attempted."
+    },
+    "independentReadOnlyObservation": {
+      "recordedPgidCount": 37,
+      "ledgerBreakdown": "35 role group PGIDs, 1 worker PGID and controller PGID 17362",
+      "checkedPids": "controller PID 17362 and all 37 recorded PGIDs",
+      "signalZeroResult": "all probes returned ESRCH/absent at observation time",
+      "inodeVerification": "private directory child device/inode/uid/gid/mode and owners inode matched the sealed records",
+      "loopbackBindProbe": {
+        "58069": "bindable on 127.0.0.1",
+        "58070": "bindable on 127.0.0.1"
+      },
+      "listenerProbe": "lsof found no TCP listeners on 58069/58070 (exit 1, no output)",
+      "openFileProbe": "lsof +D found no open process in the retained private directory (exit 1, 0 lines)",
+      "retireReceipt": "runtime/m6-r45-do01/evidence/mac-directory-retire.json absent",
+      "limit": "These independent observations do not convert the harness's unconfirmed cleanup state into confirmation and are not a substitute for management-side cleanup review."
+    }
+  },
+  "verificationBoundary": {
+    "macAcceptance": "not passed; the single authorized business attempt stopped at process_calls after background audit call.dispatch_uncertain (event code 13)",
+    "linux": "not run; requires separately reviewed Mac success and explicit authorization",
+    "staticVerification": "source hashes, archive seals, 19 static checks, compile guards and directory-only admission verified; static checks do not replace real business acceptance",
+    "historicalArtifacts": "R43 report/run and all prior runs were preserved unchanged; R45 built a new sealed package from fixed input 88b01f5e83dcf5e69e46c82a467c2d3ccaa7eab0 and did not reuse old tickets, reports or packages",
+    "diagnosticLimits": "R45 captured only the fixed whitelist event code; payload, reason and emitting branch are unknown, so the exact trigger and whether a product defect exists remain to be determined in the next authorized revision",
+    "acceptance": "not_run/blocked; no completion or downstream delivery is claimed"
+  },
+  "steps": [
+    {
+      "stepIndex": 0,
+      "stepStatus": "blocked",
+      "observed": "The single Mac attempt entered the controller, completed admin/client login callbacks and reached process_calls. Row 23 latched a background audit status/incomplete/stop frame for call.dispatch_uncertain (event code 13), alongside a cwd start_process RPC call_handle frame. No accepted business receipt or process identity mapping was exported.",
+      "notObserved": "End-to-end real start_process acceptance for device/workspace/cwd/timeout validation, uid/pgid/session mapping and proof that no unintended shell input was assembled.",
+      "blockedReason": "The single authorized Mac attempt stopped at process_calls; no retry or ticket reuse is allowed in R45. A new authorized revision must diagnose and, if confirmed, fix the call.dispatch_uncertain producing path, then rebuild and use a new one-time ticket."
+    },
+    {
+      "stepIndex": 1,
+      "stepStatus": "blocked",
+      "observed": "Not exercised in R45; no stdout/stderr pages, cursors, exit codes or truncation flags were exported.",
+      "notObserved": "Separate stdout/stderr capture, byte/line cursor pagination, output caps and truncation flags, and honest failure classification for nonzero exit, signal or timeout.",
+      "blockedReason": "Blocked behind step 0 and the single-run stop; no further Mac attempt is permitted in R45."
+    },
+    {
+      "stepIndex": 2,
+      "stepStatus": "blocked",
+      "observed": "Not exercised in R45; no stdin round trip, session/process list or short-wait call handle was exported.",
+      "notObserved": "stdin interaction, list_sessions/list_processes, server call ID versus process session ID versus PID distinction, and API short-timeout handle continuation.",
+      "blockedReason": "Blocked behind step 0 and the single-run stop; no further Mac attempt is permitted in R45."
+    },
+    {
+      "stepIndex": 3,
+      "stepStatus": "blocked",
+      "observed": "No kill_process or bounded cancellation was executed. Independent read-only observation found none of the 37 recorded PGIDs alive, controller 17362 absent, no listeners on 58069/58070, no open handles in the retained private directory and both ports bindable; the harness formally reports role/storage cleanup unconfirmed.",
+      "notObserved": "Owned-group TERM/KILL escalation, process-group disappearance, PTY semantics and the declared bounded-cancel contract.",
+      "blockedReason": "Cancellation was not exercised and formal cleanup remains unconfirmed; management-side verification and cleanup are required before any next attempt."
+    },
+    {
+      "stepIndex": 4,
+      "stepStatus": "blocked",
+      "observed": "The unique Mac business attempt ran once and exited 1 at process_calls; R45's controlled event code identified background audit call.dispatch_uncertain at row 23. Report and 50-entry evidence index were written; read-only workspace verification confirmed 219 checkpoint paths with no source drift. Linux was not run.",
+      "notObserved": "Complete real interactive, long-output, stdin, nonzero/timeout/signal, cancellation, final stability and multi-session business acceptance.",
+      "blockedReason": "The single authorized Mac attempt failed at process_calls and formal cleanup is unconfirmed; management-side independent verification, diagnosis/fix and a new authorization revision are required."
+    }
+  ],
+  "blocker": {
+    "summary": "The single authorized Mac business run exited 1 during process_calls after latching a background audit status/incomplete failure at row 23. R45's controlled diagnostic maps the captured event code 13 to call.dispatch_uncertain. No accepted business receipt or output was exported; interactive, failure, cancellation and final checks did not run, and formal role/storage cleanup remains unconfirmed despite independent probes finding no live recorded groups or listeners.",
+    "requiredNext": "Management-side independent verification of the recorded process groups, ports and retained private directory; next authorized revision to inspect and, if confirmed, fix the call.dispatch_uncertain producer while preserving exact validation/authorization semantics, rebuild and refreeze a new runtime package, and obtain a new one-time ticket and fresh private directory. Do not retry the consumed R45 ticket, delete the retained directory from this session, or start Linux before separately reviewed Mac success."
+  },
+  "evidence": {
+    "directory": "runtime/m6-r45-do01",
+    "index": "runtime/m6-r45-do01/evidence-index.json",
+    "control": "runtime/m6-r45-do01/evidence/mac-control.json",
+    "failureStage": "runtime/m6-r45-do01/evidence/mac-failure-stage.json",
+    "backgroundEvent": "runtime/m6-r45-do01/evidence/mac-background-event.json",
+    "directoryOnly": "runtime/m6-r45-do01/evidence/mac-directory.json",
+    "staticCheck": "runtime/m6-r45-do01/evidence/static-check.json",
+    "candidate": "runtime/m6-r45-do01/evidence/candidate.json"
+  }
+}

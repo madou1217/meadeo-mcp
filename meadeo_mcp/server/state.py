@@ -1,0 +1,181 @@
+"""Descriptor-relative access to owner-only POSIX role state."""
+from contextlib import contextmanager
+from dataclasses import dataclass
+import fcntl
+import json
+import os
+from pathlib import Path
+import secrets
+import stat
+
+from ..security import SafetyError
+
+DIR_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+FILE_FLAGS = os.O_NOFOLLOW | os.O_NONBLOCK
+CREDENTIAL = "bootstrap-admin.json"
+PROFILE = "admin-v1.json"
+REF = "private/" + CREDENTIAL
+DATABASE = "server.sqlite3"
+SERVER_MARKERS = ("server.json", DATABASE)
+CLIENT_PROFILE = "client-v1.json"
+AGENT_PROFILE = "agent-v1.json"
+OTHER_MARKERS = ("device.json", "client.json")
+ISSUER_MARKERS = ("issuer-v1.json", "issuer.sqlite3")
+ROLE_MARKERS = (*SERVER_MARKERS, PROFILE, CLIENT_PROFILE, AGENT_PROFILE, *OTHER_MARKERS, *ISSUER_MARKERS)
+
+
+def exists(parent, name):
+    try:
+        os.stat(name, dir_fd=parent, follow_symlinks=False)
+    except FileNotFoundError:
+        return False
+    return True
+
+
+def validate(st, directory=False, *, links=1):
+    mode = 0o700 if directory else 0o600
+    allowed = (links,) if isinstance(links, int) else tuple(links)
+    kind = stat.S_ISDIR(st.st_mode) if directory else stat.S_ISREG(st.st_mode) and st.st_nlink in allowed
+    if not kind or st.st_uid != os.getuid() or stat.S_IMODE(st.st_mode) != mode:
+        raise SafetyError(f"Role state requires owner-only {'directory' if directory else 'regular file'} mode {mode:04o}")
+
+
+def checked_file(parent, name, flags=os.O_RDONLY, *, strict=False, links=1):
+    fd = os.open(name, flags | FILE_FLAGS, 0o600, dir_fd=parent)
+    try:
+        validate(os.fstat(fd), links=links)
+        if strict:
+            from .mac_acl import acl
+            acl().check(fd)
+        return fd
+    except BaseException:
+        os.close(fd)
+        raise
+
+
+def object_pairs(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise SafetyError("Duplicate JSON field")
+    return obj
+
+
+def read_json(parent, name, *, strict=False, limit=16384):
+    with os.fdopen(checked_file(parent, name, strict=strict), "rb") as f:
+        raw = f.read(limit + 1)
+    if len(raw) > limit:
+        raise SafetyError("Private JSON exceeds size limit")
+    try:
+        return json.loads(raw.decode("utf-8"), object_pairs_hook=object_pairs)
+    except (ValueError, RecursionError):
+        raise SafetyError("Invalid private JSON") from None
+
+
+def publish(parent, name, data, *, replace=False, strict=False):
+    # link() atomically publishes a fully written inode and fails on any
+    # pre-existing target. The role lock serializes writers.
+    temp = ".publish-" + secrets.token_hex(12)
+    fd = checked_file(parent, temp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, strict=strict)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(data, f)
+            f.write("\n")
+            f.flush()
+            os.fsync(f.fileno())
+        if replace:
+            os.replace(temp, name, src_dir_fd=parent, dst_dir_fd=parent)
+            temp = None
+        else:
+            os.link(temp, name, src_dir_fd=parent, dst_dir_fd=parent, follow_symlinks=False)
+    finally:
+        if temp is not None:
+            os.unlink(temp, dir_fd=parent)
+    os.fsync(parent)
+
+
+@dataclass
+class Home:
+    path: Path
+    fd: int
+    role: str
+
+    def check_role(self):
+        own = {"server": SERVER_MARKERS, "admin": (PROFILE,), "client": (CLIENT_PROFILE,),
+               "issuer": ISSUER_MARKERS, "agent": (AGENT_PROFILE,), "handoff": ()}[self.role]
+        if any(exists(self.fd, name) for name in ROLE_MARKERS if name not in own):
+            raise SafetyError("Conflicting role state in home")
+
+    def check(self):
+        st = os.stat(self.path, follow_symlinks=False)
+        validate(st, directory=True)
+        if not os.path.samestat(st, os.fstat(self.fd)):
+            raise SafetyError("Role directory changed")
+
+    @contextmanager
+    def private(self, create=False):
+        self.check()
+        if create and not exists(self.fd, "private"):
+            os.mkdir("private", 0o700, dir_fd=self.fd)
+            os.fsync(self.fd)
+        fd = os.open("private", DIR_FLAGS, dir_fd=self.fd)
+        try:
+            validate(os.fstat(fd), directory=True)
+            if self.role == "agent":
+                from .mac_acl import trusted_directory
+                trusted_directory(fd)
+            yield fd
+        finally:
+            os.close(fd)
+
+    @contextmanager
+    def lock(self):
+        try:
+            fcntl.flock(self.fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise SafetyError("Role home is locked by another operation or running server") from None
+        try:
+            self.check()
+            self.check_role()
+            yield
+        finally:
+            fcntl.flock(self.fd, fcntl.LOCK_UN)
+
+
+def home_path(path):
+    path = path.expanduser().absolute()
+    if ".." in path.parts or path == Path(path.anchor):
+        raise SafetyError("Invalid role home path")
+    return path
+
+
+@contextmanager
+def open_home(path, role, create=False):
+    path = home_path(path)
+    fd = os.open(path.anchor, DIR_FLAGS)
+    try:
+        for part in path.parts[1:]:
+            if role in ("agent", "handoff"):
+                from .mac_acl import trusted_directory
+                trusted_directory(fd)
+            if any(exists(fd, marker) for marker in ROLE_MARKERS):
+                raise SafetyError("Role home nested inside an existing role")
+            try:
+                child = os.open(part, DIR_FLAGS, dir_fd=fd)
+            except FileNotFoundError:
+                if not create:
+                    raise
+                try:
+                    os.mkdir(part, 0o700, dir_fd=fd)
+                except FileExistsError:
+                    pass
+                child = os.open(part, DIR_FLAGS, dir_fd=fd)
+            os.close(fd)
+            fd = child
+        validate(os.fstat(fd), directory=True)
+        if role in ("agent", "handoff"):
+            trusted_directory(fd)
+        home = Home(path, fd, role)
+        home.check_role()
+        yield home
+    finally:
+        os.close(fd)

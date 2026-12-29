@@ -1,0 +1,179 @@
+{
+  "requirementId": "req_7cefd134e230a72c",
+  "revision": 18,
+  "stage": "do",
+  "state": "blocked",
+  "input": "a1326400ddf7bc31d563cd7a413dc1cbb5af5ddc",
+  "parent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+  "native": {
+    "stageRequestedAccount": 41,
+    "accountRef": "acct_c016fd7eee0f64163068",
+    "codex": "0.177.3",
+    "thread": "01a272ba-161a-72d3-a241-788a824fa44f",
+    "turn": "01a272ba-165c-7832-9665-929215aac30a",
+    "turnModel": "gpt-6.2-astra",
+    "turnEffort": "xhigh",
+    "nativeFeedbackTagServiceTier": "priority",
+    "row": 61705868
+  },
+  "build": {
+    "service": "meadeo-server",
+    "version": "0.1.0",
+    "buildSha": "72a4cebf685f6014f98d5021b8decdcd2c0634cadd7c09d4ecc9e3996e6ed6f9",
+    "buildShaType": "python-source-sha256"
+  },
+  "changedSourceDocs": [
+    "deploy/m3-issuer/provision.py",
+    "deploy/m3-issuer/storage.py",
+    "docs/M3-oauth.md"
+  ],
+  "evidenceIndex": "runtime/m6-r18-do01/evidence-index.json",
+  "indexSha256": "023142c0acaa932b8aa24ba742bc5417cf5bff28c16ea42a3ba7d336afb989d8",
+  "actualMac": {
+    "routes": {
+      "origin": "http://127.0.0.1:50300",
+      "routes": {
+        "Mac": {
+          "deviceId": "9c4334e4-289d-40c4-bf21-80f7eabd8e79",
+          "epoch": 1,
+          "workspace": "06b6209d-fd31-4d78-9129-97b824c7a958",
+          "sibling": "c89fae35-8257-4344-859b-300c20788a86"
+        }
+      },
+      "serverPID": 32420
+    },
+    "source": "runtime/m6-r18-do01/evidence/source.json",
+    "operations": 118,
+    "cliExitHistogram_notPassCounts": {
+      "0": 97,
+      "1": 21
+    },
+    "contractHello": {
+      "start_call_id": "ff9f88dcf64342318951be18f618ebbd",
+      "session_id": "ad212d4a-bcd6-4776-8ba5-00eeba77ed9e",
+      "pid": 32746,
+      "pgid": 32746,
+      "uid": 501
+    },
+    "helloWriteCall": "9b5e8b7835c24b3bb34442501b0f9df1",
+    "pages": [
+      {
+        "stream": "stdout",
+        "mode": "bytes",
+        "sid": "12c37fc2-23f4-4439-8817-407141af37f7",
+        "pages": 32,
+        "end": 262144,
+        "repeatedFirstPageEqual": true,
+        "withinLine": false,
+        "sha256": "a98201b4f80254da98f5aac2e2bdb1dece075f857e8d608265d49cde8933a704",
+        "retainedBytes": 262144,
+        "totalBytes": 280000,
+        "droppedBytes": 17856,
+        "truncated": true,
+        "eof": true
+      },
+      {
+        "stream": "stderr",
+        "mode": "lines",
+        "sid": "12c37fc2-23f4-4439-8817-407141af37f7",
+        "pages": 32,
+        "end": 262144,
+        "repeatedFirstPageEqual": true,
+        "withinLine": true,
+        "sha256": "fc5f93192b334b39dd9995fa0492e159cccdcebf88e7757c1aa24ee2c3c4c768",
+        "retainedBytes": 262144,
+        "totalBytes": 288288,
+        "droppedBytes": 26144,
+        "truncated": true,
+        "eof": true
+      }
+    ],
+    "exit7Start": "5a352f4311c04f08bf5c72c2b69c426c",
+    "timeoutStart": "139097b222e646d0b5a52e65ab6703d6",
+    "cancelStart": "65c430781a1f4e11b00c97da50ffb76b",
+    "lastObservedActive": [],
+    "initialShortWait": "call only; retrieved by original call; process_final_unconfirmed not success",
+    "postCloseStart": "c412f3785814467fa74e849ccb67030e",
+    "events": "runtime/m6-r18-do01/evidence/event-pages.jsonl",
+    "shutdown": [
+      {
+        "t": 1797221690.8438962,
+        "op": "stop agent-Mac",
+        "exit": 0
+      },
+      {
+        "t": 1797221691.1933372,
+        "op": "stop server",
+        "exit": 0
+      },
+      {
+        "t": 1797221691.225557,
+        "op": "stop issuer",
+        "exit": 0
+      }
+    ]
+  },
+  "independentReadOnly": {
+    "processGroup": [
+      {
+        "at": 1797221536.7758741,
+        "method": "os.killpg(pgid, 0)",
+        "phase": "before MCP cancel",
+        "start_call_id": "65c430781a1f4e11b00c97da50ffb76b",
+        "sid": "ea3ff23f-a93a-4976-85a4-f0067764ea21",
+        "pgid": 34344,
+        "errno": 0
+      },
+      {
+        "at": 1797221537.467998,
+        "method": "os.killpg(pgid, 0)",
+        "phase": "after MCP cancel",
+        "start_call_id": "65c430781a1f4e11b00c97da50ffb76b",
+        "sid": "ea3ff23f-a93a-4976-85a4-f0067764ea21",
+        "pgid": 34344,
+        "errno": 3
+      }
+    ],
+    "ledger": "runtime/m6-r18-do01/evidence/ledger.jsonl",
+    "terminalCounts": {
+      "bd574259e84447d695deacd9bf71915d": 1,
+      "29a19e573e9342dfbbbe5973ff4db834": 1,
+      "ff9f88dcf64342318951be18f618ebbd": 1,
+      "5a352f4311c04f08bf5c72c2b69c426c": 1,
+      "139097b222e646d0b5a52e65ab6703d6": 1,
+      "c0e90667bf5a46a8a5bc8c1b2efaa647": 1,
+      "056bf28e33b64bfeb93f06f7c86feafe": 1,
+      "65c430781a1f4e11b00c97da50ffb76b": 1,
+      "48916464a16b4625930997305460f760": 1
+    }
+  },
+  "Linux": {
+    "kind": "real isolated storage preflight, not MCP or agent acceptance",
+    "cliExit": 1,
+    "reason": "full chain: / overlay (mount 830); /role tmpfs (840); no node/chromium in this image. No issuer/agent/pairing or business calls. No fallbacks.",
+    "evidence": "runtime/m6-r18-do01/evidence/linux-admission.log"
+  },
+  "actualOrdinaryRefusals": [
+    "invalid_cwd",
+    "pty_unsupported",
+    "three later SID reads returned process_session_not_found; original start-call results and process_final persisted"
+  ],
+  "historical": "R17 index and 9 evidence hashes matched. No historical calls counted as R18.",
+  "fixtureNegatives": [],
+  "sourceOnly": [
+    "TERM then bounded KILL, wait and group probe; actual cancel and timeout produced SIGTERM only.",
+    "cwd is not OS confinement: an explicitly authorized shell can access resources as the agent OS user. PID is not a control handle."
+  ],
+  "blockedReasonByStep": [
+    "0: Linux full-chain admission refused; no Linux positive create/upgrade/start, formal OAuth, device/workspace, cwd or launch evidence.",
+    "1: Linux no streams/cursor/nonzero/timeout evidence.",
+    "2: Linux no stdin, routed handle or list evidence.",
+    "3: Linux no cancellation or independent PGID proof; KILL escalation not hit on Mac. No forced timing.",
+    "4: No same-build dual-platform acceptance. Do not credit past runs or M16; fresh Mac private role tree removed after clean stops, regular detach of empty run-owned disk6 exited 16 busy. Left mounted without retry/force. No access to R17 volume."
+  ],
+  "inheritedNotObserved": [
+    "delivery/abandon race; cwd/root change only at final pre-spawn check; ordinary proof fence with concurrent same-generation requests; 16 pre-spawn abandoned slots; negative write receipt under lock across restart; late, reordered or revoked acknowledgements, disconnects, search handoff/worker failures and durable file receipts; TERM-resistant group. No fault injection."
+  ],
+  "resumeRequires": "New authorised nonprivileged Linux local environment with verified tmpfs/ext4/XFS from / through private homes, ACL support and locked dependencies (Node 24+, browser with working sandbox); loopback-only official provisioning and pairing. Required timing gaps need safe naturally occurring evidence, not injected failures.",
+  "review": "Not submitted; no candidate fixed, no independent Review, no approval, commit, push or deployment."
+}

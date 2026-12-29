@@ -1,0 +1,1147 @@
+{
+  "requirement": "req_7cefd134e230a72c",
+  "revision": 46,
+  "stage": "do",
+  "reportUtc": "2026-12-19T03:44:29Z",
+  "status": "mac_passed_linux_not_run",
+  "scope": "Mac only; the single authorized R46 business attempt completed once with all seven business groups and teardown verified; Linux was not run; R48 only added this report and the R46 evidence index; no commit or push performed",
+  "requestedNative": {
+    "account": "#41",
+    "model": "gpt-6.2-astra",
+    "effort": "xhigh",
+    "tier": "fast",
+    "actual": "Not independently attested in this report; use the native runtime receipt."
+  },
+  "inputs": {
+    "checkpoint": "9aada1d9f7fb18e20e182af085e6f44afe818a30",
+    "checkpointTree": "779127de1ab36b963c5d570e6865600815df7555",
+    "parent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+    "sharedHead": "75d60feaa047e3c5bd90d552a229f6a042340d00",
+    "checkpointPaths": 220,
+    "additionalSource": [],
+    "r46BuildInput": "3cbfda38b1d81fe356ce9a7ef863d21877101c26",
+    "r46BuildTree": "e331b53b279d7b3a4e860964f7c876aff36d708d",
+    "modifiedRelativeToR46BuildInput": {
+      "meadeo_mcp/server/channels.py": {
+        "after": "7b4e31d940bc45b26239c3008e67496339c00645",
+        "before": "8b5d9e26d3a7191d5cdf39aeac4c735864fd7a47",
+        "mode": "100644",
+        "sha256": "a8d27117045b242b5248f4915a5d729319975b539fe13dbf22cf4424aa3094b7"
+      }
+    },
+    "preservedHistorical": [
+      "reports/m6-acceptance-r43.json",
+      "reports/m6-acceptance-r45.json",
+      "runtime/m6-r43-do01",
+      "runtime/m6-r45-do01",
+      "runtime/m6-r29-do07"
+    ],
+    "sourceChangeSummary": "R48 wrote only reports/m6-acceptance-r46.json and runtime/m6-r46-do01/evidence-index.json. The fixed R48 input 9aada1d9 (tree 779127de, 220 paths) was verified unchanged before writing and already includes R46's sole source change, meadeo_mcp/server/channels.py (blob 8b5d9e26d3a7191d5cdf39aeac4c735864fd7a47 -> 7b4e31d940bc45b26239c3008e67496339c00645; sha256 a8d27117045b242b5248f4915a5d729319975b539fe13dbf22cf4424aa3094b7, mode 100644), relative to R46 build input 3cbfda38. No product, docs, ops, historical report, package or ticket was changed; no commit or push was performed."
+  },
+  "sealedRun": {
+    "directory": "runtime/m6-r46-do01",
+    "seal": "250ea8fd16608ce263380a45ba58579513b5470367aac645c4a7ea13192c37d2",
+    "preflight": "028a9ea976b92019184d365752d65cebfc63a8958b5ec5bb81ae09f5b8c54435",
+    "directoryClosure": "4dcb857a3d27503b5927b5a3ae3ff973463420de48799530dc210923e62bbca9",
+    "buildSha": "4259b30dc56f37aef4552bfd4c3b4bdd4d40f38e8a3be2c886524bc615293063",
+    "archives": {
+      "host": "23cf75647feb7943796e75420f99e16f2abca806c60ee55f4f1963e7c4d0bb37",
+      "ops": "1d35f5901f0c75c07fba4fd50072bb9ab0870acacb01c487ef044f8d4e045f7d",
+      "product": "9981d02d50e5828804f0dc2a6b87f5e7752f2dfe837ac3ad60e533cb2f03285f"
+    },
+    "archiveMembers": {
+      "product": 59,
+      "guest": 19,
+      "operations": 31
+    },
+    "macNodeLock": {
+      "binSha256": "d43ee9b814f9cfa96b87fb42325cedeecd7f16d4e3883f823dcf3f4073241cc9",
+      "execPath": "/opt/homebrew/Cellar/node/26.15.0/bin/node",
+      "libSha256": "7f00017e783da288ca1830c064c7beebc5ed3e7ddf6bf7bf81101baa54364d78",
+      "loadedLib": "/opt/homebrew/Cellar/node/26.15.0/lib/libnode.147.dylib",
+      "version": "v26.15.0"
+    },
+    "preflightChecks": "runtime/m6-r46-do01/evidence/static-check.json records rc 0, 19 checks, roles 0, platformScope mac-only, networkPolicy 2d39384c441ba268c4fe1ac2d5ac37e0b29a752c4183b6c28b9d9ef7ac97eb4a, build 4259b30dc56f37aef4552bfd4c3b4bdd4d40f38e8a3be2c886524bc615293063, and Linux media status not_verified_linux_media_absent; static checks are not business acceptance.",
+    "directoryAdmission": {
+      "executed": true,
+      "exitCode": 0,
+      "roles": 0,
+      "cleanup": "original_inode_unlinked",
+      "result": "directory-only admission created, verified and removed its private directory with zero roles and no business ticket",
+      "evidence": "runtime/m6-r46-do01/evidence/mac-directory.json"
+    }
+  },
+  "actualExecution": {
+    "executor": "runtime/m6-r46-do01/ops/mac.py",
+    "mode": "--independently-reviewed-seal",
+    "seal": "250ea8fd16608ce263380a45ba58579513b5470367aac645c4a7ea13192c37d2",
+    "directoryClosure": "4dcb857a3d27503b5927b5a3ae3ff973463420de48799530dc210923e62bbca9",
+    "attempts": 1,
+    "exitCode": 0,
+    "oneTimeMarker": "runtime/m6-r46-do01/mac-launch-once",
+    "oneTimeMarkerState": "consumed; no retry was performed",
+    "run": "e169b8370dc0db177d772c5c5f784fa9",
+    "roleEntry": "entered",
+    "controller": {
+      "pid": 48524,
+      "pgid": 48524
+    },
+    "first": null,
+    "firstPhase": null,
+    "diagnostic": [],
+    "signal": [],
+    "cleanupErrors": [],
+    "rolesConfirmed": true,
+    "storageRemoved": true,
+    "storage": "private-directory",
+    "portsReleased": true,
+    "adapterObservations": [
+      {
+        "role": "admin",
+        "phase": "callback",
+        "steps": 8,
+        "ok": true,
+        "rc": 0,
+        "adapterKind": "mac-loopback-memory-v1",
+        "adapterSha": "84ae06261840d4524f92c210a88f00bf0f366552293a1d3f15d3600088a157ca"
+      },
+      {
+        "role": "client",
+        "phase": "callback",
+        "steps": 8,
+        "ok": true,
+        "rc": 0,
+        "adapterKind": "mac-loopback-memory-v1",
+        "adapterSha": "84ae06261840d4524f92c210a88f00bf0f366552293a1d3f15d3600088a157ca"
+      }
+    ]
+  },
+  "diagnostic": [],
+  "observedBusinessProgress": {
+    "rows": 186,
+    "receiptSha256": "8d4ba230a5117f49077bbbb5c71d5672d8e21bd2ace260fe38e1c3312aafe247",
+    "firstAt": 1797622181.86884,
+    "lastAt": 1797622219.275957,
+    "timeRangeUtc": {
+      "first": "2026-12-18T19:29:41Z",
+      "last": "2026-12-18T19:30:19Z"
+    },
+    "buildSha": "4259b30dc56f37aef4552bfd4c3b4bdd4d40f38e8a3be2c886524bc615293063",
+    "runtime": {
+      "python": "3.13.18",
+      "mcp": "2.3.0",
+      "websockets": "17.4"
+    },
+    "actionCounts": {
+      "SSE disconnect": 1,
+      "SSE resumed": 1,
+      "agent.connected": 1,
+      "agent.receive": 9,
+      "authorized admin read": 1,
+      "cursor recovery": 1,
+      "device.connected": 1,
+      "device.heartbeat": 16,
+      "formal admin login": 1,
+      "formal client login": 1,
+      "get_tool_result": 11,
+      "guest admission": 1,
+      "independent event sequence": 7,
+      "independent group observation": 8,
+      "interact_with_process": 2,
+      "issued pairing": 1,
+      "issued roles": 2,
+      "kill_process": 1,
+      "list_processes": 2,
+      "list_sessions": 1,
+      "migrate": 1,
+      "page EOF": 2,
+      "paired": 1,
+      "private transfer": 1,
+      "process.final": 7,
+      "process.group_signal": 2,
+      "process.started": 7,
+      "product discovery": 1,
+      "provision": 3,
+      "read_process_output": 78,
+      "registered": 1,
+      "service start": 3,
+      "service stop": 3,
+      "start_process": 7
+    },
+    "roles": [
+      {
+        "role": "admin",
+        "phase": "callback",
+        "steps": 8,
+        "ok": true,
+        "rc": 0,
+        "adapterKind": "mac-loopback-memory-v1",
+        "adapterSha": "84ae06261840d4524f92c210a88f00bf0f366552293a1d3f15d3600088a157ca"
+      },
+      {
+        "role": "client",
+        "phase": "callback",
+        "steps": 8,
+        "ok": true,
+        "rc": 0,
+        "adapterKind": "mac-loopback-memory-v1",
+        "adapterSha": "84ae06261840d4524f92c210a88f00bf0f366552293a1d3f15d3600088a157ca"
+      }
+    ],
+    "issuedRoles": [
+      {
+        "role": "admin",
+        "scopes": "admin:manage calls:read",
+        "expired": false
+      },
+      {
+        "role": "client",
+        "scopes": "devices:read calls:read process:exec",
+        "expired": false
+      }
+    ],
+    "productDiscovery": {
+      "rc": 0,
+      "names": [
+        "interact_with_process",
+        "kill_process",
+        "list_processes",
+        "list_sessions",
+        "read_process_output",
+        "start_process"
+      ],
+      "schemaSha": "9d6a0cd57be3848b0b7076d4516780d393bbe437248972b50320f160a6336ac2"
+    },
+    "registration": {
+      "at": 1797622187.4237812,
+      "action": "registered",
+      "deviceId": "57ec26b2-4948-423a-a5a0-fec534a4480f",
+      "workspaceId": "c3783be1-7351-4a48-8fe7-832bb4c6e034",
+      "revision": 1,
+      "epoch": 1,
+      "rc": 0
+    },
+    "deviceConnections": 1,
+    "heartbeats": 16,
+    "toolCalls": {
+      "start_process": 7,
+      "read_process_output": 78,
+      "get_tool_result": 11,
+      "list_processes": 2,
+      "list_sessions": 1,
+      "interact_with_process": 2,
+      "kill_process": 1
+    },
+    "startMappings": [
+      {
+        "startCall": "e268261156324fd29b62891036282ea8",
+        "request": "7d426c1cc11446cdb7eb273070d8f896",
+        "commandSha256": "e698753ecbf664d314147d0d80d00235417648035551494f06c6cdf5a89ed2bf",
+        "apiWaitMs": 1000,
+        "runtimeLimitMs": null,
+        "cwd": "sub",
+        "initialState": "succeeded",
+        "initialToolError": false,
+        "initialCliExit": 0,
+        "initialSid": "5fde1ad9-4ec7-4e5a-98c5-3648508253c2",
+        "sid": "5fde1ad9-4ec7-4e5a-98c5-3648508253c2",
+        "pid": 48818,
+        "pgid": 48818,
+        "uid": 501,
+        "leaseExpiresAt": 1797622486,
+        "ledger": [
+          [
+            1,
+            "queued"
+          ],
+          [
+            2,
+            "dispatching"
+          ],
+          [
+            3,
+            "dispatched"
+          ],
+          [
+            4,
+            "acknowledged"
+          ],
+          [
+            5,
+            "succeeded"
+          ],
+          [
+            6,
+            "process_final"
+          ]
+        ],
+        "terminal": {
+          "process_state": "exited",
+          "exit_code": 0,
+          "signal": null,
+          "code": null,
+          "group_gone": true
+        }
+      },
+      {
+        "startCall": "933e812436e44781b55a5771c55ee7d7",
+        "request": "8f47c69aeeda4918a3ec3aed9e961563",
+        "commandSha256": "a509b2471e8c00bdf9652b8e04a179c0ada38e0b86fa740cac0bbf434e9d5732",
+        "apiWaitMs": 1000,
+        "runtimeLimitMs": 120000,
+        "cwd": null,
+        "initialState": "succeeded",
+        "initialToolError": false,
+        "initialCliExit": 0,
+        "initialSid": "b7cb51af-4427-447e-b80d-3c6fc49e57e1",
+        "sid": "b7cb51af-4427-447e-b80d-3c6fc49e57e1",
+        "pid": 48823,
+        "pgid": 48823,
+        "uid": 501,
+        "leaseExpiresAt": 1797622486,
+        "ledger": [
+          [
+            1,
+            "queued"
+          ],
+          [
+            2,
+            "dispatching"
+          ],
+          [
+            3,
+            "dispatched"
+          ],
+          [
+            4,
+            "acknowledged"
+          ],
+          [
+            5,
+            "succeeded"
+          ],
+          [
+            6,
+            "process_final"
+          ]
+        ],
+        "terminal": {
+          "process_state": "exited",
+          "exit_code": 0,
+          "signal": null,
+          "code": null,
+          "group_gone": true
+        }
+      },
+      {
+        "startCall": "44de67a242da49cf9557bc44aac82e32",
+        "request": "abf02bdcc26e4c228381825a02dc130e",
+        "commandSha256": "dd9467b55ab86587907f22b209bb0702e54604967f765cc5ff7fe80e41193fd1",
+        "apiWaitMs": 1000,
+        "runtimeLimitMs": null,
+        "cwd": null,
+        "initialState": "succeeded",
+        "initialToolError": false,
+        "initialCliExit": 0,
+        "initialSid": "96f21b5e-095a-45c1-8956-9ee80d796250",
+        "sid": "96f21b5e-095a-45c1-8956-9ee80d796250",
+        "pid": 49034,
+        "pgid": 49034,
+        "uid": 501,
+        "leaseExpiresAt": 1797622486,
+        "ledger": [
+          [
+            1,
+            "queued"
+          ],
+          [
+            2,
+            "dispatching"
+          ],
+          [
+            3,
+            "dispatched"
+          ],
+          [
+            4,
+            "acknowledged"
+          ],
+          [
+            5,
+            "succeeded"
+          ],
+          [
+            6,
+            "process_final"
+          ]
+        ],
+        "terminal": {
+          "process_state": "exited",
+          "exit_code": 0,
+          "signal": null,
+          "code": null,
+          "group_gone": true
+        }
+      },
+      {
+        "startCall": "f4113ea2ac904259932876a6c92e3432",
+        "request": "4350ca5f9e964de1a5a33eca54f3b577",
+        "commandSha256": "a0858b1fe479b9a7e743abca70694c44e46053d56b5a37df22260d54cf8b565e",
+        "apiWaitMs": 3000,
+        "runtimeLimitMs": null,
+        "cwd": null,
+        "initialState": "failed",
+        "initialToolError": true,
+        "initialCliExit": 1,
+        "initialSid": "26f0aa3a-3084-447c-b513-6f9c353a7797",
+        "sid": "26f0aa3a-3084-447c-b513-6f9c353a7797",
+        "pid": 49363,
+        "pgid": 49363,
+        "uid": 501,
+        "leaseExpiresAt": 1797622486,
+        "ledger": [
+          [
+            1,
+            "queued"
+          ],
+          [
+            2,
+            "dispatching"
+          ],
+          [
+            3,
+            "dispatched"
+          ],
+          [
+            4,
+            "acknowledged"
+          ],
+          [
+            5,
+            "failed"
+          ],
+          [
+            6,
+            "process_final"
+          ]
+        ],
+        "terminal": {
+          "process_state": "failed",
+          "exit_code": 7,
+          "signal": null,
+          "code": "process_nonzero_exit",
+          "group_gone": true
+        }
+      },
+      {
+        "startCall": "1223f360e7654d4ca30f6f6455fc62b2",
+        "request": "c321b2f6d53f4fc5b0f792887febdfe2",
+        "commandSha256": "d8c23ddaa7f52f9f8356db363aed7f21efacd1cb3b5b38da826912ad571dbf4b",
+        "apiWaitMs": 1000,
+        "runtimeLimitMs": 250,
+        "cwd": null,
+        "initialState": "succeeded",
+        "initialToolError": false,
+        "initialCliExit": 0,
+        "initialSid": "b32f4283-fbbb-4ccd-aeb7-89a52685bc9c",
+        "sid": "b32f4283-fbbb-4ccd-aeb7-89a52685bc9c",
+        "pid": 49366,
+        "pgid": 49366,
+        "uid": 501,
+        "leaseExpiresAt": 1797622486,
+        "ledger": [
+          [
+            1,
+            "queued"
+          ],
+          [
+            2,
+            "dispatching"
+          ],
+          [
+            3,
+            "dispatched"
+          ],
+          [
+            4,
+            "acknowledged"
+          ],
+          [
+            5,
+            "succeeded"
+          ],
+          [
+            6,
+            "process_final"
+          ]
+        ],
+        "terminal": {
+          "process_state": "timed_out",
+          "exit_code": null,
+          "signal": 15,
+          "code": "process_timed_out",
+          "group_gone": true
+        }
+      },
+      {
+        "startCall": "d40807b01f5d427eb6b4113b30e6bf04",
+        "request": "38a114a29ee64b40a95e25d03ae0c0e8",
+        "commandSha256": "6fd7b2f2297ed67f251da4a5196e0c0d304838c1c1f8f8b0d70a79c59abf20f2",
+        "apiWaitMs": 0,
+        "runtimeLimitMs": 120000,
+        "cwd": null,
+        "initialState": "queued",
+        "initialToolError": false,
+        "initialCliExit": 0,
+        "initialSid": null,
+        "sid": "d7f8e003-9187-4c6f-8ada-0e2c61334054",
+        "pid": 49373,
+        "pgid": 49373,
+        "uid": 501,
+        "leaseExpiresAt": 1797622486,
+        "ledger": [
+          [
+            1,
+            "queued"
+          ],
+          [
+            2,
+            "dispatching"
+          ],
+          [
+            3,
+            "dispatched"
+          ],
+          [
+            4,
+            "acknowledged"
+          ],
+          [
+            5,
+            "succeeded"
+          ],
+          [
+            6,
+            "process_final"
+          ]
+        ],
+        "terminal": {
+          "process_state": "exited",
+          "exit_code": 0,
+          "signal": null,
+          "code": null,
+          "group_gone": true
+        }
+      },
+      {
+        "startCall": "b7862c4659e24b0bac2e56869ab3ce87",
+        "request": "cc2a53b0ef364c9fb94bd5cf6cadcb8d",
+        "commandSha256": "b333c2a239811494e141c2cc727fccfc5d5f083e257f055dbb48ed04a39f8f31",
+        "apiWaitMs": 0,
+        "runtimeLimitMs": null,
+        "cwd": null,
+        "initialState": "queued",
+        "initialToolError": false,
+        "initialCliExit": 0,
+        "initialSid": null,
+        "sid": "6ae243aa-61ce-49e1-ad1e-522ff52debd3",
+        "pid": 49387,
+        "pgid": 49387,
+        "uid": 501,
+        "leaseExpiresAt": 1797622486,
+        "ledger": [
+          [
+            1,
+            "queued"
+          ],
+          [
+            2,
+            "dispatching"
+          ],
+          [
+            3,
+            "dispatched"
+          ],
+          [
+            4,
+            "acknowledged"
+          ],
+          [
+            5,
+            "succeeded"
+          ],
+          [
+            6,
+            "process_final"
+          ]
+        ],
+        "terminal": {
+          "process_state": "cancelled",
+          "exit_code": null,
+          "signal": 15,
+          "code": "process_cancelled",
+          "group_gone": true
+        }
+      }
+    ],
+    "pagination": [
+      {
+        "sid": "96f21b5e-095a-45c1-8956-9ee80d796250",
+        "stream": "stdout",
+        "mode": "bytes",
+        "pages": 32,
+        "uniquePageCalls": 32,
+        "eof": true,
+        "nextCursor": [
+          262144,
+          0
+        ],
+        "retained": 262144,
+        "dropped": 7856,
+        "total": 270000,
+        "repeatFirst": true,
+        "aggregateSha256": "cc3aa618a0bcd424c090fb928066cb2ad2fe70d598e75a0435ddcc18e775bfd3"
+      },
+      {
+        "sid": "96f21b5e-095a-45c1-8956-9ee80d796250",
+        "stream": "stderr",
+        "mode": "lines",
+        "pages": 32,
+        "uniquePageCalls": 32,
+        "eof": true,
+        "nextCursor": [
+          29127,
+          1
+        ],
+        "retained": 262144,
+        "dropped": 7856,
+        "total": 270000,
+        "repeatFirst": true,
+        "aggregateSha256": "82a3c668c7a7d58ccaa56fa0242fa3cfb380bfbbd421421212eca67c1b8a0fc5"
+      }
+    ],
+    "cursorRecovery": {
+      "at": 1797622201.23244,
+      "action": "cursor recovery",
+      "session_id": "b7cb51af-4427-447e-b80d-3c6fc49e57e1",
+      "start_call_id": "933e812436e44781b55a5771c55ee7d7",
+      "rejectedCall": "b4451221c0ac4676870e68da90d02f1f",
+      "resumedCall": "e4e1048bfecf49b99f829a977afc4343",
+      "readyCall": "c01f8cb7b6cf47ada47d9bfac9599828",
+      "elapsedNs": 12051379334
+    },
+    "stdin": [
+      {
+        "sid": "b7cb51af-4427-447e-b80d-3c6fc49e57e1",
+        "call": "310b9e5bf97442acb8f13bc6a16621e6",
+        "inputSha256": "5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03",
+        "writtenBytes": 6,
+        "readCalls": [
+          "fa25ceaf0e674340aae851a38a4a85c9",
+          "dcbb1083ae444ce48179949bc5c4f51d"
+        ],
+        "stdoutSha256": "0e7424c7160a94e383b55fb1d33454c4a2e408470a74b0490f6aa57abd210548",
+        "stderrSha256": "2ccde4875ec595757efdf23d7b1336fcd69cf0fb869310b12a0d219c52817b20",
+        "exitCode": 0
+      },
+      {
+        "sid": "d7f8e003-9187-4c6f-8ada-0e2c61334054",
+        "call": "7dd09ed09c7f4e2f9bb1d3fde00690b4",
+        "inputSha256": "d9117b435a4d8c1d21e7177908a1b9a222f523498d8c9390b7d77b0bdb0ca8ad",
+        "writtenBytes": 6,
+        "readCalls": [
+          "66930e43b8f14bcaba1ac0da6b75ed61"
+        ],
+        "stdoutSha256": "a03c3fcf507ac0d9f1965b8dcccf34cba17c7b95adf22e7158744ac107f2c0a5",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exitCode": 0
+      }
+    ],
+    "signals": [
+      {
+        "at": 1797622215.72252,
+        "action": "process.group_signal",
+        "role": "agent",
+        "pid": 48807,
+        "session_id": "6ae243aa-61ce-49e1-ad1e-522ff52debd3",
+        "start_call_id": "b7862c4659e24b0bac2e56869ab3ce87",
+        "worker": 49387,
+        "pgid": 49387,
+        "signal": "SIGTERM"
+      }
+    ],
+    "independentGroups": [
+      {
+        "at": 1797622216.5567338,
+        "action": "independent group observation",
+        "pgid": 49387,
+        "errno": "ESRCH"
+      },
+      {
+        "at": 1797622217.553876,
+        "action": "independent group observation",
+        "pgid": 48818,
+        "call_id": "e268261156324fd29b62891036282ea8",
+        "session_id": "5fde1ad9-4ec7-4e5a-98c5-3648508253c2",
+        "errno": "ESRCH"
+      },
+      {
+        "at": 1797622217.75761,
+        "action": "independent group observation",
+        "pgid": 48823,
+        "call_id": "933e812436e44781b55a5771c55ee7d7",
+        "session_id": "b7cb51af-4427-447e-b80d-3c6fc49e57e1",
+        "errno": "ESRCH"
+      },
+      {
+        "at": 1797622217.945066,
+        "action": "independent group observation",
+        "pgid": 49034,
+        "call_id": "44de67a242da49cf9557bc44aac82e32",
+        "session_id": "96f21b5e-095a-45c1-8956-9ee80d796250",
+        "errno": "ESRCH"
+      },
+      {
+        "at": 1797622218.12671,
+        "action": "independent group observation",
+        "pgid": 49363,
+        "call_id": "f4113ea2ac904259932876a6c92e3432",
+        "session_id": "26f0aa3a-3084-447c-b513-6f9c353a7797",
+        "errno": "ESRCH"
+      },
+      {
+        "at": 1797622218.355946,
+        "action": "independent group observation",
+        "pgid": 49366,
+        "call_id": "1223f360e7654d4ca30f6f6455fc62b2",
+        "session_id": "b32f4283-fbbb-4ccd-aeb7-89a52685bc9c",
+        "errno": "ESRCH"
+      },
+      {
+        "at": 1797622218.577043,
+        "action": "independent group observation",
+        "pgid": 49373,
+        "call_id": "d40807b01f5d427eb6b4113b30e6bf04",
+        "session_id": "d7f8e003-9187-4c6f-8ada-0e2c61334054",
+        "errno": "ESRCH"
+      },
+      {
+        "at": 1797622218.764483,
+        "action": "independent group observation",
+        "pgid": 49387,
+        "call_id": "b7862c4659e24b0bac2e56869ab3ce87",
+        "session_id": "6ae243aa-61ce-49e1-ad1e-522ff52debd3",
+        "errno": "ESRCH"
+      }
+    ],
+    "sse": [
+      {
+        "at": 1797622213.703918,
+        "action": "SSE disconnect",
+        "call_id": "933e812436e44781b55a5771c55ee7d7",
+        "after": 0,
+        "events": [
+          [
+            1,
+            "queued"
+          ]
+        ],
+        "nextAfter": null
+      },
+      {
+        "at": 1797622215.371756,
+        "action": "SSE resumed",
+        "call_id": "933e812436e44781b55a5771c55ee7d7",
+        "after": 1,
+        "events": [
+          [
+            2,
+            "dispatching"
+          ],
+          [
+            3,
+            "dispatched"
+          ],
+          [
+            4,
+            "acknowledged"
+          ],
+          [
+            5,
+            "succeeded"
+          ],
+          [
+            6,
+            "process_final"
+          ]
+        ],
+        "nextAfter": 6
+      }
+    ],
+    "lists": {
+      "callIds": [
+        "b93f4501d87e437eb5909a4e80fefc9b",
+        "59b0162d20574b819d30066da11ef414",
+        "1b0c38014db74d538228866b97c58df9"
+      ],
+      "observations": [
+        {
+          "call_id": "b93f4501d87e437eb5909a4e80fefc9b",
+          "tool": "list_processes",
+          "rc": 0,
+          "isError": false,
+          "returned": 2,
+          "sessions": [
+            "b7cb51af-4427-447e-b80d-3c6fc49e57e1",
+            "d7f8e003-9187-4c6f-8ada-0e2c61334054"
+          ]
+        },
+        {
+          "call_id": "1b0c38014db74d538228866b97c58df9",
+          "tool": "list_sessions",
+          "rc": 0,
+          "isError": false,
+          "returned": 6
+        },
+        {
+          "call_id": "59b0162d20574b819d30066da11ef414",
+          "tool": "list_processes",
+          "rc": 0,
+          "isError": false,
+          "returned": 0,
+          "sessions": []
+        }
+      ]
+    },
+    "serviceStops": [
+      {
+        "action": "service stop",
+        "role": "agent",
+        "rc": 0
+      },
+      {
+        "action": "service stop",
+        "role": "server",
+        "rc": 0
+      },
+      {
+        "action": "service stop",
+        "role": "issuer",
+        "rc": 0
+      }
+    ]
+  },
+  "cleanup": {
+    "formal": {
+      "cleanupErrors": [],
+      "rolesConfirmed": true,
+      "storageRemoved": true,
+      "portsReleased": true,
+      "storage": "private-directory",
+      "controllerExit": 0,
+      "serviceStops": [
+        {
+          "action": "service stop",
+          "role": "agent",
+          "rc": 0
+        },
+        {
+          "action": "service stop",
+          "role": "server",
+          "rc": 0
+        },
+        {
+          "action": "service stop",
+          "role": "issuer",
+          "rc": 0
+        }
+      ]
+    },
+    "privateDirectory": {
+      "admission": {
+        "kind": "directory-only",
+        "seal": "250ea8fd16608ce263380a45ba58579513b5470367aac645c4a7ea13192c37d2",
+        "preflight": "028a9ea976b92019184d365752d65cebfc63a8958b5ec5bb81ae09f5b8c54435",
+        "rc": 0,
+        "roles": 0,
+        "cleanup": "original_inode_unlinked",
+        "beforeSha256": "35e59fab5d3725ff9de33e563910930626f90af24136f814edc2eae14e2ad6be",
+        "proof": {
+          "parent": [
+            16777233,
+            265310,
+            16872,
+            501,
+            20
+          ],
+          "child": [
+            16777233,
+            1246374329,
+            16832,
+            501,
+            20
+          ],
+          "nlinkBefore": 2,
+          "empty": true,
+          "rmdirRc": 0,
+          "parentAfter": [
+            16777233,
+            265310,
+            16872,
+            501,
+            20
+          ],
+          "childAfter": [
+            16777233,
+            1246374329,
+            16832,
+            501,
+            20
+          ],
+          "nlinkAfter": 2,
+          "parentFdStat": 2,
+          "absoluteLstat": 2
+        }
+      },
+      "business": {
+        "seal": "250ea8fd16608ce263380a45ba58579513b5470367aac645c4a7ea13192c37d2",
+        "proof": {
+          "parent": [
+            16777233,
+            265310,
+            16872,
+            501,
+            20
+          ],
+          "child": [
+            16777233,
+            1246374468,
+            16832,
+            501,
+            20
+          ],
+          "nlinkBefore": 2,
+          "empty": true,
+          "rmdirRc": 0,
+          "parentAfter": [
+            16777233,
+            265310,
+            16872,
+            501,
+            20
+          ],
+          "childAfter": [
+            16777233,
+            1246374468,
+            16832,
+            501,
+            20
+          ],
+          "nlinkAfter": 2,
+          "parentFdStat": 2,
+          "absoluteLstat": 2
+        },
+        "ownerParent": [
+          16777233,
+          265310,
+          16872,
+          501,
+          20
+        ],
+        "ownerChild": [
+          16777233,
+          1246374468,
+          16832,
+          501,
+          20
+        ],
+        "identityChild": [
+          16777233,
+          1246374468,
+          16832,
+          501,
+          20
+        ],
+        "reservation": [
+          16777233,
+          1246374467,
+          33152,
+          501,
+          20
+        ],
+        "ticketSha256": "8e60c411e70754c446926ba0e3c2e5daed04a86ea18d73504f4c3063d2ffd1cb"
+      },
+      "note": "Both directory-only admission and business-directory retire recorded rmdirRc 0, parentFdStat=absoluteLstat=2 (ENOENT), nlinkAfter 2 and empty=true. R48 only read these receipts; it did not rerun deletion or probe the host."
+    },
+    "independentReadOnlyObservation": {
+      "source": "runtime/m6-r46-do01/evidence/mac-audit.json independentGroups",
+      "observationCount": 8,
+      "distinctPgids": [
+        48818,
+        48823,
+        49034,
+        49363,
+        49366,
+        49373,
+        49387
+      ],
+      "allErrno": "ESRCH",
+      "observations": [
+        {
+          "at": 1797622216.5567338,
+          "action": "independent group observation",
+          "pgid": 49387,
+          "errno": "ESRCH"
+        },
+        {
+          "at": 1797622217.553876,
+          "action": "independent group observation",
+          "pgid": 48818,
+          "call_id": "e268261156324fd29b62891036282ea8",
+          "session_id": "5fde1ad9-4ec7-4e5a-98c5-3648508253c2",
+          "errno": "ESRCH"
+        },
+        {
+          "at": 1797622217.75761,
+          "action": "independent group observation",
+          "pgid": 48823,
+          "call_id": "933e812436e44781b55a5771c55ee7d7",
+          "session_id": "b7cb51af-4427-447e-b80d-3c6fc49e57e1",
+          "errno": "ESRCH"
+        },
+        {
+          "at": 1797622217.945066,
+          "action": "independent group observation",
+          "pgid": 49034,
+          "call_id": "44de67a242da49cf9557bc44aac82e32",
+          "session_id": "96f21b5e-095a-45c1-8956-9ee80d796250",
+          "errno": "ESRCH"
+        },
+        {
+          "at": 1797622218.12671,
+          "action": "independent group observation",
+          "pgid": 49363,
+          "call_id": "f4113ea2ac904259932876a6c92e3432",
+          "session_id": "26f0aa3a-3084-447c-b513-6f9c353a7797",
+          "errno": "ESRCH"
+        },
+        {
+          "at": 1797622218.355946,
+          "action": "independent group observation",
+          "pgid": 49366,
+          "call_id": "1223f360e7654d4ca30f6f6455fc62b2",
+          "session_id": "b32f4283-fbbb-4ccd-aeb7-89a52685bc9c",
+          "errno": "ESRCH"
+        },
+        {
+          "at": 1797622218.577043,
+          "action": "independent group observation",
+          "pgid": 49373,
+          "call_id": "d40807b01f5d427eb6b4113b30e6bf04",
+          "session_id": "d7f8e003-9187-4c6f-8ada-0e2c61334054",
+          "errno": "ESRCH"
+        },
+        {
+          "at": 1797622218.764483,
+          "action": "independent group observation",
+          "pgid": 49387,
+          "call_id": "b7862c4659e24b0bac2e56869ab3ce87",
+          "session_id": "6ae243aa-61ce-49e1-ad1e-522ff52debd3",
+          "errno": "ESRCH"
+        }
+      ],
+      "limit": "Recorded by the R46 Mac controller during its run; R48 did not perform a new kill(0), lsof or bind probe, and these observations do not replace management-side independent cleanup verification."
+    }
+  },
+  "verificationBoundary": {
+    "macAcceptance": "Mac business verification passed in the single authorized R46 attempt: all seven business groups and teardown are recorded in mac-control.json, mac-audit.json, mac-business.jsonl and mac-directory-retire.json. This is execution evidence only, not human or independent review approval.",
+    "linux": "not run; static-check media status is not_verified_linux_media_absent with missing /private/tmp/m6-linux-arm64-qamwdwlq/public/node.txz and linuxAuthorized=false; Linux requires separately reviewed Mac success and explicit authorization",
+    "staticVerification": "workspace_check verified 220 checkpoint paths, only channels.py changed, historical archives/indexes/dependencies unchanged; no-arg inspect_candidate verified sealed artifacts without roles or business execution",
+    "historicalArtifacts": "R43/R45 reports and all historical runs, packages and tickets were preserved unchanged; R48 did not rebuild or reseal R46, request a ticket, or rerun Mac/Linux; the R46 one-time marker remains consumed",
+    "workspaceBoundary": "workspace cwd is not an OS sandbox; process:exec intentionally runs /bin/sh -c as the agent OS user (uid 501) with all host access that user has, and same-UID processes are not OS-isolated",
+    "remoteExecutionBoundary": "All tested process actions in R46 went through the own MCP to the real paired Mac agent; no local acceptance shell was substituted for remote start_process or process control. R48 performed no business execution.",
+    "pty": "PTY is explicitly unsupported (pty:true rejected) and was not exercised; no PTY acceptance is claimed",
+    "capacity": "R46 does not verify multi-conversation capacity, M14 or M16; no such claim is made",
+    "acceptance": "Mac single-platform business evidence only; pending independent Review, human acceptance and publication; no commit or push performed"
+  },
+  "steps": [
+    {
+      "stepIndex": 0,
+      "stepStatus": "done",
+      "scope": "mac-only",
+      "observed": "Seven start_process calls were delivered through own MCP to the real paired Mac agent (device 57ec26b2-4948-423a-a5a0-fec534a4480f, workspace c3783be1-7351-4a48-8fe7-832bb4c6e034, epoch 1, workspace revision 1). All seven map distinct start/request/call IDs, stable session IDs, pid=pgid and uid 501; cwd=sub was exercised on pid 48818, timeouts 0/1000/3000 ms and run_timeout_ms 250/120000 were exercised, and process.started/process.final events materialized on the agent. Successful and failed states are distinguished: exit 7 failed, timeout/kill used signal 15, and no local shell executed the tested commands.",
+      "evidence": [
+        "runtime/m6-r46-do01/evidence/mac-audit.json",
+        "runtime/m6-r46-do01/evidence/mac-business.jsonl"
+      ],
+      "linux": "not_run"
+    },
+    {
+      "stepIndex": 1,
+      "stepStatus": "done",
+      "scope": "mac-only",
+      "observed": "stdout and stderr were captured separately with bounded pagination: 32 byte-cursor pages on stdout and 32 line-cursor pages on stderr, retained 262144 bytes each, dropped 7856, total 270000, eof=true, truncation/drop reported, first page repeatable, and distinct aggregate hashes. Nonzero exit was reported as start_process rc 1 with isError=true, state=failed, exit_code=7, code=process_nonzero_exit (pid 49363); timeout as process_timed_out with signal 15 (pid 49366); cancellation as process_cancelled with signal 15 (pid 49387); each terminal record shows group_gone=true. An invalid cursor read returned rc 1/isError=true code=invalid_cursor (row 31), and after 12051379334 ns (>12 s) the same live session resumed reading successfully.",
+      "evidence": [
+        "runtime/m6-r46-do01/evidence/mac-audit.json",
+        "runtime/m6-r46-do01/evidence/mac-business.jsonl"
+      ],
+      "linux": "not_run"
+    },
+    {
+      "stepIndex": 2,
+      "stepStatus": "done",
+      "scope": "mac-only",
+      "observed": "Two interact_with_process calls wrote 6 bytes of real stdin (calls 310b9e5bf97442acb8f13bc6a16621e6 and 7dd09ed09c7f4e2f9bb1d3fde00690b4), returned writtenBytes=6, distinct stdout/stderr hashes and exitCode 0. list_sessions returned 6 sessions, list_processes initially returned 2 running sessions and later returned an empty list. Server call IDs, process session IDs and PIDs are distinct and stable (e.g., start call e268261156324fd29b62891036282ea8, session 5fde1ad9-4ec7-4e5a-98c5-3648508253c2, pid/pgid 48818). A 0 ms API wait returned queued handles d40807b01f5d427eb6b4113b30e6bf04 and b7862c4659e24b0bac2e56869ab3ce87; later get_tool_result resolved their real sessions/PIDs (d7f8e003-9187-4c6f-8ada-0e2c61334054/49373 and 6ae243aa-61ce-49e1-ad1e-522ff52debd3/49387) and final states.",
+      "evidence": [
+        "runtime/m6-r46-do01/evidence/mac-audit.json",
+        "runtime/m6-r46-do01/evidence/mac-business.jsonl"
+      ],
+      "linux": "not_run"
+    },
+    {
+      "stepIndex": 3,
+      "stepStatus": "done",
+      "scope": "mac-only",
+      "observed": "Cancellation of session 6ae243aa-61ce-49e1-ad1e-522ff52debd3 sent SIGTERM to its own group 49387 (agent process.group_signal event), returned kill_process rc 1/isError=true process_cancelled with signal 15 and group_gone=true, and get_tool_result confirmed the same terminal state. An independent group observation recorded 8 checks over all seven owned PGIDs (48818, 48823, 49034, 49363, 49366, 49373, 49387) returning ESRCH. SSE disconnect after event 1 queued did not declare completion; resume after=1 delivered events 2..6 ending process_final with nextAfter=6. PTY was not exercised and remains explicitly unsupported.",
+      "evidence": [
+        "runtime/m6-r46-do01/evidence/mac-audit.json",
+        "runtime/m6-r46-do01/evidence/mac-business.jsonl"
+      ],
+      "linux": "not_run"
+    },
+    {
+      "stepIndex": 4,
+      "stepStatus": "done",
+      "scope": "mac-only",
+      "observed": "The single authorized Mac run generated 186 real business rows with buildSha 4259b30dc56f37aef4552bfd4c3b4bdd4d40f38e8a3be2c886524bc615293063 and matched audit counts: start_process 7, read_process_output 78, get_tool_result 11, list_processes 2, list_sessions 1, interact_with_process 2, kill_process 1. Final states are stable and consistent across direct responses, get_tool_result, list results and distinct per-session stdout/stderr hashes. Teardown records controllerExit=0, first=null, cleanupErrors=[], rolesConfirmed=true, storageRemoved=true, portsReleased=true, service stops rc 0 for agent/server/issuer, both directory-admission and business-directory retire confirming original-inode unlink with rmdirRc 0 and ENOENT, and all recorded group observations ESRCH. R48 only read the evidence, wrote this report and its 51-entry index, and verified the workspace; Linux was not run.",
+      "evidence": [
+        "runtime/m6-r46-do01/evidence/mac-control.json",
+        "runtime/m6-r46-do01/evidence/mac-audit.json",
+        "runtime/m6-r46-do01/evidence/mac-directory.json",
+        "runtime/m6-r46-do01/evidence/mac-directory-retire.json",
+        "runtime/m6-r46-do01/evidence/static-check.json"
+      ],
+      "linux": "not_run"
+    }
+  ],
+  "evidence": {
+    "directory": "runtime/m6-r46-do01",
+    "index": "runtime/m6-r46-do01/evidence-index.json",
+    "report": "reports/m6-acceptance-r46.json",
+    "candidate": "runtime/m6-r46-do01/evidence/candidate.json",
+    "staticCheck": "runtime/m6-r46-do01/evidence/static-check.json",
+    "control": "runtime/m6-r46-do01/evidence/mac-control.json",
+    "audit": "runtime/m6-r46-do01/evidence/mac-audit.json",
+    "business": "runtime/m6-r46-do01/evidence/mac-business.jsonl",
+    "directoryAdmission": "runtime/m6-r46-do01/evidence/mac-directory.json",
+    "directoryBefore": "runtime/m6-r46-do01/evidence/mac-directory-before.json",
+    "directoryOwner": "runtime/m6-r46-do01/evidence/mac-directory-owner.json",
+    "ownersIdentity": "runtime/m6-r46-do01/evidence/mac-owners-identity.json",
+    "provisionFds": "runtime/m6-r46-do01/evidence/mac-provision-fds.json",
+    "directoryRetire": "runtime/m6-r46-do01/evidence/mac-directory-retire.json",
+    "controllerEntry": "runtime/m6-r46-do01/evidence/mac-controller-entry.json",
+    "controllerOwner": "runtime/m6-r46-do01/evidence/mac-controller-owner.json",
+    "launchOnce": "runtime/m6-r46-do01/mac-launch-once",
+    "directoryAttempt": "runtime/m6-r46-do01/directory-attempt"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "acceptance": {
+    "businessCommandsExecuted": false,
+    "fixtureExecuted": false,
+    "independentAdmission": false,
+    "independentRuntimeObserver": false,
+    "linuxStarted": false,
+    "macStarted": false,
+    "serviceOrDeviceAction": false,
+    "state": "not_run"
+  },
+  "actualLocalVerification": [
+    {
+      "command": "/private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -B runtime/m6-r23-do04/ops/inspect_candidate.py --preflight",
+      "exit": 0,
+      "result": "in-memory preflight, no seal"
+    },
+    {
+      "command": "/private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -B runtime/m6-r23-do04/ops/inspect_candidate.py --freeze",
+      "exit": 0,
+      "result": "frozen physical archives and metadata"
+    },
+    {
+      "command": "/private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -B runtime/m6-r23-do04/ops/inspect_candidate.py",
+      "exit": 0,
+      "result": "read back from separate Do command; not independent approval"
+    }
+  ],
+  "archiveDigests": {
+    "host": "a3fc95f45bc38f08be573d4bebeafe77afcf54d75ba15d839459c23677870203",
+    "ops": "c697259cab3a81a04a4d23f3d24ef1d3453fad017c027676774b8b7ffdbdd5a6",
+    "product": "df683fb15bd61e7b7d5bb5395c0a65659fa028722175d9621dd701c1240d90b5"
+  },
+  "archiveMembers": {
+    "guest": 18,
+    "operations": 29,
+    "product": 57
+  },
+  "archivedInputs": "See evidence/static-check.json historicalNotRuntime and dependencies; not business evidence.",
+  "attempt": 4,
+  "boundaries": [
+    "本轮未执行测试、服务、角色、授权、挂卸载或设备业务。",
+    "无双端真实进程 ID、输出、退出和取消证据。",
+    "cwd 与同 UID HOME 不是 OS 沙箱。异常退出、浏览器脱组、并发撤权、迟到与 I/O 故障均未实测。",
+    "本轮未提交、推送、发布或代批。"
+  ],
+  "buildSha": "2ecf44cece81b078bd4f126edf7f7a5efe515ef995a4e62560e69149803c34db",
+  "candidateDigest": "86e2596681a64a7bb365e70ac0e204a0e5379e56d4e03825198619a97569b955",
+  "filesChanged": [
+    "docs/M6-processes.md",
+    "meadeo_mcp/server/calls.py",
+    "meadeo_mcp/server/channels.py",
+    "meadeo_mcp/server/dispatch.py",
+    "meadeo_mcp/server/dispositions.py",
+    "meadeo_mcp/server/httpd.py",
+    "meadeo_mcp/server/observation_io.py",
+    "meadeo_mcp/server/process_effects.py",
+    "meadeo_mcp/server/registration_proofs.py"
+  ],
+  "handoff": "runtime/m6-r23-do04/evidence/reviewer-handoff.md",
+  "index": "runtime/m6-r23-do04/evidence-index.json",
+  "input": "4f474881604d339b444f3f78c9358323cb986f41",
+  "linuxSetupDigest": "f939e463a8c01b506705288be1485468e4be003110cbfc7643ab95e1a60db3a2",
+  "observedRuntime": {
+    "accountProjectionMatchesSession": true,
+    "nativeVersion": "0.177.3",
+    "observedEffort": null,
+    "observedModel": null,
+    "observedTier": null,
+    "os": "Darwin"
+  },
+  "parent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+  "requested": "#41 / gpt-6.2-astra / xhigh / fast",
+  "requirement": "req_7cefd134e230a72c",
+  "revision": 23,
+  "runId": "stage_68749d5f6215a38d",
+  "stage": "do",
+  "state": "blocked",
+  "steps": [
+    {
+      "blockedReason": "未获独立运行前准入，无新 start call/SID/PID/PGID。",
+      "currentAction": "核 195 路径、模式、额外路径、归档与上游，修复失效与持久交接，冻结后反读",
+      "inputSummary": "固定输入与原派发",
+      "nextAction": "管理方审核冻结物、Mac 存储及生命周期，另行准入。",
+      "stepIndex": 0,
+      "stepStatus": "blocked"
+    },
+    {
+      "blockedReason": "无获准会话，无真实输出页、退出码、信号或 EOF。",
+      "currentAction": "反读 product.tar 的 process_protocol、process_sessions、process_effects 三个成员",
+      "inputSummary": "stdout/stderr 字节和行游标、非零及超时",
+      "nextAction": "经同构建的 MCP→agent 分页，核对退出 7、超时和双流。",
+      "stepIndex": 1,
+      "stepStatus": "blocked"
+    },
+    {
+      "blockedReason": "无真实 stdin 写入、列表、SSE 或跟踪 handle。",
+      "currentAction": "反读四个产品记账成员、六个运维关联与查询成员；核对持久最小效果与当前授权的区分",
+      "inputSummary": "stdin、列表、短等待与订阅",
+      "nextAction": "在获准原 SID 上单次交互，按原提交及独立查询逐笔对账。",
+      "stepIndex": 2,
+      "stepStatus": "blocked"
+    },
+    {
+      "blockedReason": "未启动组、未发信号、未证 ESRCH；未证明独立后代消失。",
+      "currentAction": "反读五个宿主清退/入口成员；提供独占挂载、角色组与完整销毁的核准指引",
+      "inputSummary": "有界取消及清退",
+      "nextAction": "先独立审查，之后只经 MCP 取消自有 SID，再独立只读观察。",
+      "stepIndex": 3,
+      "stepStatus": "blocked"
+    },
+    {
+      "blockedReason": "本轮只准冻结；缺两端同构建业务证据、稳定终态和不串会话验证。",
+      "currentAction": "反读归档并汇总静态依据；两端均没有运行，未生成业务包",
+      "inputSummary": "Mac、离线 Linux 的交互和长输出",
+      "nextAction": "先独立准入，另行按原五步各一次；固定候选 Review、人工验收和发布分别设门。",
+      "stepIndex": 4,
+      "stepStatus": "blocked"
+    }
+  ],
+  "tree": "3e9a15914b336ae8e7428d442df6412f49cebc5d",
+  "utc": "2026-12-14T15:33:31.683863+00:00"
+}

@@ -1,0 +1,433 @@
+{
+  "acceptance": {
+    "businessCommandsExecuted": 0,
+    "contractCommands": [
+      {
+        "businessInput": "interactive ready/echo/stderr",
+        "executed": false,
+        "tool": "start_process"
+      },
+      {
+        "businessInput": "hello newline",
+        "executed": false,
+        "tool": "interact_with_process"
+      },
+      {
+        "businessInput": "offset=0 length=100",
+        "executed": false,
+        "tool": "read_process_output"
+      },
+      {
+        "businessInput": "exit 7",
+        "executed": false,
+        "tool": "start_process"
+      }
+    ],
+    "evidence": [],
+    "fixtureExecuted": false,
+    "independentAdmission": false,
+    "independentRuntimeObserver": false,
+    "linux": "not_run",
+    "mac": "not_run",
+    "serviceOrDeviceAction": false,
+    "state": "not_run"
+  },
+  "actualLocalVerification": {
+    "actions": [
+      {
+        "action": "static entry guards, role import closure and lexical scope",
+        "functionAndClassScopes": 109,
+        "localImports": {
+          "admission_match.py": [
+            "diagnosis.py"
+          ],
+          "bundle_check.py": [],
+          "challenge_join.py": [],
+          "control.py": [
+            "filter_rows.py",
+            "platform_roles.py"
+          ],
+          "diagnosis.py": [
+            "filter_rows.py"
+          ],
+          "environment.py": [],
+          "filter_rows.py": [],
+          "frozen_build.py": [],
+          "guest.py": [
+            "admission_match.py",
+            "challenge_join.py",
+            "control.py",
+            "diagnosis.py",
+            "filter_rows.py",
+            "frozen_build.py",
+            "lifecycle.py",
+            "observe.py",
+            "platform_roles.py",
+            "process_flow.py",
+            "receipt_db.py",
+            "receipts.py",
+            "role_links.py",
+            "role_owner.py",
+            "tool_join.py"
+          ],
+          "inspect_candidate.py": [
+            "bundle_check.py",
+            "environment.py",
+            "frozen_build.py",
+            "lifecycle.py",
+            "media_check.py",
+            "receipts.py",
+            "seal.py",
+            "wiring.py",
+            "workspace_check.py"
+          ],
+          "lifecycle.py": [
+            "admission_match.py",
+            "filter_rows.py",
+            "receipts.py",
+            "role_owner.py"
+          ],
+          "linux-run.py": [
+            "environment.py",
+            "filter_rows.py",
+            "receive.py",
+            "seal.py",
+            "summarize.py"
+          ],
+          "mac.py": [
+            "admission_match.py",
+            "bundle_check.py",
+            "control.py",
+            "diagnosis.py",
+            "lifecycle.py",
+            "receipts.py",
+            "receive.py",
+            "role_owner.py",
+            "seal.py",
+            "summarize.py"
+          ],
+          "media_check.py": [
+            "seal.py"
+          ],
+          "observe.py": [],
+          "packet.py": [
+            "control.py",
+            "filter_rows.py",
+            "summarize.py"
+          ],
+          "platform_roles.py": [],
+          "process_flow.py": [],
+          "receipt_db.py": [
+            "admission_match.py"
+          ],
+          "receipts.py": [
+            "frozen_build.py",
+            "lifecycle.py"
+          ],
+          "receive.py": [
+            "control.py",
+            "diagnosis.py",
+            "filter_rows.py"
+          ],
+          "role_links.py": [
+            "admission_match.py",
+            "role_owner.py"
+          ],
+          "role_owner.py": [
+            "platform_roles.py"
+          ],
+          "seal.py": [
+            "bundle_check.py",
+            "environment.py",
+            "summarize.py",
+            "workspace_check.py"
+          ],
+          "summarize.py": [
+            "filter_rows.py",
+            "frozen_build.py"
+          ],
+          "tool_join.py": [
+            "admission_match.py",
+            "diagnosis.py"
+          ],
+          "wiring.py": [],
+          "workspace_check.py": [
+            "seal.py"
+          ]
+        },
+        "modules": 28
+      },
+      {
+        "action": "compile-in-memory; /bin/bash -n < assembled setup",
+        "embeddedPython": 2,
+        "issuerPython": 2,
+        "opsPython": 28,
+        "packagePython": 54,
+        "rc": 0
+      },
+      {
+        "action": "node --check scripts/m3-browser.mjs",
+        "rc": 0
+      },
+      {
+        "action": "node --check deploy/m3-issuer/issuer.mjs",
+        "rc": 0
+      },
+      {
+        "action": "meadeo_mcp auth login --help",
+        "options": [
+          "--correlation-fd",
+          "--correlation-issuer"
+        ],
+        "rc": 0
+      },
+      {
+        "action": "meadeo_mcp rpc --help",
+        "options": [
+          "--correlation-fd"
+        ],
+        "rc": 0
+      },
+      {
+        "action": "product imports incl. httpd and agent; resolve __file__; independent source hash",
+        "build": "2b3bba56f78e19c1bcfe5ce2be1df5fde43e09baad4127ff875c0f98f31d56bb",
+        "origins": 53,
+        "rc": 0
+      },
+      {
+        "action": "pinned lifespan failure flag and Darwin directory-FD interfaces",
+        "rc": 0
+      },
+      {
+        "action": "origin-checked passive launcher and helper imports; no main/role bootstrap",
+        "rc": 0
+      },
+      {
+        "action": "controlled uvicorn transport import",
+        "exactWarningLines": 2,
+        "rc": 0,
+        "stdoutBytes": 0
+      },
+      {
+        "action": "dual-lock admission",
+        "build": {
+          "buildSha": "2b3bba56f78e19c1bcfe5ce2be1df5fde43e09baad4127ff875c0f98f31d56bb",
+          "buildShaType": "python-source-sha256",
+          "service": "meadeo-server",
+          "version": "0.1.0"
+        },
+        "distributionCount": 29,
+        "lockSha256": {
+          "locks/m0/sdk.txt": "4124f01d2135004efb647fa7e488731f5baf05a7cc6b7598fea0c086719ea0ab",
+          "locks/m4/websockets.txt": "7121c777d4260672f95a481a48c43211bd6fa6f5a76c9e4155b987ee73b08f7c"
+        },
+        "mcp": "2.3.0",
+        "node": "v26.14.0",
+        "python": "3.13.18",
+        "rc": 0,
+        "transports": [
+          "WebSocketProtocol",
+          "websockets.asyncio.client.connect"
+        ],
+        "websockets": "17.4"
+      },
+      {
+        "action": "Mac issuer/browser package lock and installed manifests (not OS sandbox verification)",
+        "resolvedManifests": 41,
+        "sha256": "ea2089945cc4d1267cef4e2d44e3b77c9fd742c90a045adeddd58c78eda61471"
+      }
+    ],
+    "data": "runtime/m6-r24-do01/evidence/static-check.json",
+    "sealAndReadback": {
+      "command": "inspect_candidate.py --freeze && inspect_candidate.py (pinned Python, -B, in project root)",
+      "exitCode": 0,
+      "notBusiness": true,
+      "sameSealPrintedTwice": true
+    }
+  },
+  "archiveDigests": {
+    "host": "f100c38473b3f69c98b3cb992ed57f9bf5fe558e5c0434c21f36b5410362956b",
+    "ops": "00bb2118040a71d608744be629ad46770735be91c5f1476c43090f23d59b1c65",
+    "product": "fffdb75ed9e2168cdffa581a9cb717747950aa898a5ac922cfe952358873990a"
+  },
+  "archiveMembers": {
+    "host": 29,
+    "ops": 18,
+    "product": 59
+  },
+  "archivedInput": {
+    "index": "4c3df49bc45f8578bdde6a46aaa4a223bbbd78110ae2ee6ca19d79e9f957128f",
+    "report": "2ede9e4d392e7b4dfbefe05cfed13de2981c5191d75661af3b08f82c4237abd6",
+    "verifiedMembers": 37
+  },
+  "attempt": 1,
+  "boundaries": [
+    "No runtime/source review approval, human acceptance, source submission, push or release.",
+    "No credential or private challenge/query identifiers, socket transcripts, process output or fabricated receipts.",
+    "No inference of M14/M16, production, multi-account or concurrent session acceptance."
+  ],
+  "buildSha": "2b3bba56f78e19c1bcfe5ce2be1df5fde43e09baad4127ff875c0f98f31d56bb",
+  "candidateDigest": "797c18c84be3540da897af9301be7139e9e85cd15a7711bcd9f0dbe996bc669c",
+  "checkpointPaths": 196,
+  "dependencies": {
+    "M2": {
+      "receiptObject": "5aaa06913328b60620f719fa371c8d0fca99a127",
+      "source": "389a158d58d1253e4449954dfbafac2e703c37bd"
+    },
+    "M7": {
+      "receiptObject": "329b0853c45cb72b267175839a21daf01a4d8ad3",
+      "source": "b2bce694005e40043eb09b066ba6dc3af48e1edd"
+    },
+    "M8": {
+      "receiptObject": "b33eb50f8ad82bb22476090668733aff1e2c91c8",
+      "source": "5e34dceb83f4a92d4db47526d22989a02e500cec"
+    }
+  },
+  "filesChanged": {
+    "docs/M6-processes.md": {
+      "after": "ce87039ed73317cec5509278f5dfcc9547444859",
+      "before": "ab24ffc44dbc909cc4246fcc6bb8443b12b78356",
+      "mode": "100644",
+      "sha256": "18120afd3c073dcf822646aba14b1f338a1838f0d533c787f6b6739e94ee9aba"
+    },
+    "meadeo_mcp/server/calls.py": {
+      "after": "e5b625d9504bfdfda506b1e56da032114171ee20",
+      "before": "6a4c5d537f22868ae92274e1d2da9b04f84646e4",
+      "mode": "100644",
+      "sha256": "85a0321a676bc114271a4c7ecb0aa20d828e707f62cf1db853b3e6246af8a1ff"
+    },
+    "meadeo_mcp/server/channels.py": {
+      "after": "7ace7e87173d06edd965a3a02d368bce704ff94d",
+      "before": "e17ea1784f1699a5dde1cbe08faeb99e651dc38c",
+      "mode": "100644",
+      "sha256": "184fcc180d4d4f68a3ef35157864a83650c97bfae64ebcb2a391ed1df052aff8"
+    },
+    "meadeo_mcp/server/dispositions.py": {
+      "after": "53c4344833fd2d5235972f880ff5448f33c11948",
+      "before": "6e5272c9039a923431296840b0db359b328a2b77",
+      "mode": "100644",
+      "sha256": "3848fbdc6681408301734a164a5dd030838cd6d273331ce1bfa891e94dc02c97"
+    },
+    "meadeo_mcp/server/observation_io.py": {
+      "after": "a8a044039f6d7bc37af256e6c48b302fae3e58cf",
+      "before": "2442f0f92c11ee2909e5e43163760e84b4708f42",
+      "mode": "100644",
+      "sha256": "7d1be0646fc8efdc3394caeb8f09fe17c006e010ec3061e35cdf15c7b1619cbd"
+    },
+    "meadeo_mcp/server/process_effects.py": {
+      "after": "bc7b848d28ca6fed96869729c4d4db31e7922cf1",
+      "before": "a62dea7e1d2a125937456ceb70cc2dcbc9c03db0",
+      "mode": "100644",
+      "sha256": "bcc5949dc65951ec183a0f23fbd531515329bf65119670ab7f2de8d69e89cd42"
+    },
+    "meadeo_mcp/server/receipt_facts.py": {
+      "after": "95d5ae47c2df679e85ec9f9fc65236dd9bd86816",
+      "before": null,
+      "mode": "100644",
+      "sha256": "efde13bac3544213bd28c2af534724686fd61a590823a80de8ef8a677fe8dd4c"
+    },
+    "meadeo_mcp/server/start_owners.py": {
+      "after": "a45ea2c3222082277c151d7b61fa5b9429c9b409",
+      "before": null,
+      "mode": "100644",
+      "sha256": "70e7ea7bdb2114948cba790bcf23106996d2332426e38d549b0b6148517ebf1e"
+    },
+    "meadeo_mcp/server/start_receipts.py": {
+      "after": "deb13fcde1e9d4565bba093b20a755d50d5fe63a",
+      "before": "1b1420a3fc1685c15262ec7c40a1b0b942252129",
+      "mode": "100644",
+      "sha256": "0e35816c62d3f29f766b678689ce90bd83ae369a1efd6b74a2fac8a441bca099"
+    }
+  },
+  "handoff": "runtime/m6-r24-do01/evidence/reviewer-handoff.md",
+  "historicalManagementStatus": "R23 Do04: turn.failed, context deadline exceeded; management-supplied history only",
+  "index": "runtime/m6-r24-do01/evidence-index.json",
+  "input": "1ab31c2f75204e8d367115a5aa6382aab5d20dc4",
+  "linuxSetupDigest": "f939e463a8c01b506705288be1485468e4be003110cbfc7643ab95e1a60db3a2",
+  "observedRuntime": {
+    "accountProjectionMatchesSession": true,
+    "nativeVersion": "0.177.3",
+    "observedEffort": null,
+    "observedModel": null,
+    "observedTier": null
+  },
+  "parent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+  "requested": "#41 / gpt-6.2-astra / xhigh / fast",
+  "requirement": "req_7cefd134e230a72c",
+  "revision": 24,
+  "risks": [
+    "Static only: Inbox.final retains one early final; a different later matching final arriving before start commit is not retained by that branch. Delivery across disconnect is unproven. See handoff before admission.",
+    "Storage fault, restart, cancellation, disclosure and concurrency paths not exercised.",
+    "No live macOS tmpfs, role teardown, browser path or Linux sandbox/UID evidence; cwd and same-UID HOME are not OS isolation."
+  ],
+  "sourceChanges": [
+    {
+      "code": [
+        "receipt_facts",
+        "process_effects",
+        "dispositions",
+        "observation_io",
+        "channels"
+      ],
+      "finding": "P1: receipt conflict vs. storage uncertainty",
+      "implementation": "Original dispatch and target validation, conflict marker from original keys, distinct transient and unconfirmed paths; private redo is not authority."
+    },
+    {
+      "code": [
+        "start_owners",
+        "start_receipts",
+        "channels",
+        "calls",
+        "dispositions"
+      ],
+      "finding": "P1: ownership of received start ACK/result",
+      "implementation": "Per-device reservation and independent accounting. ACK alone is not a session. Historical accounting and live routing/disclosure are separate."
+    }
+  ],
+  "stage": "do",
+  "state": "blocked_pending_independent_admission",
+  "steps": [
+    {
+      "blockedReason": "未获业务准入；无真实启动 call/SID/PID/PGID/UID 对应。",
+      "currentAction": "核对检查点，修改启动回执接收、归属与持久记账代码。",
+      "inputSummary": "固定输入、原工作区和设备授权；M2/M7/M8 本地回执",
+      "nextAction": "先独立排除回执交接风险；两端获准后以自有 MCP 启动并对账。",
+      "stepIndex": 0,
+      "stepStatus": "blocked"
+    },
+    {
+      "blockedReason": "无新构建双流页、游标、退出码、信号和执行超时证据。",
+      "currentAction": "静态核对协议与最小结果分离，产品实际入包并反读。",
+      "inputSummary": "双流、字节/行游标、截断、退出 7、信号及执行期限",
+      "nextAction": "对同一真实 SID 逐页读取，核对双流、截断和各终态。",
+      "stepIndex": 1,
+      "stepStatus": "blocked"
+    },
+    {
+      "blockedReason": "没有真实 stdin 往返、短等待续查、列表或 SSE 记录。",
+      "currentAction": "修改 stdin 最小效果核验、冲突登记与恢复处理；关联检查已实际导入。",
+      "inputSummary": "stdin、短等待、列表、持久 call 与 SSE",
+      "nextAction": "核对一次 stdin 和实际列表，从原 call 续查，不再次派发。",
+      "stepIndex": 2,
+      "stepStatus": "blocked"
+    },
+    {
+      "blockedReason": "没有 TERM/KILL、实际进程组消失或持久终态证据。",
+      "currentAction": "核对回执所有者关停、保留防重发保护和运维清退代码。",
+      "inputSummary": "取消、关停交接、进程组与独立只读观察",
+      "nextAction": "仅取消本轮自有组；独立只读核对组消失、终态和清退。",
+      "stepIndex": 3,
+      "stepStatus": "blocked"
+    },
+    {
+      "blockedReason": "冻结只证明字节；独立准入尚无，两端正式业务及交叉会话隔离均未测。",
+      "currentAction": "生成并反读产品、宿主、客体包和组装入口；没有启动服务。",
+      "inputSummary": "同一构建、私有双端运维及一次性验收",
+      "nextAction": "管理侧独立复核本封存物与风险后决定是否准入。",
+      "stepIndex": 4,
+      "stepStatus": "blocked"
+    }
+  ],
+  "tree": "4f609a6ae1231dfa0692ed1c65229743ca7e9699",
+  "utc": "2026-12-15T02:59:54.387193+00:00"
+}

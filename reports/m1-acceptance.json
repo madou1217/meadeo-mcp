@@ -1,0 +1,921 @@
+{
+  "requirement": "req_1780e750a3c6beb3",
+  "executionRevision": 1,
+  "upstreamCommit": "15efd8d6010d787ec9916ca2c2b9e7ced6cc22b7",
+  "checkoutHEAD": "75d60feaa047e3c5bd90d552a229f6a042340d00",
+  "machine": "Darwin arm64",
+  "python": "3.15.0",
+  "sqlite": "3.54.1",
+  "utcStart": "2026-12-03T07:59:33.400749+00:00",
+  "utcEnd": "2026-12-03T07:59:36.799162+00:00",
+  "chain": {
+    "source": "docs/M0-target-contract.md · M1 未来验收命令链",
+    "sha256": "f00ae98fb846dd4aef9e313beb93443e39dbcdc98fffcb1147a429213a3db57f",
+    "command": "/bin/sh -x runtime/m1-contract.sh",
+    "exitCode": 0,
+    "runDir": "runtime/m1-acceptance.wuCdirhN",
+    "stdout": [
+      "{\"schemaVersion\": 1, \"instanceId\": \"107126eb-6dc2-4ba1-9496-3a6a2f1e9ac9\", \"origin\": \"http://127.0.0.1:18977\", \"migration\": \"created\"}",
+      "{\"event\": \"listening\", \"origin\": \"http://127.0.0.1:18977\", \"pid\": 21102, \"service\": \"meadeo-server\", \"version\": \"0.1.0\", \"buildSha\": \"436c0ec1bbca5e88c5fb7830aa377d0691b2024b4a085fd8134400ac90568ef2\", \"buildShaType\": \"python-source-sha256\", \"schemaVersion\": 1, \"instanceId\": \"107126eb-6dc2-4ba1-9496-3a6a2f1e9ac9\"}",
+      "COMMAND   PID  USER   FD   TYPE            DEVICE SIZE/OFF NODE NAME",
+      "Python  21102 model    3u  IPv4 0x9860798076f2b30      0t0  TCP 127.0.0.1:18977 (LISTEN)",
+      "{\"service\": \"meadeo-server\", \"version\": \"0.1.0\", \"buildSha\": \"436c0ec1bbca5e88c5fb7830aa377d0691b2024b4a085fd8134400ac90568ef2\", \"buildShaType\": \"python-source-sha256\", \"schemaVersion\": 1, \"instanceId\": \"107126eb-6dc2-4ba1-9496-3a6a2f1e9ac9\", \"live\": true, \"ready\": true}",
+      "{\"service\": \"meadeo-server\", \"version\": \"0.1.0\", \"buildSha\": \"436c0ec1bbca5e88c5fb7830aa377d0691b2024b4a085fd8134400ac90568ef2\", \"buildShaType\": \"python-source-sha256\", \"schemaVersion\": 1, \"instanceId\": \"107126eb-6dc2-4ba1-9496-3a6a2f1e9ac9\", \"live\": true, \"ready\": true}",
+      "Admin profile imported",
+      "warning",
+      "info",
+      "info",
+      "{\"event\": \"stopped\", \"pid\": 21102}",
+      "{\"schemaVersion\": 1, \"instanceId\": \"107126eb-6dc2-4ba1-9496-3a6a2f1e9ac9\", \"origin\": \"http://127.0.0.1:18977\", \"migration\": \"verified\"}",
+      "{\"event\": \"listening\", \"origin\": \"http://127.0.0.1:18977\", \"pid\": 21131, \"service\": \"meadeo-server\", \"version\": \"0.1.0\", \"buildSha\": \"436c0ec1bbca5e88c5fb7830aa377d0691b2024b4a085fd8134400ac90568ef2\", \"buildShaType\": \"python-source-sha256\", \"schemaVersion\": 1, \"instanceId\": \"107126eb-6dc2-4ba1-9496-3a6a2f1e9ac9\"}",
+      "COMMAND   PID  USER   FD   TYPE            DEVICE SIZE/OFF NODE NAME",
+      "Python  21131 model    3u  IPv4 0xddfbbbf0211bc10      0t0  TCP 127.0.0.1:18977 (LISTEN)",
+      "{\"service\": \"meadeo-server\", \"version\": \"0.1.0\", \"buildSha\": \"436c0ec1bbca5e88c5fb7830aa377d0691b2024b4a085fd8134400ac90568ef2\", \"buildShaType\": \"python-source-sha256\", \"schemaVersion\": 1, \"instanceId\": \"107126eb-6dc2-4ba1-9496-3a6a2f1e9ac9\", \"live\": true, \"ready\": true}",
+      "{\"service\": \"meadeo-server\", \"version\": \"0.1.0\", \"buildSha\": \"436c0ec1bbca5e88c5fb7830aa377d0691b2024b4a085fd8134400ac90568ef2\", \"buildShaType\": \"python-source-sha256\", \"schemaVersion\": 1, \"instanceId\": \"107126eb-6dc2-4ba1-9496-3a6a2f1e9ac9\", \"live\": true, \"ready\": true}",
+      "info",
+      "{\"event\": \"stopped\", \"pid\": 21131}"
+    ],
+    "stderrTrace": [
+      "+ prev=0 set -eu",
+      "+ prev=0 umask 077",
+      "+ prev=0 mkdir -p runtime",
+      "++ prev=0 mktemp -d /Users/model/projects/meadeo-mcp/runtime/m1-acceptance.XXXXXXXX",
+      "+ prev=0 run_dir=/Users/model/projects/meadeo-mcp/runtime/m1-acceptance.wuCdirhN",
+      "+ prev=0 SERVER_HOME=/Users/model/projects/meadeo-mcp/runtime/m1-acceptance.wuCdirhN/server",
+      "+ prev=0 ADMIN_HOME=/Users/model/projects/meadeo-mcp/runtime/m1-acceptance.wuCdirhN/admin",
+      "+ prev=0 MCP_BASE=http://127.0.0.1:18977",
+      "+ prev=0 mkdir -m 700 /Users/model/projects/meadeo-mcp/runtime/m1-acceptance.wuCdirhN/server /Users/model/projects/meadeo-mcp/runtime/m1-acceptance.wuCdirhN/admin",
+      "+ prev=0 server_pid=",
+      "+ prev=0 trap 'if [ -n \"$server_pid\" ]; then kill -TERM \"$server_pid\" 2>/dev/null || true; wait \"$server_pid\" || true; fi' EXIT",
+      "+ prev=0 python3 -m meadeo_mcp --home /Users/model/projects/meadeo-mcp/runtime/m1-acceptance.wuCdirhN/server server migrate",
+      "+ prev=0 start_server",
+      "+ prev=0 server_pid=21102",
+      "+ prev=0 attempt=0",
+      "+ prev=0 curl -q --noproxy '*' -fsS --max-time 1 http://127.0.0.1:18977/readyz",
+      "+ prev=0 python3 -m meadeo_mcp --home /Users/model/projects/meadeo-mcp/runtime/m1-acceptance.wuCdirhN/server server serve --host 127.0.0.1 --port 18977",
+      "+ prev=7 kill -0 21102",
+      "+ prev=0 '[' 0 -lt 20 ']'",
+      "+ prev=0 attempt=1",
+      "+ prev=0 sleep 1",
+      "+ prev=0 curl -q --noproxy '*' -fsS --max-time 1 http://127.0.0.1:18977/readyz",
+      "+ prev=0 lsof -nP -a -p 21102 -iTCP:18977 -sTCP:LISTEN",
+      "+ prev=0 curl -q --noproxy '*' -fsS --max-time 2 http://127.0.0.1:18977/healthz",
+      "+ prev=0 curl -q --noproxy '*' -fsS --max-time 2 http://127.0.0.1:18977/readyz",
+      "+ prev=0 python3 -m meadeo_mcp --home /Users/model/projects/meadeo-mcp/runtime/m1-acceptance.wuCdirhN/admin ctl --url http://127.0.0.1:18977 bootstrap import --from-server-home /Users/model/projects/meadeo-mcp/runtime/m1-acceptance.wuCdirhN/server",
+      "+ prev=0 expect_level warning",
+      "++ prev=0 python3 -m meadeo_mcp --home /Users/model/projects/meadeo-mcp/runtime/m1-acceptance.wuCdirhN/admin ctl --url http://127.0.0.1:18977 config get logLevel",
+      "+ prev=0 level=warning",
+      "+ prev=0 printf '%s\\n' warning",
+      "+ prev=0 test warning = warning",
+      "+ prev=0 python3 -m meadeo_mcp --home /Users/model/projects/meadeo-mcp/runtime/m1-acceptance.wuCdirhN/admin ctl --url http://127.0.0.1:18977 config set logLevel info",
+      "Config write committed",
+      "+ prev=0 expect_level info",
+      "++ prev=0 python3 -m meadeo_mcp --home /Users/model/projects/meadeo-mcp/runtime/m1-acceptance.wuCdirhN/admin ctl --url http://127.0.0.1:18977 config get logLevel",
+      "+ prev=0 level=info",
+      "+ prev=0 printf '%s\\n' info",
+      "+ prev=0 test info = info",
+      "+ prev=0 stop_server",
+      "+ prev=0 kill -TERM 21102",
+      "+ prev=0 wait 21102",
+      "+ prev=0 server_pid=",
+      "+ prev=0 python3 -c 'import errno, socket; s=socket.socket(); s.settimeout(2); assert s.connect_ex((\"127.0.0.1\",18977)) == errno.ECONNREFUSED'",
+      "+ prev=0 python3 -m meadeo_mcp --home /Users/model/projects/meadeo-mcp/runtime/m1-acceptance.wuCdirhN/server server migrate",
+      "+ prev=0 start_server",
+      "+ prev=0 server_pid=21131",
+      "+ prev=0 attempt=0",
+      "+ prev=0 curl -q --noproxy '*' -fsS --max-time 1 http://127.0.0.1:18977/readyz",
+      "+ prev=0 python3 -m meadeo_mcp --home /Users/model/projects/meadeo-mcp/runtime/m1-acceptance.wuCdirhN/server server serve --host 127.0.0.1 --port 18977",
+      "+ prev=7 kill -0 21131",
+      "+ prev=0 '[' 0 -lt 20 ']'",
+      "+ prev=0 attempt=1",
+      "+ prev=0 sleep 1",
+      "+ prev=0 curl -q --noproxy '*' -fsS --max-time 1 http://127.0.0.1:18977/readyz",
+      "+ prev=0 lsof -nP -a -p 21131 -iTCP:18977 -sTCP:LISTEN",
+      "+ prev=0 curl -q --noproxy '*' -fsS --max-time 2 http://127.0.0.1:18977/healthz",
+      "+ prev=0 curl -q --noproxy '*' -fsS --max-time 2 http://127.0.0.1:18977/readyz",
+      "+ prev=0 expect_level info",
+      "++ prev=0 python3 -m meadeo_mcp --home /Users/model/projects/meadeo-mcp/runtime/m1-acceptance.wuCdirhN/admin ctl --url http://127.0.0.1:18977 config get logLevel",
+      "+ prev=0 level=info",
+      "+ prev=0 printf '%s\\n' info",
+      "+ prev=0 test info = info",
+      "+ prev=0 stop_server",
+      "+ prev=0 kill -TERM 21131",
+      "+ prev=0 wait 21131",
+      "+ prev=0 server_pid=",
+      "+ prev=0 python3 -c 'import errno, socket; s=socket.socket(); s.settimeout(2); assert s.connect_ex((\"127.0.0.1\",18977)) == errno.ECONNREFUSED'",
+      "+ prev=0 '[' -n '' ']'"
+    ],
+    "traceNote": "PS4 prev is the preceding shell status. Unrelated lsof mount warnings omitted.",
+    "unrelatedMountLinesOmitted": 6
+  },
+  "readOnlyObservations": [
+    {
+      "at": "2026-12-03T07:59:33.606743+00:00",
+      "event": "listening",
+      "pid": 21102,
+      "db": {
+        "inode": 1210501316,
+        "dev": 16777233,
+        "instanceId": "107126eb-6dc2-4ba1-9496-3a6a2f1e9ac9",
+        "origin": "http://127.0.0.1:18977",
+        "status": "active",
+        "schemaVersion": 1,
+        "logLevel": "warning",
+        "rowCounts": {
+          "devices": 0,
+          "calls": 0,
+          "events": 0
+        }
+      },
+      "process": {
+        "argv": [
+          "ps",
+          "-p",
+          "21102",
+          "-o",
+          "pid=,ppid=,command="
+        ],
+        "exitCode": 0,
+        "stdout": "21102 21096 /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python -m meadeo_mcp --home /Users/model/projects/meadeo-mcp/runtime/m1-acceptance.wuCdirhN/server server serve --host 127.0.0.1 --port 18977"
+      },
+      "children": {
+        "argv": [
+          "pgrep",
+          "-P",
+          "21102"
+        ],
+        "exitCode": 1,
+        "stdout": ""
+      },
+      "sockets": {
+        "argv": [
+          "lsof",
+          "-w",
+          "-nP",
+          "-a",
+          "-p",
+          "21102",
+          "-i"
+        ],
+        "exitCode": 0,
+        "stdout": "COMMAND   PID  USER   FD   TYPE            DEVICE SIZE/OFF NODE NAME\nPython  21102 model    3u  IPv4 0x9860798076f2b30      0t0  TCP 127.0.0.1:18977 (LISTEN)"
+      }
+    },
+    {
+      "at": "2026-12-03T07:59:35.246731+00:00",
+      "event": "stopped",
+      "pid": 21102,
+      "db": {
+        "inode": 1210501316,
+        "dev": 16777233,
+        "instanceId": "107126eb-6dc2-4ba1-9496-3a6a2f1e9ac9",
+        "origin": "http://127.0.0.1:18977",
+        "status": "active",
+        "schemaVersion": 1,
+        "logLevel": "info",
+        "rowCounts": {
+          "devices": 0,
+          "calls": 0,
+          "events": 0
+        }
+      },
+      "connectExAfterStop": 61
+    },
+    {
+      "at": "2026-12-03T07:59:35.450491+00:00",
+      "event": "listening",
+      "pid": 21131,
+      "db": {
+        "inode": 1210501316,
+        "dev": 16777233,
+        "instanceId": "107126eb-6dc2-4ba1-9496-3a6a2f1e9ac9",
+        "origin": "http://127.0.0.1:18977",
+        "status": "active",
+        "schemaVersion": 1,
+        "logLevel": "info",
+        "rowCounts": {
+          "devices": 0,
+          "calls": 0,
+          "events": 0
+        }
+      },
+      "process": {
+        "argv": [
+          "ps",
+          "-p",
+          "21131",
+          "-o",
+          "pid=,ppid=,command="
+        ],
+        "exitCode": 0,
+        "stdout": "21131 21096 /opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python -m meadeo_mcp --home /Users/model/projects/meadeo-mcp/runtime/m1-acceptance.wuCdirhN/server server serve --host 127.0.0.1 --port 18977"
+      },
+      "children": {
+        "argv": [
+          "pgrep",
+          "-P",
+          "21131"
+        ],
+        "exitCode": 1,
+        "stdout": ""
+      },
+      "sockets": {
+        "argv": [
+          "lsof",
+          "-w",
+          "-nP",
+          "-a",
+          "-p",
+          "21131",
+          "-i"
+        ],
+        "exitCode": 0,
+        "stdout": "COMMAND   PID  USER   FD   TYPE            DEVICE SIZE/OFF NODE NAME\nPython  21131 model    3u  IPv4 0xddfbbbf0211bc10      0t0  TCP 127.0.0.1:18977 (LISTEN)"
+      }
+    },
+    {
+      "at": "2026-12-03T07:59:36.760210+00:00",
+      "event": "stopped",
+      "pid": 21131,
+      "db": {
+        "inode": 1210501316,
+        "dev": 16777233,
+        "instanceId": "107126eb-6dc2-4ba1-9496-3a6a2f1e9ac9",
+        "origin": "http://127.0.0.1:18977",
+        "status": "active",
+        "schemaVersion": 1,
+        "logLevel": "info",
+        "rowCounts": {
+          "devices": 0,
+          "calls": 0,
+          "events": 0
+        }
+      },
+      "connectExAfterStop": 61
+    }
+  ],
+  "roleFiles": {
+    "server": {
+      "uid": 501,
+      "mode": "0700",
+      "inode": 1210501310
+    },
+    "admin": {
+      "uid": 501,
+      "mode": "0700",
+      "inode": 1210501311
+    },
+    "server/private": {
+      "uid": 501,
+      "mode": "0700",
+      "inode": 1210501315
+    },
+    "admin/private": {
+      "uid": 501,
+      "mode": "0700",
+      "inode": 1210501331
+    },
+    "server/server.json": {
+      "uid": 501,
+      "mode": "0600",
+      "inode": 1210501312
+    },
+    "admin/admin-v1.json": {
+      "uid": 501,
+      "mode": "0600",
+      "inode": 1210501335
+    },
+    "server/server.sqlite3": {
+      "uid": 501,
+      "mode": "0600",
+      "inode": 1210501316
+    },
+    "server/private/bootstrap-admin.json": {
+      "uid": 501,
+      "mode": "0600",
+      "inode": 1210501318
+    },
+    "admin/private/bootstrap-admin.json": {
+      "uid": 501,
+      "mode": "0600",
+      "inode": 1210501332
+    }
+  },
+  "adminProfile": {
+    "schemaVersion": 1,
+    "authMode": "bootstrap",
+    "origin": "http://127.0.0.1:18977",
+    "credentialRef": "private/bootstrap-admin.json"
+  },
+  "staticSettings": {
+    "schemaVersion": 1,
+    "host": "127.0.0.1",
+    "port": 18977
+  },
+  "finalBuild": {
+    "service": "meadeo-server",
+    "version": "0.1.0",
+    "buildSha": "436c0ec1bbca5e88c5fb7830aa377d0691b2024b4a085fd8134400ac90568ef2",
+    "buildShaType": "python-source-sha256"
+  },
+  "persistenceChecks": {
+    "busyTimeoutMs": 500,
+    "integrityCheck": "ok",
+    "retainedValue": "info",
+    "issuance": "active",
+    "independentHandoffsMatch": true,
+    "storedDigestMatchesHandoff": true,
+    "plaintextCredentialFoundInDatabase": false
+  },
+  "regression": {
+    "argv": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_*.py",
+      "-v"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "test_all_six_platforms (test_core.CoreTests.test_all_six_platforms) ... ok\ntest_archive_traversal (test_core.CoreTests.test_archive_traversal) ... ok\ntest_atomic_private_state (test_core.CoreTests.test_atomic_private_state) ... ok\ntest_bad_port (test_core.CoreTests.test_bad_port) ... ok\ntest_credential_in_url_denied (test_core.CoreTests.test_credential_in_url_denied) ... ok\ntest_https_origin (test_core.CoreTests.test_https_origin) ... ok\ntest_loopback (test_core.CoreTests.test_loopback) ... ok\ntest_loopback_lookalike_denied (test_core.CoreTests.test_loopback_lookalike_denied) ... ok\ntest_missing_structured (test_core.CoreTests.test_missing_structured) ... ok\ntest_paths_denied (test_core.CoreTests.test_paths_denied) ... ok\ntest_query_denied (test_core.CoreTests.test_query_denied) ... ok\ntest_redirect_refused (test_core.CoreTests.test_redirect_refused) ... ok\ntest_remote_http_denied (test_core.CoreTests.test_remote_http_denied) ... ok\ntest_safe_archive_extract (test_core.CoreTests.test_safe_archive_extract) ... ok\ntest_safe_archive_name (test_core.CoreTests.test_safe_archive_name) ... ok\ntest_sse (test_core.CoreTests.test_sse) ... ok\ntest_sse_budget (test_core.CoreTests.test_sse_budget) ... ok\ntest_sse_multiline (test_core.CoreTests.test_sse_multiline) ... ok\ntest_sse_wrong_id (test_core.CoreTests.test_sse_wrong_id) ... ok\ntest_structured (test_core.CoreTests.test_structured) ... ok\ntest_tar_symlink_denied (test_core.CoreTests.test_tar_symlink_denied) ... ok\ntest_text_json (test_core.CoreTests.test_text_json) ... ok\ntest_unsupported_platform_not_mislabeled (test_core.CoreTests.test_unsupported_platform_not_mislabeled) ... ok\ntest_zip_traversal_denied (test_core.CoreTests.test_zip_traversal_denied) ... ok\ntest_bounded_shutdown_with_unfinished_request (test_m1.ServiceTests.test_bounded_shutdown_with_unfinished_request) ... ok\ntest_ctl_ignores_proxy_and_refuses_redirects (test_m1.ServiceTests.test_ctl_ignores_proxy_and_refuses_redirects) ... ok\ntest_issuance_recovery_and_no_silent_replacement (test_m1.ServiceTests.test_issuance_recovery_and_no_silent_replacement) ... ok\ntest_live_dependency_failures (test_m1.ServiceTests.test_live_dependency_failures) ... ok\ntest_non_loopback_listen_and_peer (test_m1.ServiceTests.test_non_loopback_listen_and_peer) ... ok\ntest_offline_lock_config_and_schema_failures (test_m1.ServiceTests.test_offline_lock_config_and_schema_failures) ... ok\ntest_private_profile_and_import_boundaries (test_m1.ServiceTests.test_private_profile_and_import_boundaries) ... ok\ntest_racing_and_incomplete_imports (test_m1.ServiceTests.test_racing_and_incomplete_imports) ... ok\ntest_real_management_and_trust_boundaries (test_m1.ServiceTests.test_real_management_and_trust_boundaries) ... ok\ntest_sigterm_drains_an_accepted_write (test_m1.ServiceTests.test_sigterm_drains_an_accepted_write) ... ok\n\n----------------------------------------------------------------------\nRan 34 tests in 16.859s\n\nOK\n"
+  },
+  "faultChecks": {
+    "utcStart": "2026-12-03T08:01:48.617701+00:00",
+    "utcEnd": "2026-12-03T08:02:04.534695+00:00",
+    "tests": 10,
+    "fixture": "Isolated temporary homes. The observer records CLI results and failed HTTP responses. No credential values or authentication headers retained.",
+    "actualResults": [
+      {
+        "command": "--home $FIXTURE/admin ctl --url $ORIGIN bootstrap import --from-server-home $FIXTURE/server",
+        "exitCode": 0,
+        "stdout": "Admin profile imported",
+        "test": "ctl_ignores_proxy_and_refuses_redirects",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/admin ctl --url $ORIGIN config get logLevel",
+        "diagnostic": "ERROR: Configuration request refused (HTTP 307)",
+        "exitCode": 1,
+        "test": "ctl_ignores_proxy_and_refuses_redirects",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/pending-False server migrate",
+        "diagnostic": "ERROR: [Errno 2] No such file or directory: 'bootstrap-admin.json'",
+        "exitCode": 1,
+        "test": "issuance_recovery_and_no_silent_replacement",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/pending-True server migrate",
+        "diagnostic": "ERROR: [Errno 2] No such file or directory: 'bootstrap-admin.json'",
+        "exitCode": 1,
+        "test": "issuance_recovery_and_no_silent_replacement",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/server server migrate",
+        "diagnostic": "ERROR: Bootstrap handoff does not match this instance",
+        "exitCode": 1,
+        "test": "issuance_recovery_and_no_silent_replacement",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/server server serve",
+        "diagnostic": "ERROR: Bootstrap handoff does not match this instance",
+        "exitCode": 1,
+        "test": "issuance_recovery_and_no_silent_replacement",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/admin ctl --url $ORIGIN bootstrap import --from-server-home $FIXTURE/server",
+        "exitCode": 0,
+        "stdout": "Admin profile imported",
+        "test": "live_dependency_failures",
+        "count": 1
+      },
+      {
+        "httpStatus": 503,
+        "method": "GET",
+        "path": "/readyz",
+        "response": {
+          "error": "Service state unavailable",
+          "live": true,
+          "ready": false
+        },
+        "test": "live_dependency_failures",
+        "count": 2
+      },
+      {
+        "httpStatus": 503,
+        "method": "GET",
+        "path": "/healthz",
+        "response": {
+          "error": "Service state unavailable",
+          "live": true,
+          "ready": false
+        },
+        "test": "live_dependency_failures",
+        "count": 1
+      },
+      {
+        "httpStatus": 503,
+        "method": "GET",
+        "path": "/api/v1/config/logLevel",
+        "response": {
+          "error": "Service state unavailable",
+          "live": true,
+          "ready": false
+        },
+        "test": "live_dependency_failures",
+        "count": 1
+      },
+      {
+        "httpStatus": 503,
+        "method": "PUT",
+        "path": "/api/v1/config/logLevel",
+        "response": {
+          "error": "Service state unavailable",
+          "live": true,
+          "ready": false
+        },
+        "test": "live_dependency_failures",
+        "count": 2
+      },
+      {
+        "command": "--home $FIXTURE/server server serve",
+        "diagnostic": "ERROR: Missing or invalid persisted logLevel",
+        "exitCode": 1,
+        "test": "live_dependency_failures",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/server server migrate",
+        "diagnostic": "ERROR: Missing or invalid persisted logLevel",
+        "exitCode": 1,
+        "test": "live_dependency_failures",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/server server serve --host 0.0.0.0",
+        "diagnostic": "ERROR: A canonical loopback IP address is required",
+        "exitCode": 1,
+        "test": "non_loopback_listen_and_peer",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/admin ctl --url http://localhost:64736 bootstrap import --from-server-home $FIXTURE/server",
+        "diagnostic": "ERROR: Invalid bootstrap origin",
+        "exitCode": 1,
+        "test": "non_loopback_listen_and_peer",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/admin ctl --url $ORIGIN bootstrap import --from-server-home $FIXTURE/server",
+        "exitCode": 0,
+        "stdout": "Admin profile imported",
+        "test": "non_loopback_listen_and_peer",
+        "count": 1
+      },
+      {
+        "httpStatus": 403,
+        "method": "GET",
+        "path": "/api/v1/config/logLevel",
+        "peer": "local non-loopback interface",
+        "response": {
+          "error": "Loopback connection required"
+        },
+        "test": "non_loopback_listen_and_peer",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/server server serve",
+        "diagnostic": "ERROR: Role home is locked by another operation or running server",
+        "exitCode": 1,
+        "test": "offline_lock_config_and_schema_failures",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/server server migrate",
+        "diagnostic": "ERROR: Role home is locked by another operation or running server",
+        "exitCode": 1,
+        "test": "offline_lock_config_and_schema_failures",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/server server bootstrap revoke",
+        "diagnostic": "ERROR: Role home is locked by another operation or running server",
+        "exitCode": 1,
+        "test": "offline_lock_config_and_schema_failures",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/second-server server serve",
+        "diagnostic": "ERROR: [Errno 48] Address already in use",
+        "exitCode": 1,
+        "test": "offline_lock_config_and_schema_failures",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/server server serve --port 64746",
+        "diagnostic": "ERROR: Missing instance or listen origin differs from issuance",
+        "exitCode": 1,
+        "test": "offline_lock_config_and_schema_failures",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/server server serve",
+        "diagnostic": "ERROR: Invalid private JSON",
+        "exitCode": 1,
+        "test": "offline_lock_config_and_schema_failures",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/server server migrate",
+        "diagnostic": "ERROR: Invalid private JSON",
+        "exitCode": 1,
+        "test": "offline_lock_config_and_schema_failures",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/server server serve",
+        "diagnostic": "ERROR: Invalid static server.json fields or schemaVersion",
+        "exitCode": 1,
+        "test": "offline_lock_config_and_schema_failures",
+        "count": 2
+      },
+      {
+        "command": "--home $FIXTURE/server server migrate",
+        "diagnostic": "ERROR: Invalid static server.json fields or schemaVersion",
+        "exitCode": 1,
+        "test": "offline_lock_config_and_schema_failures",
+        "count": 2
+      },
+      {
+        "command": "--home $FIXTURE/server server migrate",
+        "diagnostic": "ERROR: Role state requires owner-only directory mode 0700",
+        "exitCode": 1,
+        "test": "offline_lock_config_and_schema_failures",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/server server migrate",
+        "diagnostic": "ERROR: Unsupported or unmigrated database schema",
+        "exitCode": 1,
+        "test": "offline_lock_config_and_schema_failures",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/server server serve",
+        "diagnostic": "ERROR: Unsupported or unmigrated database schema",
+        "exitCode": 1,
+        "test": "offline_lock_config_and_schema_failures",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/server server serve",
+        "diagnostic": "ERROR: Database operation failed: SQLITE_NOTADB",
+        "exitCode": 1,
+        "test": "offline_lock_config_and_schema_failures",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/server ctl --url $ORIGIN bootstrap import --from-server-home $FIXTURE/server",
+        "diagnostic": "ERROR: Server and admin homes must be disjoint",
+        "exitCode": 1,
+        "test": "private_profile_and_import_boundaries",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/server/nested ctl --url $ORIGIN bootstrap import --from-server-home $FIXTURE/server",
+        "diagnostic": "ERROR: Server and admin homes must be disjoint",
+        "exitCode": 1,
+        "test": "private_profile_and_import_boundaries",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE ctl --url $ORIGIN bootstrap import --from-server-home $FIXTURE/server",
+        "diagnostic": "ERROR: Server and admin homes must be disjoint",
+        "exitCode": 1,
+        "test": "private_profile_and_import_boundaries",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/admin ctl --url http://127.0.0.1:1 bootstrap import --from-server-home $FIXTURE/server",
+        "diagnostic": "ERROR: Invalid bootstrap credential or origin",
+        "exitCode": 1,
+        "test": "private_profile_and_import_boundaries",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/admin ctl --url $ORIGIN bootstrap import --from-server-home $FIXTURE/server-alias",
+        "diagnostic": "ERROR: [Errno 20] Not a directory: 'server-alias'",
+        "exitCode": 1,
+        "test": "private_profile_and_import_boundaries",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/admin ctl --url $ORIGIN bootstrap import --from-server-home $FIXTURE/server",
+        "diagnostic": "ERROR: Role state requires owner-only regular file mode 0600",
+        "exitCode": 1,
+        "test": "private_profile_and_import_boundaries",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/admin ctl --url $ORIGIN bootstrap import --from-server-home $FIXTURE/server",
+        "exitCode": 0,
+        "stdout": "Admin profile imported",
+        "test": "private_profile_and_import_boundaries",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/admin ctl --url $ORIGIN bootstrap import --from-server-home $FIXTURE/server",
+        "diagnostic": "ERROR: Admin profile or credential already exists",
+        "exitCode": 1,
+        "test": "private_profile_and_import_boundaries",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/admin ctl --url $ORIGIN config get logLevel",
+        "diagnostic": "ERROR: Role state requires owner-only directory mode 0700",
+        "exitCode": 1,
+        "test": "private_profile_and_import_boundaries",
+        "count": 2
+      },
+      {
+        "command": "--home $FIXTURE/admin ctl --url $ORIGIN config get logLevel",
+        "diagnostic": "ERROR: Role state requires owner-only regular file mode 0600",
+        "exitCode": 1,
+        "test": "private_profile_and_import_boundaries",
+        "count": 2
+      },
+      {
+        "command": "--home $FIXTURE/admin ctl --url $ORIGIN config get logLevel",
+        "diagnostic": "ERROR: Invalid private JSON",
+        "exitCode": 1,
+        "test": "private_profile_and_import_boundaries",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/admin ctl --url $ORIGIN config get logLevel",
+        "diagnostic": "ERROR: Invalid admin profile, origin or credential reference",
+        "exitCode": 1,
+        "test": "private_profile_and_import_boundaries",
+        "count": 1
+      },
+      {
+        "httpStatus": 401,
+        "method": "GET",
+        "path": "/api/v1/config/logLevel",
+        "response": {
+          "error": "Valid local admin credential required"
+        },
+        "test": "private_profile_and_import_boundaries",
+        "count": 3
+      },
+      {
+        "credentialCase": "absent",
+        "httpStatus": 503,
+        "method": "GET",
+        "path": "/readyz",
+        "response": {
+          "error": "Service state unavailable",
+          "live": true,
+          "ready": false
+        },
+        "test": "private_profile_and_import_boundaries",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/admin ctl --url $ORIGIN config get logLevel",
+        "diagnostic": "ERROR: [Errno 2] No such file or directory: 'admin-v1.json'",
+        "exitCode": 1,
+        "test": "racing_and_incomplete_imports",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/admin ctl --url $ORIGIN bootstrap import --from-server-home $FIXTURE/server",
+        "diagnostic": "ERROR: Admin profile or credential already exists",
+        "exitCode": 1,
+        "test": "racing_and_incomplete_imports",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/admin server migrate",
+        "diagnostic": "ERROR: Existing handoff has no server configuration",
+        "exitCode": 1,
+        "test": "racing_and_incomplete_imports",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/admin ctl --url $ORIGIN config get logLevel",
+        "diagnostic": "ERROR: [Errno 2] No such file or directory: 'admin-v1.json'",
+        "exitCode": 1,
+        "test": "real_management_and_trust_boundaries",
+        "count": 1
+      },
+      {
+        "credentialCase": "absent",
+        "httpStatus": 401,
+        "method": "GET",
+        "path": "/api/v1/config/logLevel",
+        "response": {
+          "error": "Valid local admin credential required"
+        },
+        "test": "real_management_and_trust_boundaries",
+        "count": 1
+      },
+      {
+        "credentialCase": "invalid",
+        "httpStatus": 401,
+        "method": "GET",
+        "path": "/api/v1/config/logLevel",
+        "response": {
+          "error": "Valid local admin credential required"
+        },
+        "test": "real_management_and_trust_boundaries",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/admin ctl --url $ORIGIN bootstrap import --from-server-home $FIXTURE/server",
+        "exitCode": 0,
+        "stdout": "Admin profile imported",
+        "test": "real_management_and_trust_boundaries",
+        "count": 1
+      },
+      {
+        "Host": "other.invalid",
+        "httpStatus": 403,
+        "method": "PUT",
+        "path": "/api/v1/config/logLevel",
+        "response": {
+          "error": "Invalid Host"
+        },
+        "test": "real_management_and_trust_boundaries",
+        "count": 1
+      },
+      {
+        "Origin": "null",
+        "httpStatus": 403,
+        "method": "PUT",
+        "path": "/api/v1/config/logLevel",
+        "response": {
+          "error": "Invalid Origin"
+        },
+        "test": "real_management_and_trust_boundaries",
+        "count": 1
+      },
+      {
+        "Origin": "*",
+        "httpStatus": 403,
+        "method": "PUT",
+        "path": "/api/v1/config/logLevel",
+        "response": {
+          "error": "Invalid Origin"
+        },
+        "test": "real_management_and_trust_boundaries",
+        "count": 1
+      },
+      {
+        "Origin": "http://other.invalid",
+        "httpStatus": 403,
+        "method": "PUT",
+        "path": "/api/v1/config/logLevel",
+        "response": {
+          "error": "Invalid Origin"
+        },
+        "test": "real_management_and_trust_boundaries",
+        "count": 1
+      },
+      {
+        "Forwarded": "for=127.0.0.1",
+        "httpStatus": 403,
+        "method": "PUT",
+        "path": "/api/v1/config/logLevel",
+        "response": {
+          "error": "Forwarded connections are disabled"
+        },
+        "test": "real_management_and_trust_boundaries",
+        "count": 1
+      },
+      {
+        "X-Forwarded-Host": "localhost",
+        "httpStatus": 403,
+        "method": "PUT",
+        "path": "/api/v1/config/logLevel",
+        "response": {
+          "error": "Forwarded connections are disabled"
+        },
+        "test": "real_management_and_trust_boundaries",
+        "count": 1
+      },
+      {
+        "httpStatus": 404,
+        "method": "PUT",
+        "path": "/api/v1/config/host",
+        "response": {
+          "error": "Unknown configuration key"
+        },
+        "test": "real_management_and_trust_boundaries",
+        "count": 1
+      },
+      {
+        "httpStatus": 400,
+        "method": "PUT",
+        "path": "/api/v1/config/logLevel",
+        "response": {
+          "error": "Invalid logLevel body"
+        },
+        "test": "real_management_and_trust_boundaries",
+        "count": 1
+      },
+      {
+        "credentialCase": "absent",
+        "httpStatus": 401,
+        "method": "GET",
+        "path": "/api/v1/version",
+        "response": {
+          "error": "Valid local admin credential required"
+        },
+        "test": "real_management_and_trust_boundaries",
+        "count": 1
+      },
+      {
+        "bootstrap": "revoked",
+        "command": "--home $FIXTURE/server server bootstrap revoke",
+        "exitCode": 0,
+        "test": "real_management_and_trust_boundaries",
+        "count": 1
+      },
+      {
+        "httpStatus": 401,
+        "method": "GET",
+        "path": "/api/v1/config/logLevel",
+        "response": {
+          "error": "Valid local admin credential required"
+        },
+        "test": "real_management_and_trust_boundaries",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/admin ctl --url $ORIGIN config get logLevel",
+        "diagnostic": "ERROR: Configuration request refused (HTTP 401)",
+        "exitCode": 1,
+        "test": "real_management_and_trust_boundaries",
+        "count": 1
+      },
+      {
+        "command": "--home $FIXTURE/admin ctl --url $ORIGIN bootstrap import --from-server-home $FIXTURE/server",
+        "exitCode": 0,
+        "stdout": "Admin profile imported",
+        "test": "sigterm_drains_an_accepted_write",
+        "count": 1
+      }
+    ],
+    "networkCanaries": [
+      {
+        "role": "redirect source",
+        "responseStatus": 307,
+        "requestsReceived": 1
+      },
+      {
+        "role": "proxy and redirect destination",
+        "responseStatus": 502,
+        "requestsReceived": 0
+      }
+    ],
+    "unittest": "test_bounded_shutdown_with_unfinished_request (test_m1.ServiceTests.test_bounded_shutdown_with_unfinished_request) ... ok\ntest_ctl_ignores_proxy_and_refuses_redirects (test_m1.ServiceTests.test_ctl_ignores_proxy_and_refuses_redirects) ... ok\ntest_issuance_recovery_and_no_silent_replacement (test_m1.ServiceTests.test_issuance_recovery_and_no_silent_replacement) ... ok\ntest_live_dependency_failures (test_m1.ServiceTests.test_live_dependency_failures) ... ok\ntest_non_loopback_listen_and_peer (test_m1.ServiceTests.test_non_loopback_listen_and_peer) ... ok\ntest_offline_lock_config_and_schema_failures (test_m1.ServiceTests.test_offline_lock_config_and_schema_failures) ... ok\ntest_private_profile_and_import_boundaries (test_m1.ServiceTests.test_private_profile_and_import_boundaries) ... ok\ntest_racing_and_incomplete_imports (test_m1.ServiceTests.test_racing_and_incomplete_imports) ... ok\ntest_real_management_and_trust_boundaries (test_m1.ServiceTests.test_real_management_and_trust_boundaries) ... ok\ntest_sigterm_drains_an_accepted_write (test_m1.ServiceTests.test_sigterm_drains_an_accepted_write) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 15.909s\n\nOK\n"
+  },
+  "executionNotes": [
+    {
+      "stepIndex": 3,
+      "initialRunExitCode": 1,
+      "observation": "With busy_timeout set to 1500 ms a locked PRAGMA user_version took 3.833 s. One HTTP test timed out first. A separate drain test sent a second SIGTERM after commit and observed exit -15.",
+      "correction": "Set busy_timeout to 500 ms. The accepted-write test sends SIGTERM once and waits for the response and child exit. Both paths passed in the full suite."
+    },
+    {
+      "scope": "Local Mac M1 control plane, POSIX role homes and loopback HTTP. Independent Review and downstream MCP/network rollout remain pending."
+    }
+  ],
+  "changedSourceSHA256": {
+    "meadeo_mcp/cli.py": "d8e4fdb0c204683238bebd4c63e33c80f9845656cecec45b87fdc769fa1783a7",
+    "meadeo_mcp/server/__init__.py": "98afdfe882d7941368727d248a8bb963e5a31735eeb59e94e00e00de106cea4c",
+    "meadeo_mcp/server/admin.py": "baba61d9257ea6f133c7f28385a96824c7cc10755c516048ad6b6f6e6533c1c5",
+    "meadeo_mcp/server/commands.py": "2b890137a7603338b97e23b34a257d854f237898eacb53f5d5f072edae43a64a",
+    "meadeo_mcp/server/config.py": "257e447b43cd530652c5bad73eec68c938a0e205f04b3aaef45d6b4232654957",
+    "meadeo_mcp/server/httpd.py": "441d53553ac26bf1d17fb60914e3e29ba534d680b9c5df07d570156e1d6480a6",
+    "meadeo_mcp/server/identity.py": "63b1a0553d925f181bb1025cf03c956e0057c02d5f74aa45177e683d752fd78e",
+    "meadeo_mcp/server/state.py": "73139f2b11349e4e36afac0a9eb3a42b38a215df5aaf969ad60ab6a8ec9b493c",
+    "meadeo_mcp/server/store.py": "6513808dd7d56ea03492b0019fe5d79ad77752c752605b78168493ea943b01ba",
+    "tests/test_m1.py": "34303bf5d3bf0f5705c298ec0c321b86f5dd4f157f567db914445c171aa81cca"
+  },
+  "preservedM0Files": 15,
+  "reproduce": [
+    "Run the POSIX sh block under M1 未来验收命令链 in docs/M0-target-contract.md from the repository root.",
+    "python3 -m unittest discover -s tests -p 'test_*.py' -v"
+  ]
+}

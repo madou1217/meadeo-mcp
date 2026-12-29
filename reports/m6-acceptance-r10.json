@@ -1,0 +1,832 @@
+{
+  "requirement": "req_7cefd134e230a72c",
+  "revision": 10,
+  "stage": "do",
+  "asOf": "2026-12-13T12:50:21.742697+00:00",
+  "input": "04ff3b0fd65e826c5f886724c341cb3e0527b376",
+  "acceptedParent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+  "build": {
+    "service": "meadeo-server",
+    "version": "0.1.0",
+    "buildSha": "ae5b26b840c57cf06b0a716eb210e116f4a880980870dcdce7cc148bf6dc5321",
+    "buildShaType": "python-source-sha256"
+  },
+  "state": "do_verified_pending_independent_review",
+  "gaps": [],
+  "index": "runtime/m6-r10-do01/evidence-index.json",
+  "indexSha256": "ddb957860cc4a0e68ee234434002be3a95794a10c9e3da670965c0789b3213d3",
+  "entries": 461,
+  "lanes": {
+    "Mac": {
+      "evidence": "runtime/m6-r10-do01/evidence/release/Mac",
+      "deviceId": "59859005-b131-4712-b427-de37f6c89c41",
+      "agent": {
+        "architecture": "arm64",
+        "agentVersion": "0.1.0",
+        "os": "Darwin",
+        "epoch": 1,
+        "deviceId": "59859005-b131-4712-b427-de37f6c89c41",
+        "call_id": "e1616ef2c304466a934ac57f3a7e42fc"
+      },
+      "contract": [
+        {
+          "stage": "a5-fresh",
+          "at": 1797165286.787008,
+          "exit": 0,
+          "isError": false,
+          "rpcId": "6977dbc3cd8a42adb3345a2c6d2f7727",
+          "call_id": "74feda4c09584aecbc96be080fc247b2",
+          "messageId": "a58f50b941f744acbebda2674ccc66c3",
+          "session_id": "993e135f-60bb-4fc6-87ec-0d56dd56228b",
+          "pid": 89438,
+          "pgid": 89438,
+          "uid": 501,
+          "process_state": "running",
+          "exit_code": null,
+          "code": null,
+          "epoch": 1,
+          "workspaceRevision": 1
+        },
+        {
+          "stage": "a5-fresh",
+          "at": 1797165287.647691,
+          "exit": 0,
+          "isError": false,
+          "rpcId": "97237d3fc238430891989a27664fa0cf",
+          "call_id": "04c1e9cbe96f4cd297f19aa93f4f47a4",
+          "messageId": "b075646df70a413eab54032d6246f0f4",
+          "session_id": "993e135f-60bb-4fc6-87ec-0d56dd56228b",
+          "pid": 89438,
+          "pgid": 89438,
+          "uid": 501,
+          "process_state": "exited",
+          "exit_code": 0,
+          "code": null,
+          "epoch": 1,
+          "workspaceRevision": 1
+        },
+        {
+          "stage": "a5-fresh",
+          "at": 1797165287.810164,
+          "exit": 0,
+          "isError": false,
+          "rpcId": "2036982700f74a37aa1f20d4bfc40bf8",
+          "call_id": "22da224c3f4f4397821ab8d5792b9f2f",
+          "messageId": "19fd815e332f481e8743d12285f4ed2a",
+          "session_id": "993e135f-60bb-4fc6-87ec-0d56dd56228b",
+          "pid": 89438,
+          "pgid": 89438,
+          "uid": 501,
+          "process_state": "exited",
+          "exit_code": 0,
+          "code": null,
+          "epoch": 1,
+          "workspaceRevision": 1
+        },
+        {
+          "stage": "a5-fresh",
+          "at": 1797165287.964509,
+          "exit": 1,
+          "isError": true,
+          "rpcId": "05c5a7235e224ff599cbdf49f58ce25d",
+          "call_id": "07179e09e8ec434982f1da6586a31987",
+          "messageId": "054473e944e94db6bed4c700b33c6b32",
+          "session_id": "018b4594-8e6b-43b9-848b-a18c66490116",
+          "pid": 89454,
+          "pgid": 89454,
+          "uid": 501,
+          "process_state": "failed",
+          "exit_code": 7,
+          "code": "process_nonzero_exit",
+          "epoch": 1,
+          "workspaceRevision": 1
+        }
+      ],
+      "streams": [
+        {
+          "tag": "A",
+          "session_id": "ff020c81-0f0f-4661-9016-9b387e822f75",
+          "startCall": "ad5c721e65d14ffa87b89c870016f974",
+          "stream": "stdout",
+          "sha256": "7162a64205b1ed24d452e655949021747ea3709882484190e4f4376a12f3c702",
+          "retained": 24672,
+          "total": 24672,
+          "matchesOwnStream": true,
+          "pages": 4
+        },
+        {
+          "tag": "A",
+          "session_id": "ff020c81-0f0f-4661-9016-9b387e822f75",
+          "startCall": "ad5c721e65d14ffa87b89c870016f974",
+          "stream": "stderr",
+          "sha256": "f05cb26b2279688de3a10aab8a5863f7917d8a1d815e939330a417ed474d7c44",
+          "retained": 262144,
+          "total": 264196,
+          "matchesOwnStream": true,
+          "pages": 32
+        },
+        {
+          "tag": "B",
+          "session_id": "16fd1cf2-f60c-4081-baea-9eacb818fcb9",
+          "startCall": "f81050a93a6049a594e800c3fdc5a668",
+          "stream": "stdout",
+          "sha256": "fa57f8e5de5351040a5796b0613f29a7c28b278a542768e832a3c975962d4dec",
+          "retained": 24672,
+          "total": 24672,
+          "matchesOwnStream": true,
+          "pages": 4
+        },
+        {
+          "tag": "B",
+          "session_id": "16fd1cf2-f60c-4081-baea-9eacb818fcb9",
+          "startCall": "f81050a93a6049a594e800c3fdc5a668",
+          "stream": "stderr",
+          "sha256": "6941464a00f920c32e78c7d0d4460d393a8f3bc4bcd171480de55b79bca634d3",
+          "retained": 262144,
+          "total": 264196,
+          "matchesOwnStream": true,
+          "pages": 32
+        }
+      ],
+      "group": {
+        "start": "30488bb822974c96a7af58750f6a6fcb",
+        "sid": "dc5abb3f-cda6-4ea1-b6f0-4a34eb824589",
+        "before": {
+          "at": 1797165298.335404,
+          "exit": 0,
+          "rows": "89600 88698 89600   501 Ss  \n89601 89600 89600   501 S",
+          "pids": [
+            89600,
+            89601
+          ]
+        },
+        "after": {
+          "at": 1797165299.222913,
+          "exit": 1,
+          "rows": "",
+          "pids": [
+            89600,
+            89601
+          ]
+        },
+        "signals": [
+          {
+            "event": "process.group_signal",
+            "pid": 88698,
+            "at": 1797165298.463131,
+            "session_id": "dc5abb3f-cda6-4ea1-b6f0-4a34eb824589",
+            "start_call_id": "30488bb822974c96a7af58750f6a6fcb",
+            "worker": 89600,
+            "pgid": 89600,
+            "signal": "SIGTERM"
+          },
+          {
+            "event": "process.group_signal",
+            "pid": 88698,
+            "at": 1797165299.1107461,
+            "session_id": "dc5abb3f-cda6-4ea1-b6f0-4a34eb824589",
+            "start_call_id": "30488bb822974c96a7af58750f6a6fcb",
+            "worker": 89600,
+            "pgid": 89600,
+            "signal": "SIGKILL"
+          },
+          {
+            "event": "process.final",
+            "pid": 88698,
+            "at": 1797165299.112591,
+            "worker": 89600,
+            "session_id": "dc5abb3f-cda6-4ea1-b6f0-4a34eb824589",
+            "start_call_id": "30488bb822974c96a7af58750f6a6fcb",
+            "pgid": 89600,
+            "uid": 501,
+            "started_at": "2026-12-13T12:34:57.509492+00:00",
+            "process_state": "cancelled",
+            "group_gone": true,
+            "exit_code": null,
+            "signal": 9,
+            "code": "process_cancelled"
+          }
+        ],
+        "stable": [
+          "cancelled",
+          "cancelled"
+        ]
+      },
+      "rootObservations": {
+        "absent": {
+          "observer": "7f939b975d56401f9b1964e0b35f9a14",
+          "start": "b82197148f514210b956e0a79079d1b9",
+          "observerLag": 5.200811147689819,
+          "startReceiptLag": 9.00071406364441,
+          "observerForwardedAt": 1797165314.53008,
+          "expiresAt": null,
+          "startForwardedAt": 1797165317.652384,
+          "calls": [
+            {
+              "call_id": "7f939b975d56401f9b1964e0b35f9a14",
+              "request_id": "30262cf5f5894056b3b760e4d300243d",
+              "tool": "list_sessions",
+              "message_id": "bb031424691847ab94cf29e9426d1c94",
+              "epoch": 1,
+              "workspace_revision": 1,
+              "state": "reconciling",
+              "error": "device_timeout",
+              "resultNull": 1
+            },
+            {
+              "call_id": "b82197148f514210b956e0a79079d1b9",
+              "request_id": "0b4a5a947f2343f0b3e4c676e7c51973",
+              "tool": "start_process",
+              "message_id": "0f6cef24bd80474a9c8c9afc7169ad08",
+              "epoch": 1,
+              "workspace_revision": 1,
+              "state": "reconciling",
+              "error": "workspace_registration_changed",
+              "resultNull": 1
+            }
+          ],
+          "routes": [],
+          "fences": [
+            {
+              "workspace_id": "fc085375-f60f-4001-97d8-33b1904a6f32",
+              "generation": 1,
+              "device_id": "59859005-b131-4712-b427-de37f6c89c41",
+              "epoch": 1,
+              "message_id": "b3d93e79511386fab747f2c1d5f51d0a",
+              "proof": "workspace"
+            }
+          ]
+        },
+        "replacement": {
+          "observer": "4d79dfd2e79a4d1ca95faae4a0bc2b39",
+          "start": "aa1988a7768843ba8f6505c8f0152692",
+          "observerLag": 5.202745199203491,
+          "startReceiptLag": 9.002287864685059,
+          "observerForwardedAt": 1797165328.129868,
+          "expiresAt": null,
+          "startForwardedAt": 1797165331.2239518,
+          "calls": [
+            {
+              "call_id": "4d79dfd2e79a4d1ca95faae4a0bc2b39",
+              "request_id": "76834c85b02045dd890bfce6a88bad55",
+              "tool": "list_sessions",
+              "message_id": "9f140abf1eda4cdbb5189af78875b4aa",
+              "epoch": 1,
+              "workspace_revision": 1,
+              "state": "reconciling",
+              "error": "device_timeout",
+              "resultNull": 1
+            },
+            {
+              "call_id": "aa1988a7768843ba8f6505c8f0152692",
+              "request_id": "791dd1553a8e4153b0633ce34872c483",
+              "tool": "start_process",
+              "message_id": "e8aab394b07f46a18f1531ca6840b9e5",
+              "epoch": 1,
+              "workspace_revision": 1,
+              "state": "reconciling",
+              "error": "workspace_registration_changed",
+              "resultNull": 1
+            }
+          ],
+          "routes": [],
+          "fences": [
+            {
+              "workspace_id": "e5ad15a5-13a2-4a8e-becb-47d0bb17b898",
+              "generation": 1,
+              "device_id": "59859005-b131-4712-b427-de37f6c89c41",
+              "epoch": 1,
+              "message_id": "56802d1d58798d448bf8972dc7991cce",
+              "proof": "workspace"
+            }
+          ]
+        },
+        "observation-expiry2": {
+          "observer": "cfcaf8aa324d447d8dfd4e1df204f228",
+          "start": "dc4f0547d64e4e79a204dfd09846154e",
+          "observerLag": 5.202521085739136,
+          "startReceiptLag": 9.000895977020264,
+          "observerForwardedAt": 1797165349.556581,
+          "expiresAt": 1797165347,
+          "startForwardedAt": 1797165352.590513,
+          "calls": [
+            {
+              "call_id": "cfcaf8aa324d447d8dfd4e1df204f228",
+              "request_id": "f18f0c1160a94d4999949b861c0e451e",
+              "tool": "list_sessions",
+              "message_id": "7a6b678924534680b375d0bc957cf4d8",
+              "epoch": 1,
+              "workspace_revision": 1,
+              "state": "reconciling",
+              "error": "device_timeout",
+              "resultNull": 1
+            },
+            {
+              "call_id": "dc4f0547d64e4e79a204dfd09846154e",
+              "request_id": "e38c130e8a944c5c9c39eb8e59dd12a0",
+              "tool": "start_process",
+              "message_id": "dd40aaa66db445ee81f1d7260e09653d",
+              "epoch": 1,
+              "workspace_revision": 1,
+              "state": "reconciling",
+              "error": "workspace_registration_changed",
+              "resultNull": 1
+            }
+          ],
+          "routes": [],
+          "fences": [
+            {
+              "workspace_id": "4ce97345-1ccd-4829-b1de-7cbb82418207",
+              "generation": 1,
+              "device_id": "59859005-b131-4712-b427-de37f6c89c41",
+              "epoch": 1,
+              "message_id": "40dc7137437dc6dbd77639bb6cad3b13",
+              "proof": "workspace"
+            }
+          ]
+        },
+        "beyond": {
+          "observer": "1e3db4a06f0d4ec78e3140a45487412d",
+          "start": "3de50e1ff79c45c1ba05fe2d77ab6892",
+          "observerLag": 13.000787019729614,
+          "startReceiptLag": 17.002061128616333,
+          "observerForwardedAt": 1797165370.729983,
+          "expiresAt": null,
+          "startForwardedAt": 1797165374.112406,
+          "calls": [
+            {
+              "call_id": "1e3db4a06f0d4ec78e3140a45487412d",
+              "request_id": "8d0d87da8a464785b3a0e8d6a0a3001d",
+              "tool": "list_sessions",
+              "message_id": "cc2f274ef45f4fe4a949345ae32b2940",
+              "epoch": 1,
+              "workspace_revision": 1,
+              "state": "reconciling",
+              "error": "device_timeout",
+              "resultNull": 1
+            },
+            {
+              "call_id": "3de50e1ff79c45c1ba05fe2d77ab6892",
+              "request_id": "debe32a63eae420589cbcee96a3e3153",
+              "tool": "start_process",
+              "message_id": "b926d471fa2149a6a3ee64a2335f65ad",
+              "epoch": 1,
+              "workspace_revision": 1,
+              "state": "reconciling",
+              "error": "workspace_registration_changed",
+              "resultNull": 1
+            }
+          ],
+          "routes": [],
+          "fences": []
+        }
+      },
+      "settledFileCall": "3423d12b5e504260b53c282dfc3dd26e",
+      "stdinDuringLock": "9716fe4b1a564a159346fc329f075af0",
+      "expiredReceipt": "6161b1166ad3497790ede83922cb28a0",
+      "searchStartFailure": "51a0263f0fb64425a0319b520f6283ff",
+      "knownFinal": [
+        "075ae293b2d54c778349d7ccb25e33eb"
+      ],
+      "rpcInvocations": 526,
+      "firstRpcAt": 1797165264.141238,
+      "lastRpcAt": 1797165685.180773
+    },
+    "Linux": {
+      "evidence": "runtime/m6-r10-do01/evidence/release/Linux",
+      "deviceId": "f6628125-3a06-44c5-9daa-d12c66060424",
+      "agent": {
+        "architecture": "aarch64",
+        "agentVersion": "0.1.0",
+        "os": "Linux",
+        "epoch": 1,
+        "deviceId": "f6628125-3a06-44c5-9daa-d12c66060424",
+        "call_id": "06d9077d6c50475dbe849b4fb56039b4"
+      },
+      "contract": [
+        {
+          "stage": "a5-fresh",
+          "at": 1797165296.276801,
+          "exit": 0,
+          "isError": false,
+          "rpcId": "761cedaefbfd41d5931ebc98aa95fe00",
+          "call_id": "b03cfdef54b44d00b0bc30667983c368",
+          "messageId": "46fba581034a41d7959c914ec59b2238",
+          "session_id": "9cd20e9f-f202-4eff-bf8f-0fe67465c273",
+          "pid": 137,
+          "pgid": 137,
+          "uid": 1000,
+          "process_state": "running",
+          "exit_code": null,
+          "code": null,
+          "epoch": 1,
+          "workspaceRevision": 1
+        },
+        {
+          "stage": "a5-fresh",
+          "at": 1797165297.084917,
+          "exit": 0,
+          "isError": false,
+          "rpcId": "e0862a77eb2f4e21bf20ad2eb61d1425",
+          "call_id": "f6da70b902f24ed08b79bc0f702932d1",
+          "messageId": "af037255945c42fea6cc0275f0e16ae8",
+          "session_id": "9cd20e9f-f202-4eff-bf8f-0fe67465c273",
+          "pid": 137,
+          "pgid": 137,
+          "uid": 1000,
+          "process_state": "exited",
+          "exit_code": 0,
+          "code": null,
+          "epoch": 1,
+          "workspaceRevision": 1
+        },
+        {
+          "stage": "a5-fresh",
+          "at": 1797165297.7528782,
+          "exit": 0,
+          "isError": false,
+          "rpcId": "3b22e5e4af9e4077a9c32d19b3452610",
+          "call_id": "3c7e81bd6ca946cbae862150c5393237",
+          "messageId": "875782f9e20c4befb97ae177451a3b16",
+          "session_id": "9cd20e9f-f202-4eff-bf8f-0fe67465c273",
+          "pid": 137,
+          "pgid": 137,
+          "uid": 1000,
+          "process_state": "exited",
+          "exit_code": 0,
+          "code": null,
+          "epoch": 1,
+          "workspaceRevision": 1
+        },
+        {
+          "stage": "a5-fresh",
+          "at": 1797165297.906865,
+          "exit": 1,
+          "isError": true,
+          "rpcId": "6a590fd5768d4c3180ef561fc30981dd",
+          "call_id": "c3c1982b4b2b4188ab653570df38b321",
+          "messageId": "ebc6c140c1674070b43c044e671a114e",
+          "session_id": "bbaa84f9-e09c-4da0-ad8b-458af7c1c62c",
+          "pid": 141,
+          "pgid": 141,
+          "uid": 1000,
+          "process_state": "failed",
+          "exit_code": 7,
+          "code": "process_nonzero_exit",
+          "epoch": 1,
+          "workspaceRevision": 1
+        }
+      ],
+      "streams": [
+        {
+          "tag": "A",
+          "session_id": "b77e29fe-1b05-4bcd-ab6e-da9bbee4a963",
+          "startCall": "9309885bf5ec43e1a4683de3a50d37cc",
+          "stream": "stdout",
+          "sha256": "e9cc62ea5ddc99154571b0033af97e64af0d4a6497bc4994cbeb6eb6e010f31b",
+          "retained": 24720,
+          "total": 24720,
+          "matchesOwnStream": true,
+          "pages": 4
+        },
+        {
+          "tag": "A",
+          "session_id": "b77e29fe-1b05-4bcd-ab6e-da9bbee4a963",
+          "startCall": "9309885bf5ec43e1a4683de3a50d37cc",
+          "stream": "stderr",
+          "sha256": "14c032ebeb0ef4ea58e471b7438b75e68ace2ab4aa0996426113f6a87c08162d",
+          "retained": 262144,
+          "total": 264710,
+          "matchesOwnStream": true,
+          "pages": 32
+        },
+        {
+          "tag": "B",
+          "session_id": "5b416db4-2210-4a86-a53f-37e71a07a584",
+          "startCall": "8aaea69d89574a069a017056b7a5dea2",
+          "stream": "stdout",
+          "sha256": "117a654de8904c1fef8b5d7c9e109d1e5cbd60b27c2cc47148b679df9508ca87",
+          "retained": 24720,
+          "total": 24720,
+          "matchesOwnStream": true,
+          "pages": 4
+        },
+        {
+          "tag": "B",
+          "session_id": "5b416db4-2210-4a86-a53f-37e71a07a584",
+          "startCall": "8aaea69d89574a069a017056b7a5dea2",
+          "stream": "stderr",
+          "sha256": "2a1e0f163dec619216fc9f2e3ef71acda4212c3e2ff895c3cb824e80336477e7",
+          "retained": 262144,
+          "total": 264710,
+          "matchesOwnStream": true,
+          "pages": 32
+        }
+      ],
+      "group": {
+        "start": "45c6e9f69c8043e5b0fdf8e98369a144",
+        "sid": "cc59e29e-0f2d-4ab2-9963-0f74f329d8ae",
+        "before": {
+          "at": 1797165310.586953,
+          "exit": 0,
+          "rows": "{\"158\": [\"S\", \"54\", \"158\", \"158\"], \"160\": [\"S\", \"158\", \"158\", \"158\"]}",
+          "pids": [
+            158,
+            160
+          ]
+        },
+        "after": {
+          "at": 1797165311.3464289,
+          "exit": 0,
+          "rows": "{\"158\": null, \"160\": null}",
+          "pids": [
+            158,
+            160
+          ]
+        },
+        "signals": [
+          {
+            "event": "process.group_signal",
+            "pid": 54,
+            "at": 1797165310.6642048,
+            "session_id": "cc59e29e-0f2d-4ab2-9963-0f74f329d8ae",
+            "start_call_id": "45c6e9f69c8043e5b0fdf8e98369a144",
+            "worker": 158,
+            "pgid": 158,
+            "signal": "SIGTERM"
+          },
+          {
+            "event": "process.group_signal",
+            "pid": 54,
+            "at": 1797165311.164367,
+            "session_id": "cc59e29e-0f2d-4ab2-9963-0f74f329d8ae",
+            "start_call_id": "45c6e9f69c8043e5b0fdf8e98369a144",
+            "worker": 158,
+            "pgid": 158,
+            "signal": "SIGKILL"
+          },
+          {
+            "event": "process.final",
+            "pid": 54,
+            "at": 1797165311.1656604,
+            "worker": 158,
+            "session_id": "cc59e29e-0f2d-4ab2-9963-0f74f329d8ae",
+            "start_call_id": "45c6e9f69c8043e5b0fdf8e98369a144",
+            "pgid": 158,
+            "uid": 1000,
+            "started_at": "2026-12-13T12:35:09.730040+00:00",
+            "process_state": "cancelled",
+            "group_gone": true,
+            "exit_code": null,
+            "signal": 9,
+            "code": "process_cancelled"
+          }
+        ],
+        "stable": [
+          "cancelled",
+          "cancelled"
+        ]
+      },
+      "rootObservations": {
+        "absent": {
+          "observer": "161d11510c3444f1be13fe220d895ca8",
+          "start": "ea22838b2aa94715b7e001e92a810380",
+          "observerLag": 5.202538013458252,
+          "startReceiptLag": 9.002397060394287,
+          "observerForwardedAt": 1797165326.938825,
+          "expiresAt": null,
+          "startForwardedAt": 1797165329.4907641,
+          "calls": [
+            {
+              "call_id": "161d11510c3444f1be13fe220d895ca8",
+              "request_id": "1312d7d1bbe74929bf7f9fae6e2bac14",
+              "tool": "list_sessions",
+              "message_id": "b9dc081fd1424b08976ca76ef7b0c489",
+              "epoch": 1,
+              "workspace_revision": 1,
+              "state": "reconciling",
+              "error": "device_timeout",
+              "resultNull": 1
+            },
+            {
+              "call_id": "ea22838b2aa94715b7e001e92a810380",
+              "request_id": "a2171e37e57e4d7fb6f6673ae128893b",
+              "tool": "start_process",
+              "message_id": "1ac8415d02b74a06b03977ea9606a288",
+              "epoch": 1,
+              "workspace_revision": 1,
+              "state": "reconciling",
+              "error": "workspace_registration_changed",
+              "resultNull": 1
+            }
+          ],
+          "routes": [],
+          "fences": [
+            {
+              "workspace_id": "43817b27-63a2-467c-94ba-0f6ca166a0f6",
+              "generation": 1,
+              "device_id": "f6628125-3a06-44c5-9daa-d12c66060424",
+              "epoch": 1,
+              "message_id": "0b88fa34b1777d4181b38fd564666a45",
+              "proof": "workspace"
+            }
+          ]
+        },
+        "replacement": {
+          "observer": "01740cd2e93641369d9b17975d78115c",
+          "start": "fcdb5eb0eb364feabce9ee23f0cb91ac",
+          "observerLag": 5.201221942901611,
+          "startReceiptLag": 9.000658988952637,
+          "observerForwardedAt": 1797165341.31288,
+          "expiresAt": null,
+          "startForwardedAt": 1797165343.849442,
+          "calls": [
+            {
+              "call_id": "01740cd2e93641369d9b17975d78115c",
+              "request_id": "5f825a959f5d41278d63b46452f0eb4d",
+              "tool": "list_sessions",
+              "message_id": "78c06d70e5e7415d89d81cf87a59a4d4",
+              "epoch": 1,
+              "workspace_revision": 1,
+              "state": "reconciling",
+              "error": "device_timeout",
+              "resultNull": 1
+            },
+            {
+              "call_id": "fcdb5eb0eb364feabce9ee23f0cb91ac",
+              "request_id": "ed15a69a44604a69bc19e53892ac0fe1",
+              "tool": "start_process",
+              "message_id": "9981df2ce91b4719a5b2b169cd9a2f59",
+              "epoch": 1,
+              "workspace_revision": 1,
+              "state": "reconciling",
+              "error": "workspace_registration_changed",
+              "resultNull": 1
+            }
+          ],
+          "routes": [],
+          "fences": [
+            {
+              "workspace_id": "a1b2cf05-2336-4aa9-a12f-a4362bcaf0c1",
+              "generation": 1,
+              "device_id": "f6628125-3a06-44c5-9daa-d12c66060424",
+              "epoch": 1,
+              "message_id": "27f22209137fd599a39cebe3f5a1b77b",
+              "proof": "workspace"
+            }
+          ]
+        },
+        "observation-expiry2": {
+          "observer": "6c8ebea99308480093a0e45e8b172282",
+          "start": "50e7c2a841bb4eaeb3229b290639a1cf",
+          "observerLag": 5.2008421421051025,
+          "startReceiptLag": 9.000700950622559,
+          "observerForwardedAt": 1797165365.034493,
+          "expiresAt": 1797165362,
+          "startForwardedAt": 1797165367.393466,
+          "calls": [
+            {
+              "call_id": "50e7c2a841bb4eaeb3229b290639a1cf",
+              "request_id": "36e2956a1a234ca5b17d96ede48509f7",
+              "tool": "start_process",
+              "message_id": "99dcb21da2e14c26bf2fd8791c2b920e",
+              "epoch": 1,
+              "workspace_revision": 1,
+              "state": "reconciling",
+              "error": "workspace_registration_changed",
+              "resultNull": 1
+            },
+            {
+              "call_id": "6c8ebea99308480093a0e45e8b172282",
+              "request_id": "18cb63d37885475c845a21765e4c0964",
+              "tool": "list_sessions",
+              "message_id": "58d706678b1642ac86ea5ff78d82971f",
+              "epoch": 1,
+              "workspace_revision": 1,
+              "state": "reconciling",
+              "error": "device_timeout",
+              "resultNull": 1
+            }
+          ],
+          "routes": [],
+          "fences": [
+            {
+              "workspace_id": "631593ff-ebfc-4387-b47c-ed0bbdfe3225",
+              "generation": 1,
+              "device_id": "f6628125-3a06-44c5-9daa-d12c66060424",
+              "epoch": 1,
+              "message_id": "ec08339ebeab3ae4bdfa779545914136",
+              "proof": "workspace"
+            }
+          ]
+        },
+        "beyond": {
+          "observer": "1554918ec89a4f4f810032ebdc294987",
+          "start": "c3a8bcd22eda4428a0a76c86920542f8",
+          "observerLag": 13.000761032104492,
+          "startReceiptLag": 17.001617908477783,
+          "observerForwardedAt": 1797165387.029666,
+          "expiresAt": null,
+          "startForwardedAt": 1797165389.773493,
+          "calls": [
+            {
+              "call_id": "1554918ec89a4f4f810032ebdc294987",
+              "request_id": "7f7ab4414d4f44fd9a93f46427d8bc8a",
+              "tool": "list_sessions",
+              "message_id": "a87fc70f72164d26bba32c674204c574",
+              "epoch": 1,
+              "workspace_revision": 1,
+              "state": "reconciling",
+              "error": "device_timeout",
+              "resultNull": 1
+            },
+            {
+              "call_id": "c3a8bcd22eda4428a0a76c86920542f8",
+              "request_id": "de548beda4484f5d9f6cd048614e94dc",
+              "tool": "start_process",
+              "message_id": "87cfea50e6bf4362a84e977686768d5b",
+              "epoch": 1,
+              "workspace_revision": 1,
+              "state": "reconciling",
+              "error": "workspace_registration_changed",
+              "resultNull": 1
+            }
+          ],
+          "routes": [],
+          "fences": []
+        }
+      },
+      "settledFileCall": "e1b1a9af98d04012b3d3aea366c1e779",
+      "stdinDuringLock": "30c0a98083a446ef924f02ae4ee636e4",
+      "expiredReceipt": "5374190a732b48a98b7c0e5a5c15b5b0",
+      "searchStartFailure": "fd397b3834b34e14a18ae4239e192168",
+      "knownFinal": [
+        "4560666b05db491e8118ee359a21e256"
+      ],
+      "rpcInvocations": 438,
+      "firstRpcAt": 1797165268.976011,
+      "lastRpcAt": 1797165685.183296
+    }
+  },
+  "sourceDelta": {
+    "docs/M6-processes.md": [
+      "dc7769b902f18774af84b51714a498bbddc69d3b",
+      "6785ed8fb26a8e586d106b3d9f3c06bcf79451e5",
+      "100644",
+      "100644"
+    ],
+    "meadeo_mcp/agent.py": [
+      "aa7568a2d22c7866005d64932c7eaaddcd9c9527",
+      "39f6518e271f199b367bd038c0192c79ebcadae5",
+      "100644",
+      "100644"
+    ],
+    "meadeo_mcp/agent_drain.py": [
+      "7090569b0f028ccffef001e05f1c6b52ab081264",
+      "083f018af7cec82038132e14f8ebb78c2a45e85d",
+      "100644",
+      "100644"
+    ],
+    "meadeo_mcp/file_tools.py": [
+      "0e720eebba502fa2bfa82b51548f6d8f8b8ba938",
+      "b1a7ef68822f2678856d81863dcfa7f96d0b5d66",
+      "100644",
+      "100644"
+    ],
+    "meadeo_mcp/search_worker.py": [
+      "2ea5d338d0025150b9272316d6612b94b1e635bb",
+      "f4da682fa832fe0ea8c103c05b265078b1da8784",
+      "100644",
+      "100644"
+    ],
+    "meadeo_mcp/server/calls.py": [
+      "a9e3ebafee5d0cb3f9eb310be10e592f311a24e5",
+      "59873c9f8a5de4c27ec74365107254a1069076ee",
+      "100644",
+      "100644"
+    ],
+    "meadeo_mcp/server/channels.py": [
+      "01cf7b13cecc5dd17af177a31cde8f0e6e7c9e80",
+      "198de5fd41ea1d058aa28b3d00e093f3acc04283",
+      "100644",
+      "100644"
+    ],
+    "meadeo_mcp/server/workspaces.py": [
+      "c67417b33ee620cc13421930d533d31474101976",
+      "e51bd48b0f128bf9f6f3f65fc3f633895ed78db6",
+      "100644",
+      "100644"
+    ]
+  },
+  "evidenceBoundaries": {
+    "actual": "Own CLI rpc tools/call -> isolated issuer/server and paired agent. Product calls, stdout/stderr, tool failure, timeline and event observations are separate from CLI driver exits. See release/{Mac,Linux}/rpc.jsonl, commands.tsv and *.events.jsonl.gz.",
+    "controlled": "Own loopback relay delayed/repeated unchanged frames or withheld HTTP confirmation; temporary DB held BEGIN IMMEDIATE; private receipt prepared-name reservation induced real OS save failure; management setup, temporary parent access restrictions, role lifecycle and isolated Linux dependency installation. No clock adjustment or fake device result.",
+    "independent": "Read-only ps or scoped /proc and signal-0 observation, read-only SQLite, Git input tree and mode/byte verification. Epoch/UID/PID values are namespace-specific.",
+    "fixture": "No new test cases. Original V9/V10 programs created disposable databases, one genuine V10 start and retired grant was migrated offline. These are controlled migration inputs, not production deployment.",
+    "historical": "R3-R9 reports left intact. evidence/final and supplement are R10 PRE-correction runs on 61ff7e2f, not final build evidence. release and followup/Linux are the current process build; realv10 is the older migration producer.",
+    "exceptions": "Pre-correction busy start at session retention limit, missed expiring observer because move was busy, rejected replacement confirmation and incorrect path in preliminary generation driver were kept. Linux release search returned running with zero rows; a first follow-up page used unexpected route arguments and returned HTTP 400/RPC -32602. Neither was counted as a completed search. followup/Linux/search-paged-control.json records the real completed page, matching snippet, errno from the next search and surviving SID in a fresh same-build Linux role. New bound registrations and actual final-build repetitions recorded separately. In the release Mac short-lock case initial lookup was acknowledged; subsequent product result and ledger are in file-settlement.json. No retries of start/stdin or write side effects.",
+    "security": "workspace cwd is not an OS sandbox. Exec has OS user rights. Pipe-only, no PTY, no guarantees for detached groups. Beyond observation retention or absent cleanup proof do not infer success. No cross-dialog ACL or 20-dialog capacity claim. No production/AWS, no new test suite, no shared index or source ref mutation, no commit/push/publish.",
+    "runtime": "Requested Mac native #41 / gpt-6.2-astra / xhigh / fast. Current projection acct_c016fd7eee0f64163068; own thread 01a26f4d-7a98-76b3-a669-9f5dd3488506 turn_context: model gpt-6.2-astra, effort xhigh, approval never; actual service tier not observed. No subagents used."
+  },
+  "nextGate": "Requirement manager pins candidate; independent read-only Review, human acceptance, source submission and publication remain separate."
+}

@@ -1,0 +1,622 @@
+{
+  "requirement": "req_7cefd134e230a72c",
+  "revision": 11,
+  "stage": "do",
+  "disposition": "blocked",
+  "at": "2026-12-13T14:10:33.737754+00:00",
+  "fixedInput": "04a44ebcdba1f8c81668abec962691d64bd3de83",
+  "acceptedParent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+  "native": {
+    "accountProjection": "acct_c016fd7eee0f64163068",
+    "requestedAccount": 41,
+    "turn": "01a26f94-38cc-7102-8d11-3ba5c3be898f",
+    "model": "gpt-6.2-astra",
+    "effort": "xhigh",
+    "requestedTier": "fast",
+    "observedTier": null
+  },
+  "preflight": "163 blobs and modes matched input, 123 outside index; zero staged changes and no unexplained unignored extras. M2/M7/M8 local refs and ancestry verified.",
+  "evidenceIndex": "runtime/m6-r11-do01/evidence-index.json",
+  "indexSha256": "3a299cc7482e626597e3d6a0dda6d6e057cc642bb26acd3621b6566617048242",
+  "sourceChanges": [
+    "docs/M6-processes.md",
+    "meadeo_mcp/agent.py",
+    "meadeo_mcp/agent_drain.py",
+    "meadeo_mcp/search_sessions.py",
+    "meadeo_mcp/server/call_api.py",
+    "meadeo_mcp/server/calls.py",
+    "meadeo_mcp/server/channels.py",
+    "meadeo_mcp/server/workspace_roots.py",
+    "meadeo_mcp/server/workspaces.py"
+  ],
+  "steps": [
+    {
+      "stepIndex": 0,
+      "state": "done",
+      "result": "Real cwd, UID, SID and input refusal; explicit root observation binds to original approval, generation and epoch independently of result access."
+    },
+    {
+      "stepIndex": 1,
+      "state": "done",
+      "result": "Two-stream long output, truncation, stable terminal metadata, concurrent reads, real timeout, signal and nonzero exits."
+    },
+    {
+      "stepIndex": 2,
+      "state": "done",
+      "result": "Actual stdin, lists, short/disconnected result wait; original correlated late start becomes visible only after authorized proof of the same healthy root."
+    },
+    {
+      "stepIndex": 3,
+      "state": "blocked",
+      "result": "Bounded owned-group cancellation and receipt recovery observed on both; search collector post-spawn OS failure observed on Linux only."
+    },
+    {
+      "stepIndex": 4,
+      "state": "blocked",
+      "result": "Original four operations, overlapping streams, cancellation and most correction windows executed; required Mac collector post-spawn failure lacks safe isolation/evidence."
+    }
+  ],
+  "platforms": {
+    "Linux": {
+      "evidenceDir": "runtime/m6-r11-do01/evidence/final/Linux",
+      "versions": {
+        "server_info": {
+          "exit": 0,
+          "isError": false,
+          "result": {
+            "version": "0.1.0",
+            "pid": 27168,
+            "protocolVersion": "2026-07-28",
+            "buildSha": "5f0e5b6608dbd1356311c279fdc97114437bdf7b8e9fac3112cf8f24b95495de",
+            "service": "meadeo-server"
+          }
+        },
+        "get_device_info": {
+          "exit": 0,
+          "isError": false,
+          "result": {
+            "architecture": "aarch64",
+            "agentVersion": "0.1.0",
+            "os": "Linux",
+            "epoch": 2,
+            "deviceId": "43283c4b-5114-4536-95cc-574e5fcede35",
+            "call_id": "3ccd66fc57de41a5bf928a1ac10d2b0c"
+          }
+        }
+      },
+      "agentDigest": {
+        "digest": "5f0e5b6608dbd1356311c279fdc97114437bdf7b8e9fac3112cf8f24b95495de",
+        "count": 42,
+        "os": "Linux"
+      },
+      "initialWorkspace": "d9a43d2d-2735-40c9-8c06-f4c8a1644502",
+      "uid": 1000,
+      "healthyRoot": {
+        "call": "0414f6ab63354e33bb057d23bebf226f",
+        "sid": "f73a5203-f6e4-4c49-a0be-8de33f335348",
+        "pid": 591,
+        "epoch": 2,
+        "dispatchCount": 1,
+        "startCount": 1,
+        "oldDisclosure": {
+          "code": "call_not_found",
+          "requestId": "fc38496eb7fd4f66b3fdbe4ea6e03181"
+        },
+        "eventsHTTP": 404,
+        "subEnd": {
+          "at": 1797170709.4717429,
+          "kind": "end",
+          "seq": null,
+          "type": null,
+          "reason": "call_not_found",
+          "status": 404
+        },
+        "afterReproof": "12345\nhealthy-origin\n"
+      },
+      "rootMissing": {
+        "management": [
+          {
+            "at": 1797170029.714933,
+            "end": 1797170033.848546,
+            "command": [
+              "workspaces",
+              "confirm-root",
+              "--id",
+              "b8bd9274-0697-46e7-bb75-97b75100d53f"
+            ],
+            "exit": 1,
+            "reply": {},
+            "error": "ERROR: Management request refused (HTTP 401)"
+          }
+        ],
+        "wire": [
+          {
+            "at": 1797170029.834553,
+            "kind": "confirm_observation",
+            "reason": "root_missing",
+            "mid": "8edb6809236e4d01ab1c5bc350aea916",
+            "epoch": 2,
+            "revision": 2
+          },
+          {
+            "at": 1797170029.834644,
+            "kind": "received",
+            "type": "workspace_result",
+            "mid": "8edb6809236e4d01ab1c5bc350aea916",
+            "sha256": "756f42dbc1490d137c54aac8fd125db9e0627584855602d9afb8f45fe9d37390",
+            "delay": 5.4
+          },
+          {
+            "at": 1797170035.235323,
+            "kind": "forward",
+            "type": "workspace_result",
+            "mid": "8edb6809236e4d01ab1c5bc350aea916",
+            "sha256": "756f42dbc1490d137c54aac8fd125db9e0627584855602d9afb8f45fe9d37390"
+          },
+          {
+            "at": 1797170035.742938,
+            "kind": "received",
+            "type": "workspace_forgotten",
+            "mid": "f3a042e8537eb3160ede95fd4331c7e7",
+            "sha256": "a361962558624cd41283737aa4da3397e46f3792e217cf5c7840c820c04370e4",
+            "delay": 0
+          },
+          {
+            "at": 1797170035.74314,
+            "kind": "forward",
+            "type": "workspace_forgotten",
+            "mid": "f3a042e8537eb3160ede95fd4331c7e7",
+            "sha256": "a361962558624cd41283737aa4da3397e46f3792e217cf5c7840c820c04370e4"
+          }
+        ],
+        "expiresAt": 1797170032,
+        "root": [
+          {
+            "state": "invalid",
+            "source_event": 21
+          }
+        ],
+        "drains": [
+          {
+            "workspace_id": "b8bd9274-0697-46e7-bb75-97b75100d53f",
+            "generation": 1,
+            "device_id": "43283c4b-5114-4536-95cc-574e5fcede35",
+            "epoch": 2,
+            "message_id": "f3a042e8537eb3160ede95fd4331c7e7",
+            "proof": "workspace"
+          }
+        ],
+        "readOnlyOS": {
+          "at": 1797170046.492894,
+          "exit": 0,
+          "rows": "{\"267\": null}",
+          "pids": [
+            267
+          ]
+        }
+      },
+      "groupCancel": {
+        "start": "21e0a664c9fa480f94a93d6cf9179d43",
+        "sid": "7ff40928-99c7-43e9-bd3d-8aa7ac5269c6",
+        "osBefore": {
+          "at": 1797169552.3426292,
+          "exit": 0,
+          "rows": "{\"105\": [\"S\", \"40\", \"105\", \"105\"], \"107\": [\"S\", \"105\", \"105\", \"105\"]}",
+          "pids": [
+            105,
+            107
+          ]
+        },
+        "osAfter": {
+          "at": 1797169553.081296,
+          "exit": 0,
+          "rows": "{\"105\": null, \"107\": null}",
+          "pids": [
+            105,
+            107
+          ]
+        },
+        "stable": true,
+        "group": {
+          "at": 1797170331.414639,
+          "pgid": 503,
+          "exit": 0,
+          "result": "ESRCH"
+        }
+      },
+      "streams": [
+        {
+          "session_id": "04b3f519-a669-4fee-829d-57b56e212986",
+          "stream": "stdout",
+          "tag": "A",
+          "retained": 24696,
+          "total": 24696,
+          "dropped": 0,
+          "matchesOwnStream": true
+        },
+        {
+          "session_id": "04b3f519-a669-4fee-829d-57b56e212986",
+          "stream": "stderr",
+          "tag": "A",
+          "retained": 262144,
+          "total": 264453,
+          "dropped": 2309,
+          "matchesOwnStream": true
+        },
+        {
+          "session_id": "92003b63-3321-4f2b-b19b-f35bb7ba8fc9",
+          "stream": "stdout",
+          "tag": "B",
+          "retained": 24696,
+          "total": 24696,
+          "dropped": 0,
+          "matchesOwnStream": true
+        },
+        {
+          "session_id": "92003b63-3321-4f2b-b19b-f35bb7ba8fc9",
+          "stream": "stderr",
+          "tag": "B",
+          "retained": 262144,
+          "total": 264453,
+          "dropped": 2309,
+          "matchesOwnStream": true
+        }
+      ],
+      "orderedNonzeroCall": "b77d34545c5f45d7840d188cfcc1544a",
+      "lockSpanSeconds": 6.848772764205933,
+      "refusedDuringLock": 15,
+      "fileReceipt": {
+        "call": "1f13b5e2c081475a85f33f77b828f448",
+        "oldEpoch": 1,
+        "newEpoch": 2,
+        "real503": 16,
+        "pending": "reconciling",
+        "other": "succeeded",
+        "after": "succeeded",
+        "file": "base|single-r11",
+        "events": [
+          {
+            "seq": 1,
+            "type": "queued"
+          },
+          {
+            "seq": 2,
+            "type": "dispatching"
+          },
+          {
+            "seq": 3,
+            "type": "dispatched"
+          },
+          {
+            "seq": 4,
+            "type": "acknowledged"
+          },
+          {
+            "seq": 5,
+            "type": "reconciling"
+          },
+          {
+            "seq": 6,
+            "type": "succeeded"
+          }
+        ]
+      },
+      "search": {
+        "pages": 4,
+        "last": "completed",
+        "hasMore": false,
+        "collectorFailure": "see search-handoff.json"
+      }
+    },
+    "Mac": {
+      "evidenceDir": "runtime/m6-r11-do01/evidence/final/Mac",
+      "versions": {
+        "server_info": {
+          "exit": 0,
+          "isError": false,
+          "result": {
+            "version": "0.1.0",
+            "pid": 26951,
+            "protocolVersion": "2026-07-28",
+            "buildSha": "5f0e5b6608dbd1356311c279fdc97114437bdf7b8e9fac3112cf8f24b95495de",
+            "service": "meadeo-server"
+          }
+        },
+        "get_device_info": {
+          "exit": 0,
+          "isError": false,
+          "result": {
+            "architecture": "arm64",
+            "agentVersion": "0.1.0",
+            "os": "Darwin",
+            "epoch": 2,
+            "deviceId": "f4e39b08-242e-4819-90b1-ba5846f96dec",
+            "call_id": "3571f195a7da423faa903037533c67ac"
+          }
+        }
+      },
+      "agentDigest": {
+        "digest": "5f0e5b6608dbd1356311c279fdc97114437bdf7b8e9fac3112cf8f24b95495de",
+        "count": 42,
+        "os": "Darwin"
+      },
+      "initialWorkspace": "de3c421b-cf61-478c-bb6c-c6153792901e",
+      "uid": 501,
+      "healthyRoot": {
+        "call": "6ea95f5fe6fe4aafbf9c0b380f81c16c",
+        "sid": "32d4a40b-caee-41aa-b0d3-546aca4289c5",
+        "pid": 47969,
+        "epoch": 2,
+        "dispatchCount": 1,
+        "startCount": 1,
+        "oldDisclosure": {
+          "code": "call_not_found",
+          "requestId": "9218fd10b05b4a15b9851e7336799d57"
+        },
+        "eventsHTTP": 404,
+        "subEnd": {
+          "at": 1797170709.4791942,
+          "kind": "end",
+          "seq": null,
+          "type": null,
+          "reason": "call_not_found",
+          "status": 404
+        },
+        "afterReproof": "12345\nhealthy-origin\n"
+      },
+      "rootMissing": {
+        "management": [
+          {
+            "at": 1797170010.758941,
+            "end": 1797170014.920128,
+            "command": [
+              "workspaces",
+              "confirm-root",
+              "--id",
+              "006ea3eb-7476-4555-ac63-f96a3d386704"
+            ],
+            "exit": 1,
+            "reply": {},
+            "error": "ERROR: Management request refused (HTTP 401)"
+          }
+        ],
+        "wire": [
+          {
+            "at": 1797170010.892371,
+            "kind": "confirm_observation",
+            "reason": "root_missing",
+            "mid": "87e0c4c307484d119f36d385b5b20457",
+            "epoch": 2,
+            "revision": 2
+          },
+          {
+            "at": 1797170010.892475,
+            "kind": "received",
+            "type": "workspace_result",
+            "mid": "87e0c4c307484d119f36d385b5b20457",
+            "sha256": "1d70c9dc48dd5136501104ce39d2cfdf73cec140cfd21f5bee94c2efe9241125",
+            "delay": 5.4
+          },
+          {
+            "at": 1797170016.29487,
+            "kind": "forward",
+            "type": "workspace_result",
+            "mid": "87e0c4c307484d119f36d385b5b20457",
+            "sha256": "1d70c9dc48dd5136501104ce39d2cfdf73cec140cfd21f5bee94c2efe9241125"
+          },
+          {
+            "at": 1797170016.951682,
+            "kind": "received",
+            "type": "workspace_forgotten",
+            "mid": "fc61fad579224e523f47974c243072cc",
+            "sha256": "cbfb228dfb99cdccd64c26fed207e9753ad4fe27f38b2dae3011255779149c32",
+            "delay": 0
+          },
+          {
+            "at": 1797170016.9519749,
+            "kind": "forward",
+            "type": "workspace_forgotten",
+            "mid": "fc61fad579224e523f47974c243072cc",
+            "sha256": "cbfb228dfb99cdccd64c26fed207e9753ad4fe27f38b2dae3011255779149c32"
+          }
+        ],
+        "expiresAt": 1797170013,
+        "root": [
+          {
+            "state": "invalid",
+            "source_event": 21
+          }
+        ],
+        "drains": [
+          {
+            "workspace_id": "006ea3eb-7476-4555-ac63-f96a3d386704",
+            "generation": 1,
+            "device_id": "f4e39b08-242e-4819-90b1-ba5846f96dec",
+            "epoch": 2,
+            "message_id": "fc61fad579224e523f47974c243072cc",
+            "proof": "workspace"
+          }
+        ],
+        "readOnlyOS": {
+          "at": 1797170046.4212632,
+          "exit": 1,
+          "rows": "",
+          "pids": [
+            37124
+          ]
+        }
+      },
+      "groupCancel": {
+        "start": "e5467a30cb414c0496df39e320aec6e2",
+        "sid": "4b6be354-f1c2-49da-a7f6-41ad2df5ae5a",
+        "osBefore": {
+          "at": 1797169549.298545,
+          "exit": 0,
+          "rows": "29051 27166 29051   501 Ss  \n29054 29051 29051   501 S",
+          "pids": [
+            29051,
+            29054
+          ]
+        },
+        "osAfter": {
+          "at": 1797169550.2019289,
+          "exit": 1,
+          "rows": "",
+          "pids": [
+            29051,
+            29054
+          ]
+        },
+        "stable": true,
+        "group": {
+          "at": 1797170336.0680351,
+          "pgid": 40124,
+          "exit": 0,
+          "result": "ESRCH"
+        }
+      },
+      "streams": [
+        {
+          "session_id": "00e065c8-644d-4f63-af0d-a142384d12fe",
+          "stream": "stdout",
+          "tag": "A",
+          "retained": 24648,
+          "total": 24648,
+          "dropped": 0,
+          "matchesOwnStream": true
+        },
+        {
+          "session_id": "00e065c8-644d-4f63-af0d-a142384d12fe",
+          "stream": "stderr",
+          "tag": "A",
+          "retained": 262144,
+          "total": 263939,
+          "dropped": 1795,
+          "matchesOwnStream": true
+        },
+        {
+          "session_id": "9dd9c6e3-8d20-49e1-ab1f-bf925ddf2b26",
+          "stream": "stdout",
+          "tag": "B",
+          "retained": 24648,
+          "total": 24648,
+          "dropped": 0,
+          "matchesOwnStream": true
+        },
+        {
+          "session_id": "9dd9c6e3-8d20-49e1-ab1f-bf925ddf2b26",
+          "stream": "stderr",
+          "tag": "B",
+          "retained": 262144,
+          "total": 263939,
+          "dropped": 1795,
+          "matchesOwnStream": true
+        }
+      ],
+      "orderedNonzeroCall": "96dd47dc006d4f7cbc4ede199c721890",
+      "lockSpanSeconds": 6.8438849449157715,
+      "refusedDuringLock": 15,
+      "fileReceipt": {
+        "call": "eb6f1b09b53e406999e64907a9121e0c",
+        "oldEpoch": 1,
+        "newEpoch": 2,
+        "real503": 14,
+        "pending": "reconciling",
+        "other": "succeeded",
+        "after": "succeeded",
+        "file": "base|single-r11",
+        "events": [
+          {
+            "seq": 1,
+            "type": "queued"
+          },
+          {
+            "seq": 2,
+            "type": "dispatching"
+          },
+          {
+            "seq": 3,
+            "type": "dispatched"
+          },
+          {
+            "seq": 4,
+            "type": "acknowledged"
+          },
+          {
+            "seq": 5,
+            "type": "reconciling"
+          },
+          {
+            "seq": 6,
+            "type": "succeeded"
+          }
+        ]
+      },
+      "search": {
+        "pages": 4,
+        "last": "completed",
+        "hasMore": false,
+        "collectorFailure": "not safely reproduced"
+      }
+    }
+  },
+  "evidenceClassification": {
+    "current": "Product MCP -> paired device; rpc.jsonl contains actual client exit, isError and responses. CLI, tool outcome, durable call state and OS exit are distinct. Initial c6416263 evidence is not final-build evidence.",
+    "controlled": "Isolated loopback frame delays/repeats without rewriting; clock not altered. Private DB write locks; Linux cgroup scoped to dedicated container. No fabricated worker exceptions or receipts.",
+    "readOnly": "ps or limited /proc and process-group signal 0, lifecycle logs, filtered SQL and digest verification; not substitute command execution. Linux PIDs are container-local.",
+    "historical": "R10 index rehashed 461 originals; not claimed as R11 executions.",
+    "fixture": "No fabricated replies; offline migration checks use product-created V9/V10 DB copies. No new test cases."
+  },
+  "nonPassHistory": [
+    "Linux first isolated administration setup stopped before pairing (NameError).",
+    "Mac entry a3 attempted after original grant expiry, no SID; not a process start.",
+    "First healthy/confirm/search attempts encountered process_busy or missing preparation directories; retained CLI and later successful isolated registration samples.",
+    "First attempt to paginate search sent extra route fields: -32602; corrected handle-only get_more_search_results completed.",
+    "Expired admin event lookup failed locally in confirmed-expiry operator. Independent read-only recovery used the actual management 401, original wire, invalid binding, matched cleanup and OS PID observation.",
+    "Existing invalid registration not revived by update (409); new registration used instead of relaxing authorization.",
+    "Early devicebuild helper expected absent epoch.json. Follow-up package-read ran via MCP on both devices.",
+    "First migration launch omitted historical package releases.json and exited 1 before creation. Retried on required package files.",
+    "Linux first sync-repeat did not hit final-before-direct-result; sync-adjusted preserves separate observed sequence.",
+    "No Mac post-Popen thread failure; old errno=2 and successful searches are not evidence for that failure."
+  ],
+  "remaining": [
+    "Need an approved dedicated Mac environment with a safe local task/collector resource constraint or an equivalent independently justified OS-level mechanism. Do not exhaust shared resources or inject a synthetic exception. Rerun real post-spawn handoff failure, owned group disappearance and same-epoch companion interaction.",
+    "No independent Review, human acceptance, publication or commit. Revalidate affected evidence if the build changes."
+  ],
+  "boundary": "cwd is not an OS sandbox; exec has the permissions of the agent OS user. M6 does not certify inter-conversation authorization, OS isolation, capacity of 10–20 conversations, M12, M14 or M16. No production/AWS changes.",
+  "teardown": {
+    "entryMac": [
+      0,
+      0,
+      0
+    ],
+    "entryLinuxFirst": "NameError in role startup before pairing, rc=1",
+    "entryLinuxSecond": [
+      0,
+      0,
+      0
+    ],
+    "finalMac": [
+      0,
+      0,
+      0
+    ],
+    "finalLinuxManagement": [
+      0,
+      0,
+      0
+    ],
+    "roleExitOrder": [
+      "issuer",
+      "agent command (Linux: docker exec client)",
+      "server"
+    ],
+    "isolatedContainerRemoved": "03538cf6f8ad6dd13787105b1895bdebb2ae39d67feefda5c8cc43c74450ed92",
+    "isolatedImageRemoved": "12ac0d59e8a0c35b80d16129548a88c504b5d2a27d84980964f88465d3db4c0b",
+    "ramDisk": {
+      "initialDetach": 16,
+      "umount": 0,
+      "detach": 0
+    }
+  }
+}

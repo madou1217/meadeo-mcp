@@ -1,0 +1,141 @@
+{
+  "requirementId": "req_7cefd134e230a72c",
+  "revision": 23,
+  "stage": "do",
+  "runId": "stage_6540596bd2c3ae1e",
+  "attempt": 2,
+  "utc": "2026-12-14T13:58:56.140916+00:00",
+  "status": "blocked",
+  "firstGate": "independent_prelaunch_admission_missing",
+  "acceptance": {
+    "state": "not_run",
+    "Mac": "not_started",
+    "Linux": "not_started",
+    "deviceOperations": [],
+    "calls": [],
+    "sessions": [],
+    "realPids": [],
+    "outputPages": [],
+    "runtimeExitCodes": [],
+    "fixture": "not_run",
+    "independentOSObservation": "not_run"
+  },
+  "configuration": {
+    "requested": "#41 / gpt-6.2-astra / xhigh / fast",
+    "providerAccountProjectionMatched": true,
+    "nativeVersion": "0.177.3",
+    "actualModel": null,
+    "actualEffort": null,
+    "actualTier": null,
+    "independentReviewReceipt": null,
+    "subagentsLaunched": 0
+  },
+  "input": "938597e87769f494234fded7ea8e3e8c37f1be8f",
+  "tree": "d0de86282ebab94eebf59543fc58ceaeb30aadde",
+  "parent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+  "changeCount": 15,
+  "changedSourceAndModes": "runtime/m6-r23-do02/evidence/candidate.json",
+  "dependencies": {
+    "M2": {
+      "receiptObject": "5aaa06913328b60620f719fa371c8d0fca99a127",
+      "source": "389a158d58d1253e4449954dfbafac2e703c37bd"
+    },
+    "M7": {
+      "receiptObject": "329b0853c45cb72b267175839a21daf01a4d8ad3",
+      "source": "b2bce694005e40043eb09b066ba6dc3af48e1edd"
+    },
+    "M8": {
+      "receiptObject": "b33eb50f8ad82bb22476090668733aff1e2c91c8",
+      "source": "5e34dceb83f4a92d4db47526d22989a02e500cec"
+    }
+  },
+  "build": "c0ab4c96abce0cbe43765fb540ddc3ecb17c0bdb9cd4bab356444c0c1fe7bc13",
+  "artifacts": {
+    "seal": {
+      "path": "runtime/m6-r23-do02/evidence/candidate.json",
+      "sha256": "456d2443bb2f13dde59270c3837fd42b86d51108ece7bd5bec69ee4dc65b94c0"
+    },
+    "reviewGuide": "runtime/m6-r23-do02/evidence/reviewer-handoff.md",
+    "productAndOpsArchives": {
+      "ops": "2b32665241e0f541a46ebd9d19cd785076c7c4725a7be4b582395643c6294f9a",
+      "product": "4e4d67fdff38075e6ce56c634457ee692d329913828fb2d21b2c41cdf8d087e3"
+    },
+    "staticChecks": "runtime/m6-r23-do02/evidence/static-check.json",
+    "index": {
+      "path": "runtime/m6-r23-do02/evidence-index.json",
+      "members": 32,
+      "sha256": "8d3d0e81eec8853c008d6eec157c68720990a9348071218c83041f4e8b87ec50"
+    }
+  },
+  "sourceActions": [
+    "按实际可见行的设备/工作区版本复核投影和最终授权，不使用全局版本使无关读失败。",
+    "普通/重证独立有界名额；精确键结清与补偿；收帧验证原操作；重证先预留、并发成功与失效分离。",
+    "正式 CLI 显式只读 IPC，正常路径不启用；Mac/Linux 均接双角色门禁。",
+    "修正首次确认和绑定、ACK/result 记账忙、未交付页、列表及退出状态的准入核对；同构建的两端接线与整包校验。"
+  ],
+  "commandsActuallyRun": [
+    {
+      "command": "/private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -B runtime/m6-r23-do02/ops/inspect_candidate.py --freeze",
+      "rc": 0
+    },
+    {
+      "command": "/private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -B runtime/m6-r23-do02/ops/inspect_candidate.py",
+      "rc": 0
+    }
+  ],
+  "steps": [
+    {
+      "stepIndex": 0,
+      "stepStatus": "blocked",
+      "inputSummary": "启动与身份映射",
+      "currentAction": "核对交接及依赖，修订产品和运维，冻结并反读包。",
+      "outputSummary": "尚未通过自有 MCP 接受 start_process；无本轮 call/SID/PID/PGID/UID 或租期回执。",
+      "blockedReason": "冻结后未取得独立运行前准入。尚未通过自有 MCP 接受 start_process；无本轮 call/SID/PID/PGID/UID 或租期回执。",
+      "nextAction": "先独立审查冻结物；放行后从 Mac 的正式登录与受理开始。"
+    },
+    {
+      "stepIndex": 1,
+      "stepStatus": "blocked",
+      "inputSummary": "输出游标与失败终态",
+      "currentAction": "仅编译/复核双流校验和未交付页运维；无设备操作。",
+      "outputSummary": "未取得真实双流页、游标、截断或 EOF；设备退出 7、信号及超时均无回执。",
+      "blockedReason": "冻结后未取得独立运行前准入。未取得真实双流页、游标、截断或 EOF；设备退出 7、信号及超时均无回执。",
+      "nextAction": "取得两端真实开始回执，再分页并观察非零和超时。"
+    },
+    {
+      "stepIndex": 2,
+      "stepStatus": "blocked",
+      "inputSummary": "stdin、列表与调用关联",
+      "currentAction": "仅编译/复核查询关联、stdin 记账和双角色准入运维。",
+      "outputSummary": "未向设备写 stdin；无 hello 往返、列表、短等待 handle、独立查询响应或 SSE 续读。",
+      "blockedReason": "冻结后未取得独立运行前准入。未向设备写 stdin；无 hello 往返、列表、短等待 handle、独立查询响应或 SSE 续读。",
+      "nextAction": "有授权的原 SID 后做一次写入、按原 call 续查，不重发有副作用动作。"
+    },
+    {
+      "stepIndex": 3,
+      "stepStatus": "blocked",
+      "inputSummary": "有界取消与进程组清理",
+      "currentAction": "仅源码核对自有 SID 取消、清理与独立进程组观察接线。",
+      "outputSummary": "无确认归属的活进程组；未发取消，未观察 TERM/KILL、ESRCH 或持久取消终态。",
+      "blockedReason": "冻结后未取得独立运行前准入。无确认归属的活进程组；未发取消，未观察 TERM/KILL、ESRCH 或持久取消终态。",
+      "nextAction": "只对已确认的原 SID 做取消，独立核对原 PGID 及持久回执。"
+    },
+    {
+      "stepIndex": 4,
+      "stepStatus": "blocked",
+      "inputSummary": "两端完整独立对账",
+      "currentAction": "核对历史索引，创建本轮冻结清单和可复查材料；未用历史运行补计本次。",
+      "outputSummary": "无任一端真实业务序列可对账，也未验证隔离、跨会话不串流或运行后收尾。",
+      "blockedReason": "冻结后未取得独立运行前准入。无任一端真实业务序列可对账，也未验证隔离、跨会话不串流或运行后收尾。",
+      "nextAction": "Mac 完整对账和收尾后才能启用 Linux 单次快照；两端均达标才进入后续 Review。"
+    }
+  ],
+  "historicalEvidenceBoundary": "五组旧归档已按摘要核验，只作为交接材料；Do01 未启动。",
+  "residualRisks": [
+    "新代码对慢盘、并发撤权/重连、同代重证、迟到/乱序及部分写入的处理是源码依据，不是当前构建的实测。",
+    "环境清单、离线包成员、依赖导入位置及静态接线已核对；并非沙箱、真实认证、监听、设备组归属或关机证明。Mac 角色同 OS UID，cwd 不是 OS sandbox。",
+    "未运行或重试任何业务、fixture、故障注入或系统进程观察；不能推断语义正确性、系统隔离、产品通过率或发布状态。"
+  ],
+  "authorization": "No fallback, no independent approval issued. No git commit, push, release or deployment.",
+  "minResume": "独立审查匹配本轮摘要的实际执行字节、运行身份和清理边界；由管理侧按原授权先 Mac 后 Linux，各一次。"
+}

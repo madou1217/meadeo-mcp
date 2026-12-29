@@ -57,8 +57,10 @@ def bridge(home):
     return 0
 
 def main(argv=None):
+    from .server.commands import CONTROL_HOME, add_commands, run as run_control
     parser=argparse.ArgumentParser(description="Meadeo self-hosted MCP onboarding and acceptance")
-    parser.add_argument("--home",help="Isolated state directory; does not change existing AgentDock or RDC")
+    parser.add_argument("--home", help=f"Override the command's state directory. "
+                        f"server defaults to {CONTROL_HOME / 'server'}, ctl to {CONTROL_HOME / 'admin'}.")
     subs=parser.add_subparsers(dest="command",required=True)
     subs.add_parser("install",help="Download and verify a pinned native device agent")
     setup=subs.add_parser("setup",help="Pair using a one-time code obtained by the owner in the Web UI")
@@ -77,8 +79,11 @@ def main(argv=None):
     verify=subs.add_parser("verify",help="Authorized remote acceptance; no administrator credential is collected")
     verify.add_argument("--url",default=DEFAULT_URL);verify.add_argument("--node")
     verify.add_argument("--workdir");verify.add_argument("--report",type=Path)
+    add_commands(subs)
     args=parser.parse_args(argv)
     try:
+        if args.command in ("server", "ctl", "rpc", "auth", "agent", "host"):
+            return run_control(args)
         home=state_dir(args.home)
         if args.command=="install":
             print(install_agent(home));return 0

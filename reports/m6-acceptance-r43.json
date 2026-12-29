@@ -1,0 +1,301 @@
+{
+  "requirement": "req_7cefd134e230a72c",
+  "revision": 43,
+  "stage": "do",
+  "reportUtc": "2026-12-17T14:16:47Z",
+  "status": "blocked",
+  "scope": "Mac only; the single authorized business attempt was executed once and stopped at the first failure; Linux was not run; no commit or push performed",
+  "requestedNative": {
+    "account": "#41",
+    "model": "gpt-6.2-astra",
+    "effort": "xhigh",
+    "tier": "fast",
+    "actual": "Not independently attested in this report; use the native runtime receipt."
+  },
+  "inputs": {
+    "checkpoint": "a1d7d18b4df65fe5c77047a4a7416e55dc1eba2c",
+    "checkpointTree": "c6765838ceffca4161951af82eaa7c6cd6988644",
+    "parent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+    "sharedHead": "75d60feaa047e3c5bd90d552a229f6a042340d00",
+    "checkpointPaths": 218,
+    "additionalSource": [],
+    "modified": {
+      "deploy/m3-issuer/issuer.mjs": {
+        "beforeBlob": "516d4dbca93bf3b4f3b3814e6000167f2de0328b",
+        "afterBlob": "2e1b15b88eeb72d2f38b72e99a78ce180bcc955f",
+        "mode": "100644",
+        "sha256": "c636e06a1cf297eed6089d1565e9b95e748b36c98b746353fba8104e44ce7a06"
+      },
+      "docs/M3-oauth.md": {
+        "beforeBlob": "c00e07d20fae8b46555e2cf8a725e3356dc9a098",
+        "afterBlob": "ac8a719377a83e53e6cc557d2d02eae9019c21a7",
+        "mode": "100644",
+        "sha256": "8ff907225ec1072b66e5bbc3dd9f93e1931030614589122c5fcbbe1299b5036b"
+      }
+    },
+    "sourceChangeSummary": "issuer.mjs explicitly provides the reachable oidc-provider 9.16.0 TTL, CORS, error-rendering, interaction and logout callbacks while preserving resource-specific accessTokenTTL priority, protocol responses and refusal behavior; docs/M3-oauth.md records the stdout/stderr and error contract. No dependency or runtime policy was relaxed."
+  },
+  "sealedRun": {
+    "directory": "runtime/m6-r43-do01",
+    "seal": "7e573196108adfa747e5628f18cc64aac5ee21b99146c9df74ecff8d132788a6",
+    "preflight": "9ae8d8b9063498c3e54699b8d0718762c5e78597e4a0a715817d293390aefec2",
+    "directoryClosure": "1e68cf246d5307086e69c12dccae6daf917dbb3619f8c06495260bb0a3a3b7be",
+    "buildSha": "5d9bc137b994266ac7f5ac7eb3ea5121b7339f33ffdbf0eeb3078f4af8754ed5",
+    "archives": {
+      "host": "397b2f64fd7dacbc61fce710b3e7c711259ae995fc070f8da182a65e980b2367",
+      "ops": "69b89f2319446656cfcea43027cd2cd1d9d31938f820c7745362c82176315ef6",
+      "product": "c0d64555b40f6ad603818032ce27dc69a298690152699a80b55e9ce32d12e133"
+    },
+    "archiveMembers": {
+      "product": 59,
+      "guest": 19,
+      "operations": 31
+    },
+    "macNodeLock": {
+      "version": "v26.15.0",
+      "execPath": "/opt/homebrew/Cellar/node/26.15.0/bin/node",
+      "binSha256": "d43ee9b814f9cfa96b87fb42325cedeecd7f16d4e3883f823dcf3f4073241cc9",
+      "libSha256": "7f00017e783da288ca1830c064c7beebc5ed3e7ddf6bf7bf81101baa54364d78",
+      "loadedLib": "/opt/homebrew/Cellar/node/26.15.0/lib/libnode.147.dylib"
+    },
+    "preflightChecks": "runtime/m6-r43-do01/evidence/static-check.json records rc 0 and 19 static checks, including node --check, locked oidc-provider import, compile guards, package/import closure and lock verification. Static checks are not business acceptance.",
+    "directoryAdmission": {
+      "executed": true,
+      "exitCode": 0,
+      "result": "directory-only admission created, verified and removed its private directory with zero roles and no business ticket",
+      "evidence": "runtime/m6-r43-do01/evidence/mac-directory.json"
+    }
+  },
+  "actualExecution": {
+    "executor": "runtime/m6-r43-do01/ops/mac.py",
+    "mode": "--independently-reviewed-seal",
+    "seal": "7e573196108adfa747e5628f18cc64aac5ee21b99146c9df74ecff8d132788a6",
+    "directoryClosure": "1e68cf246d5307086e69c12dccae6daf917dbb3619f8c06495260bb0a3a3b7be",
+    "attempts": 1,
+    "exitCode": 1,
+    "durationSecondsApprox": 9.47,
+    "oneTimeMarker": "runtime/m6-r43-do01/mac-launch-once",
+    "oneTimeMarkerState": "consumed; no retry was performed",
+    "outputSummary": "Mac admission, execution or teardown unconfirmed",
+    "roleEntry": "entered",
+    "controller": {
+      "pid": 93661,
+      "pgid": 93661
+    },
+    "adapterObservations": [
+      {
+        "role": "admin",
+        "phase": "callback",
+        "steps": 8,
+        "ok": true
+      },
+      {
+        "role": "client",
+        "phase": "callback",
+        "steps": 8,
+        "ok": true
+      }
+    ],
+    "controllerStage": [
+      "process_calls",
+      "granted",
+      "granted"
+    ],
+    "managementFirst": "rejected_or_unconfirmed",
+    "phase": "control",
+    "first": {
+      "stage": "control",
+      "error": "other",
+      "errno": null
+    }
+  },
+  "diagnostic": {
+    "rowOrdinal": 28,
+    "backgroundFrame": {
+      "source": "background",
+      "operation": "audit",
+      "substage": "unattributed",
+      "fieldClass": "status",
+      "reason": "incomplete",
+      "decision": "stop"
+    },
+    "rpcFrame": {
+      "source": "rpc",
+      "operation": "start",
+      "substage": "interactive",
+      "acceptance": "call_handle",
+      "isError": "no",
+      "linked": "yes",
+      "fieldClass": "identity",
+      "reason": "incomplete",
+      "decision": "stop"
+    },
+    "interpretation": "The first latched failure was a background audit frame at row 28 with status/incomplete/stop. The harness did not retain the raw triggering event tag, so the exact producer and event cannot be proven from this evidence. The row-28 RPC frame corresponds to the interactive start_process returning a call handle, not an MCP isError. No exact cause is asserted beyond the recorded frames."
+  },
+  "observedBusinessProgress": {
+    "stagesGranted": [
+      "admin_login",
+      "client_login",
+      "discovery",
+      "pairing",
+      "registration",
+      "process_calls"
+    ],
+    "receiptRows": 27,
+    "receiptRowsNote": "Rows 22-27 cover the two process starts, first process output/final and second agent receive; no row 28 was written after stop.",
+    "serverCalls": [
+      {
+        "callId": "39de6a9e6e674b7cb3bcd1dc399d8cef",
+        "tool": "start_process",
+        "serverCallState": "succeeded",
+        "sessionId": "d2e0f55e-8246-4b7b-bad0-0ab259c6ede3",
+        "pid": 93955,
+        "pgid": 93955,
+        "processState": "exited",
+        "exitCode": 0,
+        "groupGone": true,
+        "note": "cwd start; guest process.started and process.final receipts recorded uid 501 and worker/pgid 93955"
+      },
+      {
+        "callId": "3eca80a8f0104cdba894336225e0bce8",
+        "tool": "read_process_output",
+        "serverCallState": "succeeded",
+        "sessionId": "d2e0f55e-8246-4b7b-bad0-0ab259c6ede3",
+        "pid": 93955,
+        "pgid": 93955,
+        "processState": "exited",
+        "exitCode": 0,
+        "groupGone": true,
+        "note": "read 8 stdout bytes and 0 stderr bytes for the exited first process"
+      },
+      {
+        "callId": "a158bf8249e6410e89b83318d0d8b0ea",
+        "tool": "start_process",
+        "serverCallState": "succeeded",
+        "sessionId": "c006fa65-f149-4dab-ac88-ce79ca446621",
+        "pid": 93958,
+        "pgid": 93958,
+        "processState": "running",
+        "exitCode": null,
+        "groupGone": false,
+        "note": "interactive start completed on the server with a running session; no later process.final was recorded before the harness stopped"
+      }
+    ],
+    "secondStart": {
+      "agentReceiveReceiptRow": 27,
+      "agentReceiveTimeUtc": "2026-12-17T13:57:35.469507+00:00",
+      "agentResultTimeUtc": "2026-12-17T13:57:36.277202+00:00",
+      "serverResultSha256": "1171813a620ec25c14924863be998b5537a5b25b0031c799269958d90637dcd9",
+      "processRouteRecorded": true
+    },
+    "stoppedAt": "process_calls, immediately after the interactive start_process returned a running handle and before the interactive read, stdin, cursor, pagination, failure, timeout, SSE, cancel, final-observation and teardown checks",
+    "notReached": [
+      "interactive ready output and cursor rejection/resume",
+      "long-output stdout/stderr pagination, caps and truncation",
+      "stdin round trip and writtenBytes",
+      "nonzero exit, signal and timeout failures",
+      "session/process listing and short-wait handles",
+      "SSE progress and durable cursor resume",
+      "kill_process, process-group cleanup and independent ESRCH confirmation",
+      "final observation and teardown of the second running process"
+    ]
+  },
+  "cleanup": {
+    "formal": {
+      "cleanupErrors": [
+        "role_cleanup_unconfirmed",
+        "storage_cleanup_unconfirmed"
+      ],
+      "rolesConfirmed": false,
+      "portsReleased": false,
+      "storageRemoved": false,
+      "macBusinessJsonlPresent": false,
+      "macAuditJsonPresent": false,
+      "macDirectoryRetireJsonPresent": false
+    },
+    "privateDirectory": {
+      "path": "/Users/model/m629-30c57a565fc47285",
+      "existsAtObservation": true,
+      "uid": 501,
+      "mode": "0o700",
+      "dev": 16777233,
+      "ino": 1244703052,
+      "nlink": 15,
+      "ownedPorts": [
+        50764,
+        50765
+      ],
+      "note": "Retained in place for management-side verification; no deletion or retry was attempted."
+    },
+    "independentReadOnlyObservation": {
+      "recordedGroupCount": 37,
+      "recordedWorkerCount": 2,
+      "checkedPids": "37 recorded PGIDs, 2 worker PIDs and controller 93661",
+      "signalZeroResult": "no live process found at observation time",
+      "loopbackBindProbe": {
+        "50764": "bindable on 127.0.0.1",
+        "50765": "bindable on 127.0.0.1"
+      },
+      "listenerProbe": "lsof found no TCP listeners on 50764/50765",
+      "openFileProbe": "lsof +D found no open process in the private directory",
+      "limit": "These independent observations do not convert the harness's unconfirmed cleanup state into confirmation and are not a substitute for management-side cleanup review."
+    }
+  },
+  "verificationBoundary": {
+    "macAcceptance": "not passed; single authorized business attempt stopped at process_calls",
+    "linux": "not run; requires separately reviewed Mac success",
+    "staticVerification": "source hashes, archive seals, static checks and directory-only admission verified; static checks do not replace real business acceptance",
+    "historicalArtifacts": "preserved unchanged; current run built a new package from the fixed input and did not reuse old tickets, reports or packages",
+    "acceptance": "not_run/blocked; no completion or downstream delivery is claimed"
+  },
+  "steps": [
+    {
+      "stepIndex": 0,
+      "stepStatus": "blocked",
+      "observed": "Real cwd start_process call 39de6a9e6e674b7cb3bcd1dc399d8cef succeeded via the owned MCP and agent; session d2e0f55e-8246-4b7b-bad0-0ab259c6ede3, pid/pgid 93955, uid 501, read 8 bytes and exited 0. A second interactive start also returned a session handle.",
+      "notObserved": "Complete argument/cwd/timeout validation; the run stopped before finishing process_calls.",
+      "blockedReason": "The single Mac business run aborted at row 28 before the full start validation and later process lifecycle checks."
+    },
+    {
+      "stepIndex": 1,
+      "stepStatus": "blocked",
+      "observed": "First process stdout was 8 bytes and stderr 0 bytes with exit code 0 and group_gone true; no output crossed another session.",
+      "notObserved": "Byte/line cursor pagination, output caps/truncation flags, stderr capture on a real command, nonzero exit, signal or timeout.",
+      "blockedReason": "The run stopped before interactive output, pagination and failure-branch checks; no complete a2 acceptance evidence exists."
+    },
+    {
+      "stepIndex": 2,
+      "stepStatus": "blocked",
+      "observed": "Server call IDs 39de6a9e6e674b7cb3bcd1dc399d8cef, 3eca80a8f0104cdba894336225e0bce8 and a158bf8249e6410e89b83318d0d8b0ea are distinct from sessions d2e0f55e-8246-4b7b-bad0-0ab259c6ede3 and c006fa65-f149-4dab-ac88-ce79ca446621 and from pid/pgid 93955/93958; the second start was recorded running.",
+      "notObserved": "stdin round trip, list_sessions/list_processes, short-wait handle continuation and SSE event cursors.",
+      "blockedReason": "The run stopped before stdin, listing and SSE checks; no complete a3 acceptance evidence exists."
+    },
+    {
+      "stepIndex": 3,
+      "stepStatus": "blocked",
+      "observed": "No kill_process or bounded cancellation was executed. Independent read-only observation found no live recorded PGIDs, worker PIDs or controller 93661, no listeners on 50764/50765 and no open file handles in the private directory.",
+      "notObserved": "Owned-group TERM/KILL escalation, process-group ESRCH after cancellation, PTY semantics and the declared bounded-cancel contract.",
+      "blockedReason": "Cancellation was not exercised and the harness formally reports role/storage cleanup unconfirmed; the private directory remains for management-side verification."
+    },
+    {
+      "stepIndex": 4,
+      "stepStatus": "blocked",
+      "observed": "The unique Mac business attempt ran once and exited 1 at process_calls; the decoded first failure was background audit row 28 status/incomplete/stop. Report and 48-entry evidence index were written and read-only workspace checks passed for the 218 checkpoint paths plus the two expected source changes. Linux was not run.",
+      "notObserved": "Complete real interactive, long-output, stdin, nonzero/timeout/signal, cancellation, final stability and multi-session business acceptance.",
+      "blockedReason": "The single authorized Mac attempt failed at process_calls and formal cleanup is unconfirmed; management-side independent verification/diagnosis and a new authorization revision are required."
+    }
+  ],
+  "blocker": {
+    "summary": "The single Mac business run exited 1 during process_calls after latching a background audit status/incomplete failure at row 28. A second real session was already started and reported running, but the run did not complete its interactive verification, failure branches, cancellation or teardown, and formal role/storage cleanup remains unconfirmed.",
+    "requiredNext": "Management-side independent verification of the recorded process groups, ports and retained private directory, diagnosis of the row-28 background audit event using retained operational material, and a new authorization revision before any further attempt. Do not retry this consumed ticket or delete the private directory from this session."
+  },
+  "evidence": {
+    "directory": "runtime/m6-r43-do01",
+    "index": "runtime/m6-r43-do01/evidence-index.json",
+    "control": "runtime/m6-r43-do01/evidence/mac-control.json",
+    "failureStage": "runtime/m6-r43-do01/evidence/mac-failure-stage.json",
+    "directoryOnly": "runtime/m6-r43-do01/evidence/mac-directory.json",
+    "staticCheck": "runtime/m6-r43-do01/evidence/static-check.json",
+    "candidate": "runtime/m6-r43-do01/evidence/candidate.json"
+  }
+}

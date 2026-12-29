@@ -1,0 +1,219 @@
+{
+  "actual": [
+    {
+      "action": "freeze and check exact seal (no roles)",
+      "command": "env -i PATH=/usr/bin:/bin LANG=C /private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -B runtime/m6-r29-do02/ops/inspect_candidate.py --freeze",
+      "rc": 0
+    },
+    {
+      "action": "once only; consumed; do not repeat",
+      "command": "env -i PATH=/usr/bin:/bin LANG=C /private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -B runtime/m6-r29-do02/ops/mac.py --directory-only b7dfbee945938f92d51946100c99b3e91dcd2b047c3d41c984bab52d97751b91",
+      "rc": 0
+    },
+    {
+      "action": "read-only reread",
+      "command": "env -i PATH=/usr/bin:/bin LANG=C /private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -B runtime/m6-r29-do02/ops/inspect_candidate.py",
+      "rc": 0
+    }
+  ],
+  "archiveMembers": {
+    "host": 31,
+    "ops": 19,
+    "product": 59
+  },
+  "archives": {
+    "host": "f80bf30d51cc8f1ce820a7760c1a528acd4557665c62c6217d56d8142af606bb",
+    "ops": "058b99053e4b337c7fafcbf20ba1e3fbe9b4f92cb7a251a5136b63da0546aceb",
+    "product": "855ba5b0e726143a09cbc1f3a8d126ca402386a9d9ba04277ebce3988f4734e3"
+  },
+  "artifacts": {
+    "runtime/m6-r29-do02/evidence/candidate.json": "b7dfbee945938f92d51946100c99b3e91dcd2b047c3d41c984bab52d97751b91",
+    "runtime/m6-r29-do02/evidence/mac-directory-before.json": "af8ecc2691d6ec3f26caa2d80bfcc18ef160ec039164f5927df720edbba18a8c",
+    "runtime/m6-r29-do02/evidence/mac-directory.json": "7aaefda6d5fa50dbb20bf997daa3b5762e019b03bb61faae220bda4e053145c8",
+    "runtime/m6-r29-do02/evidence/reviewer-handoff.md": "83d78fd95742b95f2415d6643a507953c8ed2af71a597c7cdec323b378a2e5ec",
+    "runtime/m6-r29-do02/evidence/static-check.json": "03cadc58b66d8c8199c19ba073277dbdc27b805278f8410e22190fa01add573a"
+  },
+  "attempt": 2,
+  "build": "5d9bc137b994266ac7f5ac7eb3ea5121b7339f33ffdbf0eeb3078f4af8754ed5",
+  "business": "blocked / not_run",
+  "businessTicketsIssued": false,
+  "changes": {
+    "inspect_candidate.py": {
+      "new": "73f918d028a2190ad8d1fbbc6af783d110ecbd685af0632175de1450dd7ff0b2",
+      "old": "0d35db665aff20b265686bce3558c050572a684616f8b8adcd3792b0e1a4b513"
+    },
+    "mac.py": {
+      "new": "7fb70a7aa4c6a4fea5fd56393109283b1143074f086a339ff56eeb1683e93041",
+      "old": "f769b2dcc20433675d1ad23009b7d64696c6d4a10f1fe7c6a17d3ecb64625c8a"
+    },
+    "private_directory.py": {
+      "new": "0906963157d75a970790dadca7c7479524855c7406ac1eed59348c30346d1257",
+      "old": "86e9e54aa2efa2b8430b3e3da5323f2b6b76cb085cb677f954cabe9423ea4b37"
+    },
+    "private_parent.py": {
+      "new": "6a67f21e796abac2083176b003172478b937a5fe6a43ea8116c766ddf91bffb6",
+      "old": "f91cad676151fe2638de3f321962b23ad69f3a871ebb4c6091de1c576fa45f0d"
+    },
+    "seal.py": {
+      "new": "2c07cfd3fec3c67c48e5e464b469df8537a0cac4fd0776559c7d155cf34382c4",
+      "old": "33d7dd63af3eb694067fafebd7d361c3acb9259634567201faad25ed5ed0f0ac"
+    },
+    "summarize.py": {
+      "new": "0f8a9cc25710825336ee6eac99dd2c8038b9963ec823dab0deb889c1bdfd9181",
+      "old": "55a7af9babac88d07b6dce68979ab5f6f9313be9865f8991519f30e5573798a3"
+    },
+    "workspace_check.py": {
+      "new": "69fd24286e124041e74396605f533b8bb50dc7e09e2d82d08198cb2321beab0a",
+      "old": "1a8c0ec9a8f253379100c62896a8051d259abe8335d330158965b03e35053d62"
+    }
+  },
+  "deviceCallsExecuted": false,
+  "directory": {
+    "beforeSha256": "af8ecc2691d6ec3f26caa2d80bfcc18ef160ec039164f5927df720edbba18a8c",
+    "cleanup": "original_inode_unlinked",
+    "coreLimit": 0,
+    "kind": "directory-only",
+    "preflight": "03cadc58b66d8c8199c19ba073277dbdc27b805278f8410e22190fa01add573a",
+    "proof": {
+      "absoluteLstat": 2,
+      "child": [
+        16777233,
+        1243360995,
+        16832,
+        501,
+        20
+      ],
+      "childAfter": [
+        16777233,
+        1243360995,
+        16832,
+        501,
+        20
+      ],
+      "empty": true,
+      "nlinkAfter": 2,
+      "nlinkBefore": 2,
+      "parent": [
+        16777233,
+        265310,
+        16872,
+        501,
+        20
+      ],
+      "parentAfter": [
+        16777233,
+        265310,
+        16872,
+        501,
+        20
+      ],
+      "parentFdStat": 2,
+      "rmdirRc": 0
+    },
+    "rc": 0,
+    "roles": 0,
+    "seal": "b7dfbee945938f92d51946100c99b3e91dcd2b047c3d41c984bab52d97751b91",
+    "storage": "private-directory"
+  },
+  "evidenceIndex": "runtime/m6-r29-do02/evidence-index.json",
+  "firstError": null,
+  "fixtures": "none",
+  "flowBytesUnchanged": true,
+  "history": {
+    "m6-r28-do03": {
+      "archiveFiles": {
+        "host": 31,
+        "ops": 19,
+        "product": 59
+      },
+      "index": "ec59caaae6a7eb784b5aab597fa7a6c23b05828877052bc9d80ef3df0b25bcb1",
+      "report": "6217ac3a12ac29582be8522d272254bf55322155d48c6ed72bd92ae5b70e6b79",
+      "verifiedMembers": 39
+    },
+    "m6-r29-do01": {
+      "archiveFiles": {
+        "host": 31,
+        "ops": 19,
+        "product": 59
+      },
+      "index": "463c4cd86d7c797444ee27c6b6627725ee7aaef5c246e17cfd1a4f14668db60a",
+      "report": "8258615870b14d785f03a8e950a428406f2ff443c6a287928af0933dece968ba",
+      "verifiedMembers": 42
+    }
+  },
+  "ignored": "忽略项另列：runtime/，已有 .DS_Store、__pycache__/、reports/local-final-public.json；不作为 Git 输入，不清理。仅对指定历史运维及双锁、指定介质做额外定点核对。",
+  "input": {
+    "additionalSource": [],
+    "checkpointPaths": 211,
+    "input": "3a54e85e86cb796f58f129e5ab23a1cc20aaec87",
+    "modifiedAndAdded": {},
+    "parent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+    "sharedHead": "75d60feaa047e3c5bd90d552a229f6a042340d00",
+    "tree": "6f9a48d52bb8a1d69e66fa64afc6fbc8b622e96d"
+  },
+  "m13": "只读核对唯一父提交的 24 项变更，含搜索、共享设备通道、登记清退、脚本及报告；本轮均保留。",
+  "macNode": {
+    "binSha256": "d43ee9b814f9cfa96b87fb42325cedeecd7f16d4e3883f823dcf3f4073241cc9",
+    "execPath": "/opt/homebrew/Cellar/node/26.15.0/bin/node",
+    "libSha256": "7f00017e783da288ca1830c064c7beebc5ed3e7ddf6bf7bf81101baa54364d78",
+    "loadedLib": "/opt/homebrew/Cellar/node/26.15.0/lib/libnode.147.dylib",
+    "version": "v26.15.0"
+  },
+  "managementOnly": "独立诊断：Do01 策略语法 rc65，替换三处后 true rc0；管理侧另一个空目录清退后 nlink 仍为 2。不是 Do01 子进程日志。其 removed=false 不作追认。",
+  "nativeReceipt": null,
+  "productChanged": false,
+  "recordedAt": "2026-12-17T00:51:35.340397+00:00",
+  "requestedRuntime": "native Mac #41; Do gpt-6.2-astra / xhigh / fast",
+  "requirement": "req_7cefd134e230a72c",
+  "reviewOnly": "env -i PATH=/usr/bin:/bin LANG=C /private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -B runtime/m6-r29-do02/ops/inspect_candidate.py",
+  "revision": 29,
+  "scope": "只准无业务准入；不编写用例、不改产品、不登录、不配对、不签业务票。",
+  "stage": "do",
+  "staticScope": "保留原 process_flow 注册显示标签（非旧目录、票或执行器）；保留两次独立匿名挑战、查询 FD、七组及 Linux 二段门禁。无动态兼容性结论。",
+  "steps": [
+    {
+      "missing": "无设备启动或用户、call/SID/PID/PGID 映射。",
+      "next": "管理侧独立核对新封印和清退回执，另行授权 Mac。",
+      "status": "blocked",
+      "stepIndex": 0
+    },
+    {
+      "missing": "无 stdout/stderr 分页、重读、截断、退出 7、信号或超时证据。",
+      "next": "经真实 agent 取双流；另核合法越界失败后超过 12 秒同 SID 仍可操作。",
+      "status": "blocked",
+      "stepIndex": 1
+    },
+    {
+      "missing": "无 stdin 往返、列表、原 call 异步查询或 SSE。",
+      "next": "按真实 call 查询，取得 SID 后交互；勿重发。",
+      "status": "blocked",
+      "stepIndex": 2
+    },
+    {
+      "missing": "无组信号及独立进程消失观察；PTY 不支持只按源码说明。",
+      "next": "仅对当前 SID 取消，独立核对已关联 PGID。",
+      "status": "blocked",
+      "stepIndex": 3
+    },
+    {
+      "missing": "无双端七组终态、审计或不串流实证。",
+      "next": "Mac 真实关账后独立核准 Linux；仍需独立 Review 和人工验收。",
+      "status": "blocked",
+      "stepIndex": 4
+    }
+  ],
+  "upstream": {
+    "M2": {
+      "receiptObject": "5aaa06913328b60620f719fa371c8d0fca99a127",
+      "source": "389a158d58d1253e4449954dfbafac2e703c37bd"
+    },
+    "M7": {
+      "receiptObject": "329b0853c45cb72b267175839a21daf01a4d8ad3",
+      "source": "b2bce694005e40043eb09b066ba6dc3af48e1edd"
+    },
+    "M8": {
+      "receiptObject": "b33eb50f8ad82bb22476090668733aff1e2c91c8",
+      "source": "5e34dceb83f4a92d4db47526d22989a02e500cec"
+    }
+  }
+}

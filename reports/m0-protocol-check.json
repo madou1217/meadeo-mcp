@@ -1,0 +1,46 @@
+{
+  "requirement": "req_a477550f52a24b76",
+  "executionRevision": 2,
+  "scope": "upstream SDK in-memory ASGI only, no socket; installed Inspector CLI version only",
+  "lockSHA256": {
+    "locks/m0/package-lock.json": "e150e7edaddf1016cde46b507445718364250c003a91fe2a9b92f7c588ed1850",
+    "locks/m0/package.json": "11d43cef389bfc731f2acd3ba5d2319aca823d8ea3db5d28cb639f4fb3ebbdea",
+    "locks/m0/sdk.in": "b2a3a41cb92969a57ba10746218731ed453fe6528322ddda667df989ac494035",
+    "locks/m0/sdk.txt": "4124f01d2135004efb647fa7e488731f5baf05a7cc6b7598fea0c086719ea0ab"
+  },
+  "commands": [
+    {
+      "argv": [
+        "runtime/m0-check/sdk/bin/python",
+        "-c",
+        "import asyncio\nfrom importlib.metadata import version\nfrom httpx2 import ASGITransport, AsyncClient\nfrom mcp.server.mcpserver import MCPServer\nfrom mcp.types.version import LATEST_MODERN_VERSION, LATEST_HANDSHAKE_VERSION\nasync def main():\n    print(\"mcp\", version(\"mcp\"), \"modern\", LATEST_MODERN_VERSION, \"legacy\", LATEST_HANDSHAKE_VERSION)\n    v = LATEST_MODERN_VERSION\n    method = \"server/discover\"\n    app = MCPServer(\"upstream-sdk-probe\", version=version(\"mcp\")).streamable_http_app(json_response=True)\n    meta = {\"io.modelcontextprotocol/\" + k: x for k, x in {\"protocolVersion\": v, \"clientInfo\": {\"name\": \"lock-probe\", \"version\": \"1\"}, \"clientCapabilities\": {}}.items()}\n    headers = {\"Accept\": \"application/json, text/event-stream\", \"MCP-Protocol-Version\": v, \"Mcp-Method\": method}\n    body = {\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": method, \"params\": {\"_meta\": meta}}\n    async with app.router.lifespan_context(app), AsyncClient(transport=ASGITransport(app=app), base_url=\"http://127.0.0.1:18977\") as c:\n        r = await c.post(\"/mcp\", headers=headers, json=body)\n        data = r.json()\n        print(r.status_code, data)\n        r.raise_for_status()\n        assert v == \"2026-07-28\" and LATEST_HANDSHAKE_VERSION == \"2025-11-25\"\n        assert data[\"id\"] == 1 and data[\"result\"][\"serverInfo\"][\"name\"] == \"upstream-sdk-probe\"\nasyncio.run(main())"
+      ],
+      "utc": "2026-12-03T06:49:36.997562+00:00",
+      "exit": 1,
+      "stdout": "mcp 2.3.0 modern 2026-07-28 legacy 2025-11-25\n200 {'jsonrpc': '2.0', 'id': 1, 'result': {'cacheScope': 'private', 'capabilities': {'prompts': {'listChanged': True}, 'resources': {'listChanged': True, 'subscribe': True}, 'tools': {'listChanged': True}}, 'resultType': 'complete', 'supportedVersions': ['2026-07-28'], 'ttlMs': 0, '_meta': {'io.modelcontextprotocol/serverInfo': {'name': 'upstream-sdk-probe', 'version': '2.3.0'}}}}\n",
+      "stderr": "StreamableHTTP session manager started\nHTTP Request: POST http://127.0.0.1:18977/mcp \"HTTP/1.1 200 OK\"\nStreamableHTTP session manager shutting down\n  + Exception Group Traceback (most recent call last):\n  |   File \"<string>\", line 21, in <module>\n  |     asyncio.run(main())\n  |     ~~~~~~~~~~~^^^^^^^^\n  |   File \"/opt/homebrew/Cellar/python@3.13/3.13.17/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/runners.py\", line 196, in run\n  |     return runner.run(main)\n  |            ~~~~~~~~~~^^^^^^\n  |   File \"/opt/homebrew/Cellar/python@3.13/3.13.17/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/runners.py\", line 119, in run\n  |     return self._loop.run_until_complete(task)\n  |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  |   File \"/opt/homebrew/Cellar/python@3.13/3.13.17/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/base_events.py\", line 726, in run_until_complete\n  |     return future.result()\n  |            ~~~~~~~~~~~~~^^\n  |   File \"<string>\", line 14, in main\n  |     async with app.router.lifespan_context(app), AsyncClient(transport=ASGITransport(app=app), base_url=\"http://127.0.0.1:18977\") as c:\n  |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  |   File \"/opt/homebrew/Cellar/python@3.13/3.13.17/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py\", line 235, in __aexit__\n  |     await self.gen.athrow(value)\n  |   File \"/Users/model/projects/meadeo-mcp/runtime/m0-check/sdk/lib/python3.13/site-packages/mcp/server/streamable_http_manager.py\", line 156, in run\n  |     async with self.app.lifespan(self.app) as lifespan_state, anyio.create_task_group() as tg:\n  |                                                               ~~~~~~~~~~~~~~~~~~~~~~~^^\n  |   File \"/Users/model/projects/meadeo-mcp/runtime/m0-check/sdk/lib/python3.13/site-packages/anyio/_backends/_asyncio.py\", line 871, in __aexit__\n  |     raise BaseExceptionGroup(\n  |         \"unhandled errors in a TaskGroup\", self._exceptions\n  |     ) from None\n  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)\n  +-+---------------- 1 ----------------\n    | Traceback (most recent call last):\n    |   File \"/Users/model/projects/meadeo-mcp/runtime/m0-check/sdk/lib/python3.13/site-packages/mcp/server/streamable_http_manager.py\", line 164, in run\n    |     yield  # Let the application run\n    |     ^^^^^\n    |   File \"<string>\", line 20, in main\n    |     assert data[\"id\"] == 1 and data[\"result\"][\"serverInfo\"][\"name\"] == \"upstream-sdk-probe\"\n    |                                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n    | KeyError: 'serverInfo'\n    +------------------------------------\n"
+    },
+    {
+      "argv": [
+        "runtime/m0-check/inspector/node_modules/.bin/mcp-inspector",
+        "--cli",
+        "--version"
+      ],
+      "utc": "2026-12-03T06:49:47.522684+00:00",
+      "exit": 0,
+      "stdout": "2.17.0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "runtime/m0-check/sdk/bin/python",
+        "-c",
+        "import asyncio\nfrom importlib.metadata import version\nfrom httpx2 import ASGITransport, AsyncClient\nfrom mcp.server.mcpserver import MCPServer\nfrom mcp.types.version import LATEST_MODERN_VERSION, LATEST_HANDSHAKE_VERSION\nasync def main():\n    print(\"mcp\", version(\"mcp\"), \"modern\", LATEST_MODERN_VERSION, \"legacy\", LATEST_HANDSHAKE_VERSION)\n    v = LATEST_MODERN_VERSION\n    method = \"server/discover\"\n    app = MCPServer(\"upstream-sdk-probe\", version=version(\"mcp\")).streamable_http_app(json_response=True)\n    meta = {\"io.modelcontextprotocol/\" + k: x for k, x in {\"protocolVersion\": v, \"clientInfo\": {\"name\": \"lock-probe\", \"version\": \"1\"}, \"clientCapabilities\": {}}.items()}\n    headers = {\"Accept\": \"application/json, text/event-stream\", \"MCP-Protocol-Version\": v, \"Mcp-Method\": method}\n    body = {\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": method, \"params\": {\"_meta\": meta}}\n    async with app.router.lifespan_context(app), AsyncClient(transport=ASGITransport(app=app), base_url=\"http://127.0.0.1:18977\") as c:\n        r = await c.post(\"/mcp\", headers=headers, json=body)\n        data = r.json()\n        print(r.status_code, data)\n        r.raise_for_status()\n        assert v == \"2026-07-28\" and LATEST_HANDSHAKE_VERSION == \"2025-11-25\"\n        assert v in data[\"result\"][\"supportedVersions\"]\n        assert data[\"id\"] == 1 and data[\"result\"][\"_meta\"][\"io.modelcontextprotocol/serverInfo\"][\"name\"] == \"upstream-sdk-probe\"\nasyncio.run(main())"
+      ],
+      "utc": "2026-12-03T06:49:57.293947+00:00",
+      "exit": 0,
+      "stdout": "mcp 2.3.0 modern 2026-07-28 legacy 2025-11-25\n200 {'jsonrpc': '2.0', 'id': 1, 'result': {'cacheScope': 'private', 'capabilities': {'prompts': {'listChanged': True}, 'resources': {'listChanged': True, 'subscribe': True}, 'tools': {'listChanged': True}}, 'resultType': 'complete', 'supportedVersions': ['2026-07-28'], 'ttlMs': 0, '_meta': {'io.modelcontextprotocol/serverInfo': {'name': 'upstream-sdk-probe', 'version': '2.3.0'}}}}\n",
+      "stderr": "StreamableHTTP session manager started\nHTTP Request: POST http://127.0.0.1:18977/mcp \"HTTP/1.1 200 OK\"\nStreamableHTTP session manager shutting down\n"
+    }
+  ]
+}

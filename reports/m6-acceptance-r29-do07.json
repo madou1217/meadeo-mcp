@@ -1,0 +1,364 @@
+{
+  "actualBusiness": {
+    "callId": null,
+    "fixture": "none",
+    "linux": "not_run",
+    "login": "not_run",
+    "mac": "not_run",
+    "pid": null,
+    "ports": "no business listener started; no business port-release observation",
+    "processExitCode": null,
+    "processGroup": null,
+    "rolesStarted": 0,
+    "sessionId": null,
+    "ticketsIssued": 0
+  },
+  "archiveMembers": {
+    "host": 31,
+    "ops": 19,
+    "product": 59
+  },
+  "archives": {
+    "host": "1396f2c515bd9828b1731e081a1320ce944f570eea81dde1e9904ba8c4fb4e13",
+    "ops": "ef063fde386f980345bf1922f02446d37a2f425cfdbd5c4e123fcc2bd03da39b",
+    "product": "855ba5b0e726143a09cbc1f3a8d126ca402386a9d9ba04277ebce3988f4734e3"
+  },
+  "attempt": 7,
+  "baselineImpact": "只读核对父 M13：已验收搜索与进程共用 agent/channel、登记、calls 和 drains。未改产品或重跑搜索。",
+  "boundaries": [
+    "cwd/同 UID 目录不是 OS sandbox；process:exec 以设备 agent 用户实际权限运行。无物理零残留声明。",
+    "call ID=服务端调用，SID=agent 会话，PID/PGID=设备内核进程/组。无 shell 代跑。",
+    "没有业务、登录、客体、测试用例、提交、推送或代批。"
+  ],
+  "build": "5d9bc137b994266ac7f5ac7eb3ea5121b7339f33ffdbf0eeb3078f4af8754ed5",
+  "commands": [
+    {
+      "command": "env -i PATH=/usr/bin:/bin LANG=C /private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -B runtime/m6-r29-do07/ops/inspect_candidate.py --freeze",
+      "rc": 0
+    },
+    {
+      "command": "env -i PATH=/usr/bin:/bin LANG=C /private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -B runtime/m6-r29-do07/ops/mac.py --directory-only d130d559ce17a2934352415c321b56f6f49ef22d8cc4a1929f62f9db6b8b293f",
+      "rc": 0
+    },
+    {
+      "command": "env -i PATH=/usr/bin:/bin LANG=C /private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -B runtime/m6-r29-do07/ops/inspect_candidate.py",
+      "rc": 0
+    }
+  ],
+  "dependencies": {
+    "M2": {
+      "receiptObject": "5aaa06913328b60620f719fa371c8d0fca99a127",
+      "source": "389a158d58d1253e4449954dfbafac2e703c37bd"
+    },
+    "M7": {
+      "receiptObject": "329b0853c45cb72b267175839a21daf01a4d8ad3",
+      "source": "b2bce694005e40043eb09b066ba6dc3af48e1edd"
+    },
+    "M8": {
+      "receiptObject": "b33eb50f8ad82bb22476090668733aff1e2c91c8",
+      "source": "5e34dceb83f4a92d4db47526d22989a02e500cec"
+    }
+  },
+  "directory": {
+    "beforeSha256": "82366f85ca8d8dc050c00c34bf79bff811acdfdd798913d507b47b5c0b25a37f",
+    "cleanup": "original_inode_unlinked",
+    "coreLimit": 0,
+    "kind": "directory-only",
+    "preflight": "de4d2e18f7e60016059826fade8e0683cb785a9b9a31b354f3055609f24d457d",
+    "proof": {
+      "absoluteLstat": 2,
+      "child": [
+        16777233,
+        1243520734,
+        16832,
+        501,
+        20
+      ],
+      "childAfter": [
+        16777233,
+        1243520734,
+        16832,
+        501,
+        20
+      ],
+      "empty": true,
+      "nlinkAfter": 2,
+      "nlinkBefore": 2,
+      "parent": [
+        16777233,
+        265310,
+        16872,
+        501,
+        20
+      ],
+      "parentAfter": [
+        16777233,
+        265310,
+        16872,
+        501,
+        20
+      ],
+      "parentFdStat": 2,
+      "rmdirRc": 0
+    },
+    "rc": 0,
+    "roles": 0,
+    "seal": "d130d559ce17a2934352415c321b56f6f49ef22d8cc4a1929f62f9db6b8b293f",
+    "storage": "private-directory"
+  },
+  "directoryReceipt": "runtime/m6-r29-do07/evidence/mac-directory.json",
+  "directoryReceiptSha256": "514e4a82e5c2e43c877896f47bc800c77c7c011a6d18e54b9688d100d02c3a60",
+  "dispatch": {
+    "observedNativeReceipt": null,
+    "requested": "Mac native Codex #41; gpt-6.2-astra / xhigh / fast"
+  },
+  "generatedUtc": "2026-12-17T02:06:37.845775+00:00",
+  "handoff": "runtime/m6-r29-do07/evidence/reviewer-handoff.md",
+  "macNode": {
+    "binSha256": "d43ee9b814f9cfa96b87fb42325cedeecd7f16d4e3883f823dcf3f4073241cc9",
+    "execPath": "/opt/homebrew/Cellar/node/26.15.0/bin/node",
+    "libSha256": "7f00017e783da288ca1830c064c7beebc5ed3e7ddf6bf7bf81101baa54364d78",
+    "loadedLib": "/opt/homebrew/Cellar/node/26.15.0/lib/libnode.147.dylib",
+    "version": "v26.15.0"
+  },
+  "nextGate": "独立复核后单独批准 Mac；Mac 真实关账后另批 Linux。",
+  "opsChanges": [
+    "新的固定输入、工作区与历史检查；M2/M7/M8 源码及回执、旧三包均复查。",
+    "Mac：正式 CLI 私有交接、锁定 Node、逐跳限定原始 issuer/准确回调、同页 POST 与 Origin、私有内存 cookie；不启动 Chromium。Linux 保留原 adapter 与原沙箱要求。仅源码和语法验证。",
+    "原七个 start 命令体相同；交互 SID 越界失败及恢复读在调用、审计与只读账本三方核对；总时限增加 13 秒容纳强制等待。"
+  ],
+  "preflightSha256": "de4d2e18f7e60016059826fade8e0683cb785a9b9a31b354f3055609f24d457d",
+  "priorIndependentObservation": "管理侧 Do05：控制器 11516，两次匿名挑战后 admin 的头一个错误是浏览器 sandbox launch，client 未进入。控制器与执行器退出 1，自动清退未确认；管理方事后核对 23 组及控制器消失、无 worker、两端口可重绑、无打开文件，另行清退临时域。非 Do07 观测。",
+  "requirement": "req_7cefd134e230a72c",
+  "revision": 29,
+  "run": "stage_33a109614ac4b9d9",
+  "scope": "运维封印和无业务准入，非业务验收",
+  "sealSha256": "d130d559ce17a2934352415c321b56f6f49ef22d8cc4a1929f62f9db6b8b293f",
+  "source": {
+    "changedOperations": [
+      "admission_match.py",
+      "control.py",
+      "diagnosis.py",
+      "filter_rows.py",
+      "frozen_build.py",
+      "guest.py",
+      "inspect_candidate.py",
+      "linux-run.py",
+      "mac.py",
+      "platform_roles.py",
+      "private_parent.py",
+      "process_flow.py",
+      "receipt_db.py",
+      "seal.py",
+      "summarize.py",
+      "workspace_check.py"
+    ],
+    "do05Added": 8,
+    "do05ReportSha256": "7d0e212e5e5bafefd83ae991a1123137af2ac51a6fcad1b5043296afd8cd38f1",
+    "do06ReportSha256": "554e9c519b6a7f01ed6acb35b4a9e352b45b4aec03dcb4933984a99e4a7e5cfa",
+    "index": "runtime/m6-r29-do04/evidence-index.json",
+    "indexSha256": "c453d56ba5b0adad305b6b6fb2cc6f9cd15b7f711dbbf2df8723b0d421088b27",
+    "indexedOriginals": 42,
+    "initialIndependentCopies": 31,
+    "ops": {
+      "admission_match.py": {
+        "frozen": "c3bf391ad4908ec292c3b2f84a6100b137d7839afea6c5c76c27de054b53153a",
+        "mode": "0o600",
+        "source": "06a52497d73a2097328f026218b1fa0750633ff5fe503a01c96656a24db1c3fd"
+      },
+      "bundle_check.py": {
+        "frozen": "48a94c82d64d0209203cd88723070260b4b6f7f8d8349593315b9f119488eb88",
+        "mode": "0o600",
+        "source": "48a94c82d64d0209203cd88723070260b4b6f7f8d8349593315b9f119488eb88"
+      },
+      "challenge_join.py": {
+        "frozen": "64faed327ee1540f0c167f7a5f2293fa0922f4f6218f2ff308e2ce6bc46a2ac6",
+        "mode": "0o600",
+        "source": "64faed327ee1540f0c167f7a5f2293fa0922f4f6218f2ff308e2ce6bc46a2ac6"
+      },
+      "control.py": {
+        "frozen": "7c991289099c2f254250ae54c6f12f1d9c3ac571464e36337f255f3371d18a27",
+        "mode": "0o600",
+        "source": "4467ad0aa0f887492f96fafc7dcb37f4d18147d9897f0763e8b20ad5f7d8e10d"
+      },
+      "diagnosis.py": {
+        "frozen": "2a7e94e3bc7a3e5d4b0c46d8dcf85e481f1ff571ec6b242be670cd44cdeabff7",
+        "mode": "0o600",
+        "source": "bb9015e38b9414e8e462809fb889e5abba6fc8c1547dcbe999e9c4662188e333"
+      },
+      "environment.py": {
+        "frozen": "48542c54cec44ff2f3a2763a152f0b553f48efb5e247dab7f8fb3024c4c8d020",
+        "mode": "0o600",
+        "source": "48542c54cec44ff2f3a2763a152f0b553f48efb5e247dab7f8fb3024c4c8d020"
+      },
+      "filter_rows.py": {
+        "frozen": "bc0112c076aff693a62122438b1ec68a346f3b00831b16039a3b0fab0f02dbad",
+        "mode": "0o600",
+        "source": "8a343e5fe047019e96c9e0b71398f20c30527d15a7653bac9a0cf733f53defe5"
+      },
+      "frozen_build.py": {
+        "frozen": "39a0f1e00f2414a6d3ad11243816b16bf6331fc9cd44f1c94ef695b9d3519ba5",
+        "mode": "0o600",
+        "source": "8205778789c64e0f66e629ac31de0f41f340725c19c2b631085b92dc70bb6213"
+      },
+      "guest-setup.sh": {
+        "frozen": "4938cae9e5cd4a5ea35ff91177c9278094c386106505c0326db5b01ec0416b74",
+        "mode": "0o600",
+        "source": "4938cae9e5cd4a5ea35ff91177c9278094c386106505c0326db5b01ec0416b74"
+      },
+      "guest.py": {
+        "frozen": "691c244c32e9c1b5c76d59862e0d4cb3eb83edfe99b658c0bf67df41be5393f0",
+        "mode": "0o600",
+        "source": "0fa9bdafb9e5eb309410e6bd3667f4d96c2d5196f796da77120eac8460aac97e"
+      },
+      "inspect_candidate.py": {
+        "frozen": "e9ebd520954582689ef29b222e0d898e916c86d7fec4a49aa265e2ce9f7be782",
+        "mode": "0o600",
+        "source": "d245594a890e2e9869b06fbb6e90fa7eb6851feef69c94cd3b4fc64093847ede"
+      },
+      "lifecycle.py": {
+        "frozen": "180ca9bddef45eb526d0bc349811d8c35c55ebff44bd3a4ee4e4f33258083e67",
+        "mode": "0o600",
+        "source": "180ca9bddef45eb526d0bc349811d8c35c55ebff44bd3a4ee4e4f33258083e67"
+      },
+      "linux-run.py": {
+        "frozen": "0f4f2385d67ee4afac1117a405cb6659e603e594e155a1444c10d0daf678a98e",
+        "mode": "0o600",
+        "source": "893a51bd69f6c2f37d522f823af3d6d37d1b94bcd90b1d3e5c3f9e183c2ba4ee"
+      },
+      "mac.py": {
+        "frozen": "56b972a72d863c727a9237be6e8d10d6d4fb5caaf9f73e16e74778f0a13cb6e1",
+        "mode": "0o600",
+        "source": "f9251a3a325fdfc01c96793bb70dec72d900b0688bd9f3e1574b142dcdb4cfca"
+      },
+      "media_check.py": {
+        "frozen": "af6e0e18fec49a7d30ff6acb954d17996c62aafae0ad4eebce9f31bd6823956d",
+        "mode": "0o600",
+        "source": "af6e0e18fec49a7d30ff6acb954d17996c62aafae0ad4eebce9f31bd6823956d"
+      },
+      "observe.py": {
+        "frozen": "e10b1d4cf4a0e8fd1ec67bd47ddcdbb50e91bebd939819988f6645d0502362e8",
+        "mode": "0o600",
+        "source": "e10b1d4cf4a0e8fd1ec67bd47ddcdbb50e91bebd939819988f6645d0502362e8"
+      },
+      "packet.py": {
+        "frozen": "293b9c9dd5337ef956307139e947ca62632405d850f1b1cbe5ada74424bd39ea",
+        "mode": "0o600",
+        "source": "293b9c9dd5337ef956307139e947ca62632405d850f1b1cbe5ada74424bd39ea"
+      },
+      "platform_roles.py": {
+        "frozen": "f75bd762ebaffb347c788e7051a4e43faec66043f6f0846dcfb9c72916dd347c",
+        "mode": "0o600",
+        "source": "00cb0b3699f4d0a1b084fc75ecb1397b38d88cd42a2c95c7647adf9fcd5874f8"
+      },
+      "private_directory.py": {
+        "frozen": "0906963157d75a970790dadca7c7479524855c7406ac1eed59348c30346d1257",
+        "mode": "0o600",
+        "source": "0906963157d75a970790dadca7c7479524855c7406ac1eed59348c30346d1257"
+      },
+      "private_parent.py": {
+        "frozen": "0e47ec1816f3eb11501718a9d6e88485b25eb5aaeac5e66d1833efe5151975ed",
+        "mode": "0o600",
+        "source": "3e81b48dcb1b42b57450da11af6467d8e1453ef03861ab5966ceaf5aaefa4f2f"
+      },
+      "process_flow.py": {
+        "frozen": "d84f0f125b0c27bfc546874ce9bc550f6ff4def5ce555b1c70fed27cbef2bcc9",
+        "mode": "0o600",
+        "source": "deb188a24cd89c4fed32ba79a4376df40aaa0fdecfefd766a0b94af4476ea870"
+      },
+      "receipt_db.py": {
+        "frozen": "71f72f1b07e6441e39c5bed9253712a0499720e179229da9f95f68d9089b487b",
+        "mode": "0o600",
+        "source": "82e6063480f54f4d30b166a16f4a48f1d9c478842cfb2aff6925518111023dff"
+      },
+      "receipts.py": {
+        "frozen": "183b1779c1f7258dfeb1c3b7a572ddc83401b44f494917842e2665c33b35f7ec",
+        "mode": "0o600",
+        "source": "183b1779c1f7258dfeb1c3b7a572ddc83401b44f494917842e2665c33b35f7ec"
+      },
+      "receive.py": {
+        "frozen": "5bae6423d2d73ee7f1f738514e09da60f59880316b0b0ee5aa62e65abeeb5fc1",
+        "mode": "0o600",
+        "source": "5bae6423d2d73ee7f1f738514e09da60f59880316b0b0ee5aa62e65abeeb5fc1"
+      },
+      "role_links.py": {
+        "frozen": "940b54c1cf8cde2f3bb8ebd9ea79b6f742eec6fdc27b69689a15d7a77265fdb3",
+        "mode": "0o600",
+        "source": "940b54c1cf8cde2f3bb8ebd9ea79b6f742eec6fdc27b69689a15d7a77265fdb3"
+      },
+      "role_owner.py": {
+        "frozen": "43280e68eec578aab51666c87785f78727ca29d31672c90f45807d7e861922de",
+        "mode": "0o600",
+        "source": "43280e68eec578aab51666c87785f78727ca29d31672c90f45807d7e861922de"
+      },
+      "seal.py": {
+        "frozen": "28badf45c073d75e5ba337bfca7d0491d1957b0c8ab26b752f72a8b5f8e23670",
+        "mode": "0o600",
+        "source": "b7d2264f46e28847b87306e1c587d0c32ec84c4ec1a8a0c3d3ca5b10fb4fc521"
+      },
+      "summarize.py": {
+        "frozen": "8dee0d83991f3896a9655ef38d9c37e640d13fe4410a22cae3cfb9367f274112",
+        "mode": "0o600",
+        "source": "3932ea901db783efa9174cd1d2f60a8f2e8a33f18652da858e027aba61638b81"
+      },
+      "tool_join.py": {
+        "frozen": "c06b9d6a2621c5bd4a10d577dc6f7e72e3293c90b2269b7c6977b6df2616c5d4",
+        "mode": "0o600",
+        "source": "c06b9d6a2621c5bd4a10d577dc6f7e72e3293c90b2269b7c6977b6df2616c5d4"
+      },
+      "wiring.py": {
+        "frozen": "5383326d2de7c2b89a6c71747f67c492c3d96cd4bae4a47df9b8ad3065260f51",
+        "mode": "0o600",
+        "source": "5383326d2de7c2b89a6c71747f67c492c3d96cd4bae4a47df9b8ad3065260f51"
+      },
+      "workspace_check.py": {
+        "frozen": "48b4aa2348b11d8b71ed4a7273703185002030a392337cb9353a2a1bba48985b",
+        "mode": "0o600",
+        "source": "b11820891d75ff6fc5b4e7e351d81cc6e5e7df216d33eb212a838bcc9d1a361e"
+      }
+    }
+  },
+  "stage": "do",
+  "staticDetails": "runtime/m6-r29-do07/evidence/static-check.json",
+  "steps": [
+    {
+      "actual": "216 个输入路径、31 个独立副本；Mac 适配只做无业务检查。",
+      "blockedReason": "缺新的 MCP 启动及归属回执。",
+      "stepIndex": 0,
+      "stepStatus": "blocked"
+    },
+    {
+      "actual": "在 ready 活 SID 加入精确越界、单调计时与恢复读并保留分页/截断检查。",
+      "blockedReason": "没有实际页、失败或实际耗时。",
+      "stepIndex": 1,
+      "stepStatus": "blocked"
+    },
+    {
+      "actual": "区分两平台回执，CLI 与查询独立关联保留，stdin/SSE 仅静态核对。",
+      "blockedReason": "没有本轮 stdin、列表、SSE 或短等待 handle。",
+      "stepIndex": 2,
+      "stepStatus": "blocked"
+    },
+    {
+      "actual": "空目录一次清退，无票、无角色。",
+      "blockedReason": "无设备进程组、TERM/KILL 或 PGID 消失证据。",
+      "stepIndex": 3,
+      "stepStatus": "blocked"
+    },
+    {
+      "actual": "封包反读、无业务预检及无参数复核已执行。",
+      "blockedReason": "双端七组终态、退出与跨会话隔离未实证。",
+      "stepIndex": 4,
+      "stepStatus": "blocked"
+    }
+  ],
+  "worktree": {
+    "additionalSource": [],
+    "checkpointPaths": 216,
+    "input": "9ee0d40f24dc2da2ccbd579cd34eba72466030b6",
+    "modifiedAndAdded": {},
+    "parent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+    "sharedHead": "75d60feaa047e3c5bd90d552a229f6a042340d00",
+    "tree": "991c428369e9ea8101d5419fd5b862c22a70cc0e"
+  }
+}

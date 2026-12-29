@@ -1,0 +1,3822 @@
+{
+  "acceptanceClaim": "not_accepted_by_do",
+  "acceptanceContractExecution": {
+    "additionalNegatives": {
+      "bareCliWithoutSignedHostContext": {
+        "argv": [
+          "/Users/model/projects/meadeo-mcp/runtime/m4-r3.HSCUEJiH/venv/bin/python",
+          "-m",
+          "meadeo_mcp",
+          "--home",
+          "/Users/model/projects/meadeo-mcp/runtime/m16-r19/m9-r55-contract-58090643/admin",
+          "ctl",
+          "--url",
+          "http://127.0.0.1:50470",
+          "calls",
+          "pause",
+          "--id",
+          "20864545f2d4493082791f1c4de465f1",
+          "--expected-revision",
+          "1",
+          "--idempotency-key",
+          "contract-bare-58090643"
+        ],
+        "controlsAfter": 0,
+        "controlsBefore": 0,
+        "exit": 1,
+        "stateAfter": "running",
+        "stateBefore": "running",
+        "stderr": "ERROR: [Errno 2] No such file or directory: 'host-adapter.json'"
+      },
+      "cleanupCancel": {
+        "control": {
+          "ackedAt": "2026-12-26T19:47:36.445998+00:00",
+          "action": "cancel",
+          "agentTime": "2026-12-26T19:47:36.444181+00:00",
+          "capability": "pause_resume_cancel",
+          "code": null,
+          "confirmedAt": "2026-12-26T19:47:36.447150+00:00",
+          "controlId": "39ce50323f5d558676723c8471c4386e",
+          "exit": 0,
+          "exitCode": null,
+          "expectedRevision": 2,
+          "groupGone": true,
+          "groupState": "gone",
+          "newCallId": null,
+          "newRevision": null,
+          "outcome": "confirmed",
+          "preservedCallIds": [],
+          "reason": null,
+          "redoScope": {},
+          "replaceCallIds": [],
+          "requestedAt": "2026-12-26T19:47:36.408466+00:00",
+          "signal": 15,
+          "signals": [
+            "SIGTERM"
+          ],
+          "state": "confirmed",
+          "taskRevision": 2,
+          "unrecoverableReason": null
+        },
+        "exit": 0,
+        "hostHomeEnvRequired": true,
+        "stderr": ""
+      },
+      "staleResumeRevision1": {
+        "control": {
+          "exit": 1,
+          "stderr": "ERROR: Control refused (HTTP 409): control_revision_stale (currentRevision=2)"
+        },
+        "exit": 1,
+        "hostHomeEnvRequired": true,
+        "stderr": "ERROR: Control refused (HTTP 409): control_revision_stale (currentRevision=2)"
+      }
+    },
+    "commands": [
+      {
+        "actualArgv": [
+          "/Users/model/projects/meadeo-mcp/runtime/m4-r3.HSCUEJiH/venv/bin/python",
+          "-m",
+          "meadeo_mcp",
+          "--home",
+          "/Users/model/projects/meadeo-mcp/runtime/m16-r19/m9-r55-contract-58090643/admin",
+          "ctl",
+          "--url",
+          "http://127.0.0.1:50470",
+          "calls",
+          "pause",
+          "--id",
+          "20864545f2d4493082791f1c4de465f1",
+          "--expected-revision",
+          "1",
+          "--idempotency-key",
+          "contract-pause-58090643"
+        ],
+        "artifact": "runtime/m16-r19/m9-r55-contract-58090643/contract-result.json",
+        "control": {
+          "ackedAt": "2026-12-26T19:47:31.905075+00:00",
+          "action": "pause",
+          "agentTime": "2026-12-26T19:47:31.898433+00:00",
+          "capability": "pause_resume_cancel",
+          "code": null,
+          "confirmedAt": "2026-12-26T19:47:31.913247+00:00",
+          "controlId": "d3e0ccf5fe222094c5ac627772caaf4a",
+          "exit": 0,
+          "exitCode": null,
+          "expectedRevision": 1,
+          "groupGone": false,
+          "groupState": "stopped",
+          "newCallId": null,
+          "newRevision": null,
+          "outcome": "confirmed",
+          "preservedCallIds": [],
+          "reason": null,
+          "redoScope": {},
+          "replaceCallIds": [],
+          "requestedAt": "2026-12-26T19:47:31.680016+00:00",
+          "signal": null,
+          "signals": [
+            "SIGSTOP"
+          ],
+          "state": "confirmed",
+          "taskRevision": 1,
+          "unrecoverableReason": null
+        },
+        "declaredCommand": "python3 -m meadeo_mcp --home \"$ADMIN_HOME\" ctl --url \"$MCP_BASE\" calls pause --id \"$CALL_ID\" --expected-revision \"$REVISION\"",
+        "exit": 0,
+        "hostContextEnvRequired": "MEADEO_HOST_HOME",
+        "observed": {
+          "ackedAt": "2026-12-26T19:47:31.905075+00:00",
+          "capability": "pause_resume_cancel",
+          "confirmedAt": "2026-12-26T19:47:31.913247+00:00",
+          "groupState": "stopped",
+          "sideLinesAfterWindow": 5,
+          "sideLinesAtConfirm": 5,
+          "waitedForAgentAck": true
+        },
+        "step": 1
+      },
+      {
+        "actualArgv": [
+          "/Users/model/projects/meadeo-mcp/runtime/m4-r3.HSCUEJiH/venv/bin/python",
+          "-m",
+          "meadeo_mcp",
+          "--home",
+          "/Users/model/projects/meadeo-mcp/runtime/m16-r19/m9-r55-contract-58090643/client",
+          "rpc",
+          "--url",
+          "http://127.0.0.1:50470",
+          "--method",
+          "tools/call",
+          "--params-json",
+          "{\"name\":\"read_process_output\",\"arguments\":{\"deviceId\":\"9edcc619-6486-41df-95fc-5f13468e4b0a\",\"workspaceId\":\"679c56d0-a18b-47aa-a846-fb04d7c6feb1\",\"session_id\":\"64dcca74-240f-4e84-bd53-839d96bad779\",\"offset\":0,\"length\":100}}"
+        ],
+        "artifact": "runtime/m16-r19/m9-r55-contract-58090643/contract-result.json",
+        "declaredCommand": "python3 -m meadeo_mcp --home \"$ADMIN_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"read_process_output\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"$DEVICE_ID\\\",\\\"workspaceId\\\":\\\"$WORKSPACE_ID\\\",\\\"session_id\\\":\\\"$SESSION_ID\\\",\\\"offset\\\":0,\\\"length\\\":100}}\"",
+        "exit": 0,
+        "hostContextEnvRequired": null,
+        "observed": {
+          "callState": "succeeded",
+          "callStateSemantics": "read call succeeded; controlled process remains running",
+          "eof": false,
+          "groupGone": false,
+          "processState": "running",
+          "stdoutBytes": 30,
+          "stdoutData": "out 1\nout 2\nout 3\nout 4\nout 5\n"
+        },
+        "step": 2
+      },
+      {
+        "actualArgv": [
+          "/Users/model/projects/meadeo-mcp/runtime/m4-r3.HSCUEJiH/venv/bin/python",
+          "-m",
+          "meadeo_mcp",
+          "--home",
+          "/Users/model/projects/meadeo-mcp/runtime/m16-r19/m9-r55-contract-58090643/admin",
+          "ctl",
+          "--url",
+          "http://127.0.0.1:50470",
+          "calls",
+          "correct",
+          "--id",
+          "20864545f2d4493082791f1c4de465f1",
+          "--expected-revision",
+          "1",
+          "--request-file",
+          "/Users/model/projects/meadeo-mcp/runtime/m16-r19/m9-r55-contract-58090643/correction-request.json",
+          "--idempotency-key",
+          "contract-correct-58090643"
+        ],
+        "artifact": "runtime/m16-r19/m9-r55-contract-58090643/contract-result.json",
+        "control": {
+          "ackedAt": null,
+          "action": "correct",
+          "agentTime": null,
+          "blocker": "revision_pending_bind",
+          "blockerReason": "awaiting_agent_bind",
+          "capability": "pause_resume_cancel",
+          "code": null,
+          "confirmedAt": "2026-12-26T19:47:34.918724+00:00",
+          "controlId": "e3512249f6f00a9b40c323c743ba7db1",
+          "exit": 0,
+          "exitCode": null,
+          "expectedRevision": 1,
+          "groupGone": null,
+          "groupState": null,
+          "newCallId": "5e442f5508484c1f9080a3db39ef5ae5",
+          "newRevision": 2,
+          "outcome": "confirmed",
+          "preservedCallIds": [
+            "20864545f2d4493082791f1c4de465f1"
+          ],
+          "reason": null,
+          "redoScope": {
+            "mode": "replace_unsent_tail",
+            "newCallId": "5e442f5508484c1f9080a3db39ef5ae5",
+            "newRevision": 2,
+            "oldProcessResumed": false,
+            "preservedCallId": "20864545f2d4493082791f1c4de465f1",
+            "preservedCallIds": [
+              "20864545f2d4493082791f1c4de465f1"
+            ],
+            "preservedRevision": 1,
+            "previousExecutionId": "3cad11c2fb2c3c1e56f8c2be08e88a28bbc497bce2e07a8a047b944dcd2507fd",
+            "replacedCallIds": [
+              "4cc052d8e51a4e0f948cf2e91d2c5e30"
+            ],
+            "replacesUnsentCalls": [
+              "4cc052d8e51a4e0f948cf2e91d2c5e30"
+            ],
+            "requestDigest": "4b82df8ecdba134fe0d0d7a696b034c1f4408e0ebe873600273782a98288c29f",
+            "requiresResume": false
+          },
+          "replaceCallIds": [
+            "4cc052d8e51a4e0f948cf2e91d2c5e30"
+          ],
+          "requestedAt": "2026-12-26T19:47:34.919229+00:00",
+          "signal": null,
+          "signals": [],
+          "state": "confirmed",
+          "taskRevision": 1,
+          "unrecoverableReason": null
+        },
+        "declaredCommand": "python3 -m meadeo_mcp --home \"$ADMIN_HOME\" ctl --url \"$MCP_BASE\" calls correct --id \"$CALL_ID\" --expected-revision \"$REVISION\" --request-file \"$CORRECTION_INPUT_FILE\"",
+        "exit": 0,
+        "hostContextEnvRequired": "MEADEO_HOST_HOME",
+        "observed": {
+          "newCallId": "5e442f5508484c1f9080a3db39ef5ae5",
+          "newRevision": 2,
+          "preservedCallIds": [
+            "20864545f2d4493082791f1c4de465f1"
+          ],
+          "redoScope": {
+            "mode": "replace_unsent_tail",
+            "newCallId": "5e442f5508484c1f9080a3db39ef5ae5",
+            "newRevision": 2,
+            "oldProcessResumed": false,
+            "preservedCallId": "20864545f2d4493082791f1c4de465f1",
+            "preservedCallIds": [
+              "20864545f2d4493082791f1c4de465f1"
+            ],
+            "preservedRevision": 1,
+            "previousExecutionId": "3cad11c2fb2c3c1e56f8c2be08e88a28bbc497bce2e07a8a047b944dcd2507fd",
+            "replacedCallIds": [
+              "4cc052d8e51a4e0f948cf2e91d2c5e30"
+            ],
+            "replacesUnsentCalls": [
+              "4cc052d8e51a4e0f948cf2e91d2c5e30"
+            ],
+            "requestDigest": "4b82df8ecdba134fe0d0d7a696b034c1f4408e0ebe873600273782a98288c29f",
+            "requiresResume": false
+          },
+          "replaceCallIds": [
+            "4cc052d8e51a4e0f948cf2e91d2c5e30"
+          ],
+          "revisionActive": {
+            "active": true,
+            "executionRevision": 2,
+            "executionState": "paused"
+          },
+          "tailState": [
+            {
+              "error": "call_superseded",
+              "state": "failed"
+            }
+          ]
+        },
+        "requestFile": "runtime/m16-r19/m9-r55-contract-58090643/correction-request.json",
+        "requestFileBytes": 151,
+        "requestFileSha256": "d1f56dc34c403541f05f83db7d2cffad148803d71fa95679803a94fa751c433a",
+        "step": 3
+      },
+      {
+        "actualArgv": [
+          "/Users/model/projects/meadeo-mcp/runtime/m4-r3.HSCUEJiH/venv/bin/python",
+          "-m",
+          "meadeo_mcp",
+          "--home",
+          "/Users/model/projects/meadeo-mcp/runtime/m16-r19/m9-r55-contract-58090643/admin",
+          "ctl",
+          "--url",
+          "http://127.0.0.1:50470",
+          "calls",
+          "resume",
+          "--id",
+          "20864545f2d4493082791f1c4de465f1",
+          "--expected-revision",
+          "2",
+          "--idempotency-key",
+          "contract-resume-new-58090643"
+        ],
+        "artifact": "runtime/m16-r19/m9-r55-contract-58090643/contract-result.json",
+        "control": {
+          "ackedAt": "2026-12-26T19:47:35.169647+00:00",
+          "action": "resume",
+          "agentTime": "2026-12-26T19:47:35.167902+00:00",
+          "capability": "pause_resume_cancel",
+          "code": null,
+          "confirmedAt": "2026-12-26T19:47:35.170814+00:00",
+          "controlId": "1954a5e3743599e3aa99a1f86f9e3503",
+          "exit": 0,
+          "exitCode": null,
+          "expectedRevision": 2,
+          "groupGone": false,
+          "groupState": "running",
+          "newCallId": null,
+          "newRevision": null,
+          "outcome": "confirmed",
+          "preservedCallIds": [],
+          "reason": null,
+          "redoScope": {},
+          "replaceCallIds": [],
+          "requestedAt": "2026-12-26T19:47:35.126521+00:00",
+          "signal": null,
+          "signals": [
+            "SIGCONT"
+          ],
+          "state": "confirmed",
+          "taskRevision": 2,
+          "unrecoverableReason": null
+        },
+        "declaredCommand": "python3 -m meadeo_mcp --home \"$ADMIN_HOME\" ctl --url \"$MCP_BASE\" calls resume --id \"$CALL_ID\" --expected-revision \"$NEW_REVISION\"",
+        "exit": 0,
+        "hostContextEnvRequired": "MEADEO_HOST_HOME",
+        "observed": {
+          "continuedAfterResume": true,
+          "outputRetainedFromOffset0": "out 1\nout 2\nout 3\nout 4\nout 5\nout 6\nout 7\nout 8\nout 9\nout 10\n",
+          "postTerminalPauseExit": 1,
+          "staleResumeRevision1Error": "ERROR: Control refused (HTTP 409): control_revision_stale (currentRevision=2)",
+          "staleResumeRevision1Exit": 1,
+          "staleTailExecuted": false
+        },
+        "step": 4
+      }
+    ],
+    "declaredStateInDispatch": "not_run",
+    "executionState": "executed_real_business",
+    "result": "4/4 planned commands executed with exit 0; expected negatives exited 1 as specified."
+  },
+  "boundariesAndRisks": [
+    "仅完成 Mac 本地真实业务验证；Linux 未运行，双端最终验收仍待后续。",
+    "暂停/取消只保证本 agent 自有 pgid 在确认点后的本地指令与新 stdin 不继续；已发起的内核调用、网络/远程副作用、脱离进程组后代和外部服务不可撤销。",
+    "被 kill 的进程不原地恢复；服务/agent 重启后旧执行保持 unknown，后续同任务只能通过显式纠偏/new_execution 由新执行器启动。",
+    "旧版未声明 M9 能力的 agent 明确返回 unsupported/unrecoverable，不伪造 paused。",
+    "V19->V20 迁移不追溯为旧调用赋予控制权；旧 call 保持原记录。",
+    "真实临时隔离验证使用了获准的本地测试业务主体与独立 agent/设备/工作区；未使用真实生产用户凭据。",
+    "native 模型/effort/tier 回执字段未在执行会话内直接暴露，报告按派发配置和可观测账号引用如实记录边界，不虚构观测。",
+    "工作区存在被 .gitignore 忽略的 __pycache__ 字节码；已按固定输入核对并记录于 workspace-diff，排除在产品源码候选之外。"
+  ],
+  "environmentBlockers": [],
+  "fiveSteps": [
+    {
+      "actions": "实现并核对 pause-requested/paused/resume-requested/running/cancel-requested/terminal/unknown/unrecoverable 状态与 capabilities；unsupported 明确不可恢复。",
+      "evidence": [
+        "runtime/m16-r19/m9-r55-contract-58090643/contract-result.json",
+        "runtime/m16-r19/m9-r55-unsupported-c0c9b34d/unsupported-result.json",
+        "runtime/m9-r55/workspace-diff.json"
+      ],
+      "id": "M9-a1",
+      "inputs": "固定输入 f60c574fee9f3b67a5940afa987fe55e55077b51，复用并收紧现有 M9 草案及 M6/M8/M14/M16 基线。",
+      "nextAction": "独立 Review 只读复核协议与状态机。",
+      "outputs": "协议与持久 schema/状态机、ctl pause/resume/cancel/correct 入口；真实 contract 与 unsupported 结果。",
+      "status": "done",
+      "stepIndex": 0
+    },
+    {
+      "actions": "仅对进程启动时绑定的自有 pgid 发送 SIGSTOP/SIGCONT/SIGTERM/SIGKILL，等待原生进程状态变化，确认后更新服务状态；暂停/取消设置串行屏障。",
+      "evidence": [
+        "runtime/m16-r19/m9-r55-smoke-77d87e6b/smoke-result.json",
+        "runtime/m16-r19/m9-r55-controls-b87b199e/controls-result.json",
+        "runtime/m16-r19/m9-r55-contract-58090643/contract-result.json"
+      ],
+      "id": "M9-a2",
+      "inputs": "已核验真实 agent 进程会话与 owned_pgid；本阶段真实本地 Mac agent。",
+      "nextAction": "独立 Review 复核进程组信号与确认边界。",
+      "outputs": "smoke pause=d89ae1aa5494ab250be41f6914bc6f6a、resume=2b990d9cd1088afc9a9bb02f6ad8b5fe、cancel=0c160d908bf60dab93c7e52cf0d8829e；真实 groupState/groupGone 与 side.log 稳定。",
+      "status": "done",
+      "stepIndex": 1
+    },
+    {
+      "actions": "实现 idempotency_key + request digest、expectedRevision 与 stale 拒绝、重复恢复拒绝、控制事件关联发起人/旧 revision/确认时间、agent 持久去重回执与迟到 ACK 留档；验证 M16 跨对话/跨账号拒绝。",
+      "evidence": [
+        "runtime/m16-r19/m9-r55-controls-b87b199e/controls-result.json",
+        "runtime/m16-r19/m9-r55-isolation-b3262a2f/isolation-result.json",
+        "runtime/m16-r19/m9-r55-late-ack-f0657e9c/late-ack-result.json",
+        "runtime/m16-r19/m9-r55-reconnect-c2490996/reconnect-result.json"
+      ],
+      "id": "M9-a3",
+      "inputs": "服务端校验的业务账号、对话、目标版本、工作区与设备；原 call/revision/execution/session/supervisor/pid/pgid/uid 绑定。",
+      "nextAction": "独立 Review 核对绑定、幂等与迟到回执。",
+      "outputs": "controls replay/conflict/stale/duplicate/unconfirmed-write 与 isolation 全通过；lateAck 事件 seq [12, 13] 只留档不覆盖 terminal。",
+      "status": "done",
+      "stepIndex": 2
+    },
+    {
+      "actions": "实现 replace_unsent_tail 与 new_execution 纠偏接口，保留旧 call/输出/已完成动作，生成新 revision 与 call 映射，并向 AI Home 暴露保留/重做范围与 blocker/blockerReason。",
+      "evidence": [
+        "runtime/m16-r19/m9-r55-correct2-9f5edca7/correct-result.json",
+        "runtime/m16-r19/m9-r55-contract-58090643/contract-result.json",
+        "runtime/m16-r19/m9-r55-controls-b87b199e/controls-result.json"
+      ],
+      "id": "M9-a4",
+      "inputs": "真实暂停执行、未派发尾部、已显式终止执行与未确认写负例。",
+      "nextAction": "独立 Review 核对纠偏封存与 AI Home 展示边界。",
+      "outputs": "replace rev1->rev2 新 call 5e442f5508484c1f9080a3db39ef5ae5；new_execution rev1->rev2 独立 session/pid；终止后纠偏 rev2->rev3 旧进程未复活；未确认写 409 unconfirmed_write。",
+      "status": "done",
+      "stepIndex": 3
+    },
+    {
+      "actions": "真实长任务暂停/副作用观察、恢复、替换/新执行、取消、迟到 ACK、不可恢复旧 agent、服务/agent 断线重连、V19->V20 迁移与 M16 隔离验证；未写单元测试。",
+      "evidence": [
+        "runtime/m16-r19/m9-r55-smoke-77d87e6b/smoke-result.json",
+        "runtime/m16-r19/m9-r55-controls-b87b199e/controls-result.json",
+        "runtime/m16-r19/m9-r55-correct2-9f5edca7/correct-result.json",
+        "runtime/m16-r19/m9-r55-unsupported-c0c9b34d/unsupported-result.json",
+        "runtime/m16-r19/m9-r55-isolation-b3262a2f/isolation-result.json",
+        "runtime/m16-r19/m9-r55-reconnect-c2490996/reconnect-result.json",
+        "runtime/m16-r19/m9-r55-late-ack-f0657e9c/late-ack-result.json",
+        "runtime/m9-r55/migration-v19-v20.json",
+        "runtime/m16-r19/m9-r55-contract-58090643/contract-result.json"
+      ],
+      "id": "M9-a5",
+      "inputs": "固定输入、真实 Mac 服务/agent/设备/工作区，以及 M16 同授权不同对话与不同业务账号。",
+      "nextAction": "交独立 Review 在固定候选上只读核对，之后进入人工验收与源码发布门禁。",
+      "outputs": "全部真实业务 JSON 与日志已索引；contract 4/4 exit 0；旧执行 legacy agent unsupported；断线后老执行 unknown，新任务独立成功；隔离域外全部 404/process_session_not_found 且无副作用。",
+      "status": "done",
+      "stepIndex": 4
+    }
+  ],
+  "generatedAt": "2026-12-26T19:53:24.716232+00:00",
+  "handoff": {
+    "acceptanceClaim": "not_accepted_by_do",
+    "committed": false,
+    "pushed": false,
+    "reviewScope": "固定候选源码、V19->V20 迁移、五步真实 Mac 实证、M16 隔离、迟到 ACK 与不可恢复边界。",
+    "status": "ready_for_independent_review",
+    "testsAdded": false
+  },
+  "implementation": {
+    "capabilities": {
+      "labels": [
+        "pause_resume_cancel",
+        "pause_resume",
+        "cancel_only",
+        "unsupported"
+      ],
+      "scope": "owned_pgid",
+      "unsupportedBehavior": "未声明控制能力的旧 agent/执行器保持 unsupported，pause/cancel 返回 control_unsupported 与 unrecoverable，不产生 paused。"
+    },
+    "changedProductSourceFiles": [
+      {
+        "bytes": 72059,
+        "mode": "100644",
+        "path": "meadeo_mcp/agent.py",
+        "sha256": "d674ce6ecdb6ca20dd2c30f404028255bf997394b071fbe53b22fa383baadf02"
+      },
+      {
+        "bytes": 26499,
+        "mode": "100644",
+        "path": "meadeo_mcp/m9_protocol.py",
+        "sha256": "27e4b0414cd9b6a9c87cff86c1c6dabf48ed52fbc973078c06c17314b919bfcd"
+      },
+      {
+        "bytes": 40050,
+        "mode": "100644",
+        "path": "meadeo_mcp/process_sessions.py",
+        "sha256": "2fbb2fe3fde4a46c656f7371e312b5d121b2f6e1facb37b6e15326cca30a83a3"
+      },
+      {
+        "bytes": 10334,
+        "mode": "100644",
+        "path": "meadeo_mcp/server/admin.py",
+        "sha256": "6a66a281192247dab4702444dcf2d166c7e2ae2a90ea393767b1b4051768c30a"
+      },
+      {
+        "bytes": 11281,
+        "mode": "100644",
+        "path": "meadeo_mcp/server/call_api.py",
+        "sha256": "23a9efbec7ab28d645c9e41840b28dbc15d83a802a39a81958ba18d2bd4e9586"
+      },
+      {
+        "bytes": 172660,
+        "mode": "100644",
+        "path": "meadeo_mcp/server/channels.py",
+        "sha256": "3b2c58fb0b3c65d0c3b2e5566eca370209206b6ab9a405296928ae74093fd728"
+      },
+      {
+        "bytes": 23205,
+        "mode": "100644",
+        "path": "meadeo_mcp/server/commands.py",
+        "sha256": "8147293a40393550026a1531262978b164c0c93d584e135e8b88fac476b138a9"
+      },
+      {
+        "bytes": 32699,
+        "mode": "100644",
+        "path": "meadeo_mcp/server/httpd.py",
+        "sha256": "9d8a6dde6027b64f0e3006daffebf4e29a8e729319ce9644ab2d8eef2246cfbd"
+      },
+      {
+        "bytes": 119848,
+        "mode": "100644",
+        "path": "meadeo_mcp/server/m9.py",
+        "sha256": "a422a16b832ec90b310b73967d4abfd36ec7cb93fcba5bc12143ca6ac3b21281"
+      },
+      {
+        "bytes": 32881,
+        "mode": "100644",
+        "path": "meadeo_mcp/server/store.py",
+        "sha256": "28d8e47703bd5bf19f301fb6511456fd8f41c63a8e672f033e93b551d7c37e99"
+      },
+      {
+        "bytes": 7095,
+        "mode": "0644",
+        "path": "meadeo_mcp/m9_receipts.py",
+        "sha256": "ebea66d7b15587cb0212c8f7d6194a71624cd96ebc2d83c5698233c485e91388"
+      }
+    ],
+    "confirmationPoint": {
+      "projectionFields": [
+        "capability",
+        "capabilities",
+        "confirmationPoint",
+        "notice",
+        "blocker",
+        "blockerReason",
+        "preservedCallIds",
+        "replacedCallIds",
+        "redoScope",
+        "controls",
+        "execution"
+      ],
+      "protocolField": "m9.confirmationPoint / m9.notice",
+      "text": "Pause confirmation covers only subsequent local instructions in this agent's owned process group. Already-issued external requests, network or remote tasks, descendants that left the group, and side effects already accepted by the kernel or a remote system are not guaranteed to freeze or roll back immediately. Read-only output reads remain available."
+    },
+    "correction": {
+      "blockedReasons": [
+        "unconfirmed_write",
+        "execution_unknown",
+        "execution_unrecoverable",
+        "process_cleanup_unconfirmed",
+        "revision_pending_start"
+      ],
+      "modes": [
+        "replace_unsent_tail",
+        "new_execution"
+      ],
+      "newExecution": "仅在原执行已显式终止并证明 groupGone，或未派发尾部替换后，由 resume 以新 execution 启动新 revision。",
+      "replaceUnsentTail": "仅封存尚未派发的后续调用；保留原 call、输出及已完成写入，旧进程不自动恢复。"
+    },
+    "migration": {
+      "repeatMigrationBranch": "meadeo_mcp/server/store.py version == 20 verifies exact schema and m9.verify_schema.",
+      "schemaVersion": 20,
+      "upgrade": "V19 -> V20 adds M9 tables only; existing calls are not retroactively assigned control lineage."
+    },
+    "stateMachine": {
+      "cancel": "running/paused -> cancel-requested -> terminal (group gone confirmed)",
+      "pause": "running -> pause-requested -> paused (only after matching agent ACK + confirmed result)",
+      "resume": "paused -> resume-requested -> running (only after matching agent confirmation)",
+      "staleRevisionRejected": "expectedRevision 必须等于当前服务端 revision；旧 revision 与已替换 revision 返回 409 control_revision_stale。",
+      "terminalCannotRevive": true,
+      "terminalStates": [
+        "terminal",
+        "unrecoverable",
+        "unknown"
+      ]
+    },
+    "summary": [
+      "扩展 meadeo_mcp/m9_protocol.py：能力声明、owned_pgid 范围、pause/resume/cancel 控制与 revision 绑定/结果协议、输出边界与暂停确认点说明。",
+      "新增 meadeo_mcp/m9_receipts.py：agent 端控制回执/保留槽持久化、身份绑定与冲突校验。",
+      "完成 meadeo_mcp/server/m9.py：持久状态机、幂等与 expectedRevision、控制事件、replace_unsent_tail/new_execution 纠偏、AI Home 投影、迟到确认留档和 V20 schema。",
+      "接入 agent/process_sessions：仅对核验后的自有 pgid 发送 SIGSTOP/SIGCONT/SIGTERM/SIGKILL，等待原生进程状态确认；串行控制屏障阻止暂停后新 stdin/指令。",
+      "接入 server/admin/call_api/commands/httpd/channels：ctl calls pause/resume/cancel/correct 真实等待并校验 ACK；控制身份来自服务端校验的账号、对话、目标版本与业务授权，而非模型参数。",
+      "修复 meadeo_mcp/server/store.py V20 重复迁移分支，确保重复 server migrate 可验证通过。"
+    ]
+  },
+  "inputs": {
+    "comparison": {
+      "changedTrackedPathCount": 10,
+      "detailsPath": "runtime/m9-r55/workspace-diff.json",
+      "extraNonIgnoredPathsOutsideRuntimeAndReports": [
+        {
+          "bytes": 8196,
+          "mode": "0644",
+          "path": ".DS_Store",
+          "sha256": "1a85d78d140c2ca905d981c503e007c4206c537807cd0f7bed9840f65c6e92e5"
+        },
+        {
+          "bytes": 6148,
+          "mode": "0644",
+          "path": "locks/.DS_Store",
+          "sha256": "1e5880a3d19845b3bb228937280bb28a1bf1d24a147802a64ea26522266d48e7"
+        },
+        {
+          "bytes": 5118,
+          "mode": "0600",
+          "path": "evidence/m16/m9-r55-smoke-d03fde04/smoke-summary.json",
+          "sha256": "5871f1f4caab575b81ef1e379e7a2a584b44ae68ae86e02cdda5e32a38b973dc"
+        },
+        {
+          "bytes": 5710,
+          "mode": "0600",
+          "path": "evidence/m16/m9-r55-correct-6eff356f/correct-summary.json",
+          "sha256": "ff633f28767facbfba6c3df2dfcd28d5e9d64782d810fdf95a5557ad82a5d311"
+        },
+        {
+          "bytes": 5123,
+          "mode": "0600",
+          "path": "evidence/m16/m9-r55-smoke2-1866262e/smoke2-summary.json",
+          "sha256": "54d70fd8b4f71b43d63da62078566f2535cf530d49e36fd92d19b9a86136d8c7"
+        },
+        {
+          "bytes": 6148,
+          "mode": "0644",
+          "path": "deploy/.DS_Store",
+          "sha256": "97ce9a88f3beb29aeeef02011e14dd0de5ed084a61db4c6d350df8bd55ef0ef1"
+        }
+      ],
+      "extraProductBytecodePathsCount": 168,
+      "missingPaths": [],
+      "modeChangedPaths": [],
+      "productAddedSourcePathCount": 1,
+      "productChangedPathCount": 10,
+      "totalTrackedPathsAtCheckpoint": 360
+    },
+    "comparisonMethod": "git ls-tree against fixed checkpoint plus lstat mode and git blob SHA-1 per path; not git status",
+    "dependencies": [
+      {
+        "commit": "84e3793cf2a1e6a2fcf6eaaf9c091e665a188cf0",
+        "commitExists": true,
+        "observedTree": "aed06524aedda9dbbcbfc12f9a134afa113dc450",
+        "receiptRef": "refs/aih/publications/edc75d252d7ca7d4e872c7e3a16eb6ce3f23e2a467ea4796f8a91fb9b01fb6f0/e6bf493c079243f24e908db2acc0aec18ed9eaf3468039c09a7ee8e4dada6851",
+        "requirementId": "req_7cefd134e230a72c",
+        "title": "meadeo-mcp · M6 真实命令、进程会话、stdin与输出分页",
+        "tree": "aed06524aedda9dbbcbfc12f9a134afa113dc450",
+        "treeMatchesReceipt": true
+      },
+      {
+        "commit": "5e34dceb83f4a92d4db47526d22989a02e500cec",
+        "commitExists": true,
+        "observedTree": "b4c35d101c4013df199713cb9a00f5a1ca375e76",
+        "receiptRef": "refs/aih/publications/edc75d252d7ca7d4e872c7e3a16eb6ce3f23e2a467ea4796f8a91fb9b01fb6f0/b24954f25086cccf25e24c41cb3bbe7d7d27c00c8179289e28cb197c05511da4",
+        "requirementId": "req_54113806f4fc66dc",
+        "title": "meadeo-mcp · M8 持久异步调用、事件游标与实时结果 API",
+        "tree": "b4c35d101c4013df199713cb9a00f5a1ca375e76",
+        "treeMatchesReceipt": true
+      },
+      {
+        "commit": "795cbcbea78fa33e7e0beb72b132ad32a7bb526e",
+        "commitExists": true,
+        "observedTree": "ab920de693f19850ff71604de3cc56d2e934e801",
+        "receiptRef": "refs/aih/publications/b1e09696266d03eb6c90a2e072606a2bf7731ded35354fb2d9279b3e8a448475/f8b72a10c76528b62567579cac979d1d0755f868a3c331bdc17d482afa7fb894",
+        "requirementId": "req_ebd35998de4d44c2",
+        "title": "meadeo-mcp · M14 设备重连、租约 fencing 与离线任务恢复",
+        "tree": "ab920de693f19850ff71604de3cc56d2e934e801",
+        "treeMatchesReceipt": true
+      },
+      {
+        "commit": "697f1f973ca2e844fe108ea15b6b6386ec32ac5e",
+        "commitExists": true,
+        "observedTree": "626b43addb6802942a3f82cad99f8050ac9dbc6e",
+        "receiptRef": "refs/aih/publications/edc75d252d7ca7d4e872c7e3a16eb6ce3f23e2a467ea4796f8a91fb9b01fb6f0/b7bb21580ef1f33e59990452c87416496950e2373feaf9dd2b91ef37612344c9",
+        "requirementId": "req_e125b41bc5444976",
+        "title": "meadeo-mcp · M16 并发调用隔离、工作区写锁与幂等提交",
+        "tree": "626b43addb6802942a3f82cad99f8050ac9dbc6e",
+        "treeMatchesReceipt": true
+      }
+    ],
+    "dependencyBoundary": "M6/M8/M14/M16 的提交对象、树对象与回执引用均与派发资料一致；固定输入 f60c574f 的父提交为 M16 697f1f97。当前阶段只追加 M9 控制与纠偏接线，不修改这些依赖的验收回执。",
+    "fixedCheckpoint": "f60c574fee9f3b67a5940afa987fe55e55077b51",
+    "fixedCheckpointParent": "697f1f973ca2e844fe108ea15b6b6386ec32ac5e",
+    "fixedCheckpointTree": "9f106a1c93dbb3684b210d552b2e8a16530afd31",
+    "fixedProductTree": "572b6417e986834d73c15e5e65963f455f5c26b2",
+    "recentAcceptedM16Commit": "697f1f973ca2e844fe108ea15b6b6386ec32ac5e",
+    "sharedHead": "75d60feaa047e3c5bd90d552a229f6a042340d00"
+  },
+  "realBusinessEvidence": {
+    "conversationAndAccountIsolation": {
+      "artifact": "runtime/m16-r19/m9-r55-isolation-b3262a2f/isolation-result.json",
+      "checks": {
+        "a1Resumed": {
+          "lines": 14,
+          "state": "running"
+        },
+        "a1SideUnchangedByCross": {
+          "controls": 1,
+          "hasCrossStdin": false,
+          "linesAfter": 11,
+          "linesBefore": 11,
+          "state": "paused"
+        },
+        "a2bAfterA1Cancel": {
+          "A1Terminal": true,
+          "A2Grew": true,
+          "BGrew": true
+        },
+        "a2bResumed": {
+          "A2": 31,
+          "B": 27
+        },
+        "a2bUnaffectedByA1Pause": {
+          "A1Stable": true,
+          "A2Grew": true,
+          "BGrew": true
+        },
+        "cleanupA2": {
+          "exit": 0,
+          "json": {
+            "callId": "7bcef432c2e748da92da4d2f307d4dfe",
+            "control": {
+              "ackedAt": "2026-12-26T19:44:51.186975+00:00",
+              "action": "cancel",
+              "agentTime": "2026-12-26T19:44:51.185182+00:00",
+              "businessPrincipal": {
+                "issuer": "http://127.0.0.1:64724",
+                "subject": "f1bba5d1-46ce-42ec-98f8-dc66a5b3c5d6",
+                "tenant": "local"
+              },
+              "callId": "7bcef432c2e748da92da4d2f307d4dfe",
+              "capability": "pause_resume_cancel",
+              "code": null,
+              "confirmedAt": "2026-12-26T19:44:51.188078+00:00",
+              "contextId": "6b038e87a07243b58cdfe56d5cd51dcb",
+              "controlId": "1d505be243a2055830a0d89ffe044d9a",
+              "controlSequence": 3,
+              "conversation": "02e993ca7621426e868f324908edef14",
+              "executionId": "216408a3be6975ccb7198f316db0a100d98c65431999fd7cd2274561ff0fc139",
+              "exitCode": null,
+              "expectedRevision": 1,
+              "groupGone": true,
+              "groupState": "gone",
+              "initiator": {
+                "issuer": "http://127.0.0.1:64724",
+                "subject": "3b717802-3bbf-475c-864a-2b4c952b1557",
+                "tenant": "local"
+              },
+              "lineageId": "b1adea4590133404468245cb307bcec6",
+              "messageId": "3acad504fcfa4b14bac72a2a989f7a00",
+              "newCallId": null,
+              "newRevision": null,
+              "outcome": "confirmed",
+              "outputBoundary": null,
+              "outputSnapshots": {
+                "complete": false
+              },
+              "peerEpoch": 1,
+              "preservedCallIds": [],
+              "previousLineageState": "running",
+              "previousState": "running",
+              "reason": null,
+              "redoScope": {},
+              "replaceCallIds": [],
+              "requestedAt": "2026-12-26T19:44:51.133095+00:00",
+              "signal": 15,
+              "signals": [
+                "SIGTERM"
+              ],
+              "state": "confirmed",
+              "targetVersion": 1,
+              "taskRevision": 1,
+              "unrecoverableReason": null
+            },
+            "executionState": "terminal",
+            "lineageState": "terminal"
+          },
+          "stderr": "",
+          "stdout": "{\"control\": {\"controlId\": \"1d505be243a2055830a0d89ffe044d9a\", \"contextId\": \"6b038e87a07243b58cdfe56d5cd51dcb\", \"lineageId\": \"b1adea4590133404468245cb307bcec6\", \"executionId\": \"216408a3be6975ccb7198f316db0a100d98c65431999fd7cd2274561ff0fc139\", \"callId\": \"7bcef432c2e748da92da4d2f307d4dfe\", \"action\": \"cancel\", \"expectedRevision\": 1, \"taskRevision\": 1, \"controlSequence\": 3, \"state\": \"confirmed\", \"outcome\": \"confirmed\", \"code\": null, \"reason\": null, \"capability\": \"pause_resume_cancel\", \"groupState\": \"gone\", \"groupGone\": true, \"signals\": [\"SIGTERM\"], \"exitCode\": null, \"signal\": 15, \"unrecoverableReason\": null, \"requestedAt\": \"2026-12-26T19:44:51.133095+00:00\", \"ackedAt\": \"2026-12-26T19:44:51.186975+00:00\", \"agentTime\": \"2026-12-26T19:44:51.185182+00:00\", \"confirmedAt\": \"2026-12-26T19:44:51.188078+00:00\", \"newRevision\": null, \"newCallId\": null, \"replaceCallIds\": [], \"preservedCallIds\": [], \"redoScope\": {}, \"outputBoundary\": null, \"outputSnapshots\": {\"complete\": false}, \"initiator\": {\"issuer\": \"http://127.0.0.1:64724\", \"subject\": \"3b717802-3bbf-475c-864a-2b4c952b1557\", \"tenant\": \"local\"}, \"businessPrincipal\": {\"issuer\": \"http://127.0.0.1:64724\", \"subject\": \"f1bba5d1-46ce-42ec-98f8-dc66a5b3c5d6\", \"tenant\": \"local\"}, \"previousState\": \"running\", \"previousLineageState\": \"running\", \"messageId\": \"3acad504fcfa4b14bac72a2a989f7a00\", \"peerEpoch\": 1, \"conversation\": \"02e993ca7621426e868f324908edef14\", \"targetVersion\": 1}, \"callId\": \"7bcef432c2e748da92da4d2f307d4dfe\", \"executionState\": \"terminal\", \"lineageState\": \"terminal\"}"
+        },
+        "cleanupB": {
+          "exit": 0,
+          "json": {
+            "callId": "1c60705373c44d2fa43070cd0274b334",
+            "control": {
+              "ackedAt": "2026-12-26T19:44:51.578203+00:00",
+              "action": "cancel",
+              "agentTime": "2026-12-26T19:44:51.576150+00:00",
+              "businessPrincipal": {
+                "issuer": "http://127.0.0.1:64724",
+                "subject": "434c9fac-0485-4452-bc26-fd62286fa892",
+                "tenant": "tenant-b"
+              },
+              "callId": "1c60705373c44d2fa43070cd0274b334",
+              "capability": "pause_resume_cancel",
+              "code": null,
+              "confirmedAt": "2026-12-26T19:44:51.579448+00:00",
+              "contextId": "fec2dcc3574c4ee6982d0eb294882852",
+              "controlId": "13035f9fa2144a2b2e4e0af05451003c",
+              "controlSequence": 3,
+              "conversation": "39a4071a01b84c8fb63ef70df005445f",
+              "executionId": "dca4ca97148953112279e18cb4e8d9904cad08fa15caa46c8cbf6c29ef302073",
+              "exitCode": null,
+              "expectedRevision": 1,
+              "groupGone": true,
+              "groupState": "gone",
+              "initiator": {
+                "issuer": "http://127.0.0.1:64724",
+                "subject": "c722cec1-6f03-4cbc-8667-91368bc699dd",
+                "tenant": "tenant-b"
+              },
+              "lineageId": "d828912e7086498dfffd2ecb538600e0",
+              "messageId": "56b19054a5c54270aa1b6d3da1545bfa",
+              "newCallId": null,
+              "newRevision": null,
+              "outcome": "confirmed",
+              "outputBoundary": null,
+              "outputSnapshots": {
+                "complete": false
+              },
+              "peerEpoch": 1,
+              "preservedCallIds": [],
+              "previousLineageState": "running",
+              "previousState": "running",
+              "reason": null,
+              "redoScope": {},
+              "replaceCallIds": [],
+              "requestedAt": "2026-12-26T19:44:51.542496+00:00",
+              "signal": 15,
+              "signals": [
+                "SIGTERM"
+              ],
+              "state": "confirmed",
+              "targetVersion": 1,
+              "taskRevision": 1,
+              "unrecoverableReason": null
+            },
+            "executionState": "terminal",
+            "lineageState": "terminal"
+          },
+          "stderr": "",
+          "stdout": "{\"control\": {\"controlId\": \"13035f9fa2144a2b2e4e0af05451003c\", \"contextId\": \"fec2dcc3574c4ee6982d0eb294882852\", \"lineageId\": \"d828912e7086498dfffd2ecb538600e0\", \"executionId\": \"dca4ca97148953112279e18cb4e8d9904cad08fa15caa46c8cbf6c29ef302073\", \"callId\": \"1c60705373c44d2fa43070cd0274b334\", \"action\": \"cancel\", \"expectedRevision\": 1, \"taskRevision\": 1, \"controlSequence\": 3, \"state\": \"confirmed\", \"outcome\": \"confirmed\", \"code\": null, \"reason\": null, \"capability\": \"pause_resume_cancel\", \"groupState\": \"gone\", \"groupGone\": true, \"signals\": [\"SIGTERM\"], \"exitCode\": null, \"signal\": 15, \"unrecoverableReason\": null, \"requestedAt\": \"2026-12-26T19:44:51.542496+00:00\", \"ackedAt\": \"2026-12-26T19:44:51.578203+00:00\", \"agentTime\": \"2026-12-26T19:44:51.576150+00:00\", \"confirmedAt\": \"2026-12-26T19:44:51.579448+00:00\", \"newRevision\": null, \"newCallId\": null, \"replaceCallIds\": [], \"preservedCallIds\": [], \"redoScope\": {}, \"outputBoundary\": null, \"outputSnapshots\": {\"complete\": false}, \"initiator\": {\"issuer\": \"http://127.0.0.1:64724\", \"subject\": \"c722cec1-6f03-4cbc-8667-91368bc699dd\", \"tenant\": \"tenant-b\"}, \"businessPrincipal\": {\"issuer\": \"http://127.0.0.1:64724\", \"subject\": \"434c9fac-0485-4452-bc26-fd62286fa892\", \"tenant\": \"tenant-b\"}, \"previousState\": \"running\", \"previousLineageState\": \"running\", \"messageId\": \"56b19054a5c54270aa1b6d3da1545bfa\", \"peerEpoch\": 1, \"conversation\": \"39a4071a01b84c8fb63ef70df005445f\", \"targetVersion\": 1}, \"callId\": \"1c60705373c44d2fa43070cd0274b334\", \"executionState\": \"terminal\", \"lineageState\": \"terminal\"}"
+        },
+        "crossGetResult": {
+          "existing": {
+            "code": "call_not_found",
+            "requestId": "e5f3ae9962b4420da3d9080bf1a18e18"
+          },
+          "random": {
+            "code": "call_not_found",
+            "requestId": "da53ad941fee4f43b764b7b5405f7ef6"
+          }
+        },
+        "crossResponsesIndistinguishable": true,
+        "crossSameAccountConversation": {
+          "cancel": {
+            "exit": 1,
+            "json": null,
+            "stderr": "ERROR: Control refused (HTTP 404): call_not_found",
+            "stdout": ""
+          },
+          "cancelRandom": {
+            "exit": 1,
+            "json": null,
+            "stderr": "ERROR: Control refused (HTTP 404): call_not_found",
+            "stdout": ""
+          },
+          "correct": {
+            "exit": 1,
+            "json": null,
+            "stderr": "ERROR: Control refused (HTTP 404): call_not_found",
+            "stdout": ""
+          },
+          "correctRandom": {
+            "exit": 1,
+            "json": null,
+            "stderr": "ERROR: Control refused (HTTP 404): call_not_found",
+            "stdout": ""
+          },
+          "pause": {
+            "exit": 1,
+            "json": null,
+            "stderr": "ERROR: Control refused (HTTP 404): call_not_found",
+            "stdout": ""
+          },
+          "pauseRandom": {
+            "exit": 1,
+            "json": null,
+            "stderr": "ERROR: Control refused (HTTP 404): call_not_found",
+            "stdout": ""
+          },
+          "resume": {
+            "exit": 1,
+            "json": null,
+            "stderr": "ERROR: Control refused (HTTP 404): call_not_found",
+            "stdout": ""
+          },
+          "resumeRandom": {
+            "exit": 1,
+            "json": null,
+            "stderr": "ERROR: Control refused (HTTP 404): call_not_found",
+            "stdout": ""
+          }
+        },
+        "crossStdin": {
+          "a2Existing": {
+            "code": "process_session_not_found",
+            "requestId": "3ca8e8eee8c740edb9dcd00946d9222e"
+          },
+          "a2Random": {
+            "code": "process_session_not_found",
+            "requestId": "af1f2cee0bca4e20bed0d450470bc71d"
+          },
+          "bExisting": {
+            "code": "process_session_not_found",
+            "requestId": "dcf9097d84ef481384ce37b9b3c459b6"
+          }
+        },
+        "crossStdinIndistinguishable": true,
+        "crossTenantAccount": {
+          "cancel": {
+            "exit": 1,
+            "json": null,
+            "stderr": "ERROR: Control refused (HTTP 404): call_not_found",
+            "stdout": ""
+          },
+          "cancelRandom": {
+            "exit": 1,
+            "json": null,
+            "stderr": "ERROR: Control refused (HTTP 404): call_not_found",
+            "stdout": ""
+          },
+          "correct": {
+            "exit": 1,
+            "json": null,
+            "stderr": "ERROR: Control refused (HTTP 404): call_not_found",
+            "stdout": ""
+          },
+          "correctRandom": {
+            "exit": 1,
+            "json": null,
+            "stderr": "ERROR: Control refused (HTTP 404): call_not_found",
+            "stdout": ""
+          },
+          "pause": {
+            "exit": 1,
+            "json": null,
+            "stderr": "ERROR: Control refused (HTTP 404): call_not_found",
+            "stdout": ""
+          },
+          "pauseRandom": {
+            "exit": 1,
+            "json": null,
+            "stderr": "ERROR: Control refused (HTTP 404): call_not_found",
+            "stdout": ""
+          },
+          "resume": {
+            "exit": 1,
+            "json": null,
+            "stderr": "ERROR: Control refused (HTTP 404): call_not_found",
+            "stdout": ""
+          },
+          "resumeRandom": {
+            "exit": 1,
+            "json": null,
+            "stderr": "ERROR: Control refused (HTTP 404): call_not_found",
+            "stdout": ""
+          }
+        },
+        "independentAfterA2BPause": {
+          "A1Grew": true,
+          "A2Stable": true,
+          "BStable": true
+        },
+        "interleavedOwnPauseA2B": {
+          "A2": {
+            "exit": 0,
+            "json": {
+              "callId": "7bcef432c2e748da92da4d2f307d4dfe",
+              "control": {
+                "ackedAt": "2026-12-26T19:44:46.290361+00:00",
+                "action": "pause",
+                "agentTime": "2026-12-26T19:44:46.283520+00:00",
+                "businessPrincipal": {
+                  "issuer": "http://127.0.0.1:64724",
+                  "subject": "f1bba5d1-46ce-42ec-98f8-dc66a5b3c5d6",
+                  "tenant": "local"
+                },
+                "callId": "7bcef432c2e748da92da4d2f307d4dfe",
+                "capability": "pause_resume_cancel",
+                "code": null,
+                "confirmedAt": "2026-12-26T19:44:46.294386+00:00",
+                "contextId": "6b038e87a07243b58cdfe56d5cd51dcb",
+                "controlId": "ce23a064b01e2c6d66e486a6baa88121",
+                "controlSequence": 1,
+                "conversation": "02e993ca7621426e868f324908edef14",
+                "executionId": "216408a3be6975ccb7198f316db0a100d98c65431999fd7cd2274561ff0fc139",
+                "exitCode": null,
+                "expectedRevision": 1,
+                "groupGone": false,
+                "groupState": "stopped",
+                "initiator": {
+                  "issuer": "http://127.0.0.1:64724",
+                  "subject": "3b717802-3bbf-475c-864a-2b4c952b1557",
+                  "tenant": "local"
+                },
+                "lineageId": "b1adea4590133404468245cb307bcec6",
+                "messageId": "c03e2be601f8497db8e64c6204a7edb3",
+                "newCallId": null,
+                "newRevision": null,
+                "outcome": "confirmed",
+                "outputBoundary": {
+                  "stderrRetainedBytes": 0,
+                  "stderrRetainedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "stderrTotalBytes": 0,
+                  "stdoutRetainedBytes": 173,
+                  "stdoutRetainedSha256": "bbd090e197161a68f0917b53b543f2a7db3e5e21bade4f44e457b41290c76b2d",
+                  "stdoutTotalBytes": 173
+                },
+                "outputSnapshots": {
+                  "complete": true,
+                  "stderr": {
+                    "droppedBytes": 0,
+                    "retainedBytes": 0,
+                    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                    "stored": true,
+                    "totalBytes": 0
+                  },
+                  "stdout": {
+                    "droppedBytes": 0,
+                    "retainedBytes": 173,
+                    "sha256": "bbd090e197161a68f0917b53b543f2a7db3e5e21bade4f44e457b41290c76b2d",
+                    "stored": true,
+                    "totalBytes": 173
+                  }
+                },
+                "peerEpoch": 1,
+                "preservedCallIds": [],
+                "previousLineageState": "running",
+                "previousState": "running",
+                "reason": null,
+                "redoScope": {},
+                "replaceCallIds": [],
+                "requestedAt": "2026-12-26T19:44:46.154572+00:00",
+                "signal": null,
+                "signals": [
+                  "SIGSTOP"
+                ],
+                "state": "confirmed",
+                "targetVersion": 1,
+                "taskRevision": 1,
+                "unrecoverableReason": null
+              },
+              "executionState": "paused",
+              "lineageState": "paused"
+            },
+            "stderr": "",
+            "stdout": "{\"control\": {\"controlId\": \"ce23a064b01e2c6d66e486a6baa88121\", \"contextId\": \"6b038e87a07243b58cdfe56d5cd51dcb\", \"lineageId\": \"b1adea4590133404468245cb307bcec6\", \"executionId\": \"216408a3be6975ccb7198f316db0a100d98c65431999fd7cd2274561ff0fc139\", \"callId\": \"7bcef432c2e748da92da4d2f307d4dfe\", \"action\": \"pause\", \"expectedRevision\": 1, \"taskRevision\": 1, \"controlSequence\": 1, \"state\": \"confirmed\", \"outcome\": \"confirmed\", \"code\": null, \"reason\": null, \"capability\": \"pause_resume_cancel\", \"groupState\": \"stopped\", \"groupGone\": false, \"signals\": [\"SIGSTOP\"], \"exitCode\": null, \"signal\": null, \"unrecoverableReason\": null, \"requestedAt\": \"2026-12-26T19:44:46.154572+00:00\", \"ackedAt\": \"2026-12-26T19:44:46.290361+00:00\", \"agentTime\": \"2026-12-26T19:44:46.283520+00:00\", \"confirmedAt\": \"2026-12-26T19:44:46.294386+00:00\", \"newRevision\": null, \"newCallId\": null, \"replaceCallIds\": [], \"preservedCallIds\": [], \"redoScope\": {}, \"outputBoundary\": {\"stderrRetainedBytes\": 0, \"stderrRetainedSha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"stderrTotalBytes\": 0, \"stdoutRetainedBytes\": 173, \"stdoutRetainedSha256\": \"bbd090e197161a68f0917b53b543f2a7db3e5e21bade4f44e457b41290c76b2d\", \"stdoutTotalBytes\": 173}, \"outputSnapshots\": {\"complete\": true, \"stderr\": {\"droppedBytes\": 0, \"retainedBytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"stored\": true, \"totalBytes\": 0}, \"stdout\": {\"droppedBytes\": 0, \"retainedBytes\": 173, \"sha256\": \"bbd090e197161a68f0917b53b543f2a7db3e5e21bade4f44e457b41290c76b2d\", \"stored\": true, \"totalBytes\": 173}}, \"initiator\": {\"issuer\": \"http://127.0.0.1:64724\", \"subject\": \"3b717802-3bbf-475c-864a-2b4c952b1557\", \"tenant\": \"local\"}, \"businessPrincipal\": {\"issuer\": \"http://127.0.0.1:64724\", \"subject\": \"f1bba5d1-46ce-42ec-98f8-dc66a5b3c5d6\", \"tenant\": \"local\"}, \"previousState\": \"running\", \"previousLineageState\": \"running\", \"messageId\": \"c03e2be601f8497db8e64c6204a7edb3\", \"peerEpoch\": 1, \"conversation\": \"02e993ca7621426e868f324908edef14\", \"targetVersion\": 1}, \"callId\": \"7bcef432c2e748da92da4d2f307d4dfe\", \"executionState\": \"paused\", \"lineageState\": \"paused\"}"
+          },
+          "B": {
+            "exit": 0,
+            "json": {
+              "callId": "1c60705373c44d2fa43070cd0274b334",
+              "control": {
+                "ackedAt": "2026-12-26T19:44:46.899161+00:00",
+                "action": "pause",
+                "agentTime": "2026-12-26T19:44:46.893124+00:00",
+                "businessPrincipal": {
+                  "issuer": "http://127.0.0.1:64724",
+                  "subject": "434c9fac-0485-4452-bc26-fd62286fa892",
+                  "tenant": "tenant-b"
+                },
+                "callId": "1c60705373c44d2fa43070cd0274b334",
+                "capability": "pause_resume_cancel",
+                "code": null,
+                "confirmedAt": "2026-12-26T19:44:46.910139+00:00",
+                "contextId": "fec2dcc3574c4ee6982d0eb294882852",
+                "controlId": "be71bd7ce508e317977009b36404affb",
+                "controlSequence": 1,
+                "conversation": "39a4071a01b84c8fb63ef70df005445f",
+                "executionId": "dca4ca97148953112279e18cb4e8d9904cad08fa15caa46c8cbf6c29ef302073",
+                "exitCode": null,
+                "expectedRevision": 1,
+                "groupGone": false,
+                "groupState": "stopped",
+                "initiator": {
+                  "issuer": "http://127.0.0.1:64724",
+                  "subject": "c722cec1-6f03-4cbc-8667-91368bc699dd",
+                  "tenant": "tenant-b"
+                },
+                "lineageId": "d828912e7086498dfffd2ecb538600e0",
+                "messageId": "85f9548e73a04c2e8349c898da3297c6",
+                "newCallId": null,
+                "newRevision": null,
+                "outcome": "confirmed",
+                "outputBoundary": {
+                  "stderrRetainedBytes": 0,
+                  "stderrRetainedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "stderrTotalBytes": 0,
+                  "stdoutRetainedBytes": 159,
+                  "stdoutRetainedSha256": "62cfd0428bf548b7ff6413277e698af4b0359243731f93f4e06cf7fcd3462ad5",
+                  "stdoutTotalBytes": 159
+                },
+                "outputSnapshots": {
+                  "complete": true,
+                  "stderr": {
+                    "droppedBytes": 0,
+                    "retainedBytes": 0,
+                    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                    "stored": true,
+                    "totalBytes": 0
+                  },
+                  "stdout": {
+                    "droppedBytes": 0,
+                    "retainedBytes": 159,
+                    "sha256": "62cfd0428bf548b7ff6413277e698af4b0359243731f93f4e06cf7fcd3462ad5",
+                    "stored": true,
+                    "totalBytes": 159
+                  }
+                },
+                "peerEpoch": 1,
+                "preservedCallIds": [],
+                "previousLineageState": "running",
+                "previousState": "running",
+                "reason": null,
+                "redoScope": {},
+                "replaceCallIds": [],
+                "requestedAt": "2026-12-26T19:44:46.566561+00:00",
+                "signal": null,
+                "signals": [
+                  "SIGSTOP"
+                ],
+                "state": "confirmed",
+                "targetVersion": 1,
+                "taskRevision": 1,
+                "unrecoverableReason": null
+              },
+              "executionState": "paused",
+              "lineageState": "paused"
+            },
+            "stderr": "",
+            "stdout": "{\"control\": {\"controlId\": \"be71bd7ce508e317977009b36404affb\", \"contextId\": \"fec2dcc3574c4ee6982d0eb294882852\", \"lineageId\": \"d828912e7086498dfffd2ecb538600e0\", \"executionId\": \"dca4ca97148953112279e18cb4e8d9904cad08fa15caa46c8cbf6c29ef302073\", \"callId\": \"1c60705373c44d2fa43070cd0274b334\", \"action\": \"pause\", \"expectedRevision\": 1, \"taskRevision\": 1, \"controlSequence\": 1, \"state\": \"confirmed\", \"outcome\": \"confirmed\", \"code\": null, \"reason\": null, \"capability\": \"pause_resume_cancel\", \"groupState\": \"stopped\", \"groupGone\": false, \"signals\": [\"SIGSTOP\"], \"exitCode\": null, \"signal\": null, \"unrecoverableReason\": null, \"requestedAt\": \"2026-12-26T19:44:46.566561+00:00\", \"ackedAt\": \"2026-12-26T19:44:46.899161+00:00\", \"agentTime\": \"2026-12-26T19:44:46.893124+00:00\", \"confirmedAt\": \"2026-12-26T19:44:46.910139+00:00\", \"newRevision\": null, \"newCallId\": null, \"replaceCallIds\": [], \"preservedCallIds\": [], \"redoScope\": {}, \"outputBoundary\": {\"stderrRetainedBytes\": 0, \"stderrRetainedSha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"stderrTotalBytes\": 0, \"stdoutRetainedBytes\": 159, \"stdoutRetainedSha256\": \"62cfd0428bf548b7ff6413277e698af4b0359243731f93f4e06cf7fcd3462ad5\", \"stdoutTotalBytes\": 159}, \"outputSnapshots\": {\"complete\": true, \"stderr\": {\"droppedBytes\": 0, \"retainedBytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"stored\": true, \"totalBytes\": 0}, \"stdout\": {\"droppedBytes\": 0, \"retainedBytes\": 159, \"sha256\": \"62cfd0428bf548b7ff6413277e698af4b0359243731f93f4e06cf7fcd3462ad5\", \"stored\": true, \"totalBytes\": 159}}, \"initiator\": {\"issuer\": \"http://127.0.0.1:64724\", \"subject\": \"c722cec1-6f03-4cbc-8667-91368bc699dd\", \"tenant\": \"tenant-b\"}, \"businessPrincipal\": {\"issuer\": \"http://127.0.0.1:64724\", \"subject\": \"434c9fac-0485-4452-bc26-fd62286fa892\", \"tenant\": \"tenant-b\"}, \"previousState\": \"running\", \"previousLineageState\": \"running\", \"messageId\": \"85f9548e73a04c2e8349c898da3297c6\", \"peerEpoch\": 1, \"conversation\": \"39a4071a01b84c8fb63ef70df005445f\", \"targetVersion\": 1}, \"callId\": \"1c60705373c44d2fa43070cd0274b334\", \"executionState\": \"paused\", \"lineageState\": \"paused\"}"
+          }
+        },
+        "interleavedOwnResumeA2B": {
+          "A2": {
+            "exit": 0,
+            "json": {
+              "callId": "7bcef432c2e748da92da4d2f307d4dfe",
+              "control": {
+                "ackedAt": "2026-12-26T19:44:48.235621+00:00",
+                "action": "resume",
+                "agentTime": "2026-12-26T19:44:48.233746+00:00",
+                "businessPrincipal": {
+                  "issuer": "http://127.0.0.1:64724",
+                  "subject": "f1bba5d1-46ce-42ec-98f8-dc66a5b3c5d6",
+                  "tenant": "local"
+                },
+                "callId": "7bcef432c2e748da92da4d2f307d4dfe",
+                "capability": "pause_resume_cancel",
+                "code": null,
+                "confirmedAt": "2026-12-26T19:44:48.236770+00:00",
+                "contextId": "6b038e87a07243b58cdfe56d5cd51dcb",
+                "controlId": "dd2f7ece3bb829ba97d4fb71b7d5ded8",
+                "controlSequence": 2,
+                "conversation": "02e993ca7621426e868f324908edef14",
+                "executionId": "216408a3be6975ccb7198f316db0a100d98c65431999fd7cd2274561ff0fc139",
+                "exitCode": null,
+                "expectedRevision": 1,
+                "groupGone": false,
+                "groupState": "running",
+                "initiator": {
+                  "issuer": "http://127.0.0.1:64724",
+                  "subject": "3b717802-3bbf-475c-864a-2b4c952b1557",
+                  "tenant": "local"
+                },
+                "lineageId": "b1adea4590133404468245cb307bcec6",
+                "messageId": "30fb1e3dbf2146bdbe94f52e7beefd34",
+                "newCallId": null,
+                "newRevision": null,
+                "outcome": "confirmed",
+                "outputBoundary": null,
+                "outputSnapshots": {
+                  "complete": false
+                },
+                "peerEpoch": 1,
+                "preservedCallIds": [],
+                "previousLineageState": "paused",
+                "previousState": "paused",
+                "reason": null,
+                "redoScope": {},
+                "replaceCallIds": [],
+                "requestedAt": "2026-12-26T19:44:48.224384+00:00",
+                "signal": null,
+                "signals": [
+                  "SIGCONT"
+                ],
+                "state": "confirmed",
+                "targetVersion": 1,
+                "taskRevision": 1,
+                "unrecoverableReason": null
+              },
+              "executionState": "running",
+              "lineageState": "running"
+            },
+            "stderr": "",
+            "stdout": "{\"control\": {\"controlId\": \"dd2f7ece3bb829ba97d4fb71b7d5ded8\", \"contextId\": \"6b038e87a07243b58cdfe56d5cd51dcb\", \"lineageId\": \"b1adea4590133404468245cb307bcec6\", \"executionId\": \"216408a3be6975ccb7198f316db0a100d98c65431999fd7cd2274561ff0fc139\", \"callId\": \"7bcef432c2e748da92da4d2f307d4dfe\", \"action\": \"resume\", \"expectedRevision\": 1, \"taskRevision\": 1, \"controlSequence\": 2, \"state\": \"confirmed\", \"outcome\": \"confirmed\", \"code\": null, \"reason\": null, \"capability\": \"pause_resume_cancel\", \"groupState\": \"running\", \"groupGone\": false, \"signals\": [\"SIGCONT\"], \"exitCode\": null, \"signal\": null, \"unrecoverableReason\": null, \"requestedAt\": \"2026-12-26T19:44:48.224384+00:00\", \"ackedAt\": \"2026-12-26T19:44:48.235621+00:00\", \"agentTime\": \"2026-12-26T19:44:48.233746+00:00\", \"confirmedAt\": \"2026-12-26T19:44:48.236770+00:00\", \"newRevision\": null, \"newCallId\": null, \"replaceCallIds\": [], \"preservedCallIds\": [], \"redoScope\": {}, \"outputBoundary\": null, \"outputSnapshots\": {\"complete\": false}, \"initiator\": {\"issuer\": \"http://127.0.0.1:64724\", \"subject\": \"3b717802-3bbf-475c-864a-2b4c952b1557\", \"tenant\": \"local\"}, \"businessPrincipal\": {\"issuer\": \"http://127.0.0.1:64724\", \"subject\": \"f1bba5d1-46ce-42ec-98f8-dc66a5b3c5d6\", \"tenant\": \"local\"}, \"previousState\": \"paused\", \"previousLineageState\": \"paused\", \"messageId\": \"30fb1e3dbf2146bdbe94f52e7beefd34\", \"peerEpoch\": 1, \"conversation\": \"02e993ca7621426e868f324908edef14\", \"targetVersion\": 1}, \"callId\": \"7bcef432c2e748da92da4d2f307d4dfe\", \"executionState\": \"running\", \"lineageState\": \"running\"}"
+          },
+          "B": {
+            "exit": 0,
+            "json": {
+              "callId": "1c60705373c44d2fa43070cd0274b334",
+              "control": {
+                "ackedAt": "2026-12-26T19:44:48.675029+00:00",
+                "action": "resume",
+                "agentTime": "2026-12-26T19:44:48.673053+00:00",
+                "businessPrincipal": {
+                  "issuer": "http://127.0.0.1:64724",
+                  "subject": "434c9fac-0485-4452-bc26-fd62286fa892",
+                  "tenant": "tenant-b"
+                },
+                "callId": "1c60705373c44d2fa43070cd0274b334",
+                "capability": "pause_resume_cancel",
+                "code": null,
+                "confirmedAt": "2026-12-26T19:44:48.676330+00:00",
+                "contextId": "fec2dcc3574c4ee6982d0eb294882852",
+                "controlId": "007d689abde00a314ab4ae614f660d91",
+                "controlSequence": 2,
+                "conversation": "39a4071a01b84c8fb63ef70df005445f",
+                "executionId": "dca4ca97148953112279e18cb4e8d9904cad08fa15caa46c8cbf6c29ef302073",
+                "exitCode": null,
+                "expectedRevision": 1,
+                "groupGone": false,
+                "groupState": "running",
+                "initiator": {
+                  "issuer": "http://127.0.0.1:64724",
+                  "subject": "c722cec1-6f03-4cbc-8667-91368bc699dd",
+                  "tenant": "tenant-b"
+                },
+                "lineageId": "d828912e7086498dfffd2ecb538600e0",
+                "messageId": "673a6640af9540b8bd6d654ebff86f04",
+                "newCallId": null,
+                "newRevision": null,
+                "outcome": "confirmed",
+                "outputBoundary": null,
+                "outputSnapshots": {
+                  "complete": false
+                },
+                "peerEpoch": 1,
+                "preservedCallIds": [],
+                "previousLineageState": "paused",
+                "previousState": "paused",
+                "reason": null,
+                "redoScope": {},
+                "replaceCallIds": [],
+                "requestedAt": "2026-12-26T19:44:48.627809+00:00",
+                "signal": null,
+                "signals": [
+                  "SIGCONT"
+                ],
+                "state": "confirmed",
+                "targetVersion": 1,
+                "taskRevision": 1,
+                "unrecoverableReason": null
+              },
+              "executionState": "running",
+              "lineageState": "running"
+            },
+            "stderr": "",
+            "stdout": "{\"control\": {\"controlId\": \"007d689abde00a314ab4ae614f660d91\", \"contextId\": \"fec2dcc3574c4ee6982d0eb294882852\", \"lineageId\": \"d828912e7086498dfffd2ecb538600e0\", \"executionId\": \"dca4ca97148953112279e18cb4e8d9904cad08fa15caa46c8cbf6c29ef302073\", \"callId\": \"1c60705373c44d2fa43070cd0274b334\", \"action\": \"resume\", \"expectedRevision\": 1, \"taskRevision\": 1, \"controlSequence\": 2, \"state\": \"confirmed\", \"outcome\": \"confirmed\", \"code\": null, \"reason\": null, \"capability\": \"pause_resume_cancel\", \"groupState\": \"running\", \"groupGone\": false, \"signals\": [\"SIGCONT\"], \"exitCode\": null, \"signal\": null, \"unrecoverableReason\": null, \"requestedAt\": \"2026-12-26T19:44:48.627809+00:00\", \"ackedAt\": \"2026-12-26T19:44:48.675029+00:00\", \"agentTime\": \"2026-12-26T19:44:48.673053+00:00\", \"confirmedAt\": \"2026-12-26T19:44:48.676330+00:00\", \"newRevision\": null, \"newCallId\": null, \"replaceCallIds\": [], \"preservedCallIds\": [], \"redoScope\": {}, \"outputBoundary\": null, \"outputSnapshots\": {\"complete\": false}, \"initiator\": {\"issuer\": \"http://127.0.0.1:64724\", \"subject\": \"c722cec1-6f03-4cbc-8667-91368bc699dd\", \"tenant\": \"tenant-b\"}, \"businessPrincipal\": {\"issuer\": \"http://127.0.0.1:64724\", \"subject\": \"434c9fac-0485-4452-bc26-fd62286fa892\", \"tenant\": \"tenant-b\"}, \"previousState\": \"paused\", \"previousLineageState\": \"paused\", \"messageId\": \"673a6640af9540b8bd6d654ebff86f04\", \"peerEpoch\": 1, \"conversation\": \"39a4071a01b84c8fb63ef70df005445f\", \"targetVersion\": 1}, \"callId\": \"1c60705373c44d2fa43070cd0274b334\", \"executionState\": \"running\", \"lineageState\": \"running\"}"
+          }
+        },
+        "ownCancelA1": {
+          "exit": 0,
+          "json": {
+            "callId": "e5042bd5e44e4043a7f8d4c3e61db5a5",
+            "control": {
+              "ackedAt": "2026-12-26T19:44:49.598305+00:00",
+              "action": "cancel",
+              "agentTime": "2026-12-26T19:44:49.596180+00:00",
+              "businessPrincipal": {
+                "issuer": "http://127.0.0.1:64724",
+                "subject": "f1bba5d1-46ce-42ec-98f8-dc66a5b3c5d6",
+                "tenant": "local"
+              },
+              "callId": "e5042bd5e44e4043a7f8d4c3e61db5a5",
+              "capability": "pause_resume_cancel",
+              "code": null,
+              "confirmedAt": "2026-12-26T19:44:49.599613+00:00",
+              "contextId": "d017550e337345d593b370e4a852e2b4",
+              "controlId": "eeca0f3471d45151d21e02edee3489d8",
+              "controlSequence": 3,
+              "conversation": "35bcc7b0fbc14eed866c842f426e9fd3",
+              "executionId": "1b2dbf310a4528bc7b88c771f4b69774a04dc82f3cd101be5104cd251be20a87",
+              "exitCode": null,
+              "expectedRevision": 1,
+              "groupGone": true,
+              "groupState": "gone",
+              "initiator": {
+                "issuer": "http://127.0.0.1:64724",
+                "subject": "3b717802-3bbf-475c-864a-2b4c952b1557",
+                "tenant": "local"
+              },
+              "lineageId": "6a50b2dc812956611126805c2f8c4db0",
+              "messageId": "13abd2bd4f644003a3995739d84d9237",
+              "newCallId": null,
+              "newRevision": null,
+              "outcome": "confirmed",
+              "outputBoundary": null,
+              "outputSnapshots": {
+                "complete": false
+              },
+              "peerEpoch": 1,
+              "preservedCallIds": [],
+              "previousLineageState": "running",
+              "previousState": "running",
+              "reason": null,
+              "redoScope": {},
+              "replaceCallIds": [],
+              "requestedAt": "2026-12-26T19:44:49.558839+00:00",
+              "signal": 15,
+              "signals": [
+                "SIGTERM"
+              ],
+              "state": "confirmed",
+              "targetVersion": 1,
+              "taskRevision": 1,
+              "unrecoverableReason": null
+            },
+            "executionState": "terminal",
+            "lineageState": "terminal"
+          },
+          "stderr": "",
+          "stdout": "{\"control\": {\"controlId\": \"eeca0f3471d45151d21e02edee3489d8\", \"contextId\": \"d017550e337345d593b370e4a852e2b4\", \"lineageId\": \"6a50b2dc812956611126805c2f8c4db0\", \"executionId\": \"1b2dbf310a4528bc7b88c771f4b69774a04dc82f3cd101be5104cd251be20a87\", \"callId\": \"e5042bd5e44e4043a7f8d4c3e61db5a5\", \"action\": \"cancel\", \"expectedRevision\": 1, \"taskRevision\": 1, \"controlSequence\": 3, \"state\": \"confirmed\", \"outcome\": \"confirmed\", \"code\": null, \"reason\": null, \"capability\": \"pause_resume_cancel\", \"groupState\": \"gone\", \"groupGone\": true, \"signals\": [\"SIGTERM\"], \"exitCode\": null, \"signal\": 15, \"unrecoverableReason\": null, \"requestedAt\": \"2026-12-26T19:44:49.558839+00:00\", \"ackedAt\": \"2026-12-26T19:44:49.598305+00:00\", \"agentTime\": \"2026-12-26T19:44:49.596180+00:00\", \"confirmedAt\": \"2026-12-26T19:44:49.599613+00:00\", \"newRevision\": null, \"newCallId\": null, \"replaceCallIds\": [], \"preservedCallIds\": [], \"redoScope\": {}, \"outputBoundary\": null, \"outputSnapshots\": {\"complete\": false}, \"initiator\": {\"issuer\": \"http://127.0.0.1:64724\", \"subject\": \"3b717802-3bbf-475c-864a-2b4c952b1557\", \"tenant\": \"local\"}, \"businessPrincipal\": {\"issuer\": \"http://127.0.0.1:64724\", \"subject\": \"f1bba5d1-46ce-42ec-98f8-dc66a5b3c5d6\", \"tenant\": \"local\"}, \"previousState\": \"running\", \"previousLineageState\": \"running\", \"messageId\": \"13abd2bd4f644003a3995739d84d9237\", \"peerEpoch\": 1, \"conversation\": \"35bcc7b0fbc14eed866c842f426e9fd3\", \"targetVersion\": 1}, \"callId\": \"e5042bd5e44e4043a7f8d4c3e61db5a5\", \"executionState\": \"terminal\", \"lineageState\": \"terminal\"}"
+        },
+        "ownPauseA1": {
+          "exit": 0,
+          "json": {
+            "callId": "e5042bd5e44e4043a7f8d4c3e61db5a5",
+            "control": {
+              "ackedAt": "2026-12-26T19:44:40.971682+00:00",
+              "action": "pause",
+              "agentTime": "2026-12-26T19:44:40.968211+00:00",
+              "businessPrincipal": {
+                "issuer": "http://127.0.0.1:64724",
+                "subject": "f1bba5d1-46ce-42ec-98f8-dc66a5b3c5d6",
+                "tenant": "local"
+              },
+              "callId": "e5042bd5e44e4043a7f8d4c3e61db5a5",
+              "capability": "pause_resume_cancel",
+              "code": null,
+              "confirmedAt": "2026-12-26T19:44:40.977353+00:00",
+              "contextId": "d017550e337345d593b370e4a852e2b4",
+              "controlId": "c4794307c18a3079452e4c434af6b869",
+              "controlSequence": 1,
+              "conversation": "35bcc7b0fbc14eed866c842f426e9fd3",
+              "executionId": "1b2dbf310a4528bc7b88c771f4b69774a04dc82f3cd101be5104cd251be20a87",
+              "exitCode": null,
+              "expectedRevision": 1,
+              "groupGone": false,
+              "groupState": "stopped",
+              "initiator": {
+                "issuer": "http://127.0.0.1:64724",
+                "subject": "3b717802-3bbf-475c-864a-2b4c952b1557",
+                "tenant": "local"
+              },
+              "lineageId": "6a50b2dc812956611126805c2f8c4db0",
+              "messageId": "fb2cbbd11c074e5388746235cb5a34d7",
+              "newCallId": null,
+              "newRevision": null,
+              "outcome": "confirmed",
+              "outputBoundary": {
+                "stderrRetainedBytes": 0,
+                "stderrRetainedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "stderrTotalBytes": 0,
+                "stdoutRetainedBytes": 68,
+                "stdoutRetainedSha256": "68e3fdb7a619d55dc8523425c81d6de44dd397bc9250db91d23bc11236b6f836",
+                "stdoutTotalBytes": 68
+              },
+              "outputSnapshots": {
+                "complete": true,
+                "stderr": {
+                  "droppedBytes": 0,
+                  "retainedBytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "stored": true,
+                  "totalBytes": 0
+                },
+                "stdout": {
+                  "droppedBytes": 0,
+                  "retainedBytes": 68,
+                  "sha256": "68e3fdb7a619d55dc8523425c81d6de44dd397bc9250db91d23bc11236b6f836",
+                  "stored": true,
+                  "totalBytes": 68
+                }
+              },
+              "peerEpoch": 1,
+              "preservedCallIds": [],
+              "previousLineageState": "running",
+              "previousState": "running",
+              "reason": null,
+              "redoScope": {},
+              "replaceCallIds": [],
+              "requestedAt": "2026-12-26T19:44:40.607394+00:00",
+              "signal": null,
+              "signals": [
+                "SIGSTOP"
+              ],
+              "state": "confirmed",
+              "targetVersion": 1,
+              "taskRevision": 1,
+              "unrecoverableReason": null
+            },
+            "executionState": "paused",
+            "lineageState": "paused"
+          },
+          "stderr": "",
+          "stdout": "{\"control\": {\"controlId\": \"c4794307c18a3079452e4c434af6b869\", \"contextId\": \"d017550e337345d593b370e4a852e2b4\", \"lineageId\": \"6a50b2dc812956611126805c2f8c4db0\", \"executionId\": \"1b2dbf310a4528bc7b88c771f4b69774a04dc82f3cd101be5104cd251be20a87\", \"callId\": \"e5042bd5e44e4043a7f8d4c3e61db5a5\", \"action\": \"pause\", \"expectedRevision\": 1, \"taskRevision\": 1, \"controlSequence\": 1, \"state\": \"confirmed\", \"outcome\": \"confirmed\", \"code\": null, \"reason\": null, \"capability\": \"pause_resume_cancel\", \"groupState\": \"stopped\", \"groupGone\": false, \"signals\": [\"SIGSTOP\"], \"exitCode\": null, \"signal\": null, \"unrecoverableReason\": null, \"requestedAt\": \"2026-12-26T19:44:40.607394+00:00\", \"ackedAt\": \"2026-12-26T19:44:40.971682+00:00\", \"agentTime\": \"2026-12-26T19:44:40.968211+00:00\", \"confirmedAt\": \"2026-12-26T19:44:40.977353+00:00\", \"newRevision\": null, \"newCallId\": null, \"replaceCallIds\": [], \"preservedCallIds\": [], \"redoScope\": {}, \"outputBoundary\": {\"stderrRetainedBytes\": 0, \"stderrRetainedSha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"stderrTotalBytes\": 0, \"stdoutRetainedBytes\": 68, \"stdoutRetainedSha256\": \"68e3fdb7a619d55dc8523425c81d6de44dd397bc9250db91d23bc11236b6f836\", \"stdoutTotalBytes\": 68}, \"outputSnapshots\": {\"complete\": true, \"stderr\": {\"droppedBytes\": 0, \"retainedBytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"stored\": true, \"totalBytes\": 0}, \"stdout\": {\"droppedBytes\": 0, \"retainedBytes\": 68, \"sha256\": \"68e3fdb7a619d55dc8523425c81d6de44dd397bc9250db91d23bc11236b6f836\", \"stored\": true, \"totalBytes\": 68}}, \"initiator\": {\"issuer\": \"http://127.0.0.1:64724\", \"subject\": \"3b717802-3bbf-475c-864a-2b4c952b1557\", \"tenant\": \"local\"}, \"businessPrincipal\": {\"issuer\": \"http://127.0.0.1:64724\", \"subject\": \"f1bba5d1-46ce-42ec-98f8-dc66a5b3c5d6\", \"tenant\": \"local\"}, \"previousState\": \"running\", \"previousLineageState\": \"running\", \"messageId\": \"fb2cbbd11c074e5388746235cb5a34d7\", \"peerEpoch\": 1, \"conversation\": \"35bcc7b0fbc14eed866c842f426e9fd3\", \"targetVersion\": 1}, \"callId\": \"e5042bd5e44e4043a7f8d4c3e61db5a5\", \"executionState\": \"paused\", \"lineageState\": \"paused\"}"
+        },
+        "ownResumeA1": {
+          "exit": 0,
+          "json": {
+            "callId": "e5042bd5e44e4043a7f8d4c3e61db5a5",
+            "control": {
+              "ackedAt": "2026-12-26T19:44:45.448394+00:00",
+              "action": "resume",
+              "agentTime": "2026-12-26T19:44:45.446375+00:00",
+              "businessPrincipal": {
+                "issuer": "http://127.0.0.1:64724",
+                "subject": "f1bba5d1-46ce-42ec-98f8-dc66a5b3c5d6",
+                "tenant": "local"
+              },
+              "callId": "e5042bd5e44e4043a7f8d4c3e61db5a5",
+              "capability": "pause_resume_cancel",
+              "code": null,
+              "confirmedAt": "2026-12-26T19:44:45.449497+00:00",
+              "contextId": "d017550e337345d593b370e4a852e2b4",
+              "controlId": "b2005d653b67f0d229becd8add1d4ab0",
+              "controlSequence": 2,
+              "conversation": "35bcc7b0fbc14eed866c842f426e9fd3",
+              "executionId": "1b2dbf310a4528bc7b88c771f4b69774a04dc82f3cd101be5104cd251be20a87",
+              "exitCode": null,
+              "expectedRevision": 1,
+              "groupGone": false,
+              "groupState": "running",
+              "initiator": {
+                "issuer": "http://127.0.0.1:64724",
+                "subject": "3b717802-3bbf-475c-864a-2b4c952b1557",
+                "tenant": "local"
+              },
+              "lineageId": "6a50b2dc812956611126805c2f8c4db0",
+              "messageId": "9475c13b917242cf915fd8e1ca72e5b3",
+              "newCallId": null,
+              "newRevision": null,
+              "outcome": "confirmed",
+              "outputBoundary": null,
+              "outputSnapshots": {
+                "complete": false
+              },
+              "peerEpoch": 1,
+              "preservedCallIds": [],
+              "previousLineageState": "paused",
+              "previousState": "paused",
+              "reason": null,
+              "redoScope": {},
+              "replaceCallIds": [],
+              "requestedAt": "2026-12-26T19:44:45.397795+00:00",
+              "signal": null,
+              "signals": [
+                "SIGCONT"
+              ],
+              "state": "confirmed",
+              "targetVersion": 1,
+              "taskRevision": 1,
+              "unrecoverableReason": null
+            },
+            "executionState": "running",
+            "lineageState": "running"
+          },
+          "stderr": "",
+          "stdout": "{\"control\": {\"controlId\": \"b2005d653b67f0d229becd8add1d4ab0\", \"contextId\": \"d017550e337345d593b370e4a852e2b4\", \"lineageId\": \"6a50b2dc812956611126805c2f8c4db0\", \"executionId\": \"1b2dbf310a4528bc7b88c771f4b69774a04dc82f3cd101be5104cd251be20a87\", \"callId\": \"e5042bd5e44e4043a7f8d4c3e61db5a5\", \"action\": \"resume\", \"expectedRevision\": 1, \"taskRevision\": 1, \"controlSequence\": 2, \"state\": \"confirmed\", \"outcome\": \"confirmed\", \"code\": null, \"reason\": null, \"capability\": \"pause_resume_cancel\", \"groupState\": \"running\", \"groupGone\": false, \"signals\": [\"SIGCONT\"], \"exitCode\": null, \"signal\": null, \"unrecoverableReason\": null, \"requestedAt\": \"2026-12-26T19:44:45.397795+00:00\", \"ackedAt\": \"2026-12-26T19:44:45.448394+00:00\", \"agentTime\": \"2026-12-26T19:44:45.446375+00:00\", \"confirmedAt\": \"2026-12-26T19:44:45.449497+00:00\", \"newRevision\": null, \"newCallId\": null, \"replaceCallIds\": [], \"preservedCallIds\": [], \"redoScope\": {}, \"outputBoundary\": null, \"outputSnapshots\": {\"complete\": false}, \"initiator\": {\"issuer\": \"http://127.0.0.1:64724\", \"subject\": \"3b717802-3bbf-475c-864a-2b4c952b1557\", \"tenant\": \"local\"}, \"businessPrincipal\": {\"issuer\": \"http://127.0.0.1:64724\", \"subject\": \"f1bba5d1-46ce-42ec-98f8-dc66a5b3c5d6\", \"tenant\": \"local\"}, \"previousState\": \"paused\", \"previousLineageState\": \"paused\", \"messageId\": \"9475c13b917242cf915fd8e1ca72e5b3\", \"peerEpoch\": 1, \"conversation\": \"35bcc7b0fbc14eed866c842f426e9fd3\", \"targetVersion\": 1}, \"callId\": \"e5042bd5e44e4043a7f8d4c3e61db5a5\", \"executionState\": \"running\", \"lineageState\": \"running\"}"
+        }
+      },
+      "contexts": {
+        "A1": {
+          "adapterId": "host-iso-a1",
+          "contextId": "d017550e337345d593b370e4a852e2b4",
+          "conversationId": "35bcc7b0fbc14eed866c842f426e9fd3"
+        },
+        "A2": {
+          "adapterId": "host-iso-a2",
+          "contextId": "6b038e87a07243b58cdfe56d5cd51dcb",
+          "conversationId": "02e993ca7621426e868f324908edef14"
+        },
+        "B": {
+          "adapterId": "host-iso-b",
+          "contextId": "fec2dcc3574c4ee6982d0eb294882852",
+          "conversationId": "39a4071a01b84c8fb63ef70df005445f"
+        }
+      },
+      "domains": {
+        "A1": {
+          "account": "member/local",
+          "deviceId": "67cd93f3-9598-4fc3-975c-61db31576106",
+          "workspaceId": "3f56c586-fc42-47f9-ba67-ce20df4099fc"
+        },
+        "A2": {
+          "account": "member/local-same",
+          "deviceId": "67cd93f3-9598-4fc3-975c-61db31576106",
+          "workspaceId": "3f56c586-fc42-47f9-ba67-ce20df4099fc"
+        },
+        "B": {
+          "account": "tenant-b",
+          "deviceId": "b3f9c1e4-6b06-4f52-9f91-ef0acdc2b39b",
+          "workspaceId": "38de457f-038c-475e-8105-cd5ffab522e2"
+        }
+      },
+      "initialLines": {
+        "A1": 10,
+        "A2": 7,
+        "B": 3
+      },
+      "tasks": {
+        "A1": {
+          "callId": "e5042bd5e44e4043a7f8d4c3e61db5a5",
+          "privateNamespace": "6455462b16f848c3fb7394cd5d27150b",
+          "sessionId": "1d784778-23e2-49f1-9504-9d3f934ef6e3",
+          "state": "succeeded"
+        },
+        "A2": {
+          "callId": "7bcef432c2e748da92da4d2f307d4dfe",
+          "privateNamespace": "7749a64707d64357d62f9199ff600e89",
+          "sessionId": "92b8e1d3-7a57-476f-b3ac-b9d23c4e5fa7",
+          "state": "succeeded"
+        },
+        "B": {
+          "callId": "1c60705373c44d2fa43070cd0274b334",
+          "privateNamespace": "e17a04e61591c1ac2d3974ffedf810ec",
+          "sessionId": "3a171d5e-acc4-427d-81f2-c6e340ed03fe",
+          "state": "succeeded"
+        }
+      }
+    },
+    "correctionReplaceAndNewExecution": {
+      "artifact": "runtime/m16-r19/m9-r55-correct2-9f5edca7/correct-result.json",
+      "context": {
+        "adapterId": "host-9f5edca7",
+        "contextId": "d0732a7f18834f1b85be295c98e79172",
+        "conversationId": "49ea8474201a4294956c570cded68302"
+      },
+      "newExecutionScenario": {
+        "afterCancelExecution": {
+          "capability": "pause_resume_cancel",
+          "deviceEpoch": 1,
+          "executionId": "410385e6c866482eafe06325d210a5b250fda86bed5fc5616f23d9e4a5c6ea73",
+          "exitCode": null,
+          "groupGone": true,
+          "groupState": "gone",
+          "lineageId": "e0c0790b5b3b91fad9e944a7ed6dc2ef",
+          "outputBoundary": null,
+          "revision": 2,
+          "rootCallId": "32460950d253455d943b5511e80b85f4",
+          "sessionId": "80c0360b-df23-40e3-8a27-93a26738c380",
+          "signal": 15,
+          "state": "terminal",
+          "supervisorId": "f5d3d1fca47940dafce16addda6fae05",
+          "terminalReason": "cancelled"
+        },
+        "afterResume": {
+          "currentRevision": 2,
+          "execution": {
+            "capability": "pause_resume_cancel",
+            "deviceEpoch": 1,
+            "executionId": "410385e6c866482eafe06325d210a5b250fda86bed5fc5616f23d9e4a5c6ea73",
+            "exitCode": null,
+            "groupGone": null,
+            "groupState": "running",
+            "lineageId": "e0c0790b5b3b91fad9e944a7ed6dc2ef",
+            "outputBoundary": null,
+            "revision": 2,
+            "rootCallId": "32460950d253455d943b5511e80b85f4",
+            "sessionId": "80c0360b-df23-40e3-8a27-93a26738c380",
+            "signal": null,
+            "state": "running",
+            "supervisorId": "f5d3d1fca47940dafce16addda6fae05",
+            "terminalReason": null
+          },
+          "lineageState": "running",
+          "newRevisions": [
+            {
+              "activatedAt": "2026-12-26T19:41:31.415521+00:00",
+              "callId": "40692d25795b47dc8eb431bdc914f895",
+              "createdAt": "2026-12-26T19:41:31.415521+00:00",
+              "error": null,
+              "parentCallId": null,
+              "preservedCallIds": [],
+              "redoScope": {},
+              "replacedCallIds": [],
+              "revision": 1,
+              "state": "active"
+            },
+            {
+              "activatedAt": "2026-12-26T19:41:33.081490+00:00",
+              "callId": "32460950d253455d943b5511e80b85f4",
+              "createdAt": "2026-12-26T19:41:32.089065+00:00",
+              "error": null,
+              "parentCallId": "40692d25795b47dc8eb431bdc914f895",
+              "preservedCallIds": [
+                "40692d25795b47dc8eb431bdc914f895"
+              ],
+              "redoScope": {
+                "mode": "new_execution",
+                "newCallId": "32460950d253455d943b5511e80b85f4",
+                "newRevision": 2,
+                "oldProcessResumed": false,
+                "preservedCallId": "40692d25795b47dc8eb431bdc914f895",
+                "preservedCallIds": [
+                  "40692d25795b47dc8eb431bdc914f895"
+                ],
+                "preservedRevision": 1,
+                "previousExecutionId": "b356eace927d6bef4e9be6eb9c344d96fd002ef1e905d3a20ca0569633c8fdc7",
+                "replacedCallIds": [],
+                "replacesUnsentCalls": [],
+                "requestDigest": "2553243b03f7ca0869f90639e90a04693235e8f2f137d1283a04fcac882b9a87",
+                "requiresResume": true
+              },
+              "replacedCallIds": [],
+              "revision": 2,
+              "state": "active"
+            }
+          ]
+        },
+        "cancelNewExecution": {},
+        "correction": {
+          "ackedAt": null,
+          "action": "correct",
+          "agentTime": null,
+          "blocker": "awaiting_resume",
+          "blockerReason": "new_revision_pending_start",
+          "capability": "pause_resume_cancel",
+          "code": null,
+          "confirmedAt": "2026-12-26T19:41:32.089065+00:00",
+          "controlId": "a6a5fffeb476b8a9dfc92dd603b1f87b",
+          "exitCode": null,
+          "expectedRevision": 1,
+          "groupGone": null,
+          "groupState": null,
+          "newCallId": "32460950d253455d943b5511e80b85f4",
+          "newRevision": 2,
+          "outcome": "confirmed",
+          "preservedCallIds": [
+            "40692d25795b47dc8eb431bdc914f895"
+          ],
+          "reason": null,
+          "redoScope": {
+            "mode": "new_execution",
+            "newCallId": "32460950d253455d943b5511e80b85f4",
+            "newRevision": 2,
+            "oldProcessResumed": false,
+            "preservedCallId": "40692d25795b47dc8eb431bdc914f895",
+            "preservedCallIds": [
+              "40692d25795b47dc8eb431bdc914f895"
+            ],
+            "preservedRevision": 1,
+            "previousExecutionId": "b356eace927d6bef4e9be6eb9c344d96fd002ef1e905d3a20ca0569633c8fdc7",
+            "replacedCallIds": [],
+            "replacesUnsentCalls": [],
+            "requestDigest": "2553243b03f7ca0869f90639e90a04693235e8f2f137d1283a04fcac882b9a87",
+            "requiresResume": true
+          },
+          "replaceCallIds": [],
+          "requestedAt": "2026-12-26T19:41:32.089409+00:00",
+          "signal": null,
+          "signals": [],
+          "state": "confirmed",
+          "taskRevision": 1,
+          "unrecoverableReason": null
+        },
+        "newCall": [
+          {
+            "call_id": "32460950d253455d943b5511e80b85f4",
+            "state": "succeeded"
+          }
+        ],
+        "newExecution": {
+          "capability": "pause_resume_cancel",
+          "deviceEpoch": 1,
+          "executionId": "410385e6c866482eafe06325d210a5b250fda86bed5fc5616f23d9e4a5c6ea73",
+          "exitCode": null,
+          "groupGone": null,
+          "groupState": "running",
+          "lineageId": "e0c0790b5b3b91fad9e944a7ed6dc2ef",
+          "outputBoundary": null,
+          "revision": 2,
+          "rootCallId": "32460950d253455d943b5511e80b85f4",
+          "sessionId": "80c0360b-df23-40e3-8a27-93a26738c380",
+          "signal": null,
+          "state": "running",
+          "supervisorId": "f5d3d1fca47940dafce16addda6fae05",
+          "terminalReason": null
+        },
+        "oldCall": [
+          {
+            "call_id": "40692d25795b47dc8eb431bdc914f895",
+            "state": "succeeded"
+          }
+        ],
+        "oldExecutionStillTerminal": {
+          "capability": "pause_resume_cancel",
+          "deviceEpoch": 1,
+          "executionId": "b356eace927d6bef4e9be6eb9c344d96fd002ef1e905d3a20ca0569633c8fdc7",
+          "exitCode": 0,
+          "groupGone": true,
+          "groupState": "gone",
+          "lineageId": "e0c0790b5b3b91fad9e944a7ed6dc2ef",
+          "outputBoundary": null,
+          "revision": 1,
+          "rootCallId": "40692d25795b47dc8eb431bdc914f895",
+          "sessionId": "6c4c46e2-e878-408c-9e21-fc02cf1d7b73",
+          "signal": null,
+          "state": "terminal",
+          "supervisorId": "f5d3d1fca47940dafce16addda6fae05",
+          "terminalReason": "exited"
+        },
+        "pauseAfterTerminal": {
+          "exit": 1,
+          "stderr": "ERROR: Control refused (HTTP 409): process_terminal (state=terminal)",
+          "stdout": ""
+        },
+        "postTerminalCorrectionBoundary": "显式终止且 groupGone=true 后允许纠偏创建 new_execution revision 3；旧进程未复活。",
+        "postTerminalCorrectionRevision3": {
+          "ackedAt": null,
+          "action": "correct",
+          "agentTime": null,
+          "blocker": "awaiting_resume",
+          "blockerReason": "new_revision_pending_start",
+          "capability": "pause_resume_cancel",
+          "code": null,
+          "confirmedAt": "2026-12-26T19:41:33.998312+00:00",
+          "controlId": "a8147c163e4d9a21855bbed25e01e1e8",
+          "exit": 0,
+          "exitCode": null,
+          "expectedRevision": 2,
+          "groupGone": null,
+          "groupState": null,
+          "newCallId": "a11df533b2d9491bb819c46448b5dcee",
+          "newRevision": 3,
+          "outcome": "confirmed",
+          "preservedCallIds": [
+            "40692d25795b47dc8eb431bdc914f895",
+            "32460950d253455d943b5511e80b85f4"
+          ],
+          "reason": null,
+          "redoScope": {
+            "mode": "new_execution",
+            "newCallId": "a11df533b2d9491bb819c46448b5dcee",
+            "newRevision": 3,
+            "oldProcessResumed": false,
+            "preservedCallId": "32460950d253455d943b5511e80b85f4",
+            "preservedCallIds": [
+              "40692d25795b47dc8eb431bdc914f895",
+              "32460950d253455d943b5511e80b85f4"
+            ],
+            "preservedRevision": 2,
+            "previousExecutionId": "410385e6c866482eafe06325d210a5b250fda86bed5fc5616f23d9e4a5c6ea73",
+            "replacedCallIds": [],
+            "replacesUnsentCalls": [],
+            "requestDigest": "2553243b03f7ca0869f90639e90a04693235e8f2f137d1283a04fcac882b9a87",
+            "requiresResume": true
+          },
+          "replaceCallIds": [],
+          "requestedAt": "2026-12-26T19:41:33.998663+00:00",
+          "signal": null,
+          "signals": [],
+          "state": "confirmed",
+          "taskRevision": 2,
+          "unrecoverableReason": null
+        },
+        "resumeRevision2": {
+          "ackedAt": null,
+          "action": "resume",
+          "agentTime": "2026-12-26T19:41:33.081490+00:00",
+          "capability": "pause_resume_cancel",
+          "code": null,
+          "confirmedAt": "2026-12-26T19:41:33.081490+00:00",
+          "controlId": "bc643ec7c377edee667e032d87db0031",
+          "exit": 0,
+          "exitCode": null,
+          "expectedRevision": 2,
+          "groupGone": false,
+          "groupState": "running",
+          "newCallId": "32460950d253455d943b5511e80b85f4",
+          "newRevision": 2,
+          "outcome": "confirmed",
+          "preservedCallIds": [],
+          "reason": null,
+          "redoScope": {
+            "mode": "new_execution",
+            "newCallId": "32460950d253455d943b5511e80b85f4",
+            "newRevision": 2
+          },
+          "replaceCallIds": [],
+          "requestedAt": "2026-12-26T19:41:32.190538+00:00",
+          "signal": null,
+          "signals": [],
+          "state": "confirmed",
+          "taskRevision": 2,
+          "unrecoverableReason": null
+        },
+        "secondLog": "second-exec",
+        "staleResumeRevision1": {
+          "exit": 1,
+          "stderr": "ERROR: Control refused (HTTP 409): control_revision_stale (currentRevision=2)",
+          "stdout": ""
+        },
+        "start": {
+          "callId": "40692d25795b47dc8eb431bdc914f895",
+          "code": null,
+          "exit": 0,
+          "state": "succeeded"
+        },
+        "terminalBeforeCorrection": {
+          "capability": "pause_resume_cancel",
+          "deviceEpoch": 1,
+          "executionId": "b356eace927d6bef4e9be6eb9c344d96fd002ef1e905d3a20ca0569633c8fdc7",
+          "exitCode": 0,
+          "groupGone": true,
+          "groupState": "gone",
+          "lineageId": "e0c0790b5b3b91fad9e944a7ed6dc2ef",
+          "outputBoundary": null,
+          "revision": 1,
+          "rootCallId": "40692d25795b47dc8eb431bdc914f895",
+          "sessionId": "6c4c46e2-e878-408c-9e21-fc02cf1d7b73",
+          "signal": null,
+          "state": "terminal",
+          "supervisorId": "f5d3d1fca47940dafce16addda6fae05",
+          "terminalReason": "exited"
+        }
+      },
+      "replaceScenario": {
+        "afterCancelExecution": {
+          "capability": "pause_resume_cancel",
+          "deviceEpoch": 1,
+          "executionId": "dcf24a0ecc481bfc85aac8c082c287949a98aa529afdbf1fe98e7c58f062f70d",
+          "exitCode": null,
+          "groupGone": true,
+          "groupState": "gone",
+          "lineageId": "81ae01059b4be98bc5dd9ba950400e10",
+          "outputBoundary": {
+            "stderrRetainedBytes": 0,
+            "stderrRetainedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderrTotalBytes": 0,
+            "stdoutRetainedBytes": 36,
+            "stdoutRetainedSha256": "bf2e74424d6f95360e68d9a68ee7911e3dd30afc3a6f520f2ba79a236e04895d",
+            "stdoutTotalBytes": 36
+          },
+          "revision": 2,
+          "rootCallId": "85a3302eaf4547f99c68a7d426984711",
+          "sessionId": "ce4f632e-1686-4879-b842-b50daa85f60f",
+          "signal": 15,
+          "state": "terminal",
+          "supervisorId": "f5d3d1fca47940dafce16addda6fae05",
+          "terminalReason": "cancelled"
+        },
+        "afterResume": {
+          "control": "confirmed",
+          "firstChunk": "out 1|out 2|out 3|out 4|out 5|out 6|out 7|got:corrected-line|out 8|out 9|out 10|out 11|",
+          "hasCorrectedLine": true,
+          "hasStaleTail": false,
+          "sideLines": 11,
+          "stdoutTotalBytes": 87
+        },
+        "cancel": {
+          "controlId": "6c005d88c6cd32cc6cf185b2010bdb68",
+          "exit": 0,
+          "groupGone": true,
+          "groupState": "gone",
+          "signals": [
+            "SIGTERM"
+          ],
+          "state": "confirmed"
+        },
+        "correction": {
+          "ackedAt": null,
+          "action": "correct",
+          "agentTime": null,
+          "blocker": "revision_pending_bind",
+          "blockerReason": "awaiting_agent_bind",
+          "capability": "pause_resume_cancel",
+          "code": null,
+          "confirmedAt": "2026-12-26T19:41:29.082680+00:00",
+          "controlId": "9861b7963de1d1b6fd844104b3fc51d0",
+          "exitCode": null,
+          "expectedRevision": 1,
+          "groupGone": null,
+          "groupState": null,
+          "newCallId": "c368369d2f6d42c69cafa9bf0078fd88",
+          "newRevision": 2,
+          "outcome": "confirmed",
+          "preservedCallIds": [
+            "85a3302eaf4547f99c68a7d426984711"
+          ],
+          "reason": null,
+          "redoScope": {
+            "mode": "replace_unsent_tail",
+            "newCallId": "c368369d2f6d42c69cafa9bf0078fd88",
+            "newRevision": 2,
+            "oldProcessResumed": false,
+            "preservedCallId": "85a3302eaf4547f99c68a7d426984711",
+            "preservedCallIds": [
+              "85a3302eaf4547f99c68a7d426984711"
+            ],
+            "preservedRevision": 1,
+            "previousExecutionId": "dcf24a0ecc481bfc85aac8c082c287949a98aa529afdbf1fe98e7c58f062f70d",
+            "replacedCallIds": [
+              "bca62a5c58c842ffae9a469fa2efde29"
+            ],
+            "replacesUnsentCalls": [
+              "bca62a5c58c842ffae9a469fa2efde29"
+            ],
+            "requestDigest": "2ba6f02f74ff8cdab7c6b4e81f4b49db6c79ff6b124c7918758af9143ecccb74",
+            "requiresResume": false
+          },
+          "replaceCallIds": [
+            "bca62a5c58c842ffae9a469fa2efde29"
+          ],
+          "requestedAt": "2026-12-26T19:41:29.083168+00:00",
+          "signal": null,
+          "signals": [],
+          "state": "confirmed",
+          "taskRevision": 1,
+          "unrecoverableReason": null
+        },
+        "newCallLink": [
+          {
+            "call_id": "c368369d2f6d42c69cafa9bf0078fd88",
+            "relation": "correction_follow_up",
+            "revision": 2,
+            "state": "queued"
+          }
+        ],
+        "pause": {
+          "ackedAt": "2026-12-26T19:41:26.974979+00:00",
+          "action": "pause",
+          "agentTime": "2026-12-26T19:41:26.971501+00:00",
+          "capability": "pause_resume_cancel",
+          "code": null,
+          "confirmedAt": "2026-12-26T19:41:26.979467+00:00",
+          "controlId": "b3ff9f23f1edd8326e3b2bdd1b99e64d",
+          "exit": 0,
+          "exitCode": null,
+          "expectedRevision": 1,
+          "groupGone": false,
+          "groupState": "stopped",
+          "newCallId": null,
+          "newRevision": null,
+          "outcome": "confirmed",
+          "preservedCallIds": [],
+          "reason": null,
+          "redoScope": {},
+          "replaceCallIds": [],
+          "requestedAt": "2026-12-26T19:41:26.703762+00:00",
+          "signal": null,
+          "signals": [
+            "SIGSTOP"
+          ],
+          "state": "confirmed",
+          "taskRevision": 1,
+          "unrecoverableReason": null
+        },
+        "pauseAfterTerminal": {
+          "exit": 1,
+          "stderr": "ERROR: Control refused (HTTP 409): process_terminal (state=terminal)",
+          "stdout": ""
+        },
+        "replacedTailLink": [
+          {
+            "call_id": "bca62a5c58c842ffae9a469fa2efde29",
+            "state": "superseded",
+            "superseded_by_control_id": "9861b7963de1d1b6fd844104b3fc51d0"
+          }
+        ],
+        "replacedTailState": [
+          {
+            "call_id": "bca62a5c58c842ffae9a469fa2efde29",
+            "error": "call_superseded",
+            "state": "failed"
+          }
+        ],
+        "resumeRevision2": {
+          "ackedAt": "2026-12-26T19:41:29.370427+00:00",
+          "action": "resume",
+          "agentTime": "2026-12-26T19:41:29.368480+00:00",
+          "capability": "pause_resume_cancel",
+          "code": null,
+          "confirmedAt": "2026-12-26T19:41:29.371547+00:00",
+          "controlId": "9f026e6ecc4232889bb10c8b04baf486",
+          "exit": 0,
+          "exitCode": null,
+          "expectedRevision": 2,
+          "groupGone": false,
+          "groupState": "running",
+          "newCallId": null,
+          "newRevision": null,
+          "outcome": "confirmed",
+          "preservedCallIds": [],
+          "reason": null,
+          "redoScope": {},
+          "replaceCallIds": [],
+          "requestedAt": "2026-12-26T19:41:29.337815+00:00",
+          "signal": null,
+          "signals": [
+            "SIGCONT"
+          ],
+          "state": "confirmed",
+          "taskRevision": 2,
+          "unrecoverableReason": null
+        },
+        "revisionBind": {
+          "executionRevision": 2,
+          "executionState": "paused",
+          "linkState": "active",
+          "revision2": {
+            "activatedAt": "2026-12-26T19:41:29.102575+00:00",
+            "callId": "c368369d2f6d42c69cafa9bf0078fd88",
+            "createdAt": "2026-12-26T19:41:29.082680+00:00",
+            "error": null,
+            "parentCallId": "85a3302eaf4547f99c68a7d426984711",
+            "preservedCallIds": [
+              "85a3302eaf4547f99c68a7d426984711"
+            ],
+            "redoScope": {
+              "mode": "replace_unsent_tail",
+              "newCallId": "c368369d2f6d42c69cafa9bf0078fd88",
+              "newRevision": 2,
+              "oldProcessResumed": false,
+              "preservedCallId": "85a3302eaf4547f99c68a7d426984711",
+              "preservedCallIds": [
+                "85a3302eaf4547f99c68a7d426984711"
+              ],
+              "preservedRevision": 1,
+              "previousExecutionId": "dcf24a0ecc481bfc85aac8c082c287949a98aa529afdbf1fe98e7c58f062f70d",
+              "replacedCallIds": [
+                "bca62a5c58c842ffae9a469fa2efde29"
+              ],
+              "replacesUnsentCalls": [
+                "bca62a5c58c842ffae9a469fa2efde29"
+              ],
+              "requestDigest": "2ba6f02f74ff8cdab7c6b4e81f4b49db6c79ff6b124c7918758af9143ecccb74",
+              "requiresResume": false
+            },
+            "replacedCallIds": [
+              "bca62a5c58c842ffae9a469fa2efde29"
+            ],
+            "revision": 2,
+            "state": "active"
+          }
+        },
+        "session": {
+          "pgid": 94814,
+          "pid": 94814,
+          "process_state": "running",
+          "session_id": "ce4f632e-1686-4879-b842-b50daa85f60f",
+          "uid": 501
+        },
+        "staleResumeRevision1": {
+          "exit": 1,
+          "stderr": "ERROR: Control refused (HTTP 409): control_revision_stale (currentRevision=2)"
+        },
+        "start": {
+          "callId": "85a3302eaf4547f99c68a7d426984711",
+          "code": null,
+          "exit": 0,
+          "state": "succeeded"
+        },
+        "unsentTail": {
+          "callId": "bca62a5c58c842ffae9a469fa2efde29",
+          "exit": 0,
+          "rowWhilePaused": {
+            "blocked_on": "execution_paused",
+            "call_state": "queued",
+            "queue_state": "queued"
+          },
+          "sideLinesBeforeResume": 6
+        }
+      }
+    },
+    "lateAck": {
+      "afterCancelBeforeLateFrames": {
+        "controls": [
+          {
+            "action": "cancel",
+            "code": null,
+            "controlId": "27795549318c36bdb51e146f98ca4248",
+            "reason": null,
+            "state": "confirmed"
+          },
+          {
+            "action": "pause",
+            "code": "control_not_current",
+            "controlId": "9bed83d344f4f6c08a1d1fc99655c113",
+            "reason": "superseded_by_control",
+            "state": "denied"
+          }
+        ],
+        "execution": {
+          "executionId": "ea26e29cf8fb7db6defff6b2d69ebcab878935c024ed817da191b943ed629f82",
+          "exitCode": null,
+          "groupGone": true,
+          "signal": 15,
+          "state": "terminal"
+        },
+        "lineageState": "terminal",
+        "state": "terminal"
+      },
+      "artifact": "runtime/m16-r19/m9-r55-late-ack-f0657e9c/late-ack-result.json",
+      "lateControlId": "9bed83d344f4f6c08a1d1fc99655c113",
+      "lateControlResults": [
+        {
+          "action": "pause",
+          "agent_time": "2026-12-26T19:46:57.838463+00:00",
+          "code": null,
+          "control_id": "9bed83d344f4f6c08a1d1fc99655c113",
+          "group_gone": 0,
+          "group_state": "stopped",
+          "outcome": "confirmed",
+          "signals": "[\"SIGSTOP\"]"
+        }
+      ],
+      "lateEvents": [
+        {
+          "applied": null,
+          "reason": "superseded_by_control",
+          "receiptCurrent": false,
+          "seq": 12,
+          "serverTime": "2026-12-26T19:47:01.418525+00:00",
+          "state": "denied",
+          "type": "control.pause_late_ack"
+        },
+        {
+          "applied": false,
+          "reason": "superseded_by_control",
+          "receiptCurrent": null,
+          "seq": 13,
+          "serverTime": "2026-12-26T19:47:01.421248+00:00",
+          "state": "denied",
+          "type": "control.pause_late_receipt"
+        }
+      ],
+      "newCallId": "fe3f6fb74a5c4ffd906fc04e31eb4774",
+      "newPid": 3830,
+      "newProcess": {
+        "grewAcrossLateFrames": true,
+        "sideLinesAfterLate": 6,
+        "sideLinesBeforeLate": 3,
+        "stateAfterLate": "running",
+        "stateBeforeLate": "running"
+      },
+      "newSessionId": "93aaa195-d5f5-4de8-b7fb-395c9c758d05",
+      "oldCallId": "0eacccc30c8745469309679b84308b02",
+      "oldM9AfterLateFrames": {
+        "controls": [
+          {
+            "action": "cancel",
+            "code": null,
+            "controlId": "27795549318c36bdb51e146f98ca4248",
+            "reason": null,
+            "state": "confirmed"
+          },
+          {
+            "action": "pause",
+            "code": "control_not_current",
+            "controlId": "9bed83d344f4f6c08a1d1fc99655c113",
+            "reason": "superseded_by_control",
+            "state": "denied"
+          }
+        ],
+        "lineageState": "terminal",
+        "state": "terminal"
+      },
+      "releasedFrameCount": 4
+    },
+    "migrationV19ToV20": {
+      "after": {
+        "callDetails": 1828,
+        "callDetailsSha256": "9589a251568d56b2a0ab32a168613516b77ff4400549bfaa4d1418c79cd5ee54",
+        "calls": 1828,
+        "callsSha256": "c702bb374f7e03a0e78a146bb5ef1aacd733740f6ea11919959eb04ceed60a18",
+        "events": 9180,
+        "foreignKeyCheck": [],
+        "m9Counts": {
+          "m9_call_links": 0,
+          "m9_controls": 0,
+          "m9_executions": 0,
+          "m9_lineages": 0
+        },
+        "m9SchemaVerified": true,
+        "m9Tables": [
+          "m9_call_links",
+          "m9_control_results",
+          "m9_controls",
+          "m9_executions",
+          "m9_lineages",
+          "m9_output_snapshots",
+          "m9_revisions"
+        ],
+        "quickCheck": "ok",
+        "sampleOldCalls": [
+          {
+            "call_id": "001b6b38dc3a4f62a859c5f1b33be994",
+            "state": "succeeded",
+            "tool": "read_process_output"
+          },
+          {
+            "call_id": "0068876c02034ff7b547e90bfe6c1191",
+            "state": "succeeded",
+            "tool": "start_process"
+          },
+          {
+            "call_id": "00938a60f68e463996737d6399f38046",
+            "state": "succeeded",
+            "tool": "read_process_output"
+          }
+        ],
+        "schemaVersion": 20
+      },
+      "artifact": "runtime/m9-r55/migration-v19-v20.json",
+      "before": {
+        "callDetails": 1828,
+        "callDetailsSha256": "9589a251568d56b2a0ab32a168613516b77ff4400549bfaa4d1418c79cd5ee54",
+        "calls": 1828,
+        "callsSha256": "c702bb374f7e03a0e78a146bb5ef1aacd733740f6ea11919959eb04ceed60a18",
+        "events": 9180,
+        "foreignKeyCheck": [],
+        "m9Counts": {},
+        "m9SchemaVerified": false,
+        "m9Tables": [],
+        "quickCheck": "ok",
+        "sampleOldCalls": [
+          {
+            "call_id": "001b6b38dc3a4f62a859c5f1b33be994",
+            "state": "succeeded",
+            "tool": "read_process_output"
+          },
+          {
+            "call_id": "0068876c02034ff7b547e90bfe6c1191",
+            "state": "succeeded",
+            "tool": "start_process"
+          },
+          {
+            "call_id": "00938a60f68e463996737d6399f38046",
+            "state": "succeeded",
+            "tool": "read_process_output"
+          }
+        ],
+        "schemaVersion": 19
+      },
+      "firstMigration": {
+        "elapsedMs": 188.8,
+        "exitCode": 0,
+        "stderrTail": "",
+        "stdout": {
+          "instanceId": "1650855a-13c4-45ea-91d4-52ad91a7aaec",
+          "migration": "upgraded",
+          "origin": "http://127.0.0.1:56144",
+          "schemaVersion": 20
+        }
+      },
+      "repeatMigrationStable": true,
+      "secondMigration": {
+        "elapsedMs": 164.1,
+        "exitCode": 0,
+        "stderrTail": "",
+        "stdout": {
+          "instanceId": "1650855a-13c4-45ea-91d4-52ad91a7aaec",
+          "migration": "verified",
+          "origin": "http://127.0.0.1:56144",
+          "schemaVersion": 20
+        }
+      },
+      "sourceAfterSha256": "52e004028e3f9590260c3c77e0d9bff78c5331b625ff396f78886f113286e88d",
+      "sourceBeforeSha256": "52e004028e3f9590260c3c77e0d9bff78c5331b625ff396f78886f113286e88d",
+      "sourceUnchanged": true
+    },
+    "reconnectAndExecutionBinding": {
+      "artifact": "runtime/m16-r19/m9-r55-reconnect-c2490996/reconnect-result.json",
+      "context": {
+        "adapterId": "host-c2490996",
+        "contextId": "d1ad95c722244aca95b80de0373bac26",
+        "conversationId": "93fa3a25dad34ff89f8ba65fa3ef35e8"
+      },
+      "device": {
+        "deviceId": "791cbe4c-7d29-415a-acdd-ed6072e50a39",
+        "workspaceId": "77a5c26e-1092-47d9-9fd3-11bbb95dec9c"
+      },
+      "scenarios": {
+        "agentRestart": {
+          "callId": "7e70abd7bcb341cdb521a521d2b5a265",
+          "deviceEpochBefore": 2,
+          "executionIdBefore": "e3630b834259b996cc0b51c6e42ed549782ece4a3626ec256b32e702a566fc37",
+          "newCancel": {
+            "exit": 0,
+            "json": {
+              "callId": "335e0f9fec1b44d7a6331c0ee497eefc",
+              "control": {
+                "ackedAt": "2026-12-26T19:45:51.068184+00:00",
+                "action": "cancel",
+                "agentTime": "2026-12-26T19:45:51.066642+00:00",
+                "businessPrincipal": {
+                  "issuer": "http://127.0.0.1:49219",
+                  "subject": "132e2e70-326f-4969-8df4-efb8f028ada3",
+                  "tenant": "local"
+                },
+                "callId": "335e0f9fec1b44d7a6331c0ee497eefc",
+                "capability": "pause_resume_cancel",
+                "code": null,
+                "confirmedAt": "2026-12-26T19:45:51.069189+00:00",
+                "contextId": "d1ad95c722244aca95b80de0373bac26",
+                "controlId": "1d2abcbd28127bffbb912b48b02779a7",
+                "controlSequence": 2,
+                "conversation": "93fa3a25dad34ff89f8ba65fa3ef35e8",
+                "executionId": "30e365e5cdcb76296af9f7341d7cb98f0038e616ee179d6ed9cc82f46cabc775",
+                "exitCode": null,
+                "expectedRevision": 1,
+                "groupGone": true,
+                "groupState": "gone",
+                "initiator": {
+                  "issuer": "http://127.0.0.1:49219",
+                  "subject": "826c07fa-f7be-43e3-ad5d-69c91f055ffb",
+                  "tenant": "local"
+                },
+                "lineageId": "015e68047bd588ac93cb1a12a46cf94e",
+                "messageId": "16b93d67419b4fd191701c58bb77dd30",
+                "newCallId": null,
+                "newRevision": null,
+                "outcome": "confirmed",
+                "outputBoundary": null,
+                "outputSnapshots": {
+                  "complete": false
+                },
+                "peerEpoch": 3,
+                "preservedCallIds": [],
+                "previousLineageState": "paused",
+                "previousState": "paused",
+                "reason": null,
+                "redoScope": {},
+                "replaceCallIds": [],
+                "requestedAt": "2026-12-26T19:45:51.039734+00:00",
+                "signal": 15,
+                "signals": [
+                  "SIGTERM"
+                ],
+                "state": "confirmed",
+                "targetVersion": 1,
+                "taskRevision": 1,
+                "unrecoverableReason": null
+              },
+              "executionState": "terminal",
+              "lineageState": "terminal"
+            },
+            "stderr": "",
+            "stdout": "{\"control\": {\"controlId\": \"1d2abcbd28127bffbb912b48b02779a7\", \"contextId\": \"d1ad95c722244aca95b80de0373bac26\", \"lineageId\": \"015e68047bd588ac93cb1a12a46cf94e\", \"executionId\": \"30e365e5cdcb76296af9f7341d7cb98f0038e616ee179d6ed9cc82f46cabc775\", \"callId\": \"335e0f9fec1b44d7a6331c0ee497eefc\", \"action\": \"cancel\", \"expectedRevision\": 1, \"taskRevision\": 1, \"controlSequence\": 2, \"state\": \"confirmed\", \"outcome\": \"confirmed\", \"code\": null, \"reason\": null, \"capability\": \"pause_resume_cancel\", \"groupState\": \"gone\", \"groupGone\": true, \"signals\": [\"SIGTERM\"], \"exitCode\": null, \"signal\": 15, \"unrecoverableReason\": null, \"requestedAt\": \"2026-12-26T19:45:51.039734+00:00\", \"ackedAt\": \"2026-12-26T19:45:51.068184+00:00\", \"agentTime\": \"2026-12-26T19:45:51.066642+00:00\", \"confirmedAt\": \"2026-12-26T19:45:51.069189+00:00\", \"newRevision\": null, \"newCallId\": null, \"replaceCallIds\": [], \"preservedCallIds\": [], \"redoScope\": {}, \"outputBoundary\": null, \"outputSnapshots\": {\"complete\": false}, \"initiator\": {\"issuer\": \"http://127.0.0.1:49219\", \"subject\": \"826c07fa-f7be-43e3-ad5d-69c91f055ffb\", \"tenant\": \"local\"}, \"businessPrincipal\": {\"issuer\": \"http://127.0.0.1:49219\", \"subject\": \"132e2e70-326f-4969-8df4-efb8f028ada3\", \"tenant\": \"local\"}, \"previousState\": \"paused\", \"previousLineageState\": \"paused\", \"messageId\": \"16b93d67419b4fd191701c58bb77dd30\", \"peerEpoch\": 3, \"conversation\": \"93fa3a25dad34ff89f8ba65fa3ef35e8\", \"targetVersion\": 1}, \"callId\": \"335e0f9fec1b44d7a6331c0ee497eefc\", \"executionState\": \"terminal\", \"lineageState\": \"terminal\"}"
+          },
+          "newPause": {
+            "exit": 0,
+            "json": {
+              "callId": "335e0f9fec1b44d7a6331c0ee497eefc",
+              "control": {
+                "ackedAt": "2026-12-26T19:45:50.756608+00:00",
+                "action": "pause",
+                "agentTime": "2026-12-26T19:45:50.754254+00:00",
+                "businessPrincipal": {
+                  "issuer": "http://127.0.0.1:49219",
+                  "subject": "132e2e70-326f-4969-8df4-efb8f028ada3",
+                  "tenant": "local"
+                },
+                "callId": "335e0f9fec1b44d7a6331c0ee497eefc",
+                "capability": "pause_resume_cancel",
+                "code": null,
+                "confirmedAt": "2026-12-26T19:45:50.760031+00:00",
+                "contextId": "d1ad95c722244aca95b80de0373bac26",
+                "controlId": "d2e959dce692f8053b64404e2ffc2fcc",
+                "controlSequence": 1,
+                "conversation": "93fa3a25dad34ff89f8ba65fa3ef35e8",
+                "executionId": "30e365e5cdcb76296af9f7341d7cb98f0038e616ee179d6ed9cc82f46cabc775",
+                "exitCode": null,
+                "expectedRevision": 1,
+                "groupGone": false,
+                "groupState": "stopped",
+                "initiator": {
+                  "issuer": "http://127.0.0.1:49219",
+                  "subject": "826c07fa-f7be-43e3-ad5d-69c91f055ffb",
+                  "tenant": "local"
+                },
+                "lineageId": "015e68047bd588ac93cb1a12a46cf94e",
+                "messageId": "95bcaec15b7e4e6d972c593182752d7c",
+                "newCallId": null,
+                "newRevision": null,
+                "outcome": "confirmed",
+                "outputBoundary": {
+                  "stderrRetainedBytes": 0,
+                  "stderrRetainedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "stderrTotalBytes": 0,
+                  "stdoutRetainedBytes": 24,
+                  "stdoutRetainedSha256": "e677de82f7c5b23071b966c18579357592819e9352a916cfbe645e3f578263ff",
+                  "stdoutTotalBytes": 24
+                },
+                "outputSnapshots": {
+                  "complete": true,
+                  "stderr": {
+                    "droppedBytes": 0,
+                    "retainedBytes": 0,
+                    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                    "stored": true,
+                    "totalBytes": 0
+                  },
+                  "stdout": {
+                    "droppedBytes": 0,
+                    "retainedBytes": 24,
+                    "sha256": "e677de82f7c5b23071b966c18579357592819e9352a916cfbe645e3f578263ff",
+                    "stored": true,
+                    "totalBytes": 24
+                  }
+                },
+                "peerEpoch": 3,
+                "preservedCallIds": [],
+                "previousLineageState": "running",
+                "previousState": "running",
+                "reason": null,
+                "redoScope": {},
+                "replaceCallIds": [],
+                "requestedAt": "2026-12-26T19:45:50.605395+00:00",
+                "signal": null,
+                "signals": [
+                  "SIGSTOP"
+                ],
+                "state": "confirmed",
+                "targetVersion": 1,
+                "taskRevision": 1,
+                "unrecoverableReason": null
+              },
+              "executionState": "paused",
+              "lineageState": "paused"
+            },
+            "stderr": "",
+            "stdout": "{\"control\": {\"controlId\": \"d2e959dce692f8053b64404e2ffc2fcc\", \"contextId\": \"d1ad95c722244aca95b80de0373bac26\", \"lineageId\": \"015e68047bd588ac93cb1a12a46cf94e\", \"executionId\": \"30e365e5cdcb76296af9f7341d7cb98f0038e616ee179d6ed9cc82f46cabc775\", \"callId\": \"335e0f9fec1b44d7a6331c0ee497eefc\", \"action\": \"pause\", \"expectedRevision\": 1, \"taskRevision\": 1, \"controlSequence\": 1, \"state\": \"confirmed\", \"outcome\": \"confirmed\", \"code\": null, \"reason\": null, \"capability\": \"pause_resume_cancel\", \"groupState\": \"stopped\", \"groupGone\": false, \"signals\": [\"SIGSTOP\"], \"exitCode\": null, \"signal\": null, \"unrecoverableReason\": null, \"requestedAt\": \"2026-12-26T19:45:50.605395+00:00\", \"ackedAt\": \"2026-12-26T19:45:50.756608+00:00\", \"agentTime\": \"2026-12-26T19:45:50.754254+00:00\", \"confirmedAt\": \"2026-12-26T19:45:50.760031+00:00\", \"newRevision\": null, \"newCallId\": null, \"replaceCallIds\": [], \"preservedCallIds\": [], \"redoScope\": {}, \"outputBoundary\": {\"stderrRetainedBytes\": 0, \"stderrRetainedSha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"stderrTotalBytes\": 0, \"stdoutRetainedBytes\": 24, \"stdoutRetainedSha256\": \"e677de82f7c5b23071b966c18579357592819e9352a916cfbe645e3f578263ff\", \"stdoutTotalBytes\": 24}, \"outputSnapshots\": {\"complete\": true, \"stderr\": {\"droppedBytes\": 0, \"retainedBytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"stored\": true, \"totalBytes\": 0}, \"stdout\": {\"droppedBytes\": 0, \"retainedBytes\": 24, \"sha256\": \"e677de82f7c5b23071b966c18579357592819e9352a916cfbe645e3f578263ff\", \"stored\": true, \"totalBytes\": 24}}, \"initiator\": {\"issuer\": \"http://127.0.0.1:49219\", \"subject\": \"826c07fa-f7be-43e3-ad5d-69c91f055ffb\", \"tenant\": \"local\"}, \"businessPrincipal\": {\"issuer\": \"http://127.0.0.1:49219\", \"subject\": \"132e2e70-326f-4969-8df4-efb8f028ada3\", \"tenant\": \"local\"}, \"previousState\": \"running\", \"previousLineageState\": \"running\", \"messageId\": \"95bcaec15b7e4e6d972c593182752d7c\", \"peerEpoch\": 3, \"conversation\": \"93fa3a25dad34ff89f8ba65fa3ef35e8\", \"targetVersion\": 1}, \"callId\": \"335e0f9fec1b44d7a6331c0ee497eefc\", \"executionState\": \"paused\", \"lineageState\": \"paused\"}"
+          },
+          "newTask": {
+            "callId": "335e0f9fec1b44d7a6331c0ee497eefc",
+            "pid": 1888,
+            "sessionId": "4be02411-c210-4c8d-be95-9351dc407aa4"
+          },
+          "oldExecutionAfter": {
+            "blocker": null,
+            "blockerReason": null,
+            "deviceEpoch": 2,
+            "executionId": "e3630b834259b996cc0b51c6e42ed549782ece4a3626ec256b32e702a566fc37",
+            "state": "unknown",
+            "supervisorId": "6bdb432c5f456481f888db4ab50b40ed"
+          },
+          "oldPauseAttempt": {
+            "exit": 1,
+            "json": null,
+            "stderr": "ERROR: Control did not confirm: state=unknown code=agent_execution_lost",
+            "stdout": ""
+          },
+          "oldPidBeforePause": {
+            "alive": false,
+            "pid": 1867,
+            "ps": ""
+          },
+          "oldProcessFinal": {
+            "alive": false,
+            "pid": 1867,
+            "ps": ""
+          },
+          "oldTaskAfterNewActions": {
+            "lineageState": "unknown",
+            "state": "unknown"
+          },
+          "pid": 1867,
+          "reconnect": {
+            "agentVersion": "0.1.0",
+            "epoch": 3,
+            "rpcCode": "ok",
+            "rpcExit": 0
+          },
+          "sessionId": "6d478f5f-f467-48a1-bbc5-815e5086d2b3",
+          "supervisorBefore": "6bdb432c5f456481f888db4ab50b40ed"
+        },
+        "serverRestart": {
+          "callId": "fcdf298857134311a6214a6aa38256af",
+          "deviceEpochBefore": 1,
+          "executionIdBefore": "5812e4368093d61a3efededad2abf48ffda49e44378532633d3c16004f993f42",
+          "m9BlockerAfter": {
+            "blocker": "unable_to_confirm",
+            "blockerReason": "execution_not_on_device"
+          },
+          "newCancel": {
+            "exit": 0,
+            "json": {
+              "callId": "428d4a5a09bf4d5fa3fd9ab89437d4a2",
+              "control": {
+                "ackedAt": "2026-12-26T19:45:46.283493+00:00",
+                "action": "cancel",
+                "agentTime": "2026-12-26T19:45:46.280112+00:00",
+                "businessPrincipal": {
+                  "issuer": "http://127.0.0.1:49219",
+                  "subject": "132e2e70-326f-4969-8df4-efb8f028ada3",
+                  "tenant": "local"
+                },
+                "callId": "428d4a5a09bf4d5fa3fd9ab89437d4a2",
+                "capability": "pause_resume_cancel",
+                "code": null,
+                "confirmedAt": "2026-12-26T19:45:46.287432+00:00",
+                "contextId": "d1ad95c722244aca95b80de0373bac26",
+                "controlId": "f92149133f5602d255fae4893f773a9e",
+                "controlSequence": 3,
+                "conversation": "93fa3a25dad34ff89f8ba65fa3ef35e8",
+                "executionId": "abd6ca121d59bc4ed070a5f668e4d07d6808e49b2d4c4cf68f02efcefc5acdcb",
+                "exitCode": null,
+                "expectedRevision": 1,
+                "groupGone": true,
+                "groupState": "gone",
+                "initiator": {
+                  "issuer": "http://127.0.0.1:49219",
+                  "subject": "826c07fa-f7be-43e3-ad5d-69c91f055ffb",
+                  "tenant": "local"
+                },
+                "lineageId": "93e8dc54d8f8b6ee2cd6813662fe3424",
+                "messageId": "dac176118a4a480db0d5d87baf839039",
+                "newCallId": null,
+                "newRevision": null,
+                "outcome": "confirmed",
+                "outputBoundary": null,
+                "outputSnapshots": {
+                  "complete": false
+                },
+                "peerEpoch": 2,
+                "preservedCallIds": [],
+                "previousLineageState": "running",
+                "previousState": "running",
+                "reason": null,
+                "redoScope": {},
+                "replaceCallIds": [],
+                "requestedAt": "2026-12-26T19:45:46.247013+00:00",
+                "signal": 15,
+                "signals": [
+                  "SIGTERM"
+                ],
+                "state": "confirmed",
+                "targetVersion": 1,
+                "taskRevision": 1,
+                "unrecoverableReason": null
+              },
+              "executionState": "terminal",
+              "lineageState": "terminal"
+            },
+            "stderr": "",
+            "stdout": "{\"control\": {\"controlId\": \"f92149133f5602d255fae4893f773a9e\", \"contextId\": \"d1ad95c722244aca95b80de0373bac26\", \"lineageId\": \"93e8dc54d8f8b6ee2cd6813662fe3424\", \"executionId\": \"abd6ca121d59bc4ed070a5f668e4d07d6808e49b2d4c4cf68f02efcefc5acdcb\", \"callId\": \"428d4a5a09bf4d5fa3fd9ab89437d4a2\", \"action\": \"cancel\", \"expectedRevision\": 1, \"taskRevision\": 1, \"controlSequence\": 3, \"state\": \"confirmed\", \"outcome\": \"confirmed\", \"code\": null, \"reason\": null, \"capability\": \"pause_resume_cancel\", \"groupState\": \"gone\", \"groupGone\": true, \"signals\": [\"SIGTERM\"], \"exitCode\": null, \"signal\": 15, \"unrecoverableReason\": null, \"requestedAt\": \"2026-12-26T19:45:46.247013+00:00\", \"ackedAt\": \"2026-12-26T19:45:46.283493+00:00\", \"agentTime\": \"2026-12-26T19:45:46.280112+00:00\", \"confirmedAt\": \"2026-12-26T19:45:46.287432+00:00\", \"newRevision\": null, \"newCallId\": null, \"replaceCallIds\": [], \"preservedCallIds\": [], \"redoScope\": {}, \"outputBoundary\": null, \"outputSnapshots\": {\"complete\": false}, \"initiator\": {\"issuer\": \"http://127.0.0.1:49219\", \"subject\": \"826c07fa-f7be-43e3-ad5d-69c91f055ffb\", \"tenant\": \"local\"}, \"businessPrincipal\": {\"issuer\": \"http://127.0.0.1:49219\", \"subject\": \"132e2e70-326f-4969-8df4-efb8f028ada3\", \"tenant\": \"local\"}, \"previousState\": \"running\", \"previousLineageState\": \"running\", \"messageId\": \"dac176118a4a480db0d5d87baf839039\", \"peerEpoch\": 2, \"conversation\": \"93fa3a25dad34ff89f8ba65fa3ef35e8\", \"targetVersion\": 1}, \"callId\": \"428d4a5a09bf4d5fa3fd9ab89437d4a2\", \"executionState\": \"terminal\", \"lineageState\": \"terminal\"}"
+          },
+          "newPause": {
+            "exit": 0,
+            "json": {
+              "callId": "428d4a5a09bf4d5fa3fd9ab89437d4a2",
+              "control": {
+                "ackedAt": "2026-12-26T19:45:45.538797+00:00",
+                "action": "pause",
+                "agentTime": "2026-12-26T19:45:45.535840+00:00",
+                "businessPrincipal": {
+                  "issuer": "http://127.0.0.1:49219",
+                  "subject": "132e2e70-326f-4969-8df4-efb8f028ada3",
+                  "tenant": "local"
+                },
+                "callId": "428d4a5a09bf4d5fa3fd9ab89437d4a2",
+                "capability": "pause_resume_cancel",
+                "code": null,
+                "confirmedAt": "2026-12-26T19:45:45.541471+00:00",
+                "contextId": "d1ad95c722244aca95b80de0373bac26",
+                "controlId": "fce8e0661b03dcd9b5e4b42e7d8562be",
+                "controlSequence": 1,
+                "conversation": "93fa3a25dad34ff89f8ba65fa3ef35e8",
+                "executionId": "abd6ca121d59bc4ed070a5f668e4d07d6808e49b2d4c4cf68f02efcefc5acdcb",
+                "exitCode": null,
+                "expectedRevision": 1,
+                "groupGone": false,
+                "groupState": "stopped",
+                "initiator": {
+                  "issuer": "http://127.0.0.1:49219",
+                  "subject": "826c07fa-f7be-43e3-ad5d-69c91f055ffb",
+                  "tenant": "local"
+                },
+                "lineageId": "93e8dc54d8f8b6ee2cd6813662fe3424",
+                "messageId": "7259e822359b4a298af5e69de4df43bd",
+                "newCallId": null,
+                "newRevision": null,
+                "outcome": "confirmed",
+                "outputBoundary": {
+                  "stderrRetainedBytes": 0,
+                  "stderrRetainedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "stderrTotalBytes": 0,
+                  "stdoutRetainedBytes": 18,
+                  "stdoutRetainedSha256": "5adb6fbf74e6ea136ab25abc3c57cf5e819678a36b4cd098dbc893c47232d02b",
+                  "stdoutTotalBytes": 18
+                },
+                "outputSnapshots": {
+                  "complete": true,
+                  "stderr": {
+                    "droppedBytes": 0,
+                    "retainedBytes": 0,
+                    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                    "stored": true,
+                    "totalBytes": 0
+                  },
+                  "stdout": {
+                    "droppedBytes": 0,
+                    "retainedBytes": 18,
+                    "sha256": "5adb6fbf74e6ea136ab25abc3c57cf5e819678a36b4cd098dbc893c47232d02b",
+                    "stored": true,
+                    "totalBytes": 18
+                  }
+                },
+                "peerEpoch": 2,
+                "preservedCallIds": [],
+                "previousLineageState": "running",
+                "previousState": "running",
+                "reason": null,
+                "redoScope": {},
+                "replaceCallIds": [],
+                "requestedAt": "2026-12-26T19:45:45.410849+00:00",
+                "signal": null,
+                "signals": [
+                  "SIGSTOP"
+                ],
+                "state": "confirmed",
+                "targetVersion": 1,
+                "taskRevision": 1,
+                "unrecoverableReason": null
+              },
+              "executionState": "paused",
+              "lineageState": "paused"
+            },
+            "stderr": "",
+            "stdout": "{\"control\": {\"controlId\": \"fce8e0661b03dcd9b5e4b42e7d8562be\", \"contextId\": \"d1ad95c722244aca95b80de0373bac26\", \"lineageId\": \"93e8dc54d8f8b6ee2cd6813662fe3424\", \"executionId\": \"abd6ca121d59bc4ed070a5f668e4d07d6808e49b2d4c4cf68f02efcefc5acdcb\", \"callId\": \"428d4a5a09bf4d5fa3fd9ab89437d4a2\", \"action\": \"pause\", \"expectedRevision\": 1, \"taskRevision\": 1, \"controlSequence\": 1, \"state\": \"confirmed\", \"outcome\": \"confirmed\", \"code\": null, \"reason\": null, \"capability\": \"pause_resume_cancel\", \"groupState\": \"stopped\", \"groupGone\": false, \"signals\": [\"SIGSTOP\"], \"exitCode\": null, \"signal\": null, \"unrecoverableReason\": null, \"requestedAt\": \"2026-12-26T19:45:45.410849+00:00\", \"ackedAt\": \"2026-12-26T19:45:45.538797+00:00\", \"agentTime\": \"2026-12-26T19:45:45.535840+00:00\", \"confirmedAt\": \"2026-12-26T19:45:45.541471+00:00\", \"newRevision\": null, \"newCallId\": null, \"replaceCallIds\": [], \"preservedCallIds\": [], \"redoScope\": {}, \"outputBoundary\": {\"stderrRetainedBytes\": 0, \"stderrRetainedSha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"stderrTotalBytes\": 0, \"stdoutRetainedBytes\": 18, \"stdoutRetainedSha256\": \"5adb6fbf74e6ea136ab25abc3c57cf5e819678a36b4cd098dbc893c47232d02b\", \"stdoutTotalBytes\": 18}, \"outputSnapshots\": {\"complete\": true, \"stderr\": {\"droppedBytes\": 0, \"retainedBytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"stored\": true, \"totalBytes\": 0}, \"stdout\": {\"droppedBytes\": 0, \"retainedBytes\": 18, \"sha256\": \"5adb6fbf74e6ea136ab25abc3c57cf5e819678a36b4cd098dbc893c47232d02b\", \"stored\": true, \"totalBytes\": 18}}, \"initiator\": {\"issuer\": \"http://127.0.0.1:49219\", \"subject\": \"826c07fa-f7be-43e3-ad5d-69c91f055ffb\", \"tenant\": \"local\"}, \"businessPrincipal\": {\"issuer\": \"http://127.0.0.1:49219\", \"subject\": \"132e2e70-326f-4969-8df4-efb8f028ada3\", \"tenant\": \"local\"}, \"previousState\": \"running\", \"previousLineageState\": \"running\", \"messageId\": \"7259e822359b4a298af5e69de4df43bd\", \"peerEpoch\": 2, \"conversation\": \"93fa3a25dad34ff89f8ba65fa3ef35e8\", \"targetVersion\": 1}, \"callId\": \"428d4a5a09bf4d5fa3fd9ab89437d4a2\", \"executionState\": \"paused\", \"lineageState\": \"paused\"}"
+          },
+          "newResume": {
+            "exit": 0,
+            "json": {
+              "callId": "428d4a5a09bf4d5fa3fd9ab89437d4a2",
+              "control": {
+                "ackedAt": "2026-12-26T19:45:45.875791+00:00",
+                "action": "resume",
+                "agentTime": "2026-12-26T19:45:45.874062+00:00",
+                "businessPrincipal": {
+                  "issuer": "http://127.0.0.1:49219",
+                  "subject": "132e2e70-326f-4969-8df4-efb8f028ada3",
+                  "tenant": "local"
+                },
+                "callId": "428d4a5a09bf4d5fa3fd9ab89437d4a2",
+                "capability": "pause_resume_cancel",
+                "code": null,
+                "confirmedAt": "2026-12-26T19:45:45.876999+00:00",
+                "contextId": "d1ad95c722244aca95b80de0373bac26",
+                "controlId": "70ebb79084df4bd6b9bc320b31e8258d",
+                "controlSequence": 2,
+                "conversation": "93fa3a25dad34ff89f8ba65fa3ef35e8",
+                "executionId": "abd6ca121d59bc4ed070a5f668e4d07d6808e49b2d4c4cf68f02efcefc5acdcb",
+                "exitCode": null,
+                "expectedRevision": 1,
+                "groupGone": false,
+                "groupState": "running",
+                "initiator": {
+                  "issuer": "http://127.0.0.1:49219",
+                  "subject": "826c07fa-f7be-43e3-ad5d-69c91f055ffb",
+                  "tenant": "local"
+                },
+                "lineageId": "93e8dc54d8f8b6ee2cd6813662fe3424",
+                "messageId": "a0de86df6465490f88569b57a08c0a1b",
+                "newCallId": null,
+                "newRevision": null,
+                "outcome": "confirmed",
+                "outputBoundary": null,
+                "outputSnapshots": {
+                  "complete": false
+                },
+                "peerEpoch": 2,
+                "preservedCallIds": [],
+                "previousLineageState": "paused",
+                "previousState": "paused",
+                "reason": null,
+                "redoScope": {},
+                "replaceCallIds": [],
+                "requestedAt": "2026-12-26T19:45:45.816608+00:00",
+                "signal": null,
+                "signals": [
+                  "SIGCONT"
+                ],
+                "state": "confirmed",
+                "targetVersion": 1,
+                "taskRevision": 1,
+                "unrecoverableReason": null
+              },
+              "executionState": "running",
+              "lineageState": "running"
+            },
+            "stderr": "",
+            "stdout": "{\"control\": {\"controlId\": \"70ebb79084df4bd6b9bc320b31e8258d\", \"contextId\": \"d1ad95c722244aca95b80de0373bac26\", \"lineageId\": \"93e8dc54d8f8b6ee2cd6813662fe3424\", \"executionId\": \"abd6ca121d59bc4ed070a5f668e4d07d6808e49b2d4c4cf68f02efcefc5acdcb\", \"callId\": \"428d4a5a09bf4d5fa3fd9ab89437d4a2\", \"action\": \"resume\", \"expectedRevision\": 1, \"taskRevision\": 1, \"controlSequence\": 2, \"state\": \"confirmed\", \"outcome\": \"confirmed\", \"code\": null, \"reason\": null, \"capability\": \"pause_resume_cancel\", \"groupState\": \"running\", \"groupGone\": false, \"signals\": [\"SIGCONT\"], \"exitCode\": null, \"signal\": null, \"unrecoverableReason\": null, \"requestedAt\": \"2026-12-26T19:45:45.816608+00:00\", \"ackedAt\": \"2026-12-26T19:45:45.875791+00:00\", \"agentTime\": \"2026-12-26T19:45:45.874062+00:00\", \"confirmedAt\": \"2026-12-26T19:45:45.876999+00:00\", \"newRevision\": null, \"newCallId\": null, \"replaceCallIds\": [], \"preservedCallIds\": [], \"redoScope\": {}, \"outputBoundary\": null, \"outputSnapshots\": {\"complete\": false}, \"initiator\": {\"issuer\": \"http://127.0.0.1:49219\", \"subject\": \"826c07fa-f7be-43e3-ad5d-69c91f055ffb\", \"tenant\": \"local\"}, \"businessPrincipal\": {\"issuer\": \"http://127.0.0.1:49219\", \"subject\": \"132e2e70-326f-4969-8df4-efb8f028ada3\", \"tenant\": \"local\"}, \"previousState\": \"paused\", \"previousLineageState\": \"paused\", \"messageId\": \"a0de86df6465490f88569b57a08c0a1b\", \"peerEpoch\": 2, \"conversation\": \"93fa3a25dad34ff89f8ba65fa3ef35e8\", \"targetVersion\": 1}, \"callId\": \"428d4a5a09bf4d5fa3fd9ab89437d4a2\", \"executionState\": \"running\", \"lineageState\": \"running\"}"
+          },
+          "newTask": {
+            "callId": "428d4a5a09bf4d5fa3fd9ab89437d4a2",
+            "pid": 1849,
+            "sessionId": "b50a1482-6735-4cd4-84b5-e3f3c506de0d"
+          },
+          "newTaskAfter": {
+            "currentRevision": 1,
+            "lineageState": "terminal",
+            "state": "terminal"
+          },
+          "oldControlAfter": {
+            "ackedAt": null,
+            "action": "pause",
+            "agentTime": null,
+            "businessPrincipal": {
+              "issuer": "http://127.0.0.1:49219",
+              "subject": "132e2e70-326f-4969-8df4-efb8f028ada3",
+              "tenant": "local"
+            },
+            "callId": "fcdf298857134311a6214a6aa38256af",
+            "capability": "pause_resume_cancel",
+            "code": "agent_execution_lost",
+            "confirmedAt": null,
+            "contextId": "d1ad95c722244aca95b80de0373bac26",
+            "controlId": "0fa2697b81996891f25541b9750f12d6",
+            "controlSequence": 1,
+            "conversation": "93fa3a25dad34ff89f8ba65fa3ef35e8",
+            "executionId": "5812e4368093d61a3efededad2abf48ffda49e44378532633d3c16004f993f42",
+            "exitCode": null,
+            "expectedRevision": 1,
+            "groupGone": null,
+            "groupState": null,
+            "initiator": {
+              "issuer": "http://127.0.0.1:49219",
+              "subject": "826c07fa-f7be-43e3-ad5d-69c91f055ffb",
+              "tenant": "local"
+            },
+            "lineageId": "67f9c46dae396e8a1941e09bf41556cf",
+            "messageId": null,
+            "newCallId": null,
+            "newRevision": null,
+            "outcome": "unknown",
+            "outputBoundary": null,
+            "outputSnapshots": null,
+            "peerEpoch": null,
+            "preservedCallIds": [],
+            "previousLineageState": "running",
+            "previousState": "running",
+            "reason": "execution_not_on_device",
+            "redoScope": {},
+            "replaceCallIds": [],
+            "requestedAt": "2026-12-26T19:45:42.704914+00:00",
+            "signal": null,
+            "signals": [],
+            "state": "unknown",
+            "targetVersion": 1,
+            "taskRevision": 1,
+            "unrecoverableReason": null
+          },
+          "oldExecutionAfter": {
+            "capability": "pause_resume_cancel",
+            "deviceEpoch": 1,
+            "executionId": "5812e4368093d61a3efededad2abf48ffda49e44378532633d3c16004f993f42",
+            "peerEpoch": null,
+            "state": "unknown"
+          },
+          "oldPauseAttempt": {
+            "exit": 1,
+            "json": null,
+            "stderr": "ERROR: Control did not confirm: state=unknown code=agent_execution_lost",
+            "stdout": ""
+          },
+          "oldPidAfterRestart": {
+            "alive": false,
+            "pid": 1828,
+            "ps": ""
+          },
+          "oldProcessFinal": {
+            "alive": false,
+            "pid": 1828,
+            "ps": ""
+          },
+          "oldTaskAfterNewActions": {
+            "lineageState": "unknown",
+            "state": "unknown"
+          },
+          "pid": 1828,
+          "reconnect": {
+            "agentVersion": "0.1.0",
+            "epoch": 2,
+            "rpcCode": "ok",
+            "rpcExit": 0
+          },
+          "sessionId": "d9faeca9-059e-47d9-ad86-daf5e4c8c55c",
+          "sideLines": {
+            "afterOldPauseAttempt": 3,
+            "afterRestart": 3,
+            "beforeRestart": 3
+          }
+        }
+      }
+    },
+    "smokePauseResumeCancel": {
+      "afterCancel": {
+        "m9": {
+          "execution": {
+            "exitCode": null,
+            "groupGone": true,
+            "signal": 15,
+            "state": "terminal",
+            "terminalReason": "cancelled"
+          },
+          "state": "terminal"
+        },
+        "sideLinesAtConfirm": 17,
+        "sideLinesLater": 17
+      },
+      "afterResume": {
+        "executionState": "running",
+        "grew": true,
+        "sideLines": 16
+      },
+      "artifact": "runtime/m16-r19/m9-r55-smoke-77d87e6b/smoke-result.json",
+      "beforePause": {
+        "m9": {
+          "capability": "pause_resume_cancel",
+          "currentRevision": 1,
+          "executionId": "cf43bac668652aed16bf4f4ae61958ed4dc83193a70486751fa3319f0290bf77",
+          "executionState": "running",
+          "state": "running"
+        },
+        "sideLines": 7,
+        "stdout": "out 1|out 2|out 3|out 4|out 5|out 6|out 7|out 8|"
+      },
+      "cancel": {
+        "ackedAt": "2026-12-26T19:41:52.844375+00:00",
+        "confirmedAt": "2026-12-26T19:41:52.845467+00:00",
+        "controlId": "0c160d908bf60dab93c7e52cf0d8829e",
+        "groupGone": true,
+        "groupState": "gone",
+        "signals": [
+          "SIGTERM"
+        ],
+        "state": "confirmed"
+      },
+      "context": {
+        "adapterId": "host-77d87e6b",
+        "contextId": "89587c352f8e4ecf80078cc33b6d86d1",
+        "conversationId": "43613781b24e4b859ba50c6c2ff9a31c",
+        "hostSpace": "smoke-space",
+        "hostUser": "smoke-host"
+      },
+      "pause": {
+        "ackedAt": "2026-12-26T19:41:45.847579+00:00",
+        "agentTime": "2026-12-26T19:41:45.833086+00:00",
+        "capability": "pause_resume_cancel",
+        "confirmedAt": "2026-12-26T19:41:45.856945+00:00",
+        "controlId": "d89ae1aa5494ab250be41f6914bc6f6a",
+        "groupGone": false,
+        "groupState": "stopped",
+        "signals": [
+          "SIGSTOP"
+        ],
+        "state": "confirmed"
+      },
+      "pauseSideLinesAtConfirm": 9,
+      "pauseSideLinesTwoSecLater": 9,
+      "resume": {
+        "ackedAt": "2026-12-26T19:41:50.841238+00:00",
+        "action": "resume",
+        "agentTime": "2026-12-26T19:41:50.839357+00:00",
+        "capability": "pause_resume_cancel",
+        "code": null,
+        "confirmedAt": "2026-12-26T19:41:50.842355+00:00",
+        "controlId": "2b990d9cd1088afc9a9bb02f6ad8b5fe",
+        "exit": 0,
+        "exitCode": null,
+        "expectedRevision": 1,
+        "groupGone": false,
+        "groupState": "running",
+        "newCallId": null,
+        "newRevision": null,
+        "outcome": "confirmed",
+        "preservedCallIds": [],
+        "reason": null,
+        "redoScope": {},
+        "replaceCallIds": [],
+        "requestedAt": "2026-12-26T19:41:50.822666+00:00",
+        "signal": null,
+        "signals": [
+          "SIGCONT"
+        ],
+        "state": "confirmed",
+        "taskRevision": 1,
+        "unrecoverableReason": null
+      },
+      "resumeAfterCancel": {
+        "exit": 1,
+        "stderr": "ERROR: Control refused (HTTP 409): process_terminal (state=terminal)",
+        "stdout": ""
+      },
+      "session": {
+        "pgid": 95392,
+        "pid": 95392,
+        "process_state": "running",
+        "session_id": "107408b8-c031-4999-9442-8d881472997d",
+        "state": "succeeded",
+        "uid": 501
+      },
+      "start": {
+        "callId": "e6bc29b53bef41c78414231b05e9f93f",
+        "code": null,
+        "exit": 0,
+        "state": "succeeded"
+      }
+    },
+    "stateMachineIdempotencyAndUnconfirmedWrite": {
+      "afterCancel": {
+        "m9": {
+          "exitCode": null,
+          "groupGone": true,
+          "signal": 15,
+          "state": "terminal",
+          "terminalReason": "cancelled"
+        },
+        "sideLinesAtConfirm": 14,
+        "sideLinesLater": 14
+      },
+      "artifact": "runtime/m16-r19/m9-r55-controls-b87b199e/controls-result.json",
+      "beforePause": {
+        "lastLine": "tick 6",
+        "m9": {
+          "capability": "pause_resume_cancel",
+          "currentRevision": 1,
+          "executionId": "e2b8f1e11dcc340068fde3de79e06f8081b2dc51805f0d60123427c272a58377",
+          "state": "running"
+        },
+        "output": {
+          "code": null,
+          "stdoutBytes": 48
+        },
+        "sideLines": 6
+      },
+      "cancel": {
+        "ackedAt": "2026-12-26T19:44:08.779549+00:00",
+        "action": "cancel",
+        "agentTime": "2026-12-26T19:44:08.777563+00:00",
+        "capability": "pause_resume_cancel",
+        "code": null,
+        "confirmedAt": "2026-12-26T19:44:08.780741+00:00",
+        "controlId": "72fa596e8cb16ebffefd31f982ef836f",
+        "exit": 0,
+        "exitCode": null,
+        "expectedRevision": 1,
+        "groupGone": true,
+        "groupState": "gone",
+        "newCallId": null,
+        "newRevision": null,
+        "outcome": "confirmed",
+        "preservedCallIds": [],
+        "reason": null,
+        "redoScope": {},
+        "replaceCallIds": [],
+        "requestedAt": "2026-12-26T19:44:08.720894+00:00",
+        "signal": 15,
+        "signals": [
+          "SIGTERM"
+        ],
+        "state": "confirmed",
+        "taskRevision": 1,
+        "unrecoverableReason": null
+      },
+      "cancelAgain": {
+        "exit": 1,
+        "json": null,
+        "stderr": "ERROR: Control refused (HTTP 409): process_terminal (state=terminal)",
+        "stdout": ""
+      },
+      "cancelReplay": {
+        "controlId": "72fa596e8cb16ebffefd31f982ef836f",
+        "exit": 0,
+        "replayed": true
+      },
+      "confirmedControlEvents": [
+        {
+          "ackedAt": "2026-12-26T19:44:03.235012+00:00",
+          "action": "pause",
+          "businessPrincipal": {
+            "issuer": "http://127.0.0.1:64219",
+            "subject": "2e0495c9-5aa1-411a-9597-bfc4245a3bcb",
+            "tenant": "local"
+          },
+          "confirmedAt": "2026-12-26T19:44:03.245691+00:00",
+          "controlId": "1b2ce3ea85b0a34c087795e9fc0bd02f",
+          "conversation": "cdb44b772a1c4fd891476e5274ead44d",
+          "expectedRevision": 1,
+          "initiator": {
+            "issuer": "http://127.0.0.1:64219",
+            "subject": "70114b88-efd7-4d5c-8294-d388688e06ec",
+            "tenant": "local"
+          },
+          "seq": 8,
+          "serverTime": "2026-12-26T19:44:03.246330+00:00",
+          "targetVersion": 1,
+          "taskRevision": 1,
+          "type": "control.pause_confirmed"
+        },
+        {
+          "ackedAt": "2026-12-26T19:44:07.658681+00:00",
+          "action": "resume",
+          "businessPrincipal": {
+            "issuer": "http://127.0.0.1:64219",
+            "subject": "2e0495c9-5aa1-411a-9597-bfc4245a3bcb",
+            "tenant": "local"
+          },
+          "confirmedAt": "2026-12-26T19:44:07.659982+00:00",
+          "controlId": "027a89d3bc35b110dee564eb0d26ae5b",
+          "conversation": "cdb44b772a1c4fd891476e5274ead44d",
+          "expectedRevision": 1,
+          "initiator": {
+            "issuer": "http://127.0.0.1:64219",
+            "subject": "70114b88-efd7-4d5c-8294-d388688e06ec",
+            "tenant": "local"
+          },
+          "seq": 11,
+          "serverTime": "2026-12-26T19:44:07.660162+00:00",
+          "targetVersion": 1,
+          "taskRevision": 1,
+          "type": "control.resume_confirmed"
+        },
+        {
+          "ackedAt": "2026-12-26T19:44:08.779549+00:00",
+          "action": "cancel",
+          "businessPrincipal": {
+            "issuer": "http://127.0.0.1:64219",
+            "subject": "2e0495c9-5aa1-411a-9597-bfc4245a3bcb",
+            "tenant": "local"
+          },
+          "confirmedAt": "2026-12-26T19:44:08.780741+00:00",
+          "controlId": "72fa596e8cb16ebffefd31f982ef836f",
+          "conversation": "cdb44b772a1c4fd891476e5274ead44d",
+          "expectedRevision": 1,
+          "initiator": {
+            "issuer": "http://127.0.0.1:64219",
+            "subject": "70114b88-efd7-4d5c-8294-d388688e06ec",
+            "tenant": "local"
+          },
+          "seq": 14,
+          "serverTime": "2026-12-26T19:44:08.780987+00:00",
+          "targetVersion": 1,
+          "taskRevision": 1,
+          "type": "control.cancel_confirmed"
+        }
+      ],
+      "context": {
+        "adapterId": "host-b87b199e",
+        "contextId": "578447a756a24eccbc2b45357d0decc4",
+        "conversationId": "cdb44b772a1c4fd891476e5274ead44d",
+        "hostSpace": "controls-space",
+        "hostUser": "controls-host"
+      },
+      "device": {
+        "deviceId": "888a99e9-8668-4ea1-8fdc-76984f172b84",
+        "workspaceId": "be5c788a-644b-45cc-ae53-b8577ecbee05"
+      },
+      "idempotencyKeyCounts": [
+        {
+          "idempotency_key": "controls-cancel-b87b199e",
+          "n": 1
+        },
+        {
+          "idempotency_key": "controls-pause-b87b199e",
+          "n": 1
+        },
+        {
+          "idempotency_key": "controls-resume-b87b199e",
+          "n": 1
+        }
+      ],
+      "pause": {
+        "ackedAt": "2026-12-26T19:44:03.235012+00:00",
+        "action": "pause",
+        "agentTime": "2026-12-26T19:44:03.227656+00:00",
+        "capability": "pause_resume_cancel",
+        "code": null,
+        "confirmedAt": "2026-12-26T19:44:03.245691+00:00",
+        "controlId": "1b2ce3ea85b0a34c087795e9fc0bd02f",
+        "exit": 0,
+        "exitCode": null,
+        "expectedRevision": 1,
+        "groupGone": false,
+        "groupState": "stopped",
+        "newCallId": null,
+        "newRevision": null,
+        "outcome": "confirmed",
+        "preservedCallIds": [],
+        "reason": null,
+        "redoScope": {},
+        "replaceCallIds": [],
+        "requestedAt": "2026-12-26T19:44:03.012720+00:00",
+        "signal": null,
+        "signals": [
+          "SIGSTOP"
+        ],
+        "state": "confirmed",
+        "taskRevision": 1,
+        "unrecoverableReason": null
+      },
+      "pauseAgain": {
+        "exit": 1,
+        "json": null,
+        "stderr": "ERROR: Control refused (HTTP 409): already_paused (state=paused)",
+        "stdout": ""
+      },
+      "pauseKeyConflict": {
+        "exit": 1,
+        "json": null,
+        "stderr": "ERROR: Control refused (HTTP 409): idempotency_conflict (controlId=1b2ce3ea85b0a34c087795e9fc0bd02f)",
+        "stdout": ""
+      },
+      "pauseReplay": {
+        "controlId": "1b2ce3ea85b0a34c087795e9fc0bd02f",
+        "exit": 0,
+        "replayed": true
+      },
+      "pauseSideStable": true,
+      "pauseStale": {
+        "exit": 1,
+        "json": null,
+        "stderr": "ERROR: Control refused (HTTP 409): control_revision_stale (currentRevision=1)",
+        "stdout": ""
+      },
+      "pipeFill": [
+        {
+          "callId": "c24bc3d71efc47a5ac74cda6bc801fb3",
+          "code": null,
+          "exit": 0,
+          "i": 0,
+          "writtenBytes": 8192
+        },
+        {
+          "callId": "d1290d78637d46b7876006c388f0439e",
+          "code": null,
+          "exit": 0,
+          "i": 1,
+          "writtenBytes": 8192
+        },
+        {
+          "callId": "4f9f9f0dd1654bc9951418b30e96c1d0",
+          "code": "stdin_partial",
+          "exit": 1,
+          "i": 2,
+          "writtenBytes": 0
+        }
+      ],
+      "postTerminalPause": {
+        "exit": 1,
+        "json": null,
+        "stderr": "ERROR: Control refused (HTTP 409): process_terminal (state=terminal)",
+        "stdout": ""
+      },
+      "postTerminalResume": {
+        "exit": 1,
+        "json": null,
+        "stderr": "ERROR: Control refused (HTTP 409): process_terminal (state=terminal)",
+        "stdout": ""
+      },
+      "process": {
+        "callId": "2e5ae8381dc34d26a3a838c511c23c6f",
+        "privateRoot": "/Users/model/projects/meadeo-mcp/runtime/m16-r19/m9-r55-controls-b87b199e/agent/private/m16/52c5f525bd46bb21d5327388e3fe90f8/root",
+        "session": {
+          "pgid": 98634,
+          "pid": 98634,
+          "process_state": "running",
+          "session_id": "e7d9bf03-88dc-490a-bda5-9a48c05e009a",
+          "state": "succeeded",
+          "uid": 501
+        }
+      },
+      "resume": {
+        "ackedAt": "2026-12-26T19:44:07.658681+00:00",
+        "action": "resume",
+        "agentTime": "2026-12-26T19:44:07.656746+00:00",
+        "capability": "pause_resume_cancel",
+        "code": null,
+        "confirmedAt": "2026-12-26T19:44:07.659982+00:00",
+        "controlId": "027a89d3bc35b110dee564eb0d26ae5b",
+        "exit": 0,
+        "exitCode": null,
+        "expectedRevision": 1,
+        "groupGone": false,
+        "groupState": "running",
+        "newCallId": null,
+        "newRevision": null,
+        "outcome": "confirmed",
+        "preservedCallIds": [],
+        "reason": null,
+        "redoScope": {},
+        "replaceCallIds": [],
+        "requestedAt": "2026-12-26T19:44:07.627260+00:00",
+        "signal": null,
+        "signals": [
+          "SIGCONT"
+        ],
+        "state": "confirmed",
+        "taskRevision": 1,
+        "unrecoverableReason": null
+      },
+      "resumeAgain": {
+        "exit": 1,
+        "json": null,
+        "stderr": "ERROR: Control refused (HTTP 409): not_paused (state=running)",
+        "stdout": ""
+      },
+      "resumeReplay": {
+        "controlId": "027a89d3bc35b110dee564eb0d26ae5b",
+        "exit": 0,
+        "replayed": true
+      },
+      "sameNameCancel": {
+        "exit": 0,
+        "groupGone": true,
+        "state": "confirmed"
+      },
+      "sameNameIsolation": {
+        "newCallId": "61198708faf54b4ab8db3c36e8316d4b",
+        "newExecutionState": "running",
+        "newGroupGone": null,
+        "newSession": {
+          "pgid": 98992,
+          "pid": 98992,
+          "process_state": "running",
+          "session_id": "7b818df5-ed7f-40ed-8760-bc71f099eac7",
+          "state": "succeeded",
+          "uid": 501
+        },
+        "oldPauseExit": 1,
+        "oldPauseStderr": "ERROR: Control refused (HTTP 409): process_terminal (state=terminal)",
+        "sideGrew": true,
+        "sideLines": [
+          7,
+          10
+        ]
+      },
+      "stdinWhilePaused": {
+        "callId": "6e1954e9497742f8a8b532dec0efaab1",
+        "code": null,
+        "exit": 0,
+        "queue": {
+          "blocked_on": "execution_paused",
+          "cstate": "queued",
+          "qstate": "queued"
+        },
+        "sideLinesBeforeResume": 8,
+        "state": "queued",
+        "stdinEffectBeforeResume": 0
+      },
+      "unconfirmedWrite": {
+        "correctData": {
+          "callId": "7928c3461c23428c9a3047d26891da10",
+          "error": "unconfirmed_write",
+          "state": "acknowledged"
+        },
+        "correctStatus": 409,
+        "m9After": {
+          "controlActions": [],
+          "controlCount": 0,
+          "currentRevision": 1,
+          "revisionCount": 1,
+          "state": "running"
+        },
+        "seen": {
+          "call_id": "7928c3461c23428c9a3047d26891da10",
+          "qstate": "active",
+          "state": "acknowledged",
+          "tool": "interact_with_process"
+        },
+        "stillRunning": {
+          "groupGone": null,
+          "pgid": null,
+          "pid": null,
+          "sessionId": "373fa876-d8cc-4086-ba1f-501ff5f80308",
+          "state": "running",
+          "uid": null
+        }
+      }
+    },
+    "unsupportedLegacyExecutor": {
+      "artifact": "runtime/m16-r19/m9-r55-unsupported-c0c9b34d/unsupported-result.json",
+      "oldAgent": {
+        "agentPySha256": "66d09b60d1f2b593822a8e2e43069f4ef66909cce314a518ce7720a9edf47b36",
+        "commit": "697f1f973ca2e844fe108ea15b6b6386ec32ac5e",
+        "currentAgentStopExit": 0,
+        "getDeviceInfo": {
+          "agentVersion": "0.1.0",
+          "architecture": "arm64",
+          "call_id": "e7627a800b284712bbaec5e925cef31f",
+          "capabilities": [
+            "get_device_info"
+          ],
+          "deviceId": "aebc6432-22b8-47e3-a166-9f2c26735369",
+          "epoch": 2,
+          "hostname": "modeldeMac-mini.local",
+          "idempotencyReused": false,
+          "messageId": "cbb9854e6a0e4df0a75b6e6439967628",
+          "os": "Darwin",
+          "queue": {
+            "blockedOn": null,
+            "enqueuedAt": 1798314434.245025,
+            "error": null,
+            "fairnessSeq": 1,
+            "finishedAt": 1798314434.343345,
+            "retryAfter": null,
+            "startedAt": 1798314434.31627,
+            "state": "finished"
+          },
+          "requestId": "1e7f0af8ac4c4a768e5fc42dcab52cfc",
+          "revision": 1,
+          "schemaVersion": 1,
+          "state": "succeeded"
+        },
+        "hasControlsHeader": false,
+        "log": "/Users/model/projects/meadeo-mcp/runtime/m16-r19/m9-r55-unsupported-c0c9b34d/agent-old-697f.log",
+        "processSessionsSha256": "1a5e556ffb0e80690596f1d264cfb297e70bef2bf7a5e4a488b89b7a85fdee6e",
+        "source": "/tmp/meadeo-m16-697f-55"
+      },
+      "results": {
+        "afterControl": {
+          "grew": true,
+          "lastLine": "tick 11",
+          "m9": {
+            "capability": "unsupported",
+            "controls": [
+              {
+                "action": "cancel",
+                "capability": "unsupported",
+                "code": "control_unsupported",
+                "confirmedAt": null,
+                "groupGone": null,
+                "groupState": null,
+                "outcome": "denied",
+                "signals": [],
+                "state": "unrecoverable"
+              },
+              {
+                "action": "pause",
+                "capability": "unsupported",
+                "code": "control_unsupported",
+                "confirmedAt": null,
+                "groupGone": null,
+                "groupState": null,
+                "outcome": "denied",
+                "signals": [],
+                "state": "unrecoverable"
+              }
+            ],
+            "state": "running",
+            "unrecoverableReason": "executor_capability_unsupported"
+          },
+          "sideLines": 11
+        },
+        "beforeControl": {
+          "lastLine": "tick 5",
+          "m9": {
+            "capabilities": {
+              "cancel": false,
+              "label": "unsupported",
+              "pause": false,
+              "resume": false,
+              "scope": null
+            },
+            "capability": "unsupported",
+            "state": "running",
+            "unrecoverableReason": "executor_capability_unsupported"
+          },
+          "sideLines": 5
+        },
+        "cancel": {
+          "exit": 1,
+          "stderr": "ERROR: Control refused (HTTP 409): control_unsupported (controlId=91f9de1c0db52ee1b0353a779d2321f3, state=unrecoverable, capability=unsupported)",
+          "stdout": ""
+        },
+        "cleanup": {
+          "code": "process_cancelled",
+          "exit": 1,
+          "group_gone": true,
+          "process_state": "cancelled"
+        },
+        "neverPaused": true,
+        "pause": {
+          "exit": 1,
+          "stderr": "ERROR: Control refused (HTTP 409): control_unsupported (controlId=0429e32434300bdcec8fc2d9b362369f, state=unrecoverable, capability=unsupported)",
+          "stdout": ""
+        },
+        "privateRoot": "/Users/model/projects/meadeo-mcp/runtime/m16-r19/m9-r55-unsupported-c0c9b34d/agent/private/m16/8bba145f8ab4b3c814e4aa88a63de79c/root",
+        "processReadOnlyObservation": {
+          "exit": 0,
+          "line": "4169  4169   501 Ss   sh -c i=0; while true; do i=$((i+1)); echo \"tick $i\" >> side.log; echo \"out $i\"; sleep 0.2; done"
+        },
+        "resume": {
+          "exit": 1,
+          "stderr": "ERROR: Control refused (HTTP 409): not_paused (state=running)",
+          "stdout": ""
+        },
+        "session": {
+          "pgid": 4169,
+          "pid": 4169,
+          "process_state": "running",
+          "session_id": "c0fb2661-1996-40ad-b4d6-3a136ebf2efd",
+          "uid": 501
+        },
+        "start": {
+          "callId": "7e73de50e61d4a34b4b18a5ee86618b8",
+          "code": null,
+          "exit": 0,
+          "state": "succeeded"
+        }
+      }
+    }
+  },
+  "requestedNative": {
+    "identityBoundary": "执行环境仅直接暴露 provider account ref 与 Codex 版本；原生模型/effort/tier 回执由外层调度保存，本会话未独立读取，不虚构观测。全过程未切换账号、未改变模型或降低 effort；运行环境账号引用与派发配置一致。",
+    "model": "gpt-6.2-astra",
+    "providerAccountRef": "acct_c016fd7eee0f64163068",
+    "reasoningEffort": "xhigh",
+    "runtimeObserved": {
+      "codexVersion": "0.179.0",
+      "nativeModelReceiptFieldsVisibleInSession": false,
+      "platform": "macOS-27.2.1-arm64",
+      "providerAccountRef": "acct_c016fd7eee0f64163068",
+      "pythonRuntime": "3.13.18",
+      "sqlite": "3.55.0"
+    },
+    "source": "本轮派发配置",
+    "tier": "fast"
+  },
+  "requiredEvidence": [
+    {
+      "artifact": "runtime/m16-r19/m9-r55-contract-58090643/contract-result.json",
+      "name": "暂停前/确认后真实输出与副作用对比",
+      "summary": {
+        "beforeProcessState": "running",
+        "beforeSideEvidence": "out 1..out 5; read_process_output totalBytes=30",
+        "eofAfterPause": false,
+        "groupGoneAfterPause": false,
+        "groupState": "stopped",
+        "pauseConfirmedAt": "2026-12-26T19:47:31.913247+00:00",
+        "pauseControlId": "d3e0ccf5fe222094c5ac627772caaf4a",
+        "readProcessStateAfterPause": "running",
+        "sideLinesAfterWindow": 5,
+        "sideLinesAtConfirm": 5,
+        "sideStable": true
+      }
+    },
+    {
+      "artifact": "runtime/m16-r19/m9-r55-contract-58090643/contract-result.json",
+      "name": "纠偏前后revision、保留步骤/调用、重做范围",
+      "summary": {
+        "newCallId": "5e442f5508484c1f9080a3db39ef5ae5",
+        "newRevision": 2,
+        "oldCallId": "20864545f2d4493082791f1c4de465f1",
+        "oldRevision": 1,
+        "outputRetainedFromOffset0": "out 1\nout 2\nout 3\nout 4\nout 5\nout 6\nout 7\nout 8\nout 9\nout 10\n",
+        "preservedCallIds": [
+          "20864545f2d4493082791f1c4de465f1"
+        ],
+        "redoScope": {
+          "mode": "replace_unsent_tail",
+          "newCallId": "5e442f5508484c1f9080a3db39ef5ae5",
+          "newRevision": 2,
+          "oldProcessResumed": false,
+          "preservedCallId": "20864545f2d4493082791f1c4de465f1",
+          "preservedCallIds": [
+            "20864545f2d4493082791f1c4de465f1"
+          ],
+          "preservedRevision": 1,
+          "previousExecutionId": "3cad11c2fb2c3c1e56f8c2be08e88a28bbc497bce2e07a8a047b944dcd2507fd",
+          "replacedCallIds": [
+            "4cc052d8e51a4e0f948cf2e91d2c5e30"
+          ],
+          "replacesUnsentCalls": [
+            "4cc052d8e51a4e0f948cf2e91d2c5e30"
+          ],
+          "requestDigest": "4b82df8ecdba134fe0d0d7a696b034c1f4408e0ebe873600273782a98288c29f",
+          "requiresResume": false
+        },
+        "replaceCallIds": [
+          "4cc052d8e51a4e0f948cf2e91d2c5e30"
+        ],
+        "tailCallId": "4cc052d8e51a4e0f948cf2e91d2c5e30",
+        "tailState": [
+          {
+            "error": "call_superseded",
+            "state": "failed"
+          }
+        ]
+      }
+    },
+    {
+      "artifacts": [
+        "runtime/m16-r19/m9-r55-controls-b87b199e/controls-result.json",
+        "runtime/m16-r19/m9-r55-late-ack-f0657e9c/late-ack-result.json",
+        "runtime/m16-r19/m9-r55-unsupported-c0c9b34d/unsupported-result.json",
+        "runtime/m16-r19/m9-r55-reconnect-c2490996/reconnect-result.json"
+      ],
+      "name": "恢复/取消/迟到ack/不可恢复的状态机证据",
+      "summary": {
+        "cancelConfirmed": "confirmed",
+        "duplicateResumeExit": 1,
+        "idempotencyConflictExit": 1,
+        "lateAckTypes": [
+          {
+            "applied": null,
+            "reason": "superseded_by_control",
+            "receiptCurrent": false,
+            "seq": 12,
+            "serverTime": "2026-12-26T19:47:01.418525+00:00",
+            "state": "denied",
+            "type": "control.pause_late_ack"
+          },
+          {
+            "applied": false,
+            "reason": "superseded_by_control",
+            "receiptCurrent": null,
+            "seq": 13,
+            "serverTime": "2026-12-26T19:47:01.421248+00:00",
+            "state": "denied",
+            "type": "control.pause_late_receipt"
+          }
+        ],
+        "reconnectOldState": "unknown",
+        "replayPauseExit": 0,
+        "resumeConfirmed": "confirmed",
+        "staleRevisionExit": 1,
+        "unsupportedOldAgent": "unsupported"
+      }
+    }
+  ],
+  "requirementId": "req_34d716f44ab7b2d8",
+  "reviewChecks": [
+    {
+      "check": "暂停不等于立刻冻结任意外部副作用，UI/协议必须解释确认点",
+      "closure": "m9_protocol.NOTICE 与 project_call 同时暴露 confirmationPoint/notice；控制状态仅在匹配 ACK 与结果后从 pause-requested 变为 paused；输出快照在确认时冻结并保存边界。实测暂停前 5 行、确认时 5 行、窗口后仍 5 行；已发出的系统调用/外部服务副作用不在冻结承诺内。",
+      "evidence": [
+        "runtime/m16-r19/m9-r55-contract-58090643/contract-result.json",
+        "runtime/m16-r19/m9-r55-smoke-77d87e6b/smoke-result.json",
+        "runtime/m16-r19/m9-r55-controls-b87b199e/controls-result.json",
+        "meadeo_mcp/m9_protocol.py",
+        "meadeo_mcp/server/m9.py"
+      ],
+      "status": "implemented_and_exposed"
+    },
+    {
+      "check": "禁止重新执行已确认完成的写操作来假装续跑",
+      "closure": "replace_unsent_tail 只封存未派发尾部，preservedCallIds 保留原 call 和输出；new_execution 仅在证明原执行终止并 groupGone 后由新 execution/revision 启动；未确认写返回 409 unconfirmed_write；已确认输出从 offset 0 保留且未重发旧 stdin 尾部。",
+      "evidence": [
+        "runtime/m16-r19/m9-r55-correct2-9f5edca7/correct-result.json",
+        "runtime/m16-r19/m9-r55-contract-58090643/contract-result.json",
+        "runtime/m16-r19/m9-r55-controls-b87b199e/controls-result.json",
+        "meadeo_mcp/server/m9.py"
+      ],
+      "status": "implemented_and_verified"
+    }
+  ],
+  "revision": 55,
+  "schema": "m9-acceptance-report-v1",
+  "scopeNote": "仅基于固定输入 f60c574f 与本轮真实 Mac 业务验证生成；不编写单元测试、不提交、不推送、不替代独立 Review/人工验收/发布门禁。",
+  "stage": "do",
+  "status": "ready_for_independent_review",
+  "title": "meadeo-mcp · M9 暂停、取消、恢复与纠偏修订接入",
+  "validationAssertions": [
+    {
+      "detail": null,
+      "name": "workspace no missing tracked paths",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "workspace no mode changes",
+      "passed": true
+    },
+    {
+      "detail": 11,
+      "name": "workspace product delta is 11 source paths",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "all dependency trees match receipts",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "contract pause exit 0",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "contract read_process_output exit 0",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "contract correct exit 0",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "contract resume exit 0",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "contract pause confirmed stopped",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "contract read after pause keeps process running",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "contract side effects fixed after pause confirmation",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "contract correction creates rev2 and mapping",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "contract resume runs corrected input without stale tail",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "contract stale revision resume rejected",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "bare CLI without signed host context has no effect",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "smoke pause confirmed",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "smoke pause confirmation bounds side log",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "smoke resume and cancel completed",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "smoke post-terminal resume rejected",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "controls pause stable",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "controls idempotent replay",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "controls idempotency conflict",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "controls stale revision rejected",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "controls duplicate pause rejected",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "controls duplicate resume rejected",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "controls queued stdin does not execute while paused",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "controls unconfirmed write blocks correction",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "same-name new process not affected by old control",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "correct replace preserves old output and skips stale tail",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "correct replace maps old and new calls",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "correct new execution starts distinct process",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "correct post-terminal correction creates rev3 without reviving old process",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "unsupported legacy agent never paused",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "unsupported pause and cancel honestly unrecoverable",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "unsupported cleanup group gone",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "isolation cross controls all rejected",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "isolation responses indistinguishable",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "isolation cross stdin refused without leak",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "isolation A1 pause does not block A2/B",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "isolation A1 cancel does not block A2/B",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "server restart reconnect confirmed",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "agent restart reconnect confirmed",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "server restart old execution stays unknown",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "agent restart old execution stays unknown",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "post-restart new tasks controllable",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "late ACK archived and not applied",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "migration v19 to v20 stable",
+      "passed": true
+    }
+  ]
+}

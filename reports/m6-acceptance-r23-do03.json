@@ -1,0 +1,211 @@
+{
+  "requirement": "req_7cefd134e230a72c",
+  "revision": 23,
+  "stage": "do",
+  "attempt": 3,
+  "run": "stage_d7a4e118b38164a5",
+  "recordedUtc": "2026-12-14T14:56:00.677967+00:00",
+  "status": "blocked",
+  "dispatchConfiguration": {
+    "account": "#41",
+    "requestedModel": "gpt-6.2-astra",
+    "effort": "xhigh",
+    "tier": "fast",
+    "accountProjectionMatchesSession": true,
+    "versionFromRuntimeEnvironment": "0.177.3",
+    "actualModel": null,
+    "actualEffort": null,
+    "actualTier": null,
+    "subagentUsed": false
+  },
+  "input": {
+    "commit": "63684bb2cdde7d1b6e072aaf6561bac9e788a7be",
+    "tree": "603eceaec11ebc1058b2b0b776f57ef9ef0c80b1",
+    "parent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+    "matchedBeforeEditing": 193,
+    "extraNonignoredBeforeEditing": [],
+    "dependencies": {
+      "M2": {
+        "receiptObject": "5aaa06913328b60620f719fa371c8d0fca99a127",
+        "source": "389a158d58d1253e4449954dfbafac2e703c37bd"
+      },
+      "M7": {
+        "receiptObject": "329b0853c45cb72b267175839a21daf01a4d8ad3",
+        "source": "b2bce694005e40043eb09b066ba6dc3af48e1edd"
+      },
+      "M8": {
+        "receiptObject": "b33eb50f8ad82bb22476090668733aff1e2c91c8",
+        "source": "5e34dceb83f4a92d4db47526d22989a02e500cec"
+      }
+    },
+    "historicalNotRuntime": {
+      "m6-r21-do01": {
+        "index": "df95a7b3104ff5cfab9a959d0057440e810cf8e8021e1546a075baff52291a11",
+        "report": "67da6327197e6a88948b1b2ff1ee53cf1bcc6d0841234b164047bd85e7c77c10",
+        "verifiedMembers": 8,
+        "verifiedOperations": 9
+      },
+      "m6-r21-do05": {
+        "index": "5f737d3aca9c3fb0a55955d89ee0756e35748759003a39a27752b7be5a0c17c5",
+        "report": "912f01bdcb27b644c4dc23a27bd21c9f41d73c173f37b66df5b6fb27eed5e877",
+        "verifiedMembers": 5,
+        "verifiedOperations": 18
+      },
+      "m6-r22-do01": {
+        "index": "2a6f36909a030e24c8cc6702a444ca768dc902d5948c28b9c3198ba95c3d9b6a",
+        "report": "95d3677716aad3e4f4a83cd55bf34649f6286d8a82c9553c4b1a398e81db6855",
+        "verifiedMembers": 12
+      },
+      "m6-r22-do02": {
+        "index": "7e93480eb19ef6457373e60aa55582cd9644170a756307d959585751a71dbfc8",
+        "report": "d2419576b00ec43263d45a74aa65763c8d4794f331d5e4883c5d449efdd13af8",
+        "verifiedMembers": 7
+      },
+      "m6-r23-do01": {
+        "index": "833cc4c3e0cb20d3841860042be4ffb6d040111520d6eb9c28cb3c3e187111b6",
+        "report": "fbd70e5c824226c002262f28152f4cac2d2d7bfadee7fa0681b297c1a06d02bd",
+        "verifiedMembers": 3
+      },
+      "m6-r23-do02": {
+        "index": "8d3d0e81eec8853c008d6eec157c68720990a9348071218c83041f4e8b87ec50",
+        "report": "9c94044a2186cc484bdf25077676c4c1f45136b85645dedff2e401046e8bd8f9",
+        "verifiedMembers": 32
+      }
+    }
+  },
+  "changes": [
+    "deploy/m3-issuer/provision.py",
+    "deploy/m3-issuer/storage.py",
+    "docs/M6-processes.md",
+    "meadeo_mcp/__main__.py",
+    "meadeo_mcp/agent.py",
+    "meadeo_mcp/agent_protocol.py",
+    "meadeo_mcp/process_sessions.py",
+    "meadeo_mcp/server/call_api.py",
+    "meadeo_mcp/server/channels.py",
+    "meadeo_mcp/server/dispatch.py",
+    "meadeo_mcp/server/dispositions.py",
+    "meadeo_mcp/server/httpd.py",
+    "meadeo_mcp/server/observation_io.py",
+    "meadeo_mcp/server/start_receipts.py"
+  ],
+  "delivered": {
+    "kind": "source and operation package for independent prelaunch review, not reviewed or accepted",
+    "candidate": "runtime/m6-r23-do03/evidence/candidate.json",
+    "candidateSha256": "f5cabbc62e6ead39e468eb409ec238e48ff3841f5f8d4e72fc3b28cb685be6b4",
+    "buildSha256": "0dbbc30cda22aea130072ea60b3c06c5c4262f2bb5e19b61e4a3f6cc9965635c",
+    "archives": {
+      "host": "0562e73ef3e96e86d1cdeaa58f101251e4417708a305c77227dbd2de239c6340",
+      "ops": "23f44be17286c81a67e44a266dfa1c01af1f7a586b234a0a52b67cb5af276ccc",
+      "product": "84be4ff3b4f251b5c31003518e0541da786bf520c8aff716227cacf2319fbf0a"
+    },
+    "packageMembers": {
+      "operations": 28,
+      "guest": 17,
+      "product": 57
+    },
+    "reviewerGuide": "runtime/m6-r23-do03/evidence/reviewer-handoff.md",
+    "index": "runtime/m6-r23-do03/evidence-index.json"
+  },
+  "actions": [
+    {
+      "action": "read-only Git tree/blob/mode, extra path and receipt comparison before edits",
+      "exitCode": 0
+    },
+    {
+      "action": "/private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -B runtime/m6-r23-do03/ops/inspect_candidate.py --preflight",
+      "exitCode": 0
+    },
+    {
+      "action": "/private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -B runtime/m6-r23-do03/ops/inspect_candidate.py --freeze",
+      "exitCode": 0
+    },
+    {
+      "action": "/private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -B runtime/m6-r23-do03/ops/inspect_candidate.py",
+      "exitCode": 0
+    }
+  ],
+  "staticEvidence": "runtime/m6-r23-do03/evidence/static-check.json",
+  "preparationDiagnostics": [
+    {
+      "action": "static lexical scope inspection of operation modules",
+      "exitCode": 1,
+      "reason": "guest.instance was initialized inside run(), not bound at module scope; static checker flagged it; initialized instance/warnings explicitly; no process launched"
+    },
+    {
+      "action": "after correction: static scope and guest import closure",
+      "exitCode": 0,
+      "modules": 27
+    }
+  ],
+  "business": {
+    "state": "not_run",
+    "macStarted": false,
+    "linuxStarted": false,
+    "rolesCreated": false,
+    "serviceStarted": false,
+    "fixtureExecuted": false,
+    "independentOsProcessObservation": false,
+    "deviceEvidence": [],
+    "callId": null,
+    "sessionId": null,
+    "pid": null,
+    "pgid": null,
+    "exitCode": null
+  },
+  "steps": [
+    {
+      "stepIndex": 0,
+      "status": "blocked",
+      "title": "start and dispatch",
+      "input": "M2/M7/M8 receipts, checkpoint, device/workspace/cwd, same product bytes",
+      "actual": "No independent admission; no service, agent or start call.",
+      "blockedReason": "No independent admission; no service, agent or start call.",
+      "minimumNext": "Independent review of seal, authority/private storage and teardown before a separately authorized launch."
+    },
+    {
+      "stepIndex": 1,
+      "status": "blocked",
+      "title": "output and failure",
+      "input": "Two streams, paging, EOF, truncation, exit 7 and execution timeout",
+      "actual": "No actual session/page, device exit, signal or timeout.",
+      "blockedReason": "No actual session/page, device exit, signal or timeout.",
+      "minimumNext": "Authorized real start on each platform; collect continuation pages and original failure receipt."
+    },
+    {
+      "stepIndex": 2,
+      "status": "blocked",
+      "title": "stdin and handles",
+      "input": "Start call vs control call, session vs PID, list and SSE",
+      "actual": "Only CLI help, import/closure and source checks; no authorization, stdin, list or SSE.",
+      "blockedReason": "Only CLI help, import/closure and source checks; no authorization, stdin, list or SSE.",
+      "minimumNext": "Same subject and route; use original accepted call and SID, not query HTTP ID."
+    },
+    {
+      "stepIndex": 3,
+      "status": "blocked",
+      "title": "bounded cancellation",
+      "input": "TERM/KILL and own groups, stable terminal state",
+      "actual": "No owned process group to cancel or independently inspect.",
+      "blockedReason": "No owned process group to cancel or independently inspect.",
+      "minimumNext": "Product-issued SID mapped to original start/PID/PGID and matching cleanup receipt."
+    },
+    {
+      "stepIndex": 4,
+      "status": "blocked",
+      "title": "two-platform reconciliation",
+      "input": "Mac then Linux once, independent stored final and group observations",
+      "actual": "No business rows or terminal observations from either target.",
+      "blockedReason": "No business rows or terminal observations from either target.",
+      "minimumNext": "Full accepted MCP business and independent observation on each platform; then fixed candidate Review."
+    }
+  ],
+  "limits": [
+    "No business verification, external shell substitution, tests or fault injection.",
+    "No independent admission, Git submission, deployment or downstream acceptance.",
+    "cwd and separate Mac homes do not confer OS isolation.",
+    "Mac unprivileged tmpfs/ACL and browser paths unproved. No privilege escalation or alternate storage.",
+    "Remote/guest script packaging is not a VM boot, an observed sandbox, authorization, cleanup, or an OS exit.",
+    "Unobserved crash-before-durable-proof, SQLite busy, revoke races, shutdown, process signals and partial stdin remain unverified."
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "requirement": "req_7cefd134e230a72c",
+  "revision": 19,
+  "stage": "do",
+  "state": "blocked",
+  "input": "1ac51614c39871965983d973296e6e674c73fef6",
+  "parent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+  "native": {
+    "requestedAccount": 41,
+    "accountProjectionMatched": true,
+    "version": "0.177.3",
+    "thread": "01a27309-9851-7352-b846-58adb4b0ab08",
+    "observedModel": "gpt-6.2-astra",
+    "observedEffort": "xhigh",
+    "requestedTier": "fast",
+    "observedTier": null
+  },
+  "build": {
+    "service": "meadeo-server",
+    "version": "0.1.0",
+    "buildSha": "0e664877cf4722ce5017d6c174a9464dfae6327f3f3944ae50b7989ed42b405e",
+    "buildShaType": "python-source-sha256"
+  },
+  "evidenceIndex": "runtime/m6-r19-do01/evidence-index.json",
+  "indexSha256": "dab343bec6c0590d3528cbc90d929b02af3f7cecce4088efcd3c7cfc179b75f8",
+  "actual": "Mac fresh provisioning, calls:read/exec upgrades, migrate; issuer listened. Server did not listen (exit 1), issuer subsequently stopped (0). Private tree removed and run disk detached normally (0). No browser or MCP business calls; no Linux guest started.",
+  "independentReadOnly": "Mac interpreter metadata and transport-import probe, input Git tree and refs, administrative media digest verification. Service stderr was discarded, so sole causal attribution is not proven.",
+  "sourceOnly": "Browser/CLI callback, IPC, sandbox and per-hop/request checks changed; Node and Python syntax checked. No actual callback, exchange, denial, replay or sandbox proof on this build.",
+  "historical": "R18 and upstream reports unchanged; none used as a current business execution.",
+  "fixtureNegatives": [],
+  "steps": [
+    {
+      "stepIndex": 0,
+      "state": "blocked",
+      "blockedReason": "Mac WS runtime prerequisite missing before server listen. No authorized device/workspace/start."
+    },
+    {
+      "stepIndex": 1,
+      "state": "pending",
+      "blockedReason": "No session on this build for stdout/stderr, nonzero, timeout or signal."
+    },
+    {
+      "stepIndex": 2,
+      "state": "pending",
+      "blockedReason": "No start handle for stdin, list or get_tool_result."
+    },
+    {
+      "stepIndex": 3,
+      "state": "pending",
+      "blockedReason": "No paired agent or owned process group for bounded cancellation and independent observation."
+    },
+    {
+      "stepIndex": 4,
+      "state": "pending",
+      "blockedReason": "Neither platform has a business run on this build; no group, final-state, output-isolation evidence or inherited timing regression evidence."
+    }
+  ],
+  "resumeRequires": "Install both project locks into a new private Mac venv (not the M0 SDK), verify imports/versions and preserve allowlisted startup errors; resume only in an authorized new run with fresh roles, actual sandbox and OAuth exchange. Linux media verification does not authorize counting guest execution.",
+  "review": "No fixed candidate, Review, acceptance, commit, push or release in this run."
+}

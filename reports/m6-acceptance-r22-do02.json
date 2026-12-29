@@ -1,0 +1,123 @@
+{
+  "requirement": "req_7cefd134e230a72c",
+  "revision": 22,
+  "stage": "do",
+  "attempt": 2,
+  "stageRunId": "stage_78c82ec5a5c31604",
+  "observedAt": "2026-12-14T12:03:08.763039+00:00",
+  "state": "blocked",
+  "input": "f2f08a231761e6104b715b7de8b29fcbf8217b99",
+  "tree": "1a8243499512d8ccf1b2af83cd88fa928cffca01",
+  "parent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+  "build": "9f1ced43d905b481fa8fc3392e6dc07527ec915579cb88358ee849a5515b41d7",
+  "runtime": {
+    "requested": "#41 native / gpt-6.2-astra / xhigh / fast",
+    "projectionMatched": true,
+    "cliVersion": "0.177.3",
+    "observedModel": null,
+    "observedEffort": null,
+    "observedTier": null,
+    "subagentStarted": false
+  },
+  "dependencyGate": "Local review/source refs only; verified against dispatch data. Not deployment.",
+  "firstBlocker": "synchronous_guard_write_on_device_receive_event_loop",
+  "sourceEvidence": "runtime/m6-r22-do02/evidence/source-admission.json",
+  "interpretation": "Process-output reads reserve an observation. After its correlated ACK and result on a current unfenced route, the synchronous clear_guard branch deletes its durable guard and commits before the coroutine can receive its next frame. busy_timeout=0 is not a deadline on filesystem work. No transport writer lock implied.",
+  "risk": "A slow filesystem operation here can delay heartbeat processing and other sessions on the same loop. No slow disk, loss of heartbeat, or device error observed this run.",
+  "classification": "Source finding on a reachable path, not a runtime failure or proof of a lost heartbeat.",
+  "operations": "New Do02-only evidence and partial ops; no complete frozen or independently admitted business bundle.",
+  "actualChecks": [
+    {
+      "command": "python3 -B runtime/m6-r22-do02/ops/archive_check.py",
+      "rc": 0,
+      "result": "Mac historical archive revalidated"
+    },
+    {
+      "command": "python3 -B runtime/m6-r22-do02/ops/inspect_source.py",
+      "rc": 2,
+      "result": "synchronous_guard_write_on_device_receive_event_loop"
+    }
+  ],
+  "mac": {
+    "source": "runtime/m6-r21-do01/evidence/mac-complete-attempt.jsonl",
+    "fromUTC": "2026-12-14T08:33:20.060265+00:00",
+    "toUTC": "2026-12-14T08:34:02.960566+00:00",
+    "crossCheck": "runtime/m6-r22-do02/evidence/mac-archive.json"
+  },
+  "linux": {
+    "booted": false,
+    "loginDispatched": false,
+    "agentStarted": false,
+    "paired": false,
+    "workspaceRegistered": false,
+    "deviceCalls": 0,
+    "launchMarkerCreated": false,
+    "processEvidence": null,
+    "opportunity": "No Do02 launcher invocation; no automatic retry or next round authorized."
+  },
+  "acceptance": {
+    "state": "not_run",
+    "commandsExecuted": [],
+    "fixtureNegativesExecuted": false,
+    "independentReviewPerformed": false
+  },
+  "steps": [
+    {
+      "stepIndex": 0,
+      "scope": "启动与身份",
+      "state": "blocked",
+      "input": "fixed product + pinned Mac historical archive",
+      "actualResult": "未运行 Linux start_process，无新 call、SID、PID、PGID、UID 或租期回执。",
+      "blockedReason": "固定构建的正常设备回执会在事件循环中同步清理持久 guard，当前许可不能改产品；Linux 启动前准入停止。",
+      "next": "Wait for management disposition and approved build; no rerun from this turn."
+    },
+    {
+      "stepIndex": 1,
+      "scope": "双流游标与退出",
+      "state": "blocked",
+      "input": "fixed product + pinned Mac historical archive",
+      "actualResult": "没有 Linux 分页、退出 7 或执行超时回执。Mac 历史每流 32 页、保留 262144 字节。",
+      "blockedReason": "固定构建的正常设备回执会在事件循环中同步清理持久 guard，当前许可不能改产品；Linux 启动前准入停止。",
+      "next": "Wait for management disposition and approved build; no rerun from this turn."
+    },
+    {
+      "stepIndex": 2,
+      "scope": "stdin、列表与短等待",
+      "state": "blocked",
+      "input": "fixed product + pinned Mac historical archive",
+      "actualResult": "没有 Linux stdin、会话列表、短等待 handle 或 SSE。历史两个 SID 均写入 6 字节。",
+      "blockedReason": "固定构建的正常设备回执会在事件循环中同步清理持久 guard，当前许可不能改产品；Linux 启动前准入停止。",
+      "next": "Wait for management disposition and approved build; no rerun from this turn."
+    },
+    {
+      "stepIndex": 3,
+      "scope": "自有组有界取消",
+      "state": "blocked",
+      "input": "fixed product + pinned Mac historical archive",
+      "actualResult": "没有 Linux kill_process、组消失或升级回执。历史 Mac SIGTERM 与 ESRCH 不是 Linux 实证。",
+      "blockedReason": "固定构建的正常设备回执会在事件循环中同步清理持久 guard，当前许可不能改产品；Linux 启动前准入停止。",
+      "next": "Wait for management disposition and approved build; no rerun from this turn."
+    },
+    {
+      "stepIndex": 4,
+      "scope": "双端逐笔联核",
+      "state": "blocked",
+      "input": "fixed product + pinned Mac historical archive",
+      "actualResult": "Linux 未执行整套业务，无法确认同一启动的终态稳定、组消失或跨 SID 输出归属。",
+      "blockedReason": "固定构建的正常设备回执会在事件循环中同步清理持久 guard，当前许可不能改产品；Linux 启动前准入停止。",
+      "next": "Wait for management disposition and approved build; no rerun from this turn."
+    }
+  ],
+  "priorLinux": "R22 Do01 startup-only: separate prior invocation. R21 Do05 first failure remains unattributed. No historical files amended.",
+  "evidenceIndex": "runtime/m6-r22-do02/evidence-index.json",
+  "evidenceIndexSha256": "7e93480eb19ef6457373e60aa55582cd9644170a756307d959585751a71dbfc8",
+  "stillNeeded": [
+    "Independent source review of synchronous guard disposal, including the receive loop, retention of sibling guards and generation/epoch ownership.",
+    "If repair is authorized, use a new product candidate and revalidate both platforms. Finish and independently inspect two-role login schedule, both registration exchanges, receipt and page/list joins, dual-stream lifecycle and actual bundle digests before a single Linux boot.",
+    "No slow I/O, unsent disposition, partial write at expiry, or page race was induced or observed this turn."
+  ],
+  "boundaries": [
+    "cwd is not an OS sandbox; shell runs with the OS permissions of the agent user.",
+    "No changes to the product, old artifacts, shared index/refs; no commit/push, approval or release."
+  ]
+}

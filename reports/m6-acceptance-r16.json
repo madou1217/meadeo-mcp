@@ -1,0 +1,489 @@
+{
+  "requirementId": "req_7cefd134e230a72c",
+  "revision": 16,
+  "stage": "do",
+  "state": "blocked",
+  "recordedAt": "2026-12-14T03:00:00.785018+00:00",
+  "checkpoint": "5525eff89ac1e2a0754ee7cfb8fd53273801ad33",
+  "build": "abd17a91b7d56c51da2b1a612669b1b63f666355a7bbee1dba4ce2ad9ac9c24e",
+  "native": {
+    "thread": "01a2725c-54fc-7b32-84da-f10177fd12d2",
+    "turn": "01a2725c-5574-74f3-9bd7-4e98496b35e6",
+    "observedModel": "gpt-6.2-astra",
+    "observedEffort": "xhigh",
+    "requestedTier": "fast",
+    "turnServiceTier": null
+  },
+  "index": "runtime/m6-r16-do01/evidence-index.json",
+  "indexSha256": "ac7a2f876f44169756c4d5bb952d4bef5e86056eb10f2f622a5020925a925269",
+  "executed": {
+    "Mac": {
+      "device": {
+        "deviceId": "8ce05a71-e4c7-479e-87a2-6a95fa0cdaa4",
+        "epoch": 1,
+        "workspace": "b6717cb4-32e4-4d82-ad66-01c72d7acb72",
+        "sibling": "b4fbc2d9-c834-4ca0-bc27-605c582d7fc6"
+      },
+      "cliRecords": 112,
+      "countsByOperation": {
+        "start_process": 16,
+        "list_sessions": 3,
+        "list_processes": 4,
+        "read_process_output": 69,
+        "interact_with_process": 3,
+        "get_tool_result": 16,
+        "kill_process": 1
+      },
+      "contract": [
+        {
+          "name": "start_process",
+          "call": "f308fdd3aff243b6bab03cc2af34912d",
+          "sid": "b7316c69-5ca6-4a31-a7c4-b7696a8ef46e",
+          "cliExit": 0,
+          "isError": false,
+          "pid": 77647,
+          "uid": 501,
+          "pgid": 77647,
+          "state": "running",
+          "exitCode": null,
+          "stdout": "ready\n",
+          "stderr": "",
+          "written": null
+        },
+        {
+          "name": "interact_with_process",
+          "call": "5cb6b556be094da2a8ce10e1a87c5eb6",
+          "sid": "b7316c69-5ca6-4a31-a7c4-b7696a8ef46e",
+          "cliExit": 0,
+          "isError": false,
+          "pid": 77647,
+          "uid": 501,
+          "pgid": 77647,
+          "state": "exited",
+          "exitCode": 0,
+          "stdout": "ready\necho:hello\n",
+          "stderr": "err\n",
+          "written": 6
+        },
+        {
+          "name": "read_process_output",
+          "call": "a5b240b6c07f41b8b279c84e4e230569",
+          "sid": "b7316c69-5ca6-4a31-a7c4-b7696a8ef46e",
+          "cliExit": 0,
+          "isError": false,
+          "pid": 77647,
+          "uid": 501,
+          "pgid": 77647,
+          "state": "exited",
+          "exitCode": 0,
+          "stdout": "ready\necho:hello\n",
+          "stderr": "err\n",
+          "written": null
+        },
+        {
+          "name": "start_process",
+          "call": "fc85145f1f2c4ce8bff1542af31786e7",
+          "sid": "3e7a8bd5-2caa-485e-be45-26cccfa621e3",
+          "cliExit": 1,
+          "isError": true,
+          "pid": 77656,
+          "uid": 501,
+          "pgid": 77656,
+          "state": "failed",
+          "exitCode": 7,
+          "stdout": "",
+          "stderr": "",
+          "written": null
+        }
+      ],
+      "streams": {
+        "stdout": {
+          "mode": "lines",
+          "pages": 32,
+          "allCursorsAdjacent": true,
+          "maxPage": 8192,
+          "matchesProducerPrefix": true,
+          "sha256": "6a2dcd4c4eca21446c11170fe7a2a73d1631839b4485b894de0565096ca19b3c",
+          "eof": true,
+          "nextByte": 262144,
+          "retainedBytes": 262144,
+          "droppedBytes": 7856,
+          "totalBytes": 270000,
+          "truncated": true
+        },
+        "stderr": {
+          "mode": "bytes",
+          "pages": 32,
+          "allCursorsAdjacent": true,
+          "maxPage": 8192,
+          "matchesProducerPrefix": true,
+          "sha256": "37c638195a91b6486e8e71a70bff926b1e977dbba00a212c83d2a9c6b57a4c28",
+          "eof": true,
+          "nextByte": 262144,
+          "retainedBytes": 262144,
+          "droppedBytes": 7856,
+          "totalBytes": 270000,
+          "truncated": true
+        }
+      },
+      "shortWait": {
+        "ms": 1,
+        "call": "e87315a2b6a348288dca0e0e282a1e3f",
+        "state": "dispatched",
+        "sessionInInitialReply": false
+      },
+      "cancel": {
+        "call": "28468b615e2e421cbd1bd2c5abfc7302",
+        "session": "b3c9f7c4-57df-4062-b6cb-14f47116569a",
+        "killCliExit": 1,
+        "signals": [
+          "SIGTERM",
+          "SIGKILL"
+        ],
+        "finalSignal": 9,
+        "groupObservations": [
+          {
+            "source": "independent read-only killpg(0)",
+            "os": "Mac",
+            "at": 1797216200.004114,
+            "call": "28468b615e2e421cbd1bd2c5abfc7302",
+            "session": "b3c9f7c4-57df-4062-b6cb-14f47116569a",
+            "commandExit": 0,
+            "pgid": 77917,
+            "errno": 0
+          },
+          {
+            "source": "independent read-only killpg(0)",
+            "os": "Mac",
+            "at": 1797216200.8428311,
+            "call": "28468b615e2e421cbd1bd2c5abfc7302",
+            "session": "b3c9f7c4-57df-4062-b6cb-14f47116569a",
+            "commandExit": 0,
+            "pgid": 77917,
+            "errno": 3
+          }
+        ]
+      },
+      "lockedFinal": {
+        "originalCall": "693b674aa184483e94f4149b63aad536",
+        "epoch": 1,
+        "exitCode": 19,
+        "terminalObservation": "confirmed",
+        "events": [
+          [
+            1,
+            "queued"
+          ],
+          [
+            2,
+            "dispatching"
+          ],
+          [
+            3,
+            "dispatched"
+          ],
+          [
+            4,
+            "acknowledged"
+          ],
+          [
+            5,
+            "succeeded"
+          ],
+          [
+            6,
+            "process_final"
+          ]
+        ],
+        "agentStarts": 1,
+        "heartbeatsWhileLocked": 7
+      },
+      "revocations": [
+        {
+          "operation": "revoke owned workspace with running SID",
+          "at": 1797216813.237826,
+          "os": "Mac",
+          "cliExit": 0,
+          "startCall": "58d5d8335a2642d39b4b725702ecc140",
+          "pid": 93710,
+          "pgid": 93710,
+          "sid": "4bf65700-37d3-4683-bf75-ac1d2a4bdd69",
+          "reply": {
+            "workspaceId": "b6717cb4-32e4-4d82-ad66-01c72d7acb72",
+            "status": "revoked",
+            "revision": 1,
+            "cleanupConfirmed": true,
+            "previousGrantRevoked": true
+          }
+        },
+        {
+          "operation": "revoke owned device",
+          "at": 1797217042.487075,
+          "cliExit": 0,
+          "os": "Mac",
+          "deviceId": "8ce05a71-e4c7-479e-87a2-6a95fa0cdaa4",
+          "startCall": "eb05143d9cd749319b8d6ca8beeb7eaa",
+          "sid": "32ca38f9-3a54-4d16-98b4-113599fe904a",
+          "pgid": 95370,
+          "reply": {
+            "revoked": true,
+            "cleanupConfirmed": true,
+            "previousGrantRevoked": true,
+            "deviceId": "8ce05a71-e4c7-479e-87a2-6a95fa0cdaa4"
+          }
+        }
+      ]
+    },
+    "Linux": {
+      "device": {
+        "deviceId": "fa83cca7-d2df-497f-8b6a-fb685d5b4fb0",
+        "epoch": 1,
+        "workspace": "b7faf953-f75c-4ce8-99af-82756f8164d2",
+        "sibling": "303d226b-5480-42b6-aa75-1d80d10cc47c"
+      },
+      "cliRecords": 112,
+      "countsByOperation": {
+        "list_processes": 4,
+        "list_sessions": 3,
+        "start_process": 16,
+        "read_process_output": 69,
+        "interact_with_process": 3,
+        "get_tool_result": 16,
+        "kill_process": 1
+      },
+      "contract": [
+        {
+          "name": "start_process",
+          "call": "ba1267601ddb4762ac5763d35d3ca834",
+          "sid": "445f19f4-24b1-4514-a0e7-e25cb69a1cf2",
+          "cliExit": 0,
+          "isError": false,
+          "pid": 73,
+          "uid": 1000,
+          "pgid": 73,
+          "state": "running",
+          "exitCode": null,
+          "stdout": "ready\n",
+          "stderr": "",
+          "written": null
+        },
+        {
+          "name": "interact_with_process",
+          "call": "c8bbed41383d4982afa6f2f1f9a885cf",
+          "sid": "445f19f4-24b1-4514-a0e7-e25cb69a1cf2",
+          "cliExit": 0,
+          "isError": false,
+          "pid": 73,
+          "uid": 1000,
+          "pgid": 73,
+          "state": "exited",
+          "exitCode": 0,
+          "stdout": "ready\necho:hello\n",
+          "stderr": "err\n",
+          "written": 6
+        },
+        {
+          "name": "read_process_output",
+          "call": "6273d2edcf7e440d862ebd907d3efc10",
+          "sid": "445f19f4-24b1-4514-a0e7-e25cb69a1cf2",
+          "cliExit": 0,
+          "isError": false,
+          "pid": 73,
+          "uid": 1000,
+          "pgid": 73,
+          "state": "exited",
+          "exitCode": 0,
+          "stdout": "ready\necho:hello\n",
+          "stderr": "err\n",
+          "written": null
+        },
+        {
+          "name": "start_process",
+          "call": "ad9d1bdbd68c4315b2e6f671c928e684",
+          "sid": "2aa73672-2e94-4f86-8603-22b00735869f",
+          "cliExit": 1,
+          "isError": true,
+          "pid": 77,
+          "uid": 1000,
+          "pgid": 77,
+          "state": "failed",
+          "exitCode": 7,
+          "stdout": "",
+          "stderr": "",
+          "written": null
+        }
+      ],
+      "streams": {
+        "stdout": {
+          "mode": "lines",
+          "pages": 32,
+          "allCursorsAdjacent": true,
+          "maxPage": 8192,
+          "matchesProducerPrefix": true,
+          "sha256": "6a2dcd4c4eca21446c11170fe7a2a73d1631839b4485b894de0565096ca19b3c",
+          "eof": true,
+          "nextByte": 262144,
+          "retainedBytes": 262144,
+          "droppedBytes": 7856,
+          "totalBytes": 270000,
+          "truncated": true
+        },
+        "stderr": {
+          "mode": "bytes",
+          "pages": 32,
+          "allCursorsAdjacent": true,
+          "maxPage": 8192,
+          "matchesProducerPrefix": true,
+          "sha256": "37c638195a91b6486e8e71a70bff926b1e977dbba00a212c83d2a9c6b57a4c28",
+          "eof": true,
+          "nextByte": 262144,
+          "retainedBytes": 262144,
+          "droppedBytes": 7856,
+          "totalBytes": 270000,
+          "truncated": true
+        }
+      },
+      "shortWait": {
+        "ms": 1,
+        "call": "ed08c5d3726c4cc9949892c83a03f7a4",
+        "state": "dispatched",
+        "sessionInInitialReply": false
+      },
+      "cancel": {
+        "call": "5a4793385f5d40618b8d29f5f42e2e74",
+        "session": "5fdfbf0b-3cb1-4842-a962-271f871f7084",
+        "killCliExit": 1,
+        "signals": [
+          "SIGTERM",
+          "SIGKILL"
+        ],
+        "finalSignal": 9,
+        "groupObservations": [
+          {
+            "source": "independent read-only killpg(0)",
+            "os": "Linux",
+            "at": 1797216199.9306781,
+            "call": "5a4793385f5d40618b8d29f5f42e2e74",
+            "session": "5fdfbf0b-3cb1-4842-a962-271f871f7084",
+            "commandExit": 0,
+            "pgid": 89,
+            "errno": 0
+          },
+          {
+            "source": "independent read-only killpg(0)",
+            "os": "Linux",
+            "at": 1797216200.698219,
+            "call": "5a4793385f5d40618b8d29f5f42e2e74",
+            "session": "5fdfbf0b-3cb1-4842-a962-271f871f7084",
+            "commandExit": 0,
+            "pgid": 89,
+            "errno": 3
+          }
+        ]
+      },
+      "lockedFinal": {
+        "originalCall": "ebaf59eb51eb41019bd8850673a557a2",
+        "epoch": 1,
+        "exitCode": 19,
+        "terminalObservation": "confirmed",
+        "events": [
+          [
+            1,
+            "queued"
+          ],
+          [
+            2,
+            "dispatching"
+          ],
+          [
+            3,
+            "dispatched"
+          ],
+          [
+            4,
+            "acknowledged"
+          ],
+          [
+            5,
+            "succeeded"
+          ],
+          [
+            6,
+            "process_final"
+          ]
+        ],
+        "agentStarts": 1,
+        "heartbeatsWhileLocked": 7
+      },
+      "revocations": [
+        {
+          "operation": "revoke owned workspace with running SID",
+          "at": 1797216813.185183,
+          "os": "Linux",
+          "cliExit": 0,
+          "startCall": "9d528cc7b5aa4b588131880c7d3e56f0",
+          "pid": 117,
+          "pgid": 117,
+          "sid": "66e5635d-d282-4fc9-93de-cf97489a700b",
+          "reply": {
+            "workspaceId": "b7faf953-f75c-4ce8-99af-82756f8164d2",
+            "status": "revoked",
+            "revision": 1,
+            "cleanupConfirmed": true,
+            "previousGrantRevoked": true
+          }
+        },
+        {
+          "operation": "revoke owned device",
+          "at": 1797217042.388006,
+          "cliExit": 0,
+          "os": "Linux",
+          "deviceId": "fa83cca7-d2df-497f-8b6a-fb685d5b4fb0",
+          "startCall": "b7d472138ba646d2ad6b544ffe56be6c",
+          "sid": "fbbfe3bf-1bd5-43c0-bd4d-88843f370980",
+          "pgid": 129,
+          "reply": {
+            "revoked": true,
+            "cleanupConfirmed": true,
+            "previousGrantRevoked": true,
+            "deviceId": "fa83cca7-d2df-497f-8b6a-fb685d5b4fb0"
+          }
+        }
+      ]
+    }
+  },
+  "controlled": {
+    "databaseLock": {
+      "type": "controlled isolated database writer; no row mutation",
+      "acquired": 1797216407.053529,
+      "released": 1797216421.35204,
+      "startCalls": {
+        "Mac": "693b674aa184483e94f4149b63aad536",
+        "Linux": "ebaf59eb51eb41019bd8850673a557a2"
+      }
+    },
+    "deviceCommands": "Product tools/call via meadeo_mcp rpc to paired agents only. No direct shell substitution."
+  },
+  "independent": [
+    "read-only SQL for the new server only",
+    "specific process group signal 0 in its own OS namespace, no delivery of termination signals",
+    "fixed-input blob and mode comparison; source build digest"
+  ],
+  "historical": "R15 was a failed attempt. No R15 action replayed; its slot records are not R16 observations.",
+  "fixtureNegatives": "No synthetic frame, time shift, injected exception, or test case. Invalid cwd and unsupported PTY were real product calls.",
+  "coverageGaps": [
+    "No new authorized method exercised the exact pre-Popen delay after reservation, owner-only negative observation or 16 cleanup completions in one epoch; the old rejected run was not replayed. Cold bind with four simultaneous callers is not proof of barrier reproof after a sibling reported unconfirmed cleanup.",
+    "Write-only negative root receipt at HTTP 503 across crash, including reproof and old-generation replay, was not reproduced. The process-terminal lock sample is a different path.",
+    "This run has no final-build evidence for the entire inherited negative matrix, e.g. authority expiry during start settlement, same-generation delayed proof, missing cleanup receipt, audit degradation, two search slots and collector failure, repeated 503 through reconnect, V11 -> V12 offline upgrade. Fresh V12 and repeated migration only.",
+    "Cross-workspace denial is not multi-conversation isolation. cwd is not an OS sandbox."
+  ],
+  "observedAnomalies": [
+    "First role setup interrupted at interactive provision prompt before service start; fresh role initialized without controlling terminal.",
+    "First contract driver parse failed (unterminated triple-quoted string); zero RPCs from that invocation. Subsequent product CLI records are in chronological order.",
+    "Linux run_timeout initial running and early process_final_unconfirmed are not successful final states; later original call recorded process_timed_out.",
+    "Client deadline CLI stderr was not retained verbatim; both clients exited 1 without an MCP result; independent subsequent calls recovered the originals.",
+    "Compilation under system Python emitted an inherited SyntaxWarning at process_sessions.py:108; product used Python 3.13.",
+    "Paired agents exited 1 after deliberate device revocation. Server/issuer closed with 0; container removal and RAM volume detach exited 0."
+  ],
+  "review": "Not submitted. No independent approval, commit, push or deployment."
+}

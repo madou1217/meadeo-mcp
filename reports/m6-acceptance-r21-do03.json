@@ -1,0 +1,339 @@
+{
+  "requirement": "req_7cefd134e230a72c",
+  "revision": 21,
+  "stage": "do",
+  "attempt": 3,
+  "input": "75341802748085b4215981f37fc09dd099730b56",
+  "tree": "747dfa2ea3f6b0adf189c51cc621b14234f9c997",
+  "parent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+  "native": {
+    "thread": "01a273a0-f427-7550-95bb-bceeffad8430",
+    "turn": "01a273d4-7a07-7553-a807-9bdeb1d9b8ad",
+    "requestedAccount": 41,
+    "observedModel": "gpt-6.2-astra",
+    "observedEffort": "xhigh",
+    "requestedTier": "fast",
+    "observedTier": null
+  },
+  "build": "9f1ced43d905b481fa8fc3392e6dc07527ec915579cb88358ee849a5515b41d7",
+  "state": "blocked",
+  "changes": "Do03 operational diagnostics only. Pre-projection classification of actual RPC replies and structured background events; first fault latched independently of row validation/teardown. Explicit accepted=false without handles, correlated call, and unknown are distinct. Only fixed categories plus ordinal cross the diagnostic channel; business validator and all product files unchanged.",
+  "commands": [
+    {
+      "command": "/private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -B runtime/m6-r21-do03/ops/preflight.py",
+      "exit": 0
+    },
+    {
+      "command": "/private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -B runtime/m6-r21-do03/ops/linux-run.py",
+      "exit": 1
+    },
+    {
+      "command": "/private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -B runtime/m6-r21-do03/ops/summarize.py mac",
+      "exit": 0
+    }
+  ],
+  "dependencies": {
+    "req_f018e644ced0a114": {
+      "source": "389a158d58d1253e4449954dfbafac2e703c37bd",
+      "receiptObject": "5aaa06913328b60620f719fa371c8d0fca99a127"
+    },
+    "req_bf640542916aebea": {
+      "source": "b2bce694005e40043eb09b066ba6dc3af48e1edd",
+      "receiptObject": "329b0853c45cb72b267175839a21daf01a4d8ad3"
+    },
+    "req_54113806f4fc66dc": {
+      "source": "5e34dceb83f4a92d4db47526d22989a02e500cec",
+      "receiptObject": "b33eb50f8ad82bb22476090668733aff1e2c91c8"
+    }
+  },
+  "evidenceIndex": "runtime/m6-r21-do03/evidence-index.json",
+  "indexSha256": "8a135b58b581e95978dbdfecf94d83e71325bea6fe48e4c42f61f7f6f5e93425",
+  "linux": {
+    "attempt": 3,
+    "recordedAt": 1797240287.2444701,
+    "command": "/private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -B runtime/m6-r21-do03/ops/linux-run.py",
+    "controllerExit": 1,
+    "guestBoot": {
+      "at": 1797240084.193544,
+      "op": "guest boot",
+      "pid": 20345,
+      "cpus": 2,
+      "memoryMiB": 2048,
+      "nic": "none",
+      "snapshot": true,
+      "sharedDirectories": 0
+    },
+    "qemuExit": {
+      "at": 1797240242.197454,
+      "op": "qemu exit",
+      "rc": 0,
+      "seconds": 158.0,
+      "stdoutBytes": 68275,
+      "stderrBytes": 0
+    },
+    "guestBusinessExit": {
+      "at": 1797240242.5590668,
+      "op": "business entry exit",
+      "rc": 1
+    },
+    "guestExporterExit": {
+      "at": 1797240242.559243,
+      "op": "export entry exit",
+      "rc": 1
+    },
+    "guestStage": {
+      "at": 1797240242.558881,
+      "op": "controller stage",
+      "stage": "admin_login",
+      "admin": "started",
+      "client": "not_started",
+      "cause": "other",
+      "rowFailure": "shape",
+      "rowOrdinal": 8
+    },
+    "firstFailure": {
+      "at": 1797240242.5586681,
+      "op": "first failure",
+      "rowOrdinal": 8,
+      "source": "background",
+      "operation": "audit",
+      "substage": "admin_login",
+      "acceptance": "unknown",
+      "isError": "unknown",
+      "linked": "unknown",
+      "fieldClass": "status",
+      "reason": "authorization",
+      "decision": "stop"
+    },
+    "additionalSources": [],
+    "guestFile": {
+      "at": 1797240242.559377,
+      "op": "guest receipt validation",
+      "metadata": "verified",
+      "category": "invalidated",
+      "bytes": 782,
+      "rowCountOrOrdinal": 7
+    },
+    "wire": {
+      "at": 1797240242.559569,
+      "op": "wire failed",
+      "category": "no_frames",
+      "rowOrdinal": 0
+    },
+    "hostCleanup": {
+      "at": 1797240242.609167,
+      "op": "temporary guest removed",
+      "baseReverified": true,
+      "privateDirectoryAbsent": true
+    },
+    "poweredDown": true,
+    "independentQemuPidLookupRc": 1,
+    "linuxPayloadSha256": null,
+    "businessAcceptedAsComplete": false,
+    "ops": {
+      "control.py": "6660c7c97c3a3908de58ceca1c00b29a076fc26980964073c17b9908b718cb3c",
+      "diagnosis.py": "262aae07314b11555dc841567600789af92ac4616faff7a27cb19e043b366a90",
+      "filter_rows.py": "3443a55158d053170edc2603b28b3f1d0a5e0d1c309e3c98c97bec4590c6f0dc",
+      "guest-setup.sh": "c6f1445f31016876357ddead38b98be1c99e2fb6bd04340aeb0d2d11c57bc791",
+      "guest.py": "e27da3672e3abf8d093b7b6d752275f8d691ab73eb4c45f9a5bb865763d6280a",
+      "handoff.py": "085b65b5e1bc6aa2bba3a3abbceb28b2c0800b587528da67c11ee695abcc51a9",
+      "linux-run.py": "9af8bbd4233a9de24093bf02825b3117d077024d841ae95be5d03dfb3d3cbfa4",
+      "observe.py": "d634a2b02d204aeebc24ca6bbbdbf8b6d17120c3852a504871efb39ad570406b",
+      "packet.py": "61753804581f3cc0c516463be5bb2235bc4d16600ded9d4e9bdde8a4d07dfda2",
+      "preflight.py": "f283090d0c8f4a8e67ebb2fa47211712d41ebaa8ffc4d4194eddb9cd9da5bc17",
+      "process_flow.py": "048a303185ea11b1bdf615fc762eb58083b783edc73cc484dc4517413d9991cd",
+      "receipts.py": "8599dfde1acb490aff7f3f005d5919f04f5d0cd32f6152698f63248da3d875be",
+      "receive.py": "af7f54dcdcc2c81fcaa045f2c9c32ba73a78cba8cbef173cbcbf1eaf61bdb1a5",
+      "summarize.py": "71455c8e50bae3e8dc6de1500bb233c90bb01efdc04a096f38e845d3f35bf093"
+    },
+    "inputFinalChecks": {
+      "filesAndModes": 184,
+      "nonIgnoredExtrasBeforeReport": 0,
+      "unchangedProduct": 54,
+      "unchangedValidator": "3443a55158d053170edc2603b28b3f1d0a5e0d1c309e3c98c97bec4590c6f0dc"
+    },
+    "macOrigin": "runtime/m6-r21-do01/evidence/mac-complete-attempt.jsonl"
+  },
+  "mac": {
+    "origin": "runtime/m6-r21-do01/evidence/mac-complete-attempt.jsonl",
+    "sourceSha256": "ff74c0468ff75a367a0a1dc1173fc2848f4dd3fb7e9dd634cdf7bd3e7a94af0e",
+    "originalReportedAt": "2026-12-14T16:39:40.694430+08:00",
+    "rc": 0,
+    "audit": "runtime/m6-r21-do03/evidence/mac-audit.json",
+    "toolCalls": 100,
+    "newMacExecution": false
+  },
+  "steps": [
+    {
+      "stepIndex": 0,
+      "scope": "start, cwd, identity, lease",
+      "status": "blocked",
+      "macReconciled": {
+        "mappings": 7,
+        "cwdCall": "ef6a9da3e93244abaa8116cd2540df7f"
+      },
+      "linuxVerified": null,
+      "blockedReason": "no independently verified Linux mapping from server call through SID to process/lease"
+    },
+    {
+      "stepIndex": 1,
+      "scope": "split streams, cursor, truncation, failures",
+      "status": "blocked",
+      "macReconciled": {
+        "pages": [
+          [
+            "stdout",
+            32
+          ],
+          [
+            "stderr",
+            32
+          ]
+        ],
+        "terminalResults": [
+          {
+            "process_state": "failed",
+            "exit_code": 7,
+            "signal": null,
+            "code": "process_nonzero_exit",
+            "group_gone": true
+          },
+          {
+            "process_state": "timed_out",
+            "exit_code": null,
+            "signal": 15,
+            "code": "process_timed_out",
+            "group_gone": true
+          },
+          {
+            "process_state": "cancelled",
+            "exit_code": null,
+            "signal": 15,
+            "code": "process_cancelled",
+            "group_gone": true
+          }
+        ]
+      },
+      "linuxVerified": null,
+      "blockedReason": "no independently verified Linux dual-stream pages or terminal tool errors"
+    },
+    {
+      "stepIndex": 2,
+      "scope": "stdin, resumable handles and list/SSE",
+      "status": "blocked",
+      "macReconciled": {
+        "writes": [
+          6,
+          6
+        ],
+        "resumedAfter": 1,
+        "resumedTo": 6
+      },
+      "linuxVerified": null,
+      "blockedReason": "no independently verified Linux stdin/handle/list/SSE receipts"
+    },
+    {
+      "stepIndex": 3,
+      "scope": "owned process-group cancellation and reaping",
+      "status": "blocked",
+      "macReconciled": {
+        "kernelGroupChecks": [
+          {
+            "at": 1797237239.329466,
+            "action": "independent group observation",
+            "pgid": 48375,
+            "errno": "ESRCH"
+          }
+        ],
+        "signal": [
+          {
+            "at": 1797237238.625841,
+            "action": "process.group_signal",
+            "role": "agent",
+            "pid": 48133,
+            "session_id": "33b56a05-e641-4d23-8dc3-7d894aee6c8d",
+            "start_call_id": "b31bb1b29fee4942bad6e4c09919e4e0",
+            "worker": 48375,
+            "pgid": 48375,
+            "signal": "SIGTERM"
+          }
+        ]
+      },
+      "linuxVerified": null,
+      "blockedReason": "no independently verified Linux group signal, ESRCH and surviving unrelated session"
+    },
+    {
+      "stepIndex": 4,
+      "scope": "end-to-end confirmation and session separation",
+      "status": "blocked",
+      "macReconciled": {
+        "terminalEvents": [
+          [
+            "ef6a9da3e93244abaa8116cd2540df7f",
+            [
+              6,
+              "process_final"
+            ]
+          ],
+          [
+            "faeca63e233e442b91704c3994c4eaba",
+            [
+              6,
+              "process_final"
+            ]
+          ],
+          [
+            "11a9f945d7af472988fbc7f65c3db0de",
+            [
+              6,
+              "process_final"
+            ]
+          ],
+          [
+            "344dcab11fa443b881de03fedc414669",
+            [
+              6,
+              "process_final"
+            ]
+          ],
+          [
+            "4fb76bf458024ea8ab521bc705010a29",
+            [
+              6,
+              "process_final"
+            ]
+          ],
+          [
+            "94c79a95728b40a9bde364bab8e4f4b6",
+            [
+              6,
+              "process_final"
+            ]
+          ],
+          [
+            "b31bb1b29fee4942bad6e4c09919e4e0",
+            [
+              6,
+              "process_final"
+            ]
+          ]
+        ],
+        "heartbeats": 11
+      },
+      "linuxVerified": null,
+      "blockedReason": "no independently verified Linux durable state or session/output separation"
+    }
+  ],
+  "sourceOnly": {
+    "P1-1": "dispatch.py, channels.py and scoped invalidation hooks: durable preparation outside writer; send entry checks authorization expiry, time budget, peer and scoped version. Receipt/heartbeat work is separated from the writer. This is not a claim that every management operation is nonblocking.",
+    "P1-2": "Before socket entry, original request and epoch bound failed disposition / guard cleanup; after entry retain uncertainty. Start/search/file receipt eligibility and drain filters distinguish not-sent.",
+    "P1-3": "process_effects.py verifies stdin receipt, byte range and original start route before accounting independently of client disclosure. Result/events redact effect for other readers.",
+    "P1-4": "channels.py and process_protocol.py correlate the same live read page after reauthorization; validate streams/cursor and provide status plus same-SID read continuation when unavailable."
+  },
+  "limits": [
+    "Do01 Linux unknown. Do02 enum at row 78 cannot identify its field, operation or cause. Never infer prior results from this run.",
+    "No injected conditions, fabricated frames, synthetic tests, replay or retry. Lock starvation, absent ACK, mid-write expiry, unavailable live page and SIGKILL escalation not inferred from ordinary observations.",
+    "Workspace cwd is not an OS sandbox; process:exec runs as the agent OS user, descriptor pipes only. No arbitrary PID cancellation, guaranteed reaping of deliberate group escape, multi-account isolation or production claim."
+  ],
+  "next": "Stop. Independently examine the recorded finite failure and pinned source without old sensitive state; a product fix or a new business run needs separate permission. No further requests in this attempt."
+}

@@ -1,0 +1,244 @@
+{
+  "acceptance": {
+    "businessCommandsExecuted": 0,
+    "commands": [
+      {
+        "availability": "planned",
+        "executed": false,
+        "index": 0,
+        "name": "start_process",
+        "transport": "same tool and arguments; private client stdin, not argv"
+      },
+      {
+        "availability": "planned",
+        "executed": false,
+        "index": 1,
+        "name": "interact_with_process",
+        "transport": "same tool and arguments; private client stdin, not argv"
+      },
+      {
+        "availability": "planned",
+        "executed": false,
+        "index": 2,
+        "name": "read_process_output",
+        "transport": "same tool and arguments; private client stdin, not argv"
+      },
+      {
+        "availability": "planned",
+        "executed": false,
+        "index": 3,
+        "name": "start_process",
+        "transport": "same tool and arguments; private client stdin, not argv"
+      }
+    ],
+    "contractSource": "reports/m6-acceptance-r28-do02.json#/acceptance/commands",
+    "contractSourceSha256": "fbb3bf9380efe36656eeee55b4b5bdf85e0be533cc7a8d0b694e8f0e3b6e7969",
+    "evidence": [],
+    "fixtureExecuted": false,
+    "independentAdmission": false,
+    "independentRuntimeObserver": false,
+    "linux": "not_run",
+    "mac": "not_run",
+    "requiredEvidence": [
+      "进程PID/session/call ID映射、stdout/stderr游标和退出码",
+      "stdin往返及信号/超时/非零退出证据",
+      "取消后的进程组清理结果"
+    ],
+    "reviewChecks": [
+      "workspace cwd不是 OS sandbox；权限模型必须明确反映shell能访问的实际边界",
+      "不能用本地验收shell代替远程 start_process 执行被测命令"
+    ],
+    "state": "not_run"
+  },
+  "archiveDigests": {
+    "host": "ac63fed8a2f07ffd77c690ef6afcf6d00e182c8393a4264698d5206c1f2b8e26",
+    "ops": "eb39ea9e242ac2898a3880b03b97773813dac6410bea72cf44a1993995cb9659",
+    "product": "855ba5b0e726143a09cbc1f3a8d126ca402386a9d9ba04277ebce3988f4734e3"
+  },
+  "archiveFileCounts": {
+    "host": 31,
+    "ops": 19,
+    "product": 59
+  },
+  "attempt": 3,
+  "buildSha": "5d9bc137b994266ac7f5ac7eb3ea5121b7339f33ffdbf0eeb3078f4af8754ed5",
+  "changedMembers": {
+    "guest": [
+      "frozen_build.py",
+      "guest.py",
+      "private_parent.py",
+      "process_flow.py",
+      "summarize.py"
+    ],
+    "operations": [
+      "frozen_build.py",
+      "guest.py",
+      "inspect_candidate.py",
+      "private_parent.py",
+      "process_flow.py",
+      "seal.py",
+      "summarize.py",
+      "workspace_check.py"
+    ],
+    "product": [
+      "meadeo_mcp/rpc.py",
+      "meadeo_mcp/server/commands.py"
+    ]
+  },
+  "details": "runtime/m6-r28-do03/evidence/static-check.json",
+  "handoff": "runtime/m6-r28-do03/evidence/reviewer-handoff.md",
+  "index": "runtime/m6-r28-do03/evidence-index.json",
+  "input": {
+    "additionalSource": [],
+    "checkpointPaths": 209,
+    "input": "030282234057a84539d7050d5332b74841e5a000",
+    "modifiedAndAdded": {
+      "meadeo_mcp/rpc.py": {
+        "after": "9dcf0762ba9c7e78a1e1a44ba2a48e181ed8ebee",
+        "before": "8b1689697406a8fc25dc424be1cb111d6f389311",
+        "mode": "100644",
+        "sha256": "88749a4e32088b7f23775c49ba2b0a3efaec14808fefc895d60f5d1100c111fe"
+      },
+      "meadeo_mcp/server/commands.py": {
+        "after": "a8bc3a3f48a5e8637efb3a099c29844ae5bbadb5",
+        "before": "7d2af08fb24c486ac6d2688096a192c886a749ce",
+        "mode": "100644",
+        "sha256": "a213a910ebcb6660ad334601b97623039e560c78980e90bfd2331334c35b6994"
+      }
+    },
+    "parent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+    "sharedHead": "75d60feaa047e3c5bd90d552a229f6a042340d00",
+    "tree": "de4126ba33f0b5f3dfd8ed4803f9eac14d109166"
+  },
+  "lastAcceptedImpact": "M13 changed the agent/channel/search integration, not the two RPC client paths in this delta; device and server execution unchanged from Do02.",
+  "linuxSetupIdenticalToPrior": true,
+  "macNode": {
+    "binSha256": "d43ee9b814f9cfa96b87fb42325cedeecd7f16d4e3883f823dcf3f4073241cc9",
+    "execPath": "/opt/homebrew/Cellar/node/26.15.0/bin/node",
+    "libSha256": "7f00017e783da288ca1830c064c7beebc5ed3e7ddf6bf7bf81101baa54364d78",
+    "loadedLib": "/opt/homebrew/Cellar/node/26.15.0/lib/libnode.147.dylib",
+    "version": "v26.15.0"
+  },
+  "native": {
+    "accountProjectionMatchesSession": true,
+    "nativeVersion": "0.177.3",
+    "observedEffort": null,
+    "observedModel": null,
+    "observedTier": null,
+    "requested": "current Do dispatch"
+  },
+  "nextAction": "独立核对 Do03；另行解决 Mac 易失介质见证和不落盘前提。",
+  "prior": {
+    "indexSha256": "f025f7667d532722faaaae92b5f5985b90af662d36a1a328dd611ddc34433236",
+    "reportSha256": "fbb3bf9380efe36656eeee55b4b5bdf85e0be533cc7a8d0b694e8f0e3b6e7969",
+    "sealSha256": "0db7733996e20eaa330d73b3f21f8a24e00fbd8f2cda02bed4013c9244d8f395",
+    "unchangedCursorPatchSha256": "288d414060f3ab6518b54fb83049ad1e723cea73d1d2a37d50cbf4265f8c7f0e",
+    "verified": {
+      "archiveFiles": {
+        "host": 31,
+        "ops": 19,
+        "product": 59
+      },
+      "index": "f025f7667d532722faaaae92b5f5985b90af662d36a1a328dd611ddc34433236",
+      "report": "fbb3bf9380efe36656eeee55b4b5bdf85e0be533cc7a8d0b694e8f0e3b6e7969",
+      "verifiedMembers": 39
+    }
+  },
+  "remaining": "Independent runtime proof required for two-platform behavior and same SID after invalid_cursor beyond 12 s; device command argv can still be visible. Do not use secrets.",
+  "requirement": "req_7cefd134e230a72c",
+  "revision": 28,
+  "runId": "stage_6b96ca52703a23b2",
+  "scope": "No business, no fixture, no device process or role, no independent runtime observation. No approval, shared Git change, commit or push.",
+  "sealSha256": "eea8955ee3e57ce4f474aee2cb94253df9c3c174f18ba8cdcb3be25d5b8541e8",
+  "sourceChange": {
+    "meadeo_mcp/rpc.py": {
+      "after": "88749a4e32088b7f23775c49ba2b0a3efaec14808fefc895d60f5d1100c111fe",
+      "before": "a8fb47ad03944d3a85cd2e4360999ebeb4e81165c6a5df9fba457e54e1d7b2ae"
+    },
+    "meadeo_mcp/server/commands.py": {
+      "after": "a213a910ebcb6660ad334601b97623039e560c78980e90bfd2331334c35b6994",
+      "before": "6de767ae7295acfc09a1e7850e12bc6dd2587628001e1ed994a1d3cc2596c10f"
+    }
+  },
+  "stage": "do",
+  "state": "frozen_business_blocked",
+  "steps": [
+    {
+      "actual": "209 项和 Git 模式、额外非忽略路径、旧 39 件及三包反读，核实旧参数走 argv。",
+      "blockedReason": "缺独立介质及业务准入，无真实 call/SID/PID。",
+      "input": "固定输入、M13、前置回执及 Do02 原索引",
+      "status": "blocked",
+      "step": "M6-a1",
+      "stepIndex": 0
+    },
+    {
+      "actual": "增加显式管道输入；CLI help 退出 0，保留 Do02 channels.py 原字节。",
+      "blockedReason": "无双流、游标、非零退出或超时回执；没有动态越界读取。",
+      "input": "原 RPC 解析、传输与游标失败路径",
+      "status": "blocked",
+      "step": "M6-a2",
+      "stepIndex": 1
+    },
+    {
+      "actual": "普通工具走管道，查询仍单独校验 call_id；无业务预检退出 0。",
+      "blockedReason": "无设备端 stdin 写入、回显和续查。",
+      "input": "新旧运维的 CLI 调用和原专用查询关联",
+      "status": "blocked",
+      "step": "M6-a3",
+      "stepIndex": 2
+    },
+    {
+      "actual": "冻结退出 0，实际 tar 的 59/19/31 个成员按清单逐件反读。",
+      "blockedReason": "未创建或取消进程组，未观察信号或组消失。",
+      "input": "新三包及原角色/清退控制",
+      "status": "blocked",
+      "step": "M6-a4",
+      "stepIndex": 3
+    },
+    {
+      "actual": "无参数复查退出 0，封印一致；未发设备命令，未出票。",
+      "blockedReason": "无双端独立实机及稳定终态证据；须另准 Mac 并关账后才可办理 Linux。",
+      "input": "同一封印、原四条业务意图及独立见证要求",
+      "status": "blocked",
+      "step": "M6-a5",
+      "stepIndex": 4
+    }
+  ],
+  "upstream": {
+    "M2": {
+      "receiptObject": "5aaa06913328b60620f719fa371c8d0fca99a127",
+      "source": "389a158d58d1253e4449954dfbafac2e703c37bd"
+    },
+    "M7": {
+      "receiptObject": "329b0853c45cb72b267175839a21daf01a4d8ad3",
+      "source": "b2bce694005e40043eb09b066ba6dc3af48e1edd"
+    },
+    "M8": {
+      "receiptObject": "b33eb50f8ad82bb22476090668733aff1e2c91c8",
+      "source": "5e34dceb83f4a92d4db47526d22989a02e500cec"
+    }
+  },
+  "utc": "2026-12-16T20:42:28.018172+00:00",
+  "verificationCommands": [
+    {
+      "command": "/private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -B -m meadeo_mcp rpc --help",
+      "exitCode": 0,
+      "observed": "usage lists --params-json | --params-stdin, --timeout and --correlation-fd"
+    },
+    {
+      "command": "/private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -B runtime/m6-r28-do03/ops/inspect_candidate.py --preflight",
+      "exitCode": 0,
+      "observed": "static and in-memory packaging checks completed; no seal written"
+    },
+    {
+      "command": "/private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -B runtime/m6-r28-do03/ops/inspect_candidate.py --freeze",
+      "exitCode": 0,
+      "observed": "eea8955ee3e57ce4f474aee2cb94253df9c3c174f18ba8cdcb3be25d5b8541e8"
+    },
+    {
+      "command": "/private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -B runtime/m6-r28-do03/ops/inspect_candidate.py",
+      "exitCode": 0,
+      "observed": "eea8955ee3e57ce4f474aee2cb94253df9c3c174f18ba8cdcb3be25d5b8541e8"
+    }
+  ]
+}

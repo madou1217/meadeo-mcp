@@ -1,0 +1,246 @@
+{
+  "acceptance": {
+    "businessCommandsExecuted": 0,
+    "commands": [
+      {
+        "availability": "planned",
+        "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"start_process\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"$DEVICE_ID\\\",\\\"workspaceId\\\":\\\"$WORKSPACE_ID\\\",\\\"command\\\":\\\"python3 -u -c 'import sys; print(\\\\\\\"ready\\\\\\\",flush=True); s=input(); print(\\\\\\\"echo:\\\\\\\"+s,flush=True); print(\\\\\\\"err\\\\\\\",file=sys.stderr,flush=True)'\\\",\\\"timeout_ms\\\":1000}}\"",
+        "executed": false,
+        "expect": "返回真实 session ID，先可见 ready，进程保持等待stdin。",
+        "params": {
+          "arguments": {
+            "command": "python3 -u -c 'import sys; print(\"ready\",flush=True); s=input(); print(\"echo:\"+s,flush=True); print(\"err\",file=sys.stderr,flush=True)'",
+            "deviceId": "$DEVICE_ID",
+            "timeout_ms": 1000,
+            "workspaceId": "$WORKSPACE_ID"
+          },
+          "name": "start_process"
+        }
+      },
+      {
+        "availability": "planned",
+        "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"interact_with_process\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"$DEVICE_ID\\\",\\\"workspaceId\\\":\\\"$WORKSPACE_ID\\\",\\\"session_id\\\":\\\"$SESSION_ID\\\",\\\"input\\\":\\\"hello\\\\n\\\",\\\"timeout_ms\\\":1000}}\"",
+        "executed": false,
+        "expect": "进程收到真实stdin，输出 echo:hello 与stderr，最终 exit_code=0。",
+        "params": {
+          "arguments": {
+            "deviceId": "$DEVICE_ID",
+            "input": "hello\n",
+            "session_id": "$SESSION_ID",
+            "timeout_ms": 1000,
+            "workspaceId": "$WORKSPACE_ID"
+          },
+          "name": "interact_with_process"
+        }
+      },
+      {
+        "availability": "planned",
+        "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"read_process_output\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"$DEVICE_ID\\\",\\\"workspaceId\\\":\\\"$WORKSPACE_ID\\\",\\\"session_id\\\":\\\"$SESSION_ID\\\",\\\"offset\\\":0,\\\"length\\\":100}}\"",
+        "executed": false,
+        "expect": "游标读取无混入其它会话，最终状态与实际进程相符。",
+        "params": {
+          "arguments": {
+            "deviceId": "$DEVICE_ID",
+            "length": 100,
+            "offset": 0,
+            "session_id": "$SESSION_ID",
+            "workspaceId": "$WORKSPACE_ID"
+          },
+          "name": "read_process_output"
+        }
+      },
+      {
+        "availability": "planned",
+        "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"start_process\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"$DEVICE_ID\\\",\\\"workspaceId\\\":\\\"$WORKSPACE_ID\\\",\\\"command\\\":\\\"python3 -c 'raise SystemExit(7)'\\\",\\\"timeout_ms\\\":3000}}\"",
+        "executed": false,
+        "expect": "真实 exit_code=7，MCP工具明确失败，不能仅以HTTP 200成功。",
+        "params": {
+          "arguments": {
+            "command": "python3 -c 'raise SystemExit(7)'",
+            "deviceId": "$DEVICE_ID",
+            "timeout_ms": 3000,
+            "workspaceId": "$WORKSPACE_ID"
+          },
+          "name": "start_process"
+        }
+      }
+    ],
+    "evidence": [],
+    "fixtureExecuted": false,
+    "independentAdmission": false,
+    "independentRuntimeObserver": false,
+    "linux": "not_run",
+    "mac": "not_run",
+    "requiredEvidence": [
+      "进程PID/session/call ID映射、stdout/stderr游标和退出码",
+      "stdin往返及信号/超时/非零退出证据",
+      "取消后的进程组清理结果"
+    ],
+    "reviewChecks": [
+      "workspace cwd不是 OS sandbox；权限模型必须明确反映shell能访问的实际边界",
+      "不能用本地验收shell代替远程 start_process 执行被测命令"
+    ],
+    "state": "not_run"
+  },
+  "actualLocalVerification": {
+    "commands": [
+      {
+        "argv": [
+          "/private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3",
+          "-B",
+          "runtime/m6-r24-do06/ops/inspect_candidate.py",
+          "--preflight"
+        ],
+        "exitCode": 0
+      },
+      {
+        "argv": [
+          "/private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3",
+          "-B",
+          "runtime/m6-r24-do06/ops/inspect_candidate.py",
+          "--freeze"
+        ],
+        "exitCode": 0
+      },
+      {
+        "argv": [
+          "/private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3",
+          "-B",
+          "runtime/m6-r24-do06/ops/inspect_candidate.py"
+        ],
+        "exitCode": 0
+      }
+    ],
+    "dependencies": {
+      "M2": {
+        "receiptObject": "5aaa06913328b60620f719fa371c8d0fca99a127",
+        "source": "389a158d58d1253e4449954dfbafac2e703c37bd"
+      },
+      "M7": {
+        "receiptObject": "329b0853c45cb72b267175839a21daf01a4d8ad3",
+        "source": "b2bce694005e40043eb09b066ba6dc3af48e1edd"
+      },
+      "M8": {
+        "receiptObject": "b33eb50f8ad82bb22476090668733aff1e2c91c8",
+        "source": "5e34dceb83f4a92d4db47526d22989a02e500cec"
+      }
+    },
+    "details": "runtime/m6-r24-do06/evidence/static-check.json",
+    "media": {
+      "debianMembers": 155,
+      "local": 7,
+      "manifest": "bce065c6117f334b89ba0c82eceb664bee64a882c86d3b6bde0be6f1ee67bb10",
+      "provenance": "Supplied offline index and locks; no online signature or environment execution.",
+      "published": 8,
+      "uvicornSources": {
+        "config": "e408eb850d02b6501816adbc80c6f1c8aa0fb34a19ab9e041d162c15ba8e1285",
+        "websockets": "6694705fa9d290cae88c268082a0198de028331640a095bd6df52fbf238bb141"
+      },
+      "warningLine": 41,
+      "wheelMembers": 29
+    },
+    "node": "v26.14.0",
+    "python": "3.13.18"
+  },
+  "archiveDigests": {
+    "host": "e265d0932ddc3c7353346135cadb73cff916b2512374721aed1f3a1c43cacf1a",
+    "ops": "f8ea6fe521867acb6f53187ead625a1b59a4960c1ea8e904fdf68dc91c5fa911",
+    "product": "cf99689102cfb48e590cd3461b51ea22c2a5f61c3259837b9c7caa1979cbee57"
+  },
+  "attempt": 6,
+  "buildSha": "c0a1090774c9453fcfceabba20eb654a4df1f4278b842a3e717eb2603d8323e7",
+  "evidenceBoundary": "本轮仅实际执行源码核对、被动导入、编译、装包与反读；早退和组消失条件为源码结论，不是运行观察。无 fixture、实机、业务或独立验收。",
+  "handoff": "runtime/m6-r24-do06/evidence/reviewer-handoff.md",
+  "historicalInput": {
+    "entries": 38,
+    "indexSha256": "55eb6e52c0dd0fca3aa0a91ca3cde934af1b3331bb88ccfc767089bfbdfbf5b1",
+    "reportSha256": "23db70e979cfc6d5ee7cc6ac74d0b5d0d3ad4d8b098bdb8f6f8bc6fdc758e2e7",
+    "sealSha256": "4fc95fb3341c0da35e9d13a5689bd9466fedec83635aebd1d61a8fca101f6b8c"
+  },
+  "index": "runtime/m6-r24-do06/evidence-index.json",
+  "linuxLauncherAndSetupByteIdentical": true,
+  "linuxSetupSha256": "f939e463a8c01b506705288be1485468e4be003110cbfc7643ab95e1a60db3a2",
+  "native": {
+    "accountProjectionMatchesSession": true,
+    "nativeVersion": "0.177.3",
+    "observedEffort": null,
+    "observedModel": null,
+    "observedTier": null
+  },
+  "operationsChanged": [
+    "guest.py",
+    "inspect_candidate.py",
+    "lifecycle.py",
+    "mac.py",
+    "process_flow.py",
+    "role_owner.py",
+    "seal.py",
+    "summarize.py",
+    "workspace_check.py"
+  ],
+  "productIdenticalToDo05": true,
+  "productTarByteIdentical": true,
+  "regularMembers": {
+    "host": 30,
+    "ops": 19,
+    "product": 59
+  },
+  "requirement": "req_7cefd134e230a72c",
+  "revision": 24,
+  "runId": "stage_3d003138ea0b604a",
+  "sealSha256": "bda6f9d8cfce9546666b2899329203330778a06a52a04878ab1259c066758132",
+  "stage": "do",
+  "state": "blocked_business_not_admitted",
+  "steps": [
+    {
+      "actionAndOutput": "逐个核对 203 个文件内容及 Git 模式、额外路径和 38 件旧工件。",
+      "blockedReason": "没有启动回执或 call/SID/PID/PGID。",
+      "input": "固定输入、M13 父、M2/M7/M8 引用和 Do05 索引",
+      "nextCondition": "独立准入后在同构建双端通过自有 MCP 和真实 agent 验证；Mac 存储与清退另需实机许可。",
+      "status": "blocked",
+      "stepIndex": 0
+    },
+    {
+      "actionAndOutput": "反读 59 个产品成员；实际导入 CAP=262144、PAGE=8192。",
+      "blockedReason": "没有设备双流、游标、退出 7、信号或超时回执。",
+      "input": "Do05 封包、process_output",
+      "nextCondition": "独立准入后在同构建双端通过自有 MCP 和真实 agent 验证；Mac 存储与清退另需实机许可。",
+      "status": "blocked",
+      "stepIndex": 1
+    },
+    {
+      "actionAndOutput": "只复制 30 个核过的运维文件；从源码路径真实导入 channels、process_effects、process_sessions。",
+      "blockedReason": "没有 stdin 往返、列表和可续查的 handle。",
+      "input": "固定输入与原产品清单",
+      "nextCondition": "独立准入后在同构建双端通过自有 MCP 和真实 agent 验证；Mac 存储与清退另需实机许可。",
+      "status": "blocked",
+      "stepIndex": 2
+    },
+    {
+      "actionAndOutput": "分开受控早退证明与完整成功审计，预检退出 0。",
+      "blockedReason": "无实机允许的挂卸载、进程回收或组消失观察。",
+      "input": "Do05 Mac 控制器和真实派生源码",
+      "nextCondition": "独立准入后在同构建双端通过自有 MCP 和真实 agent 验证；Mac 存储与清退另需实机许可。",
+      "status": "blocked",
+      "stepIndex": 3
+    },
+    {
+      "actionAndOutput": "一次冻结并无参数反读三包，生成本轮工件。",
+      "blockedReason": "双端真实交互、取消、终态稳定与输出归属未实跑。",
+      "input": "Do06 预检和双锁环境",
+      "nextCondition": "独立准入后在同构建双端通过自有 MCP 和真实 agent 验证；Mac 存储与清退另需实机许可。",
+      "status": "blocked",
+      "stepIndex": 4
+    }
+  ],
+  "utc": "2026-12-15T08:41:26.820093+00:00",
+  "worktree": {
+    "additionalSource": [],
+    "checkpointPaths": 203,
+    "input": "a1be90d2e63361ebe3333dc3ceb9aae9ac88d567",
+    "modifiedAndAdded": {},
+    "parent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+    "sharedHead": "75d60feaa047e3c5bd90d552a229f6a042340d00",
+    "tree": "2d194c7cfd4bebb9f0bae3f760aa4de1ee41a07d"
+  }
+}

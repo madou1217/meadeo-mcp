@@ -1,0 +1,1150 @@
+{
+  "schema": "m16-acceptance-report-v1",
+  "requirementId": "req_e125b41bc5444976",
+  "title": "meadeo-mcp · M16 并发调用隔离、工作区写锁与幂等提交",
+  "revision": 19,
+  "stage": "do",
+  "status": "blocked",
+  "acceptanceClaim": "not_accepted_by_do",
+  "generatedAt": "2026-12-20T18:09:46+00:00",
+  "input": {
+    "checkpoint": "937625d7889a1284f385a1ad298d7ef4024c1234",
+    "recentAcceptedM6Commit": "84e3793cf2a1e6a2fcf6eaaf9c091e665a188cf0",
+    "sharedHeadReadOnly": "75d60feaa047e3c5bd90d552a229f6a042340d00",
+    "workspace": "/Users/model/projects/meadeo-mcp",
+    "predecessors": [
+      {
+        "id": "req_e4e643392799dd49",
+        "title": "M5 核心文件工具、原子编辑与读回",
+        "commit": "7ddbe80a2b1d1632bf7ea130d9e8e1f2a7034cfc"
+      },
+      {
+        "id": "req_7cefd134e230a72c",
+        "title": "M6 真实命令、进程会话、stdin与输出分页",
+        "commit": "84e3793cf2a1e6a2fcf6eaaf9c091e665a188cf0"
+      },
+      {
+        "id": "req_54113806f4fc66dc",
+        "title": "M8 持久异步调用、事件游标与实时结果 API",
+        "commit": "5e34dceb83f4a92d4db47526d22989a02e500cec"
+      },
+      {
+        "id": "req_34db71bcfa664426",
+        "title": "M13 有界搜索会话、游标分页与停止",
+        "commit": "db7d8aa3c3948a053afa955d379abfdaf7105515"
+      },
+      {
+        "id": "req_ebd35998de4d44c2",
+        "title": "M14 设备重连、租约 fencing 与离线任务恢复",
+        "commit": "795cbcbea78fa33e7e0beb72b132ad32a7bb526e"
+      }
+    ],
+    "snapshotPath": "evidence/m16/r19-final/source-snapshot.json",
+    "checkpointPathCount": 231,
+    "unchangedPathCount": 219,
+    "modifiedPathCount": 12,
+    "missingPathCount": 0,
+    "modeChangedPathCount": 0
+  },
+  "implementation": {
+    "changedProductPathsFromCheckpoint": [
+      {
+        "path": "meadeo_mcp/agent.py",
+        "role": "M16 私有/共享执行上下文与只读/可写沙箱上下文接线",
+        "checkpointMode": "100644",
+        "workingMode": "100644",
+        "checkpointBlobSha1": "b6c60e301e88e4d93d342072c6a86db99369f76b",
+        "workingBlobSha1": "6f7a20b404403d6446da92039e7bf4659308887d",
+        "bytes": 57189,
+        "sha256": "66d09b60d1f2b593822a8e2e43069f4ef66909cce314a518ce7720a9edf47b36"
+      },
+      {
+        "path": "meadeo_mcp/host_adapter.py",
+        "role": "宿主连接刷新与上下文签名顺序，绑定具体连接与上下文",
+        "checkpointMode": "100644",
+        "workingMode": "100644",
+        "checkpointBlobSha1": "83914c3526e6dc6e08f3530b93701c827f529a2a",
+        "workingBlobSha1": "2880924bb5e3ce0876854f35be96a4ab4a73a4d9",
+        "bytes": 18398,
+        "sha256": "76977715a9ebf8dd319c85f17368886d4944ac58acc00318a3435a73203f1db9"
+      },
+      {
+        "path": "meadeo_mcp/os_sandbox.py",
+        "role": "只读与可写 OS 沙箱探针策略及读写边界",
+        "checkpointMode": "100644",
+        "workingMode": "100644",
+        "checkpointBlobSha1": "fb23faa175b5f4a087d5e3f548f061965e44e0af",
+        "workingBlobSha1": "6a50dc3a3fd18e49f2377acd7db589c76eeeb06f",
+        "bytes": 7957,
+        "sha256": "110842234f6b4a42c75c750c4babacb1b4abfb6f0b5663373b8adacd38d61338"
+      },
+      {
+        "path": "meadeo_mcp/process_reservations.py",
+        "role": "按命名空间和连接约束进程会话预算",
+        "checkpointMode": "100644",
+        "workingMode": "100644",
+        "checkpointBlobSha1": "5f44a00137c73d3eeac777ebc11e3de9928b1d2a",
+        "workingBlobSha1": "f8f6cd58605e14dc965a67710bfc66866c3de4f7",
+        "bytes": 2251,
+        "sha256": "68fc92e6dcfec81c00735fd329479d2294c4336b582f0dac7411e0bd213fea09"
+      },
+      {
+        "path": "meadeo_mcp/search_sessions.py",
+        "role": "按命名空间约束搜索会话预算",
+        "checkpointMode": "100644",
+        "workingMode": "100644",
+        "checkpointBlobSha1": "d650f2c0f273c783b1f89139ed43e033dae53313",
+        "workingBlobSha1": "d824aa4230ce049ed71cd9da4e5b8e9c43681bb4",
+        "bytes": 24871,
+        "sha256": "72ece7e14a4ad23801efe3a0f3057312f29d8797ed676b29224c897687007064"
+      },
+      {
+        "path": "meadeo_mcp/server/call_api.py",
+        "role": "收紧全量审计范围并按租户过滤，普通 calls:read 不得跨项目枚举",
+        "checkpointMode": "100644",
+        "workingMode": "100644",
+        "checkpointBlobSha1": "6bda037f48a4cb16a243f02280b0b30c3638d685",
+        "workingBlobSha1": "a4b1331e017b183d08fb26710101631cbd32ff2a",
+        "bytes": 8080,
+        "sha256": "dc7988fce6b3d3b83d175ab0bdf9695e9ab3987dd549abc72eaf06c9688ff684"
+      },
+      {
+        "path": "meadeo_mcp/server/channels.py",
+        "role": "M16 队列/派发/发送许可、撤销处理与租约刷新接线",
+        "checkpointMode": "100644",
+        "workingMode": "100644",
+        "checkpointBlobSha1": "3e54f71af9c65e12fb195845564aea91fa643917",
+        "workingBlobSha1": "c08a1d1c7870dc73413ae08efe399fdb4fafd43b",
+        "bytes": 160522,
+        "sha256": "3b310956f269260d4985c6e3f423c67c15785f8ab1607fb825ee509a01ee05af"
+      },
+      {
+        "path": "meadeo_mcp/server/httpd.py",
+        "role": "宿主上下文与目标确认端点及请求边界接线",
+        "checkpointMode": "100644",
+        "workingMode": "100644",
+        "checkpointBlobSha1": "795e042efc98227ad7f0dd709425692e36533d3f",
+        "workingBlobSha1": "78b00b5e79f3b28d5ba7fdbd6b4dc42f6b218790",
+        "bytes": 32639,
+        "sha256": "72ba2a3da35724f875ea136d18e06b21a6bf19e119acc69141c52e826f753632"
+      },
+      {
+        "path": "meadeo_mcp/server/m16.py",
+        "role": "可信上下文与目标 CAS、租户 ACL、权限、幂等、配额、租约与对账核心",
+        "checkpointMode": "100644",
+        "workingMode": "100644",
+        "checkpointBlobSha1": "3f66807f44575f73309342a836e90c6f93108432",
+        "workingBlobSha1": "12009d58ab7be276c2111151bb0e1dd7c7f38ee0",
+        "bytes": 172033,
+        "sha256": "177a3ff9d02d9db7546e7e3b956edd3bd39740b4f4d07e0831e1b946089c3467"
+      },
+      {
+        "path": "meadeo_mcp/server/observation_io.py",
+        "role": "心跳读写分离、epoch fencing 与撤销感知租约续期",
+        "checkpointMode": "100644",
+        "workingMode": "100644",
+        "checkpointBlobSha1": "7b9b8a9b583a2423f74c7438635a7e53ba02629e",
+        "workingBlobSha1": "26e9986a72906394677ffdfb6f6a84b00db9a731",
+        "bytes": 13266,
+        "sha256": "d54267a447cde236f79a1f253bdb47af31ae7f7f5dcbd9fc0f7f75fdbcc7659e"
+      },
+      {
+        "path": "meadeo_mcp/server/protocol.py",
+        "role": "私有工具 fail-closed，目标/权限校验与结构化拒绝",
+        "checkpointMode": "100644",
+        "workingMode": "100644",
+        "checkpointBlobSha1": "1f4b031f1a937da01f559f926035b0c344b7b0b1",
+        "workingBlobSha1": "c760d354bb1b0f786b276bf58af4d297f21465a1",
+        "bytes": 23502,
+        "sha256": "c0673fca83366e4290354aa97da9952bd43e27522f9a3a3e3e0225882f7976bd"
+      },
+      {
+        "path": "meadeo_mcp/server/store.py",
+        "role": "V19 迁移、结构校验、租户/上下文/发送许可约束和索引",
+        "checkpointMode": "100644",
+        "workingMode": "100644",
+        "checkpointBlobSha1": "86e6ac2b48f7acb9be155ce22bb0884b7a694208",
+        "workingBlobSha1": "881ec0c92fada80c10bcdc19f5e5b2ed9ee00b3b",
+        "bytes": 31830,
+        "sha256": "7362d3429d2b2d42b9afe5411e753e1a4fb5652d509e267061f60f2a0a6860f3"
+      }
+    ],
+    "sessionTooling": [
+      {
+        "path": "tools/m16/build_r19_report.py",
+        "bytes": 52477,
+        "sha256": "f045d26d28658b659b0624e23070dcbf1f1c011ac6252a5560ee5630ebb355ef"
+      },
+      {
+        "path": "tools/m16/harness.py",
+        "bytes": 30315,
+        "sha256": "1dcbb3b5d7a22999aaa1e1244ce016495ce5ed24219d1e98b9e2d277a145bf4c"
+      },
+      {
+        "path": "tools/m16/migration_probe.py",
+        "bytes": 14257,
+        "sha256": "db84f51c3f2721a4ab86b2c8eec497eb6108a771b12f1d8fe1f64a4f4e9ccac8"
+      },
+      {
+        "path": "tools/m16/probe_access.py",
+        "bytes": 20971,
+        "sha256": "c8113ccd9ce823a9b72c5372bd60fc23445796922146e489896591dd9a6e8080"
+      },
+      {
+        "path": "tools/m16/probe_capacity.py",
+        "bytes": 7315,
+        "sha256": "71d161d73ead28edc01d2db965afbe239c14f4f572207c588ae670bc0269dbcf"
+      },
+      {
+        "path": "tools/m16/probe_cli_isolation.py",
+        "bytes": 29421,
+        "sha256": "33005f94e0607cff8d872d6269947155c691fe56d12fe1cd70c5595b4e2120e4"
+      },
+      {
+        "path": "tools/m16/probe_concurrency20.py",
+        "bytes": 74484,
+        "sha256": "e86fd71ad461eec907a96a8b5532b1b33a476aea2970e06482a5955b16e15150"
+      },
+      {
+        "path": "tools/m16/probe_idempotency.py",
+        "bytes": 20525,
+        "sha256": "8aad8829a44a5838d1163dec80b5d7d69fee92491249f4d5ceb078a5885b9271"
+      },
+      {
+        "path": "tools/m16/probe_oauth_revoke.py",
+        "bytes": 23116,
+        "sha256": "9d00558ebca22966b25d82448a7372bac9bc5f4109ebc2637eda871168c2e77e"
+      },
+      {
+        "path": "tools/m16/probe_queue_revoke.py",
+        "bytes": 20969,
+        "sha256": "4fb669031470c163c1c60e15087a88b227135ca9465b08b1218d14624086103b"
+      },
+      {
+        "path": "tools/m16/probe_restart_leases.py",
+        "bytes": 25031,
+        "sha256": "99816838194ae45683c3f2916919b3c684aee743c73b312f7076754f754fc7ca"
+      },
+      {
+        "path": "tools/m16/probe_search_isolation.py",
+        "bytes": 15527,
+        "sha256": "defd521945ef6f495c57357abaa66dc5f6ed3e62591281ec12f3bd320913383d"
+      },
+      {
+        "path": "tools/m16/probe_security.py",
+        "bytes": 15937,
+        "sha256": "bf935c247c38018bb0436cffaaf969dcc726d55be81b194b94314a3752a3b8c5"
+      },
+      {
+        "path": "tools/m16/probe_smoke.py",
+        "bytes": 2200,
+        "sha256": "7caf838c3395bcea1434440dd7a80a00689b992447c97d7295f3c6d65b0587d7"
+      },
+      {
+        "path": "tools/m16/probe_target_switch.py",
+        "bytes": 38706,
+        "sha256": "94d2125b1f563a9b01a13cc64e9b440d1923dcb6d82eff8703dca0a203670dbf"
+      }
+    ],
+    "notes": "实现基于固定检查点保留并扩展 M5/M6/M8/M13/M14 能力；未提交、未推送、未移动共享 HEAD/索引。"
+  },
+  "acceptanceContractExecution": [
+    {
+      "index": 1,
+      "commandTemplate": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-file \"$WRITE_REQUEST_FILE\" --idempotency-key \"$WRITE_KEY\"",
+      "availability": "executed",
+      "executed": true,
+      "evidencePath": "evidence/m16/r19-final/05-cli-iso.json",
+      "evidencePointers": [
+        "results.exactConcurrentCliWrite"
+      ],
+      "actualAction": "两个真实 CLI 进程经 barrier 同时提交同一 params 文件与同一幂等键",
+      "result": {
+        "exitCodes": [
+          0,
+          0
+        ],
+        "wallOverlap": true,
+        "callId": "abbbccd58f06489fb895032be485693a",
+        "distinctCallIds": 1,
+        "idempotencyKeySha256": "035553191c407289e80ed8963625cc332b5898aaa1c8fa50b9fed173bff7359a",
+        "requestDigest": "95adc028303ffb5ab16e6fc4d3f2ac2a1f46d182883a1fce8490463b05b72eb1",
+        "subject": "203d2e29-36fa-45db-a033-8fd60e23420f",
+        "tenant": "local",
+        "contextId": "425316d143ac4f10b6290527b78fc27f",
+        "targetVersion": 1,
+        "permits": 1,
+        "attempts": 1,
+        "sideEffects": [
+          {
+            "receipt_state": "confirmed",
+            "target_after": "e6663d9d601db84c242f6d7056f4b13404f218263dd5a769e695025b8aae6f9a"
+          }
+        ],
+        "readBackContent": "cli-idem\n"
+      },
+      "expectationMet": true
+    },
+    {
+      "index": 2,
+      "commandTemplate": "python3 -m meadeo_mcp --home \"$ADMIN_HOME\" ctl --url \"$MCP_BASE\" workspaces locks --id \"$WORKSPACE_ID\"",
+      "availability": "executed",
+      "executed": true,
+      "evidencePath": "evidence/m16/r19-final/05-cli-iso.json",
+      "evidencePointers": [
+        "results.exactAdminLocksAndCalls.locks",
+        "results.lockProcessAndWaitResult.locksAfter"
+      ],
+      "actualAction": "持有进程租约且写调用等待时执行管理 CLI 锁视图，结束后再次只读观察",
+      "result": {
+        "exit": 0,
+        "counts": {
+          "active": 0,
+          "heldLocks": 1,
+          "queued": 1
+        },
+        "leases": [
+          {
+            "acquiredAt": "2026-12-20T17:44:26.308445+00:00",
+            "callId": "634b485811f443f9b94e4ad5f3ddfe03",
+            "deviceEpoch": 1,
+            "expired": false,
+            "expiresAt": 1797788697.6436312,
+            "heartbeatAt": "2026-12-20T17:44:27.643632+00:00",
+            "leaseEpoch": 2,
+            "lockKey": "private:d5bfd499e9152de380b02ab547b0e8d4:1cc6c254-3d45-465a-8663-f8d8a83c5012",
+            "ownerLabel": "owner-bded3ec9d9b6",
+            "sharedTarget": null,
+            "state": "active",
+            "waiters": [
+              {
+                "blockedOn": "private:d5bfd499e9152de380b02ab547b0e8d4:1cc6c254-3d45-465a-8663-f8d8a83c5012",
+                "callId": "3918edf3de074ae88d58efa55d8ceff4",
+                "enqueuedAt": 1797788667.0156102,
+                "fairnessSeq": 4,
+                "permissionClass": "write",
+                "queuePosition": 1
+              }
+            ]
+          }
+        ],
+        "limitKeys": [
+          "context_active",
+          "context_queue",
+          "device_active",
+          "device_process_active",
+          "device_queue",
+          "device_read_active",
+          "device_search_active",
+          "device_write_active",
+          "server_active",
+          "server_queue",
+          "subject_active",
+          "subject_queue",
+          "workspace_active",
+          "workspace_queue"
+        ],
+        "credentialFields": false
+      },
+      "expectationMet": true
+    },
+    {
+      "index": 3,
+      "commandTemplate": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"list_sessions\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"$DEVICE_ID\\\",\\\"workspaceId\\\":\\\"$WORKSPACE_ID\\\"}}\"",
+      "availability": "executed",
+      "executed": true,
+      "evidencePath": "evidence/m16/r19-final/05-cli-iso.json",
+      "evidencePointers": [
+        "results.exactListSessions",
+        "results.processIsolationAndCancel"
+      ],
+      "actualAction": "两个独立可信对话各启真实进程，随后分别执行精确 list_sessions 并跨句柄读取/取消，再取消 A 并核对 B 完成",
+      "result": {
+        "aExit": 0,
+        "bExit": 0,
+        "aSessionCount": 2,
+        "bSessionCount": 1,
+        "crossKill": {
+          "code": "process_session_not_found"
+        },
+        "crossRead": {
+          "code": "process_session_not_found"
+        },
+        "aRunningAfterCrossKill": true,
+        "bFinalState": "exited"
+      },
+      "expectationMet": true
+    },
+    {
+      "index": 4,
+      "commandTemplate": "python3 -m meadeo_mcp --home \"$ADMIN_HOME\" ctl --url \"$MCP_BASE\" calls list --workspace \"$WORKSPACE_ID\" --include-queue",
+      "availability": "executed",
+      "executed": true,
+      "evidencePath": "evidence/m16/r19-final/05-cli-iso.json",
+      "evidencePointers": [
+        "results.exactAdminLocksAndCalls.callsList",
+        "evidence/m16/r19-final/10-conc20.json:finalAdmin"
+      ],
+      "actualAction": "活动租约与排队期间执行管理 calls list --include-queue，并在 40 路结束后再次核对无残留锁/队列",
+      "result": {
+        "exit": 0,
+        "counts": {
+          "activeByClass": {},
+          "queuedByClass": {
+            "write": 1
+          },
+          "scope": {
+            "active": 0,
+            "queued": 1
+          },
+          "workspace": {
+            "active": 0,
+            "heldLocks": 1,
+            "queued": 1
+          }
+        },
+        "queueEntries": 1,
+        "queuedCall": {
+          "attemptStates": [],
+          "callId": "3918edf3de074ae88d58efa55d8ceff4",
+          "contextRef": "acc38dd111ba",
+          "deviceId": "8bec0c61-b9fd-44d0-afb7-b9fa4f273433",
+          "dispatchAttempts": 0,
+          "epoch": null,
+          "error": null,
+          "leases": [],
+          "messageId": null,
+          "permission": "write",
+          "permissionClass": "write",
+          "queue": {
+            "blockedOn": "private:d5bfd499e9152de380b02ab547b0e8d4:1cc6c254-3d45-465a-8663-f8d8a83c5012",
+            "enqueuedAt": 1797788667.0156102,
+            "error": null,
+            "fairnessSeq": 4,
+            "finishedAt": null,
+            "position": 1,
+            "retryAfter": 0.25,
+            "startedAt": null,
+            "state": "queued"
+          },
+          "state": "queued",
+          "tool": "write_file",
+          "workspaceId": "1cc6c254-3d45-465a-8663-f8d8a83c5012"
+        },
+        "processCall": {
+          "attemptStates": [
+            "receipt"
+          ],
+          "callId": "634b485811f443f9b94e4ad5f3ddfe03",
+          "contextRef": "acc38dd111ba",
+          "deviceId": "8bec0c61-b9fd-44d0-afb7-b9fa4f273433",
+          "dispatchAttempts": 1,
+          "epoch": 1,
+          "error": null,
+          "leases": [
+            {
+              "acquiredAt": "2026-12-20T17:44:26.308445+00:00",
+              "deviceEpoch": 1,
+              "expired": false,
+              "expiresAt": 1797788697.6436312,
+              "heartbeatAt": "2026-12-20T17:44:27.643632+00:00",
+              "leaseEpoch": 2,
+              "leaseId": "bd0d6e8f340e4ad08c534c10b49fb198",
+              "lockKey": "private:d5bfd499e9152de380b02ab547b0e8d4:1cc6c254-3d45-465a-8663-f8d8a83c5012",
+              "ownerLabel": "owner-bded3ec9d9b6",
+              "renewedAt": "2026-12-20T17:44:27.643632+00:00",
+              "sharedTarget": null,
+              "state": "active"
+            }
+          ],
+          "messageId": "118b6b187a2e4fbba790281fdc861ba7",
+          "permission": "exec",
+          "permissionClass": "process",
+          "queue": {
+            "blockedOn": null,
+            "enqueuedAt": 1797788666.276795,
+            "error": null,
+            "fairnessSeq": 3,
+            "finishedAt": 1797788666.761287,
+            "position": null,
+            "retryAfter": null,
+            "startedAt": 1797788666.308516,
+            "state": "finished"
+          },
+          "state": "succeeded",
+          "tool": "start_process",
+          "workspaceId": "1cc6c254-3d45-465a-8663-f8d8a83c5012"
+        },
+        "locks": [
+          {
+            "acquiredAt": "2026-12-20T17:44:26.308445+00:00",
+            "callId": "634b485811f443f9b94e4ad5f3ddfe03",
+            "deviceEpoch": 1,
+            "deviceId": "8bec0c61-b9fd-44d0-afb7-b9fa4f273433",
+            "expired": false,
+            "expiresAt": 1797788697.6436312,
+            "heartbeatAt": "2026-12-20T17:44:27.643632+00:00",
+            "leaseEpoch": 2,
+            "lockKey": "private:d5bfd499e9152de380b02ab547b0e8d4:1cc6c254-3d45-465a-8663-f8d8a83c5012",
+            "ownerLabel": "owner-bded3ec9d9b6",
+            "path": null,
+            "releaseReason": null,
+            "releasedAt": null,
+            "renewedAt": "2026-12-20T17:44:27.643632+00:00",
+            "sharedTarget": null,
+            "state": "active",
+            "waiters": [
+              {
+                "blockedOn": "private:d5bfd499e9152de380b02ab547b0e8d4:1cc6c254-3d45-465a-8663-f8d8a83c5012",
+                "callId": "3918edf3de074ae88d58efa55d8ceff4",
+                "enqueuedAt": 1797788667.0156102,
+                "fairnessSeq": 4,
+                "permissionClass": "write",
+                "queuePosition": 1
+              }
+            ],
+            "workspaceId": "1cc6c254-3d45-465a-8663-f8d8a83c5012"
+          }
+        ],
+        "credentialLikeKeys": [],
+        "finalAdminClean": {
+          "callsCounts": {
+            "activeByClass": {},
+            "queuedByClass": {},
+            "scope": {
+              "active": 0,
+              "queued": 0
+            },
+            "workspace": {
+              "active": 0,
+              "heldLocks": 0,
+              "queued": 0
+            }
+          },
+          "callsListExit": 0,
+          "credentialFields": false,
+          "locksCounts": {
+            "active": 0,
+            "heldLocks": 0,
+            "queued": 0
+          },
+          "locksExit": 0
+        }
+      },
+      "expectationMet": true
+    }
+  ],
+  "requiredEvidence": [
+    {
+      "requirement": "并发提交时间线、幂等键/请求摘要/call映射",
+      "status": "verified",
+      "evidencePaths": [
+        "evidence/m16/r19-final/05-cli-iso.json",
+        "evidence/m16/r19-final/06-idempotency.json",
+        "evidence/m16/r19-final/10-conc20.json"
+      ],
+      "actualResults": {
+        "cliConcurrentOverlap": true,
+        "cliCallId": "abbbccd58f06489fb895032be485693a",
+        "idempotencyKeySha256": "035553191c407289e80ed8963625cc332b5898aaa1c8fa50b9fed173bff7359a",
+        "requestDigest": "95adc028303ffb5ab16e6fc4d3f2ac2a1f46d182883a1fce8490463b05b72eb1",
+        "contextId": "425316d143ac4f10b6290527b78fc27f",
+        "subject": "203d2e29-36fa-45db-a033-8fd60e23420f",
+        "tenant": "local",
+        "serverSideSameKeyCallIds": [
+          "99fc8b30985d4b4087b300e7421d535a",
+          "99fc8b30985d4b4087b300e7421d535a"
+        ],
+        "duplicateInsertBlocked": {
+          "blocked": true,
+          "errorType": "IntegrityError"
+        },
+        "sameKeyDifferentContentCode": "idempotency_conflict",
+        "conc40ClientInFlightPeak": 40,
+        "conc40QueueQueuedPeak": 38,
+        "conc40QueueActivePeak": 9,
+        "conc40ActiveSlotsPeak": 10,
+        "waveWallSeconds": 160.244
+      }
+    },
+    {
+      "requirement": "同文件写冲突、输出隔离和单次副作用证据",
+      "status": "verified",
+      "evidencePaths": [
+        "evidence/m16/r19-final/04-access.json",
+        "evidence/m16/r19-final/05-cli-iso.json",
+        "evidence/m16/r19-final/07-search.json",
+        "evidence/m16/r19-final/10-conc20.json"
+      ],
+      "actualResults": {
+        "conditionalWriteOutcomes": [
+          {
+            "code": "digest_mismatch",
+            "afterSha256": null
+          },
+          {
+            "code": null,
+            "afterSha256": "5c68dbdd46ed3901b27624425de0dcb8fcf0db0695d160d3e20f4ed056781e96"
+          }
+        ],
+        "conditionalFileContent": "C2\n",
+        "sharedOrderFiles": {
+          "order-a.txt": "order-a\n",
+          "order-b.txt": "order-b\n"
+        },
+        "execOnlyReadCode": "target_permission_denied",
+        "execOnlyWriteCode": "target_permission_denied",
+        "execOnlyProcessState": "exited",
+        "execOnlyLeases": [],
+        "processIsolationBState": "exited",
+        "searchChecksPassed": 18,
+        "searchCrossGetMore": null,
+        "searchCrossStop": null,
+        "concPrivateSameNameWritesOk": true,
+        "concOutputsIsolated": true,
+        "concCancelOneSpares19": true,
+        "concSharedRaceOneWinnerPerWorkspace": true,
+        "concSingleDispatchPerCall": true
+      }
+    },
+    {
+      "requirement": "agent重启后的锁恢复与队列终态",
+      "status": "partially_verified_lease_fenced_not_observed",
+      "evidencePaths": [
+        "evidence/m16/r19-final/11-restart.json",
+        "evidence/m16/r19-final/09-oauth-revoke.json",
+        "evidence/m16/r19-final/02-target-switch.json",
+        "evidence/m16/r19-final/08-queue-revoke.json"
+      ],
+      "actualResults": {
+        "agentStopEpoch": {
+          "before": 1,
+          "afterStop": {
+            "epoch": 1,
+            "revoked": 0
+          },
+          "afterRestart": 2
+        },
+        "agentStopQueuedCall": "ffc60b1c42b6465c96f9b0deec13b9f6",
+        "agentStopTerminal": {
+          "call_id": "ffc60b1c42b6465c96f9b0deec13b9f6",
+          "epoch": 2,
+          "error": null,
+          "messageId": "049a5a57768942d6b0cbf5aac5bfdc07",
+          "state": "succeeded"
+        },
+        "serviceRestartQueuedCall": "466e000c24de47a89cb7528fafad3cdd",
+        "serviceRestartTerminal": {
+          "call_id": "466e000c24de47a89cb7528fafad3cdd",
+          "epoch": 3,
+          "error": null,
+          "messageId": "1e64c6e5da33405e94845ecdd311f77d",
+          "state": "succeeded"
+        },
+        "revokeQueuedCall": "79d310ef495848bc9ee65cfba065c386",
+        "revokeTerminal": {
+          "blocked_on": null,
+          "call_id": "79d310ef495848bc9ee65cfba065c386",
+          "epoch": null,
+          "error": "management_revoked",
+          "fairness_seq": 10,
+          "finished_at": 1797788675.6033049,
+          "message_id": null,
+          "queue_state": "revoked",
+          "started_at": null,
+          "state": "failed",
+          "tool": "write_file",
+          "workspace_id": "7bd1e610-c26f-4906-9b56-99b9f25ab7fa"
+        },
+        "oauthRevokeQueuedCall": "d65cfd6eb0594a45ba06678998f2d717",
+        "oauthRevokeQueuedTerminal": {
+          "blocked_on": null,
+          "call_id": "d65cfd6eb0594a45ba06678998f2d717",
+          "call_state": "failed",
+          "epoch": null,
+          "error": "authorization_revoked",
+          "finished_at": 1797788523.9274812,
+          "message_id": null,
+          "queue_error": "authorization_revoked",
+          "queue_state": "failed",
+          "started_at": null
+        },
+        "oauthRevokeHeartbeatsAccepted": 8,
+        "oauthRevokeDisconnects": 0,
+        "oauthRevokeHolderCall": "9dc6b65972cd44d5a42ab61cfcfa4f80",
+        "oauthRevokeHolderTerminal": [
+          {
+            "error": null,
+            "message_id": "a47884a1ac7d40bcb72679b0932bee9e",
+            "state": "succeeded"
+          }
+        ],
+        "targetSwitchQueuedCall": "2d35cf74a8c1454598f29e6ec33b0927",
+        "targetSwitchTerminalAfterSwitch": {
+          "call_state": "failed",
+          "error": "target_changed",
+          "message_id": null,
+          "queue_error": "target_changed",
+          "queue_state": "cancelled"
+        },
+        "targetSwitchTerminalAfterReconnect": [
+          {
+            "call_state": "failed",
+            "error": "target_changed",
+            "queue_error": "target_changed",
+            "queue_state": "cancelled"
+          }
+        ],
+        "targetSwitchAgentRestartedOnline": true,
+        "leaseFencedObserved": {
+          "count": 0,
+          "diagnostic": "not_naturally_observed"
+        },
+        "residualActiveLeasesFinal": [],
+        "residualQueueFinal": []
+      }
+    },
+    {
+      "requirement": "排队未派发 fixture 经 M7 管理入口撤权、零副作用与不可读核对",
+      "status": "verified",
+      "evidencePaths": [
+        "evidence/m16/r19-final/08-queue-revoke.json",
+        "evidence/m16/r19-final/09-oauth-revoke.json"
+      ],
+      "actualResults": {
+        "workspaceId": "bbd8144e-5ff3-4e0f-b3be-e5b06ec138c7",
+        "queuedCallId": "f1ee44692fcf452bbc8eb108798d0a44",
+        "holderCallId": "55a7c151ee0c4337bfaf072ac466533c",
+        "queuedSubmission": {
+          "call_id": "f1ee44692fcf452bbc8eb108798d0a44",
+          "error": null,
+          "exit": 0,
+          "idempotencyReused": false,
+          "queue": {
+            "ahead": 0,
+            "blockedOn": "private:e3d0e1d429aadd78c9159edeb5e672ca:bbd8144e-5ff3-4e0f-b3be-e5b06ec138c7",
+            "enqueuedAt": 1797788664.019777,
+            "error": null,
+            "fairnessSeq": 3,
+            "finishedAt": null,
+            "position": 1,
+            "retryAfter": 0.25,
+            "startedAt": null,
+            "state": "queued"
+          },
+          "state": "queued"
+        },
+        "queueSnapshotBeforeRevoke": [
+          {
+            "blocked_on": "private:e3d0e1d429aadd78c9159edeb5e672ca:bbd8144e-5ff3-4e0f-b3be-e5b06ec138c7",
+            "call_id": "f1ee44692fcf452bbc8eb108798d0a44",
+            "call_state": "queued",
+            "epoch": null,
+            "error": null,
+            "fairness_seq": 3,
+            "finished_at": null,
+            "message_id": null,
+            "queue_error": null,
+            "queue_state": "queued",
+            "started_at": null,
+            "wire_revision": null
+          }
+        ],
+        "revoke": {
+          "exit": 0,
+          "status": "revoked",
+          "workspaceId": "bbd8144e-5ff3-4e0f-b3be-e5b06ec138c7"
+        },
+        "terminalQueueAfterRevoke": {
+          "blocked_on": null,
+          "call_id": "f1ee44692fcf452bbc8eb108798d0a44",
+          "call_state": "failed",
+          "epoch": null,
+          "error": "management_revoked",
+          "fairness_seq": 3,
+          "finished_at": 1797788665.1353369,
+          "message_id": null,
+          "queue_error": "management_revoked",
+          "queue_state": "revoked",
+          "started_at": null,
+          "wire_revision": null
+        },
+        "permitCountBeforeAfter": [
+          0,
+          0
+        ],
+        "dispatchAttemptsAfterRevoke": [],
+        "sideEffectAfterRevoke": [
+          {
+            "receipt_state": "intent",
+            "target_after": null,
+            "target_before": null
+          }
+        ],
+        "fileBeforeQueue": {
+          "exists": true,
+          "inode": 1250747128,
+          "mtimeNs": 1797788663043275471,
+          "sha256": "26adc02ad8a9e7129f7fcbf4773f47453762100b2e2eb52598d22bd1bf6dc639",
+          "size": 14
+        },
+        "fileAfterRevoke": {
+          "exists": true,
+          "inode": 1250747128,
+          "mtimeNs": 1797788663043275471,
+          "sha256": "26adc02ad8a9e7129f7fcbf4773f47453762100b2e2eb52598d22bd1bf6dc639",
+          "size": 14
+        },
+        "agentLog": {
+          "callIdMatches": 0,
+          "events": [],
+          "exists": true,
+          "requestIdMatches": 0
+        },
+        "serverLog": {
+          "callIdMatches": 0,
+          "events": [],
+          "exists": true,
+          "requestIdMatches": 1
+        },
+        "holderAlreadyDispatched": {
+          "callId": "55a7c151ee0c4337bfaf072ac466533c",
+          "start": {
+            "call_id": "55a7c151ee0c4337bfaf072ac466533c",
+            "error": null,
+            "exit": 0,
+            "idempotencyReused": false,
+            "state": "acknowledged"
+          },
+          "callFinal": [
+            {
+              "error": null,
+              "state": "succeeded"
+            }
+          ],
+          "leaseFinal": [
+            {
+              "release_reason": "workspace_drained",
+              "released_at": "2026-12-20T17:44:26.117372+00:00",
+              "state": "released"
+            }
+          ]
+        },
+        "auth": {
+          "missingIdentity": {
+            "status": 401
+          },
+          "otherEligibleSubjectCall": {
+            "error": "call_not_found",
+            "status": 404
+          },
+          "otherEligibleSubjectWorkspace": {
+            "error": "workspace_not_found",
+            "status": 404
+          },
+          "otherEligibleSubjectGlobal": {
+            "error": "workspace_scope_required",
+            "status": 403
+          },
+          "managerAfterRevoke": {
+            "error": "call_not_found",
+            "status": 404
+          },
+          "otherMcpSubjectGetResult": {
+            "code": "call_not_found",
+            "state": null
+          },
+          "ownerMcpAfterRevoke": {
+            "code": "target_authorization_changed",
+            "state": null
+          }
+        },
+        "denialDistinction": {
+          "missingIdentity": "401",
+          "otherEligibleSubjectNoResourcePermission": "404/403 或 MCP call_not_found",
+          "ownerAfterRevoke": "403 target_authorization_changed"
+        }
+      }
+    }
+  ],
+  "fiveSteps": [
+    {
+      "stepIndex": 0,
+      "status": "blocked",
+      "title": "可信对话/OAuth/配额与有界队列",
+      "verified": "服务端绑定已验证 OAuth 主体、租户、宿主上下文/连接/对话与目标版本；无适配器/缺失/伪造/重放/跨连接/跨账号均拒绝；容量满载返回可重试 capacity_exhausted 且不无限堆积；同幂等请求不被满载拒绝；目标首绑 CAS/陈旧确认/切换隔离已实测。",
+      "blocker": "真实原生宿主连接器与真实平台用户独立确认不可在当前环境产生；探针使用显式 fmt=none 软件 WebAuthn fixture，仅证明协议接线与负例。",
+      "evidence": [
+        "evidence/m16/r19-final/01-security.json",
+        "evidence/m16/r19-final/02-target-switch.json",
+        "evidence/m16/r19-final/03-capacity.json",
+        "evidence/m16/r19-final/06-idempotency.json"
+      ]
+    },
+    {
+      "stepIndex": 1,
+      "status": "blocked",
+      "title": "写租约、心跳/epoch、私有副本与 OS 边界",
+      "verified": "写租约包含 owner/epoch/绝对期限；断线不续租，重启对账后释放；撤销后停续租/停派发；私有副本隔离、共享目标互斥、exec-only 只读执行与可写进程占锁均已实测；单 UID 的 Seatbelt 沙箱拒绝了根写、外部读、网络与外部信号。",
+      "blocker": "真实 agent 全部运行在同一 UID 501，未建立跨宿主用户的独立 OS 主体/不可读边界，不能宣称多宿主用户 OS 级隔离已达标。",
+      "evidence": [
+        "evidence/m16/r19-final/04-access.json",
+        "evidence/m16/r19-final/09-oauth-revoke.json",
+        "evidence/m16/r19-final/11-restart.json"
+      ]
+    },
+    {
+      "stepIndex": 2,
+      "status": "done",
+      "title": "幂等键、请求摘要与唯一约束",
+      "verified": "同 key 同内容并发复用同 call/单 permit/单 attempt/单副作用；同 key 异内容 409/幂等冲突；DB 唯一约束阻断重复插入；不同对话/租户不复用。",
+      "evidence": [
+        "evidence/m16/r19-final/06-idempotency.json",
+        "evidence/m16/r19-final/05-cli-iso.json",
+        "evidence/m16/r19-final/03-capacity.json"
+      ]
+    },
+    {
+      "stepIndex": 3,
+      "status": "done",
+      "title": "文件/进程/搜索/结果/事件/取消隔离",
+      "verified": "列表、文件、进程组、stdin/stdout、搜索游标、结果与事件均按主体/对话/目标隔离；已知句柄跨会话拒绝且无副作用；同域取消一路不影响其余 19 路；管理审计收紧且最小披露。",
+      "scopeNote": "M9 才提供的暂停/恢复/纠偏接口不在 M16 现有能力中，未把缺少接口记作隔离通过。",
+      "evidence": [
+        "evidence/m16/r19-final/01-security.json",
+        "evidence/m16/r19-final/04-access.json",
+        "evidence/m16/r19-final/05-cli-iso.json",
+        "evidence/m16/r19-final/07-search.json",
+        "evidence/m16/r19-final/10-conc20.json"
+      ]
+    },
+    {
+      "stepIndex": 4,
+      "status": "blocked",
+      "title": "两组 20 路真实重叠、重启/撤权与候选证据",
+      "verified": "同授权 20 对话 + 两业务账号各 10 路合计 40 路真实重叠完成（峰值在途 40、活跃 10、排队 38）；同名私有写、共享竞争、进程、搜索分页、续查、断连重连、跨句柄与取消一路均实测；排队撤权 fixture 与重启终态、迁移、候选内脱敏证据和索引已生成。",
+      "blocker": "旧代结果在接管后到达的 lease_fenced 竞态本轮未自然命中（count=0），只保留未命中诊断，不能由源码推断为实测通过；此外真实用户确认与跨宿主 OS 边界阻塞仍限制整体验收。",
+      "evidence": [
+        "evidence/m16/r19-final/10-conc20.json",
+        "evidence/m16/r19-final/11-restart.json",
+        "evidence/m16/r19-final/08-queue-revoke.json",
+        "evidence/m16/r19-final/12-migration.json",
+        "evidence/m16/r19-final/index.json"
+      ]
+    }
+  ],
+  "reviewItemClosure": [
+    {
+      "item": 1,
+      "name": "fail-closed（含 host_adapters 为空）",
+      "status": "verified",
+      "detail": "私有工具无适配器/缺失/伪造/过期/重放/错误连接/撤销适配器均拒绝，公开 server_info 保留。",
+      "evidence": "evidence/m16/r19-final/01-security.json"
+    },
+    {
+      "item": 2,
+      "name": "不可移用宿主/空间/对话绑定与 tenant ACL",
+      "status": "verified_in_protocol_blocked_native",
+      "detail": "自报标签拒绝、连接/上下文绑定、跨账号与不同租户隔离实测；原生真实连接器不可用，WebAuthn 为显式软件 fixture。",
+      "evidence": [
+        "evidence/m16/r19-final/01-security.json",
+        "evidence/m16/r19-final/02-target-switch.json",
+        "evidence/m16/r19-final/06-idempotency.json"
+      ]
+    },
+    {
+      "item": 3,
+      "name": "独立真实用户确认",
+      "status": "blocked",
+      "detail": "挑战一次性/短期限/CAS/陈旧与重用冲突/跨账号不能代办已用软件 fixture 验证；真实平台用户手势与可核验证明无法在本环境产生，未模拟冒充。",
+      "evidence": "evidence/m16/r19-final/02-target-switch.json"
+    },
+    {
+      "item": 4,
+      "name": "read/write/exec 权限解析",
+      "status": "verified",
+      "detail": "exec-only 可确认目标并真实运行隔离只读进程，文件读写被拒；可写进程占写锁。",
+      "evidence": "evidence/m16/r19-final/04-access.json"
+    },
+    {
+      "item": 5,
+      "name": "撤销后停止派发与续租",
+      "status": "verified",
+      "detail": "OAuth 撤销后排队零派发、心跳 ACK 但租约冻结并释放，已派发 holder 保持原归属一次完成；目标切换取消旧排队调用。",
+      "evidence": [
+        "evidence/m16/r19-final/09-oauth-revoke.json",
+        "evidence/m16/r19-final/02-target-switch.json"
+      ]
+    },
+    {
+      "item": 6,
+      "name": "已知未发送安全终结",
+      "status": "verified_for_probed_paths",
+      "detail": "排队撤权、目标切换和断连场景均 failed_not_sent 且零 permit/attempt；已发送无回执未知副作用的注入故障本轮未单独运行，未作 exactly-once 承诺。",
+      "evidence": [
+        "evidence/m16/r19-final/08-queue-revoke.json",
+        "evidence/m16/r19-final/02-target-switch.json",
+        "evidence/m16/r19-final/11-restart.json"
+      ]
+    },
+    {
+      "item": 7,
+      "name": "脱敏原始证据进入固定候选",
+      "status": "verified",
+      "detail": "候选内 evidence/m16/r19-final/ 含 13 个脱敏摘要、source-snapshot 与 index；索引含路径/字节/SHA-256/退出码/标识；未复制 live home/DB/凭据。",
+      "evidence": "evidence/m16/r19-final/index.json"
+    },
+    {
+      "item": 8,
+      "name": "全局审计授权收紧",
+      "status": "verified",
+      "detail": "普通 calls:read 无 workspace 返回 403 workspace_scope_required；独立管理员全局审计按租户过滤且最小披露。",
+      "evidence": [
+        "evidence/m16/r19-final/01-security.json",
+        "evidence/m16/r19-final/05-cli-iso.json"
+      ]
+    }
+  ],
+  "migrationProbe": {
+    "evidence": "evidence/m16/r19-final/12-migration.json",
+    "cases": {
+      "fresh": {
+        "sourceVersion": 0,
+        "repeatMigrationStable": true,
+        "firstExit": 0,
+        "secondExit": 0,
+        "schemaVersion": 19,
+        "quickCheck": "ok",
+        "foreignKeyCheck": [],
+        "m16SchemaVerified": true,
+        "beforeSha256": null,
+        "afterSha256": "7c95b97b34c19062296f4569d3eb8dda02d46481609a9e155b8930cea4211535"
+      },
+      "negative_missing_column": {
+        "sourceVersion": null,
+        "repeatMigrationStable": null,
+        "firstExit": null,
+        "secondExit": null,
+        "schemaVersion": null,
+        "quickCheck": null,
+        "foreignKeyCheck": null,
+        "m16SchemaVerified": null,
+        "beforeSha256": "3ab08c052e0bd55a6248206552cb8eede666389ab97d5cc52cd664dc38bb4902",
+        "afterSha256": "3ab08c052e0bd55a6248206552cb8eede666389ab97d5cc52cd664dc38bb4902"
+      },
+      "v17": {
+        "sourceVersion": 17,
+        "repeatMigrationStable": true,
+        "firstExit": 0,
+        "secondExit": 0,
+        "schemaVersion": 19,
+        "quickCheck": "ok",
+        "foreignKeyCheck": [],
+        "m16SchemaVerified": true,
+        "beforeSha256": "7d430bce7d22834e02859cccd53613ca915e9ae2604f788af28509af9b9e52c9",
+        "afterSha256": "f690d1c51b399956bdbb1997bd36ade99b6417037cb52bf45c2a6662fe53b609"
+      },
+      "v18": {
+        "sourceVersion": 18,
+        "repeatMigrationStable": true,
+        "firstExit": 0,
+        "secondExit": 0,
+        "schemaVersion": 19,
+        "quickCheck": "ok",
+        "foreignKeyCheck": [],
+        "m16SchemaVerified": true,
+        "beforeSha256": "7f69125c580c3b6d3af8a6881ef1b22dd79ac7c5bed40b506046f75a5e7c0714",
+        "afterSha256": "dc8eea25f3f7080bce052dab69c1c36f67f9e855ab7e6ace1f6e48d7046d4c78"
+      }
+    },
+    "negative": {
+      "fixture": "v18-missing-grant_id",
+      "refused": true,
+      "exitCode": 1,
+      "rolledBackUnchanged": true
+    }
+  },
+  "categorizedEvidence": {
+    "actualBusinessValidation": [
+      "40 路真实重叠（同授权 20 对话 + 两账号各 10 路）：40 私有同名写/读、共享写、进程、搜索分页全部完成，取消一路其余 19 路完成。",
+      "并发 CLI 同幂等键写：同一 call、单副作用；管理锁与队列视图真实观察。",
+      "OAuth 撤销：排队零派发，心跳继续但租约冻结；已派发 holder 一次完成。",
+      "队列撤权 fixture：排队未派发调用 failed/not_sent，目标文件摘要/inode/mtime 不变。",
+      "目标切换与并发首绑：仅一方成功，旧排队调用 cancelled/target_changed，重启后仍不派发，其他对话不受影响。",
+      "迁移：fresh/V17/V18 → V19，重复迁移稳定；agent/service 重启后队列与锁终态可解释。"
+    ],
+    "negativeFixturesAndAssertions": [
+      "无适配器私有请求拒绝；公开只读保留。",
+      "缺失身份 401、缺失上下文 401、自报宿主标签 403、篡改签名 401、过期/重放/连接不匹配 401、适配器撤销拒绝。",
+      "不同业务账号/租户与同账号错项目拒绝；普通 calls:read 跨项目 403。",
+      "同 key 异内容 409；容量满 9th 返回 capacity_exhausted(limit=8,current=8,retryAfter=0.25) 且同幂等请求仍复用。",
+      "跨会话已知进程/搜索/结果句柄拒绝且无副作用；exec-only 文件读写拒绝。"
+    ],
+    "independentReadOnlyObservation": [
+      "SQLite 只读连接核对 queue/lease/permit/attempt/side_effect 行与终态，不替代业务调用。",
+      "管理 CLI 只读观察 locks/calls；独立临时副本验证 DB 唯一索引。",
+      "迁移探针只读检查 quick_check、foreign_key_check、V19 表与摘要；不修改原件。"
+    ],
+    "softwareFixturesNotRealUserConfirmation": [
+      "所有 WebAuthn 确认使用 tools/m16/harness.py 的 fmt=none 软件 P-256 fixture；仅用于协议接线、CAS、重放和拒绝验证，不是真实平台认证器或用户手势证明。"
+    ],
+    "unverifiedOrBlocked": [
+      "真实原生宿主连接器及真实平台用户独立确认手势/可核验证明。",
+      "跨宿主用户的不同 OS 主体/不可读执行边界（本轮仅同一 UID 501）。",
+      "旧代结果在接管后到达的 lease_fenced 自然竞态（r19-restart 记录 count=0，not_naturally_observed）。",
+      "已发送但无权威回执的 unknown 副作用故障注入未在 R19 单独运行；不承诺任意进程 exactly-once。",
+      "M9 的暂停/恢复/纠偏接口尚未交付，未把缺少接口记作隔离通过；M12 原生 ChatGPT 证明不在本卡范围。"
+    ],
+    "historicalIterationsNotUsedAsPass": [
+      "evidence/m16/ 下更早 r19-* 运行和 reports/m16-acceptance-r16.json 仅作历史诊断；本轮最终索引只引用 r19-final 复制件。",
+      "历史失败曾暴露并推动修复：OAuth 撤销后心跳查询遗漏 call_id、并发输出/取消缺陷、目标切换探针的 open_home/HTTP 断言错误；修复后由当前最终运行重验。"
+    ]
+  },
+  "environmentBlockers": [
+    {
+      "id": "real_user_confirmation",
+      "status": "blocked",
+      "reason": "当前环境只有 fmt=none 软件 WebAuthn fixture，没有真实可信原生界面/平台认证器用户手势与可核验证明；按约束不得模拟或冒充真人确认。",
+      "needed": "在获准可信 RP/origin 的原生界面由真实用户完成 WebAuthn UV 注册与目标确认，并保留可核验证明。"
+    },
+    {
+      "id": "cross_host_os_boundary",
+      "status": "blocked",
+      "reason": "真实 Mac agent 均以同一 OS UID 501 运行；单 UID 的 Seatbelt 沙箱已实证拒绝越界读、根写入、网络与信号，但不能证明两个宿主用户的独立 OS 主体/不可读边界。",
+      "needed": "为不同宿主用户建立独立 OS 主体或等效不可读边界并重新运行隔离与并发探针。"
+    },
+    {
+      "id": "lease_fenced_overlap",
+      "status": "blocked",
+      "reason": "r19-restart 的 leaseFencedObserved.count=0，旧代结果进入校验后交接被 lease_fenced 拒绝的竞态未自然命中；不可用源码推断替代实测。",
+      "needed": "在真实接管时间窗自然命中并在两端与 DB 记录明确 lease_fenced 拒绝、单次副作用和正确终态。"
+    }
+  ],
+  "residualRisks": [
+    "不承诺任意外部进程跨崩溃 exactly-once；只对本次可观察标记、permit/attempt 和调用计数作结论。",
+    "OS 沙箱验证覆盖当前 Mac Darwin/Seatbelt 单 UID 路径；Linux 或其他平台未运行。",
+    "权限/租约/心跳的极小窗口与未知回执分支在 R19 未做专门故障注入，仅按现有实测结果陈述。",
+    "并发公平性为受控负载下实测峰值与顺序观察，不等同于任意生产负载的延迟 SLA。"
+  ],
+  "evidenceIndex": {
+    "path": "evidence/m16/r19-final/index.json",
+    "bytes": 38279,
+    "sha256": "da1f0bc4fbd4dd4f885796ff7e28f934b538aa870ba9c88ce7085a2a42b67377",
+    "artifactCount": 13,
+    "checksTotal": 244,
+    "checksPassed": 244
+  },
+  "handoff": {
+    "doCompleted": false,
+    "readyForIndependentReview": true,
+    "readyForHumanAcceptance": false,
+    "reviewShouldInspect": [
+      "evidence/m16/r19-final/index.json",
+      "evidence/m16/r19-final/source-snapshot.json",
+      "reports/m16-acceptance-r19.json",
+      "tools/m16/"
+    ],
+    "notSubmittedOrPublished": true,
+    "nextGate": "independent review；真实用户确认、跨宿主 OS 边界与 lease_fenced 自然命中需补齐后才能申请整体验收。"
+  }
+}

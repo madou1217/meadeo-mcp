@@ -1,0 +1,479 @@
+{
+  "requirement": "req_7cefd134e230a72c",
+  "revision": 19,
+  "attempt": 3,
+  "stage": "do",
+  "state": "blocked",
+  "recordedAt": "2026-12-14T06:29:44.374193+00:00",
+  "input": "85ff4e959b20b2de471ffae15121842a622aa1d2",
+  "parent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+  "native": {
+    "thread": "01a27309-9851-7352-b846-58adb4b0ab08",
+    "version": "0.177.3",
+    "turn": "01a2732d-21c8-7781-9cdf-c7bd834cdaf7",
+    "projection": 41,
+    "turnModel": "gpt-6.2-astra",
+    "effort": "xhigh",
+    "requestedTier": "fast",
+    "observedTier": null
+  },
+  "dependencies": {
+    "req_f018e644ced0a114": "389a158d58d1253e4449954dfbafac2e703c37bd",
+    "req_bf640542916aebea": "b2bce694005e40043eb09b066ba6dc3af48e1edd",
+    "req_54113806f4fc66dc": "5e34dceb83f4a92d4db47526d22989a02e500cec"
+  },
+  "change": "Add --enable-automation as one private Chromium launch argument on both supported OSes; no Python product source changes.",
+  "build": {
+    "python": {
+      "service": "meadeo-server",
+      "version": "0.1.0",
+      "buildSha": "0e664877cf4722ce5017d6c174a9464dfae6327f3f3944ae50b7989ed42b405e",
+      "buildShaType": "python-source-sha256"
+    },
+    "browserAdapterSha256": "2db640cdfc87d5de99b0bb03d4d516b053b7206db225e96d5c1f975a78ecd64e",
+    "issuerSha256": "ba253665f6c9300b21a2bfa90b6e7a4359d01b000f4a0116b0e37b44b3e346c2",
+    "mac": "runtime/m6-r19-do03/evidence/artifact-check.json",
+    "linux": "runtime/m6-r19-do03/evidence/linux-inputs.json"
+  },
+  "evidenceIndex": "runtime/m6-r19-do03/evidence-index.json",
+  "indexSha256": "2397e8480e7c040f6d756bcf8ee5ad3a40d68a529bdd69ebdd8a2a40ab77006f",
+  "evidenceObjects": 9,
+  "actualMac": {
+    "firstInstance": {
+      "source": "runtime/m6-r19-do03/evidence/mac-business.jsonl",
+      "entryExit": 1,
+      "failure": "Operations assumed the first read must already be timed_out; the observed read was running. No login or start with an unknown result was retried.",
+      "lastFailure": {
+        "at": 1797228947.780879,
+        "action": "stopped",
+        "reason": "AssertionError",
+        "line": 53
+      },
+      "retired": true
+    },
+    "freshInstance": {
+      "source": "runtime/m6-r19-do03/evidence/mac-complete-attempt.jsonl",
+      "derived": "runtime/m6-r19-do03/evidence/mac-observed.json",
+      "entryExit": 0,
+      "device": {
+        "deviceId": "ff3c6fce-78fc-4074-9b97-fd00e9e602a0",
+        "workspaceId": "e7b2828f-1c46-4134-b1c9-ed56edbbe2f2",
+        "epoch": 1,
+        "revision": 1
+      },
+      "recordedToolResponses": {
+        "start_process": 7,
+        "read_process_output": 76,
+        "get_tool_result": 4,
+        "list_processes": 2,
+        "list_sessions": 1,
+        "interact_with_process": 2,
+        "kill_process": 1
+      },
+      "auth": [
+        {
+          "at": 1797229173.437207,
+          "action": "formal admin login",
+          "rc": 0,
+          "phase": null,
+          "sandboxStage": null,
+          "category": "none",
+          "sandbox": true,
+          "version": "158.0.8127.108"
+        },
+        {
+          "at": 1797229173.437433,
+          "action": "issued roles",
+          "role": "admin",
+          "scopes": "admin:manage",
+          "expired": false
+        },
+        {
+          "at": 1797229175.7286122,
+          "action": "formal client login",
+          "rc": 0,
+          "phase": null,
+          "sandboxStage": null,
+          "category": "none",
+          "sandbox": true,
+          "version": "158.0.8127.108"
+        },
+        {
+          "at": 1797229175.728841,
+          "action": "issued roles",
+          "role": "client",
+          "scopes": "devices:read calls:read process:exec",
+          "expired": false
+        }
+      ],
+      "teardown": [
+        {
+          "at": 1797229190.4073641,
+          "action": "agent stopped",
+          "rc": 0,
+          "pid": 94781
+        },
+        {
+          "at": 1797229190.743819,
+          "action": "server stopped",
+          "rc": 0,
+          "pid": 94660
+        },
+        {
+          "at": 1797229190.7521842,
+          "action": "issuer stopped",
+          "rc": 0,
+          "pid": 94658
+        },
+        {
+          "at": 1797229190.755028,
+          "action": "removed run private tree"
+        },
+        {
+          "at": 1797229190.923418,
+          "action": "regular detach",
+          "rc": 0,
+          "device": "/dev/disk7"
+        }
+      ],
+      "notes": "The call ledger records submission/dispatch, not current process status. In particular a short get_tool_result returned process_final_unconfirmed yet carried the original correlated SID; no start or stdin replay. Independent event ledger read is a snapshot: some calls had seq5 succeeded, not seq6 process_final, at observation time."
+    }
+  },
+  "actualLinux": {
+    "host": "runtime/m6-r19-do03/evidence/linux-host.jsonl",
+    "source": "runtime/m6-r19-do03/evidence/linux-business.jsonl",
+    "exportEnvelope": {
+      "at": 1797229671.500638,
+      "op": "receipt envelope",
+      "rows": 12,
+      "bytes": 1405,
+      "sha256": "20fd6581b6e0a105682a3340d5b6bca33922aec7ea9d5e7a6aa5c61ebd4ed6b6",
+      "entryExit": 1
+    },
+    "hostControllerExit": 1,
+    "qemuExit": 0,
+    "guestBusinessEntryExit": 1,
+    "authorization": {
+      "at": 1797229668.1698978,
+      "action": "formal admin login",
+      "rc": 1,
+      "category": "browser-not-complete",
+      "phase": "sandbox",
+      "sandboxStage": "linux-status-fields",
+      "version": null,
+      "sandbox": null,
+      "responses": []
+    },
+    "nonprivilegedUids": [
+      1000,
+      1001,
+      1002
+    ],
+    "actualActions": "Offline provision, calls/exec upgrades and migrate exited 0. Formal admin login stopped before issuer authorization/navigation; no member login or pairing, no six M6 tools executed.",
+    "shutdown": [
+      {
+        "at": 1797229668.5081902,
+        "action": "service stop",
+        "role": "server",
+        "pid": 3903,
+        "rc": 0
+      },
+      {
+        "at": 1797229668.518219,
+        "action": "service stop",
+        "role": "issuer",
+        "pid": 3893,
+        "rc": 0
+      }
+    ],
+    "poweredDown": true,
+    "tempDirectoryAbsent": true
+  },
+  "stepStatus": [
+    {
+      "stepIndex": 0,
+      "state": "blocked",
+      "inputs": [
+        "85ff4e959b20b2de471ffae15121842a622aa1d2",
+        "#41 native Do",
+        "both fresh device/workspace/agent roles"
+      ],
+      "actions": [
+        "Verify source/receipt refs, checkpoint bytes+modes and external pins; add --enable-automation; node --check.",
+        "Provision, upgrade policy, migrate V12, auth login, authorized read; Mac also paired and registered.",
+        "Mac MCP start_process in sub and at workspace root. Linux stopped at private browser admission."
+      ],
+      "outputs": [
+        "runtime/m6-r19-do03/evidence/input.json",
+        "runtime/m6-r19-do03/evidence/mac-observed.json",
+        "runtime/m6-r19-do03/evidence/linux-business.jsonl"
+      ],
+      "Mac": {
+        "startCall": "9815adca82c844d48c52523eb27a2b69",
+        "commandSha256": "0f3f547435f5c1a9873b1b1092b907757a7f9a73cd846ab6f05b3914d665e43e",
+        "initialCLI": 0,
+        "initialIsError": false,
+        "initialSID": "132f7026-77ce-458c-ab8a-d1734d6a908a",
+        "initialState": "succeeded",
+        "identity": {
+          "session_id": "132f7026-77ce-458c-ab8a-d1734d6a908a",
+          "pid": 94822,
+          "pgid": 94822,
+          "uid": 501
+        },
+        "observations": [
+          {
+            "process_state": "running",
+            "exit_code": null,
+            "signal": null,
+            "group_gone": false
+          },
+          {
+            "process_state": "exited",
+            "exit_code": 0,
+            "signal": null,
+            "group_gone": true
+          }
+        ]
+      },
+      "blockedReason": "Linux formal admin adapter ended at phase sandbox / linux-status-fields. Independent preload browser passing does not establish the sandbox of this actual browser. No member authorization, workspace registration, device or start receipt.",
+      "next": "No further authorized login attempt now. Obtain an independent token-free, issuer-free diagnosis for the exact private Linux browser configuration with a positive, independently verifiable OS sandbox observation. Resolve safely without weakening any original check; then provision a new isolated role set."
+    },
+    {
+      "stepIndex": 1,
+      "state": "pending",
+      "inputs": [
+        "Mac long-output SID 2c66e718-9a12-4def-90cd-0360d55adbf4",
+        "SystemExit(7); runtime deadline independent from caller wait"
+      ],
+      "actions": [
+        "start_process; read_process_output by returned byte/line cursors to EOF; reread first page; observe exit 7 and timeout"
+      ],
+      "Mac": {
+        "streams": [
+          {
+            "sid": "2c66e718-9a12-4def-90cd-0360d55adbf4",
+            "stream": "stdout",
+            "mode": "bytes",
+            "pageCount": 32,
+            "maxPageBytes": 8192,
+            "first": {
+              "byteOffset": 0,
+              "nextByte": 8192,
+              "nextOffset": 8192,
+              "nextLineOffset": 0,
+              "sha256": "656d90c62ed0d09c1d6bc9c76d21386ea840ce973ce4217cad47e964af4371c4"
+            },
+            "last": {
+              "byteOffset": 253952,
+              "nextByte": 262144,
+              "nextOffset": 262144,
+              "nextLineOffset": 0,
+              "sha256": "544edcdeec2609d4c0c5a05f1db3e715e88dca352f74ea554122d9338f1042d6"
+            },
+            "repeatFirst": true,
+            "totalBytes": 270000,
+            "retained": 262144,
+            "discarded": 7856,
+            "sha256": "cc3aa618a0bcd424c090fb928066cb2ad2fe70d598e75a0435ddcc18e775bfd3"
+          },
+          {
+            "sid": "2c66e718-9a12-4def-90cd-0360d55adbf4",
+            "stream": "stderr",
+            "mode": "lines",
+            "pageCount": 32,
+            "maxPageBytes": 8192,
+            "first": {
+              "byteOffset": 0,
+              "nextByte": 8192,
+              "nextOffset": 910,
+              "nextLineOffset": 2,
+              "sha256": "5943b9f04c868cf3de932a4bae8bc83fb9337ca0c2ce36d17938324c01906a69"
+            },
+            "last": {
+              "byteOffset": 253952,
+              "nextByte": 262144,
+              "nextOffset": 29127,
+              "nextLineOffset": 1,
+              "sha256": "0a935c6b1c30b525b7f855970b3b114f3f9560cf8b8ff870e7cec7481f0aa7cf"
+            },
+            "repeatFirst": true,
+            "totalBytes": 270000,
+            "retained": 262144,
+            "discarded": 7856,
+            "sha256": "82a3c668c7a7d58ccaa56fa0242fa3cfb380bfbbd421421212eca67c1b8a0fc5"
+          }
+        ],
+        "nonzero": {
+          "startCall": "bc253a826bfe4506b1caa4b7988bd7b2",
+          "commandSha256": "e6c14b8a8c7b35f39ac9806a93d90c9ec0cbc910ac3a5a232100f6c160ae2645",
+          "initialCLI": 1,
+          "initialIsError": true,
+          "initialSID": "65934828-d553-4478-9906-848bc48bfafe",
+          "initialState": "failed",
+          "identity": {
+            "session_id": "65934828-d553-4478-9906-848bc48bfafe",
+            "pid": 95024,
+            "pgid": 95024,
+            "uid": 501
+          },
+          "observations": [
+            {
+              "process_state": "failed",
+              "exit_code": 7,
+              "signal": null,
+              "group_gone": true,
+              "code": "process_nonzero_exit"
+            }
+          ]
+        },
+        "runtimeTimeout": {
+          "startCall": "2a6cb92a8b004dd4b6cfac2b1d34a21f",
+          "commandSha256": "d8c23ddaa7f52f9f8356db363aed7f21efacd1cb3b5b38da826912ad571dbf4b",
+          "initialCLI": 0,
+          "initialIsError": false,
+          "initialSID": "28e4df43-aa61-41d4-86d0-c44e818eedb0",
+          "initialState": "succeeded",
+          "identity": {
+            "session_id": "28e4df43-aa61-41d4-86d0-c44e818eedb0",
+            "pid": 95027,
+            "pgid": 95027,
+            "uid": 501
+          },
+          "observations": [
+            {
+              "process_state": "running",
+              "exit_code": null,
+              "signal": null,
+              "group_gone": false
+            },
+            {
+              "process_state": "timed_out",
+              "exit_code": null,
+              "signal": 15,
+              "group_gone": true,
+              "code": "process_timed_out"
+            }
+          ]
+        }
+      },
+      "blockedReason": "No Linux process or output page.",
+      "next": "After Linux admission, collect dual streams, cursors, truncation, actual exit and timeout/error receipts."
+    },
+    {
+      "stepIndex": 2,
+      "state": "pending",
+      "inputs": [
+        "Previously delivered ready SID, two distinct short-wait start calls; no historical SID."
+      ],
+      "actions": [
+        "One interact_with_process per owned SID; offset=0,length=100 reread; get_tool_result, list_sessions, list_processes."
+      ],
+      "Mac": [
+        {
+          "call": "73c1cb97e3bb4c1a92835aa72c06f9fc",
+          "sid": "132f7026-77ce-458c-ab8a-d1734d6a908a",
+          "input": "hello\n",
+          "writtenBytes": 6,
+          "exitCode": 0,
+          "stdout": "ready\necho:hello\n",
+          "stderr": "err\n"
+        },
+        {
+          "call": "8f2980b36f4143069e99a5d4c3f19e6d",
+          "sid": "37d16405-39d2-4528-89c5-4cd30af5b14a",
+          "input": "still\n",
+          "writtenBytes": 6,
+          "exitCode": 0,
+          "stdout": "side\nside:still\n",
+          "stderr": ""
+        }
+      ],
+      "shortWaitStartCalls": [
+        "496e558378854be1af51a31ecf013a70",
+        "33f9ba716f564eefaf491c256fac1dce"
+      ],
+      "blockedReason": "No Linux stdin, session listing, or handle.",
+      "next": "Perform the same operations on the new Linux handles only."
+    },
+    {
+      "stepIndex": 3,
+      "state": "pending",
+      "inputs": [
+        "Mac owned session group and separate companion"
+      ],
+      "actions": [
+        "kill_process by SID, observe SIGTERM; continued read+stdin on companion; signal-zero group check."
+      ],
+      "Mac": {
+        "cancel": [
+          {
+            "cli": 1,
+            "isError": true,
+            "call_id": "7b8f2df5c51d423ea150937af629492a",
+            "session_id": "3d84c522-f10d-4832-ad39-29b043f308df",
+            "signal": 15,
+            "code": "process_cancelled",
+            "process_state": "cancelled",
+            "group_gone": true
+          }
+        ],
+        "kernel": [
+          {
+            "pgid": 95042,
+            "errno": "ESRCH"
+          }
+        ],
+        "agentSignal": [
+          {
+            "start_call_id": "2a6cb92a8b004dd4b6cfac2b1d34a21f",
+            "session_id": "28e4df43-aa61-41d4-86d0-c44e818eedb0",
+            "worker": 95027,
+            "pgid": 95027,
+            "signal": "SIGTERM"
+          },
+          {
+            "start_call_id": "33f9ba716f564eefaf491c256fac1dce",
+            "session_id": "3d84c522-f10d-4832-ad39-29b043f308df",
+            "worker": 95042,
+            "pgid": 95042,
+            "signal": "SIGTERM"
+          }
+        ]
+      },
+      "blockedReason": "No Linux SID or group to cancel. Mac escalation to SIGKILL was not observed.",
+      "next": "Obtain Linux cancel and group-cleanup observations. No artificial timing or signal injection."
+    },
+    {
+      "stepIndex": 4,
+      "state": "pending",
+      "inputs": [
+        "runtime/m6-r19-do03/evidence/mac-complete-attempt.jsonl",
+        "runtime/m6-r19-do03/evidence/linux-business.jsonl"
+      ],
+      "actions": [
+        "Verified Mac page digests, rereads and stream labels; PID/PGID disappearance, seven per-call ledger snapshots, cleanup; independently hashed exported guest receipt and image."
+      ],
+      "Mac": "Same epoch; page rereads stable, cancelled state reread, companion input/outputs segregated. Results are pipe/agent observations, not an OS confinement claim.",
+      "blockedReason": "No same-build paired Linux process evidence. Inherited timing scenarios not observed; no fault injection.",
+      "next": "Reassess remaining inherited gaps with independent evidence; no automatic retry or downstream handoff as passed."
+    }
+  ],
+  "independentReadOnly": [
+    "Mac: signal 0 for the one product-observed PGID after cancellation returned ESRCH; no signal was sent by the observer.",
+    "Mac: read-only, query_only SQLite lookup of seq/type for the original seven call IDs. Not a replacement for device receipts.",
+    "Linux: blank browser as UID 1001 reported namespace and seccomp sandbox; different browser/context from formal admin flow (service user 1000). Do not attribute these results to admin."
+  ],
+  "sourceOnly": [
+    "macOS/Linux command is intentionally /bin/sh -c with command in one argv slot. User data for stdin is not interpolated. cwd is not an OS sandbox: file, network and same-UID access remain the OS user’s. PTY unsupported; list_processes is scoped to tracked active sessions.",
+    "CLI verifies callback Host, path, state, issuer and one-time consumption, PKCE/nonce. Duplicate/error rejection not simulated.",
+    "Linux phase linux-status-fields labels evaluation of all four required strings and subsequent cleanup; exact failed field not recorded. Formal context disables page JavaScript; the separate preflight uses defaults. This is a configuration distinction, not a proven cause.",
+    "TERM/KILL cleanup escalation bounded in source; no forced escalation or proof for voluntarily detached processes."
+  ],
+  "historical": "M13 covers the search/agent authorization baseline, unchanged here. R3–R18 and R19 do01/do02 are historical, not current process evidence. Three independent Mac blank-browser diagnostic hashes are in input.json; not formal authorization or a retroactive attribution of do02.",
+  "fixtureNegatives": [],
+  "inheritedNotObserved": [
+    "delivery/abandon race; cwd/root change only at final pre-spawn check; ordinary proof fence with concurrent same-generation requests; 16 pre-spawn abandoned slots; negative write receipt under lock across restart; late, reordered or revoked acknowledgements, disconnects, search handoff/worker failures and durable file receipts; TERM-resistant group. No fault injection."
+  ],
+  "review": "No candidate fixed/submitted by this session. No tests written or run, no shared index/HEAD/ref changes, no push, publication, production, AWS, M16 or multi-account acceptance. Do not resume on identical conditions."
+}

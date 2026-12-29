@@ -1,0 +1,187 @@
+{
+  "requirement": "req_7cefd134e230a72c",
+  "revision": 29,
+  "stage": "do",
+  "attempt": 5,
+  "stageRun": "stage_9a61b074c4e624b3",
+  "dateLocal": "2026-12-17",
+  "platform": "Darwin arm64",
+  "status": "blocked",
+  "dispatchRequested": {
+    "account": "native Mac Codex #41",
+    "model": "gpt-6.2-astra",
+    "effort": "xhigh",
+    "tier": "fast"
+  },
+  "nativeIdentityReceipt": null,
+  "fixedInput": {
+    "commit": "d31d55e1b62fac05d8dc96914e6ad5b5130107b0",
+    "tree": "f239b84057631bb2863153f5f2cd09e0bc3bccc9",
+    "onlyParent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+    "filesComparedToBlobsAndModes": 214,
+    "unexpectedNonIgnoredPathsBeforeLaunch": [],
+    "deltaFromDo03Exit": [
+      "A reports/m6-acceptance-r29-do04.json"
+    ],
+    "do04IndexSha256": "c453d56ba5b0adad305b6b6fb2cc6f9cd15b7f711dbbf2df8723b0d421088b27",
+    "do04IndexMembersVerified": 42,
+    "noTicketOrBusinessFilesBeforeLaunch": true,
+    "productBuildFromSealedPreflight": "5d9bc137b994266ac7f5ac7eb3ea5121b7339f33ffdbf0eeb3078f4af8754ed5",
+    "productArchiveSha256": "855ba5b0e726143a09cbc1f3a8d126ca402386a9d9ba04277ebce3988f4734e3",
+    "productMembers": 59,
+    "macNodeVersionFromSeal": "v26.15.0",
+    "executor": "runtime/m6-r29-do04/ops/mac.py",
+    "executorSha256": "f9251a3a325fdfc01c96793bb70dec72d900b0688bd9f3e1574b142dcdb4cfca",
+    "sealSha256": "51bdaf63e3ab41a01c153be5b9cfaa1a52dfaf97d020ba07c93c090d87f86893",
+    "directoryClosureSha256": "bbed6a2a6180d2a0c9b297ac3eb1fbc5bf6072f57b4298485414c17e5549f383"
+  },
+  "upstream": {
+    "localSourceAndReceiptRefsChecked": [
+      "M2",
+      "M7",
+      "M8"
+    ],
+    "sourceCommitsAncestorsOfM13": true,
+    "m13Impact": "Preserve existing search, workspace, channel and drain behavior. No product edits or M13 regression claims in Do05."
+  },
+  "actualExecution": {
+    "prelaunchReadOnlyInspectExit": 0,
+    "managementCommand": "env -i PATH=/usr/bin:/bin LANG=C /private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -B runtime/m6-r29-do04/ops/mac.py --independently-reviewed-seal 51bdaf63e3ab41a01c153be5b9cfaa1a52dfaf97d020ba07c93c090d87f86893 bbed6a2a6180d2a0c9b297ac3eb1fbc5bf6072f57b4298485414c17e5549f383",
+    "managementLaunchCount": 1,
+    "managementToolSession": 13716,
+    "managementExit": 1,
+    "controllerPid": 11516,
+    "controllerExpectedPgid": 11516,
+    "controllerExit": 1,
+    "roleEntry": "entered",
+    "controllerFirstDiagnostic": {
+      "rowOrdinal": 8,
+      "source": "controller",
+      "operation": "management",
+      "substage": "admin_login",
+      "acceptance": "unknown",
+      "isError": "unknown",
+      "linked": "unknown",
+      "fieldClass": "admission",
+      "reason": "authorization",
+      "decision": "stop"
+    },
+    "parentFirstClassification": "rejected_or_unconfirmed",
+    "parentFailure": {
+      "stage": "control",
+      "error": "other",
+      "errno": null
+    },
+    "controllerBootstrapFailure": null,
+    "signalReportedByManagement": [],
+    "ticketConsumed": true,
+    "retry": false,
+    "productCallSidPidMapping": null,
+    "businessReceiptExported": false,
+    "auditExported": false
+  },
+  "teardown": {
+    "rolesConfirmed": false,
+    "portsReleased": false,
+    "storageRemoved": false,
+    "cleanupErrors": [
+      "role_cleanup_unconfirmed",
+      "storage_cleanup_unconfirmed"
+    ],
+    "businessDirectoryRetireReceiptExported": false,
+    "identityAtAcquisition": {
+      "parentDevIno": [
+        16777233,
+        265310
+      ],
+      "childDevIno": [
+        16777233,
+        1243473123
+      ],
+      "ownersDevIno": [
+        16777233,
+        1243473125
+      ]
+    },
+    "independentPostExitGroupPortOrDirectoryObservation": null,
+    "interpretation": "False is not proof of live groups, open listeners or a still-present directory. No search, signal, deletion, or credential inspection after failure."
+  },
+  "artifactsAddedByReviewedExecutor": {
+    "runtime/m6-r29-do04/evidence/mac-control.json": {
+      "sha256": "8f56704c21996be8d1b60a60ca82b35940c0fc6e149eacca6ce21a2b3391ba5c",
+      "bytes": 819,
+      "mode": "0o600"
+    },
+    "runtime/m6-r29-do04/evidence/mac-controller-entry.json": {
+      "sha256": "757fdd02a2e60e84a744f01551730704d0e02817b23e9df1d19f3b4b9a5ebd3e",
+      "bytes": 132,
+      "mode": "0o600"
+    },
+    "runtime/m6-r29-do04/evidence/mac-controller-owner.json": {
+      "sha256": "ec5964f873f174de0c5d8e07475432b788539285a5f416fd35e51359b95a204a",
+      "bytes": 52,
+      "mode": "0o600"
+    },
+    "runtime/m6-r29-do04/evidence/mac-directory-owner.json": {
+      "sha256": "fd98ce3633eb01628998ea6bd1091507a26f3ecb3717eb8831fa4191346626fb",
+      "bytes": 514,
+      "mode": "0o600"
+    },
+    "runtime/m6-r29-do04/evidence/mac-failure-stage.json": {
+      "sha256": "784cc77408257f92583dc7ed1eccb27ae77e4913f47f7295b92b7f199850d802",
+      "bytes": 300,
+      "mode": "0o600"
+    },
+    "runtime/m6-r29-do04/evidence/mac-owners-identity.json": {
+      "sha256": "0c1645258348536cf80a6be4c85033fcf0d4500f65665112ada957ea5af2969e",
+      "bytes": 232,
+      "mode": "0o600"
+    },
+    "runtime/m6-r29-do04/evidence/mac-provision-fds.json": {
+      "sha256": "d6cece521bd9ba3a4baee994537b373906a0766c4e03921850d14f4d34aa757d",
+      "bytes": 279,
+      "mode": "0o600"
+    },
+    "runtime/m6-r29-do04/mac-launch-once": {
+      "sha256": "df991ec995498c98e5c05381d89a297626964ab8de9514a8372a81cf3a2d59d2",
+      "bytes": 222,
+      "mode": "0o600"
+    }
+  },
+  "steps": [
+    {
+      "stepIndex": 0,
+      "status": "blocked",
+      "missing": "No product start call, device/workspace/cwd or SID/PID/PGID/UID mapping."
+    },
+    {
+      "stepIndex": 1,
+      "status": "blocked",
+      "missing": "No separate stdout/stderr pages, cursor bounds/truncation, exit 7, timeout or invalid_cursor and same-SID follow-up after >12 s."
+    },
+    {
+      "stepIndex": 2,
+      "status": "blocked",
+      "missing": "No stdin round trip, lists, short wait handle or SSE resumption. Management PTY and tool session are not product evidence."
+    },
+    {
+      "stepIndex": 3,
+      "status": "blocked",
+      "missing": "No product cancel, TERM/KILL evidence or independently verified group disappearance."
+    },
+    {
+      "stepIndex": 4,
+      "status": "blocked",
+      "missing": "No seven-group persistent finals, stable rereads, stream separation, complete audit or confirmed teardown. Linux not authorized."
+    }
+  ],
+  "evidenceBoundary": {
+    "observedThisAttempt": "Fixed input, artifact hashes, read-only candidate check, one management invocation with original wait, controller and cleanup receipts. Specific cause inside the admin login is not determined. No additional status code inferred.",
+    "priorWork": "Do04 empty-directory retirement is historical, not Do05 business directory cleanup. Do03 ticket not used.",
+    "fixtureOrExternalShellSubstitution": false,
+    "workspaceIsOsSandbox": false,
+    "permissionBoundary": "cwd and same-UID private directories do not confine device commands beyond the agent user’s actual permissions.",
+    "newTestsOrProductEdits": false
+  },
+  "next": "Management: independently reconcile the recorded identities, role groups/listeners and retained storage, and diagnose the admin_login denial using authorized redacted evidence. The one-time permit cannot be reused. No Linux, review approval, release, commit or push."
+}

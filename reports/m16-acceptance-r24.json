@@ -1,0 +1,1005 @@
+{
+  "schema": "m16-acceptance-report-v1",
+  "requirementId": "req_e125b41bc5444976",
+  "title": "meadeo-mcp · M16 并发调用隔离、工作区写锁与幂等提交",
+  "revision": 24,
+  "stage": "do",
+  "status": "ready_for_independent_review",
+  "acceptanceClaim": "not_accepted_by_do",
+  "generatedAt": "2026-12-22T07:24:35+00:00",
+  "scopeNote": "修订24按操作者正式豁免与既有真实跨 UID 证据完成证据归档与契约补充；不改产品实现、不新增单元测试、不重跑已完成的 r19/r20 业务验证，保留全部真实证据与风险边界。",
+  "input": {
+    "checkpoint": "b643298e0d9c9869400247e01113a329bdb5a5e8",
+    "checkpointTree": "5603f5a8b8f84f1ae7bbada117acfe45d9430c3e",
+    "checkpointPathCount": 345,
+    "unchangedPathCount": 345,
+    "modifiedPathCount": 0,
+    "missingPathCount": 0,
+    "modeChangedPathCount": 0,
+    "sharedHeadReadOnly": "75d60feaa047e3c5bd90d552a229f6a042340d00",
+    "recentAcceptedM6Commit": "84e3793cf2a1e6a2fcf6eaaf9c091e665a188cf0",
+    "priorCheckpoint": "7d7abf044cb3646d0045a9db32a714f170cb15f4",
+    "priorCheckpointTree": "567cbd9faf3339e2db81b3637250e77af1eee44f",
+    "priorToCurrentChangedPaths": [
+      "tools/m16/verify_r23_evidence.py"
+    ],
+    "priorToCurrentChangedPathCount": 1,
+    "priorToCurrentProductSourceChanged": false,
+    "snapshotPath": "evidence/m16/r24-final/source-snapshot.json",
+    "checkpointVerificationPath": "evidence/m16/r24-final/checkpoint-verification.json",
+    "sourceBuildSha": "54f2cacec673e0598821926cb2352b588888452330e46d09684dbab63589d85a",
+    "r20SourceBuildSha": "54f2cacec673e0598821926cb2352b588888452330e46d09684dbab63589d85a",
+    "pythonSourceCount": 63,
+    "predecessors": [
+      {
+        "id": "req_e4e643392799dd49",
+        "title": "M5 核心文件工具、原子编辑与读回",
+        "commit": "7ddbe80a2b1d1632bf7ea130d9e8e1f2a7034cfc",
+        "sourceRef": "refs/heads/aih/requirements/edc75d252d7ca7d4e872c7e3a16eb6ce3f23e2a467ea4796f8a91fb9b01fb6f0/req_e4e643392799dd49-r12-7ddbe80a2b1d",
+        "receiptRef": "refs/aih/publications/edc75d252d7ca7d4e872c7e3a16eb6ce3f23e2a467ea4796f8a91fb9b01fb6f0/a7e7e5c12ecf50e2a3f899a618d8a77f98c798e2278c374c6759d077e1b0c67c",
+        "verified": true
+      },
+      {
+        "id": "req_7cefd134e230a72c",
+        "title": "M6 真实命令、进程会话、stdin与输出分页",
+        "commit": "84e3793cf2a1e6a2fcf6eaaf9c091e665a188cf0",
+        "sourceRef": "refs/heads/aih/requirements/edc75d252d7ca7d4e872c7e3a16eb6ce3f23e2a467ea4796f8a91fb9b01fb6f0/req_7cefd134e230a72c-r48-84e3793cf2a1",
+        "receiptRef": "refs/aih/publications/edc75d252d7ca7d4e872c7e3a16eb6ce3f23e2a467ea4796f8a91fb9b01fb6f0/e6bf493c079243f24e908db2acc0aec18ed9eaf3468039c09a7ee8e4dada6851",
+        "verified": true
+      },
+      {
+        "id": "req_54113806f4fc66dc",
+        "title": "M8 持久异步调用、事件游标与实时结果 API",
+        "commit": "5e34dceb83f4a92d4db47526d22989a02e500cec",
+        "sourceRef": "refs/heads/aih/requirements/edc75d252d7ca7d4e872c7e3a16eb6ce3f23e2a467ea4796f8a91fb9b01fb6f0/req_54113806f4fc66dc-r5-5e34dceb83f4",
+        "receiptRef": "refs/aih/publications/edc75d252d7ca7d4e872c7e3a16eb6ce3f23e2a467ea4796f8a91fb9b01fb6f0/b24954f25086cccf25e24c41cb3bbe7d7d27c00c8179289e28cb197c05511da4",
+        "verified": true
+      },
+      {
+        "id": "req_34db71bcfa664426",
+        "title": "M13 有界搜索会话、游标分页与停止",
+        "commit": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+        "sourceRef": "refs/heads/aih/requirements/edc75d252d7ca7d4e872c7e3a16eb6ce3f23e2a467ea4796f8a91fb9b01fb6f0/req_34db71bcfa664426-r2-db7d8aa3c394",
+        "receiptRef": "refs/aih/publications/edc75d252d7ca7d4e872c7e3a16eb6ce3f23e2a467ea4796f8a91fb9b01fb6f0/f7d2ce935f773647759ecf6bfc5d33a5d71772522b47de5c7fd42b7eea4be5ff",
+        "verified": true
+      },
+      {
+        "id": "req_ebd35998de4d44c2",
+        "title": "M14 设备重连、租约 fencing 与离线任务恢复",
+        "commit": "795cbcbea78fa33e7e0beb72b132ad32a7bb526e",
+        "sourceRef": "refs/heads/aih/requirements/b1e09696266d03eb6c90a2e072606a2bf7731ded35354fb2d9279b3e8a448475/req_ebd35998de4d44c2-r11-795cbcbea78f",
+        "receiptRef": "refs/aih/publications/b1e09696266d03eb6c90a2e072606a2bf7731ded35354fb2d9279b3e8a448475/f8b72a10c76528b62567579cac979d1d0755f868a3c331bdc17d482afa7fb894",
+        "verified": true
+      }
+    ]
+  },
+  "implementation": {
+    "changedProductPathsFromCheckpoint": [],
+    "verificationTooling": [
+      {
+        "path": "tools/m16/build_r24_evidence.py",
+        "bytes": 97471,
+        "sha256": "7cf2643f3ce01dde5a95abac390510b4b9c98b95a53ca1cc3cb5f42945e15e73",
+        "role": "r24 证据白名单归档构建器（非产品源码、非单元测试）"
+      },
+      {
+        "path": "tools/m16/verify_r24_evidence.py",
+        "bytes": 61771,
+        "sha256": "cef02622eb8cb2e9848db450e683ebafabb7723ea91947b221fc9b7594c763f5",
+        "role": "r24 只读归档一致性校验器（非产品源码、非单元测试）"
+      }
+    ],
+    "notes": [
+      "产品源码、服务、agent、协议、数据库与权限实现均未改动；345 个固定输入路径的内容与 Git 模式全部一致。",
+      "未编写或新增单元测试；只做证据归档与只读一致性校验，未重放 r19/r20 已完成的真实业务验证。",
+      "未提交、未推送、未切换分支或改写共享索引；r19/r20 报告、索引、证据原样保留，r23 残留校验器亦原样保留。",
+      "r24 新增文件仅位于 evidence/m16/r24-final、reports/m16-acceptance-r24.json 与两个归档辅助脚本。"
+    ],
+    "inheritedFromRevisions": {
+      "r19": {
+        "report": "reports/m16-acceptance-r19.json",
+        "bytes": 46677,
+        "sha256": "d823159eb2e269970b8d693fee42d62864de5d2e6fd8499858c4cdaafa57a81c"
+      },
+      "r20": {
+        "report": "reports/m16-acceptance-r20.json",
+        "bytes": 36911,
+        "sha256": "9807e94c0f4d89a9f20c881eee2f0583c9c011d0a2663ad4b0e19dbfbe8eba17"
+      },
+      "r23VerifierRetainedUnchanged": "tools/m16/verify_r23_evidence.py"
+    }
+  },
+  "acceptanceContractExecution": [
+    {
+      "index": 1,
+      "commandTemplate": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-file \"$WRITE_REQUEST_FILE\" --idempotency-key \"$WRITE_KEY\"",
+      "availability": "executed_in_r19_not_rerun_in_r24",
+      "executedInRevision20": false,
+      "priorExpectationMet": true,
+      "evidencePath": "reports/m16-acceptance-r19.json",
+      "priorEvidencePath": "evidence/m16/r19-final/05-cli-iso.json",
+      "priorEvidencePointers": [
+        "results.exactConcurrentCliWrite"
+      ],
+      "executedInRevision24": false,
+      "originalContractCommandUnchanged": true,
+      "contractDeltaPath": "evidence/m16/r24-final/contract-delta.json"
+    },
+    {
+      "index": 2,
+      "commandTemplate": "python3 -m meadeo_mcp --home \"$ADMIN_HOME\" ctl --url \"$MCP_BASE\" workspaces locks --id \"$WORKSPACE_ID\"",
+      "availability": "executed_in_r19_not_rerun_in_r24",
+      "executedInRevision20": false,
+      "priorExpectationMet": true,
+      "evidencePath": "reports/m16-acceptance-r19.json",
+      "priorEvidencePath": "evidence/m16/r19-final/05-cli-iso.json",
+      "priorEvidencePointers": [
+        "results.exactAdminLocksAndCalls.locks",
+        "results.lockProcessAndWaitResult.locksAfter"
+      ],
+      "executedInRevision24": false,
+      "originalContractCommandUnchanged": true,
+      "contractDeltaPath": "evidence/m16/r24-final/contract-delta.json"
+    },
+    {
+      "index": 3,
+      "commandTemplate": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"list_sessions\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"$DEVICE_ID\\\",\\\"workspaceId\\\":\\\"$WORKSPACE_ID\\\"}}\"",
+      "availability": "executed_in_r19_not_rerun_in_r24",
+      "executedInRevision20": false,
+      "priorExpectationMet": true,
+      "evidencePath": "reports/m16-acceptance-r19.json",
+      "priorEvidencePath": "evidence/m16/r19-final/05-cli-iso.json",
+      "priorEvidencePointers": [
+        "results.exactListSessions",
+        "results.processIsolationAndCancel"
+      ],
+      "executedInRevision24": false,
+      "originalContractCommandUnchanged": true,
+      "contractDeltaPath": "evidence/m16/r24-final/contract-delta.json"
+    },
+    {
+      "index": 4,
+      "commandTemplate": "python3 -m meadeo_mcp --home \"$ADMIN_HOME\" ctl --url \"$MCP_BASE\" calls list --workspace \"$WORKSPACE_ID\" --include-queue",
+      "availability": "executed_in_r19_not_rerun_in_r24",
+      "executedInRevision20": false,
+      "priorExpectationMet": true,
+      "evidencePath": "reports/m16-acceptance-r19.json",
+      "priorEvidencePath": "evidence/m16/r19-final/05-cli-iso.json",
+      "priorEvidencePointers": [
+        "results.exactAdminLocksAndCalls.callsList",
+        "evidence/m16/r19-final/10-conc20.json:finalAdmin"
+      ],
+      "executedInRevision24": false,
+      "originalContractCommandUnchanged": true,
+      "contractDeltaPath": "evidence/m16/r24-final/contract-delta.json"
+    }
+  ],
+  "requiredEvidence": [
+    {
+      "requirement": "并发提交时间线、幂等键/请求摘要/call映射",
+      "status": "verified",
+      "evidencePaths": [
+        "evidence/m16/r19-final/05-cli-iso.json",
+        "evidence/m16/r19-final/06-idempotency.json",
+        "evidence/m16/r19-final/10-conc20.json"
+      ],
+      "actualResults": {
+        "cliConcurrentOverlap": true,
+        "cliCallId": "abbbccd58f06489fb895032be485693a",
+        "idempotencyKeySha256": "035553191c407289e80ed8963625cc332b5898aaa1c8fa50b9fed173bff7359a",
+        "requestDigest": "95adc028303ffb5ab16e6fc4d3f2ac2a1f46d182883a1fce8490463b05b72eb1",
+        "contextId": "425316d143ac4f10b6290527b78fc27f",
+        "subject": "203d2e29-36fa-45db-a033-8fd60e23420f",
+        "tenant": "local",
+        "serverSideSameKeyCallIds": [
+          "99fc8b30985d4b4087b300e7421d535a",
+          "99fc8b30985d4b4087b300e7421d535a"
+        ],
+        "duplicateInsertBlocked": {
+          "blocked": true,
+          "errorType": "IntegrityError"
+        },
+        "sameKeyDifferentContentCode": "idempotency_conflict",
+        "conc40ClientInFlightPeak": 40,
+        "conc40QueueQueuedPeak": 38,
+        "conc40QueueActivePeak": 9,
+        "conc40ActiveSlotsPeak": 10,
+        "waveWallSeconds": 160.244
+      },
+      "carriedForwardFrom": "reports/m16-acceptance-r19.json#/requiredEvidence/0"
+    },
+    {
+      "requirement": "同文件写冲突、输出隔离和单次副作用证据",
+      "status": "verified",
+      "evidencePaths": [
+        "evidence/m16/r19-final/04-access.json",
+        "evidence/m16/r19-final/05-cli-iso.json",
+        "evidence/m16/r19-final/07-search.json",
+        "evidence/m16/r19-final/10-conc20.json",
+        "evidence/m16/r24-final/cross-host-checks.json",
+        "evidence/m16/r24-final/r20-lease-fenced-mapping.json"
+      ],
+      "actualResults": {
+        "conditionalWriteOutcomes": [
+          {
+            "code": "digest_mismatch",
+            "afterSha256": null
+          },
+          {
+            "code": null,
+            "afterSha256": "5c68dbdd46ed3901b27624425de0dcb8fcf0db0695d160d3e20f4ed056781e96"
+          }
+        ],
+        "conditionalFileContent": "C2\n",
+        "sharedOrderFiles": {
+          "order-a.txt": "order-a\n",
+          "order-b.txt": "order-b\n"
+        },
+        "execOnlyReadCode": "target_permission_denied",
+        "execOnlyWriteCode": "target_permission_denied",
+        "execOnlyProcessState": "exited",
+        "execOnlyLeases": [],
+        "processIsolationBState": "exited",
+        "searchChecksPassed": 18,
+        "searchCrossGetMore": null,
+        "searchCrossStop": null,
+        "concPrivateSameNameWritesOk": true,
+        "concOutputsIsolated": true,
+        "concCancelOneSpares19": true,
+        "concSharedRaceOneWinnerPerWorkspace": true,
+        "concSingleDispatchPerCall": true,
+        "crossHostOsBoundary": {
+          "status": "verified",
+          "checksTotal": 31,
+          "checksPassed": 31,
+          "uids": [
+            501,
+            503
+          ],
+          "distinctUids": true,
+          "distinctDevices": true,
+          "distinctWorkspaces": true,
+          "notWaived": true
+        }
+      },
+      "carriedForwardFrom": "reports/m16-acceptance-r19.json#/requiredEvidence/1"
+    },
+    {
+      "requirement": "agent重启后的锁恢复与队列终态",
+      "status": "verified",
+      "evidencePaths": [
+        "evidence/m16/r19-final/11-restart.json",
+        "evidence/m16/r19-final/09-oauth-revoke.json",
+        "evidence/m16/r19-final/02-target-switch.json",
+        "evidence/m16/r19-final/08-queue-revoke.json",
+        "evidence/m16/r20-final/02-lease-fenced-timeline.json",
+        "evidence/m16/r20-final/03-target-write-and-idempotency.json",
+        "evidence/m16/r20-final/04-lanes-overlap.json",
+        "evidence/m16/r20-final/05-db-readonly.json",
+        "evidence/m16/r20-final/06-cleanup-and-scope.json",
+        "evidence/m16/r24-final/r20-lease-fenced-mapping.json"
+      ],
+      "actualResults": {
+        "agentStopEpoch": {
+          "before": 1,
+          "afterStop": {
+            "epoch": 1,
+            "revoked": 0
+          },
+          "afterRestart": 2
+        },
+        "agentStopQueuedCall": "ffc60b1c42b6465c96f9b0deec13b9f6",
+        "agentStopTerminal": {
+          "call_id": "ffc60b1c42b6465c96f9b0deec13b9f6",
+          "epoch": 2,
+          "error": null,
+          "messageId": "049a5a57768942d6b0cbf5aac5bfdc07",
+          "state": "succeeded"
+        },
+        "serviceRestartQueuedCall": "466e000c24de47a89cb7528fafad3cdd",
+        "serviceRestartTerminal": {
+          "call_id": "466e000c24de47a89cb7528fafad3cdd",
+          "epoch": 3,
+          "error": null,
+          "messageId": "1e64c6e5da33405e94845ecdd311f77d",
+          "state": "succeeded"
+        },
+        "revokeQueuedCall": "79d310ef495848bc9ee65cfba065c386",
+        "revokeTerminal": {
+          "blocked_on": null,
+          "call_id": "79d310ef495848bc9ee65cfba065c386",
+          "epoch": null,
+          "error": "management_revoked",
+          "fairness_seq": 10,
+          "finished_at": 1797788675.6033049,
+          "message_id": null,
+          "queue_state": "revoked",
+          "started_at": null,
+          "state": "failed",
+          "tool": "write_file",
+          "workspace_id": "7bd1e610-c26f-4906-9b56-99b9f25ab7fa"
+        },
+        "oauthRevokeQueuedCall": "d65cfd6eb0594a45ba06678998f2d717",
+        "oauthRevokeQueuedTerminal": {
+          "blocked_on": null,
+          "call_id": "d65cfd6eb0594a45ba06678998f2d717",
+          "call_state": "failed",
+          "epoch": null,
+          "error": "authorization_revoked",
+          "finished_at": 1797788523.9274812,
+          "message_id": null,
+          "queue_error": "authorization_revoked",
+          "queue_state": "failed",
+          "started_at": null
+        },
+        "oauthRevokeHeartbeatsAccepted": 8,
+        "oauthRevokeDisconnects": 0,
+        "oauthRevokeHolderCall": "9dc6b65972cd44d5a42ab61cfcfa4f80",
+        "oauthRevokeHolderTerminal": [
+          {
+            "error": null,
+            "message_id": "a47884a1ac7d40bcb72679b0932bee9e",
+            "state": "succeeded"
+          }
+        ],
+        "targetSwitchQueuedCall": "2d35cf74a8c1454598f29e6ec33b0927",
+        "targetSwitchTerminalAfterSwitch": {
+          "call_state": "failed",
+          "error": "target_changed",
+          "message_id": null,
+          "queue_error": "target_changed",
+          "queue_state": "cancelled"
+        },
+        "targetSwitchTerminalAfterReconnect": [
+          {
+            "call_state": "failed",
+            "error": "target_changed",
+            "queue_error": "target_changed",
+            "queue_state": "cancelled"
+          }
+        ],
+        "targetSwitchAgentRestartedOnline": true,
+        "leaseFencedObserved": {
+          "observed": true,
+          "count": 1,
+          "diagnostic": "naturally_observed",
+          "revision": 20,
+          "attempt": 1,
+          "callId": "b2e554b770e64051bd34a9578b2b019f",
+          "messageId": "83b2067df82d4ae0bb53cac9c4b3d00c",
+          "requestId": "8fcf34a36d54427ba542b5c19c68320f",
+          "validationAt": 1797795870.894463,
+          "epoch2CommitWall": 1797795870.907443,
+          "discardedAt": 1797795870.926734,
+          "discardedReason": "lease_fenced",
+          "discardedDetail": "lease_fenced",
+          "candidateState": "reconciling",
+          "candidateError": "device_disconnected",
+          "candidateResultPresent": false,
+          "evidencePath": "evidence/m16/r20-final/02-lease-fenced-timeline.json"
+        },
+        "residualActiveLeasesFinal": [],
+        "residualQueueFinal": [],
+        "r20TargetWrite": {
+          "callId": "044926ad6d1543a4aaf1e59203cef0fa",
+          "dispatchCount": 1,
+          "agentAReceiveCount": 1,
+          "agentBReceiveCount": 0,
+          "sideEffectCount": 1,
+          "finalSha256": "1e0e1ea262dcec9ac70b66f14a705c990acf107cac839032c0224032548b6534",
+          "leaseHeldAtPublish": true,
+          "leaseReleasedBeforeEpoch2": true
+        },
+        "r20ResidualActiveLeases": [],
+        "r20ResidualQueue": [],
+        "r20Mapping": {
+          "path": "evidence/m16/r24-final/r20-lease-fenced-mapping.json",
+          "preservedFromRevision": 20,
+          "rerunInRevision24": false,
+          "targetWriteCallId": "044926ad6d1543a4aaf1e59203cef0fa",
+          "fencedCandidateCallId": "b2e554b770e64051bd34a9578b2b019f"
+        }
+      },
+      "carriedForwardFrom": "reports/m16-acceptance-r19.json#/requiredEvidence/2"
+    },
+    {
+      "requirement": "在本卡已有的真实重叠请求与有界队列中，保留一个确已排队且尚未派发的授权 fixture 调用。通过 M7 已交付的管理入口撤销它的工作区授权，关联 call_id、排队/撤权/后续状态和两端实际记录，证明该调用未派发且未产生目标副作用。用具有调用资格但无该资源权限的主体核对结果仍不可读取；区分缺少身份与资源授权拒绝。",
+      "status": "verified",
+      "evidencePaths": [
+        "evidence/m16/r19-final/08-queue-revoke.json",
+        "evidence/m16/r19-final/09-oauth-revoke.json"
+      ],
+      "actualResults": {
+        "workspaceId": "bbd8144e-5ff3-4e0f-b3be-e5b06ec138c7",
+        "queuedCallId": "f1ee44692fcf452bbc8eb108798d0a44",
+        "holderCallId": "55a7c151ee0c4337bfaf072ac466533c",
+        "queuedSubmission": {
+          "call_id": "f1ee44692fcf452bbc8eb108798d0a44",
+          "error": null,
+          "exit": 0,
+          "idempotencyReused": false,
+          "queue": {
+            "ahead": 0,
+            "blockedOn": "private:e3d0e1d429aadd78c9159edeb5e672ca:bbd8144e-5ff3-4e0f-b3be-e5b06ec138c7",
+            "enqueuedAt": 1797788664.019777,
+            "error": null,
+            "fairnessSeq": 3,
+            "finishedAt": null,
+            "position": 1,
+            "retryAfter": 0.25,
+            "startedAt": null,
+            "state": "queued"
+          },
+          "state": "queued"
+        },
+        "queueSnapshotBeforeRevoke": [
+          {
+            "blocked_on": "private:e3d0e1d429aadd78c9159edeb5e672ca:bbd8144e-5ff3-4e0f-b3be-e5b06ec138c7",
+            "call_id": "f1ee44692fcf452bbc8eb108798d0a44",
+            "call_state": "queued",
+            "epoch": null,
+            "error": null,
+            "fairness_seq": 3,
+            "finished_at": null,
+            "message_id": null,
+            "queue_error": null,
+            "queue_state": "queued",
+            "started_at": null,
+            "wire_revision": null
+          }
+        ],
+        "revoke": {
+          "exit": 0,
+          "status": "revoked",
+          "workspaceId": "bbd8144e-5ff3-4e0f-b3be-e5b06ec138c7"
+        },
+        "terminalQueueAfterRevoke": {
+          "blocked_on": null,
+          "call_id": "f1ee44692fcf452bbc8eb108798d0a44",
+          "call_state": "failed",
+          "epoch": null,
+          "error": "management_revoked",
+          "fairness_seq": 3,
+          "finished_at": 1797788665.1353369,
+          "message_id": null,
+          "queue_error": "management_revoked",
+          "queue_state": "revoked",
+          "started_at": null,
+          "wire_revision": null
+        },
+        "permitCountBeforeAfter": [
+          0,
+          0
+        ],
+        "dispatchAttemptsAfterRevoke": [],
+        "sideEffectAfterRevoke": [
+          {
+            "receipt_state": "intent",
+            "target_after": null,
+            "target_before": null
+          }
+        ],
+        "fileBeforeQueue": {
+          "exists": true,
+          "inode": 1250747128,
+          "mtimeNs": 1797788663043275471,
+          "sha256": "26adc02ad8a9e7129f7fcbf4773f47453762100b2e2eb52598d22bd1bf6dc639",
+          "size": 14
+        },
+        "fileAfterRevoke": {
+          "exists": true,
+          "inode": 1250747128,
+          "mtimeNs": 1797788663043275471,
+          "sha256": "26adc02ad8a9e7129f7fcbf4773f47453762100b2e2eb52598d22bd1bf6dc639",
+          "size": 14
+        },
+        "agentLog": {
+          "callIdMatches": 0,
+          "events": [],
+          "exists": true,
+          "requestIdMatches": 0
+        },
+        "serverLog": {
+          "callIdMatches": 0,
+          "events": [],
+          "exists": true,
+          "requestIdMatches": 1
+        },
+        "holderAlreadyDispatched": {
+          "callId": "55a7c151ee0c4337bfaf072ac466533c",
+          "start": {
+            "call_id": "55a7c151ee0c4337bfaf072ac466533c",
+            "error": null,
+            "exit": 0,
+            "idempotencyReused": false,
+            "state": "acknowledged"
+          },
+          "callFinal": [
+            {
+              "error": null,
+              "state": "succeeded"
+            }
+          ],
+          "leaseFinal": [
+            {
+              "release_reason": "workspace_drained",
+              "released_at": "2026-12-20T17:44:26.117372+00:00",
+              "state": "released"
+            }
+          ]
+        },
+        "auth": {
+          "missingIdentity": {
+            "status": 401
+          },
+          "otherEligibleSubjectCall": {
+            "error": "call_not_found",
+            "status": 404
+          },
+          "otherEligibleSubjectWorkspace": {
+            "error": "workspace_not_found",
+            "status": 404
+          },
+          "otherEligibleSubjectGlobal": {
+            "error": "workspace_scope_required",
+            "status": 403
+          },
+          "managerAfterRevoke": {
+            "error": "call_not_found",
+            "status": 404
+          },
+          "otherMcpSubjectGetResult": {
+            "code": "call_not_found",
+            "state": null
+          },
+          "ownerMcpAfterRevoke": {
+            "code": "target_authorization_changed",
+            "state": null
+          }
+        },
+        "denialDistinction": {
+          "missingIdentity": "401",
+          "otherEligibleSubjectNoResourcePermission": "404/403 或 MCP call_not_found",
+          "ownerAfterRevoke": "403 target_authorization_changed"
+        }
+      },
+      "carriedForwardFrom": "reports/m16-acceptance-r19.json#/requiredEvidence/3"
+    }
+  ],
+  "fiveSteps": [
+    {
+      "stepIndex": 0,
+      "status": "done",
+      "title": "可信对话/OAuth/配额与有界队列",
+      "verified": "服务端绑定已验证 OAuth 主体/租户、可信宿主/空间/连接/对话与目标版本；无适配器/缺失/伪造/重放/跨连接/跨账号拒绝；有界队列/配额满载返回可重试 capacity_exhausted；同幂等请求不被满载拒绝；目标首绑 CAS 与切换隔离已实测。",
+      "operatorWaiver": "真实硬件/平台认证器 WebAuthn 按 2026-12-22 操作者豁免记录为 operator_waived、passed=false、realHardwareWebAuthnVerified=false；WebAuthnFixture(fmt=none) 仅作协议接线与负例证据。",
+      "evidence": [
+        "evidence/m16/r19-final/01-security.json",
+        "evidence/m16/r19-final/02-target-switch.json",
+        "evidence/m16/r19-final/03-capacity.json",
+        "evidence/m16/r19-final/06-idempotency.json",
+        "evidence/m16/r24-final/operator-waiver-real-webauthn.md.txt",
+        "evidence/m16/r24-final/contract-delta.json"
+      ]
+    },
+    {
+      "stepIndex": 1,
+      "status": "done",
+      "title": "写租约、心跳/epoch、私有副本与 OS 边界",
+      "verified": "写租约包含 owner/epoch/绝对期限；断线不续租，重启对账后释放；撤销后停续租/停派发；私有副本隔离、共享目标互斥、exec-only 只读执行与可写进程占锁均已实测。真实 Mac UID501/UID503 跨宿主实验 31/31 通过：直接 OS 探针与 agent 沙箱双向拒绝对方文件系统/信号/网络，MCP 文件/进程/句柄越界拒绝，清理无残留且生产 9527 未变更。修订20 同构建补充：epoch 1 写租约发布时持有、成功前释放且早于 epoch 2 提交。",
+      "evidence": [
+        "evidence/m16/r19-final/04-access.json",
+        "evidence/m16/r19-final/09-oauth-revoke.json",
+        "evidence/m16/r19-final/11-restart.json",
+        "evidence/m16/r20-final/03-target-write-and-idempotency.json",
+        "evidence/m16/r20-final/05-db-readonly.json",
+        "evidence/m16/r24-final/cross-host-result.json",
+        "evidence/m16/r24-final/cross-host-checks.json",
+        "evidence/m16/r24-final/cross-host-provenance.json"
+      ]
+    },
+    {
+      "stepIndex": 2,
+      "status": "done",
+      "title": "幂等键、请求摘要与唯一约束",
+      "verified": "同 key 同内容并发复用同 call/单 permit/单 attempt/单副作用；同 key 异内容 409/idempotency_conflict；DB 唯一约束阻断重复插入；不同对话/租户不复用。",
+      "evidence": [
+        "evidence/m16/r19-final/06-idempotency.json",
+        "evidence/m16/r19-final/05-cli-iso.json",
+        "evidence/m16/r19-final/03-capacity.json",
+        "evidence/m16/r20-final/03-target-write-and-idempotency.json",
+        "evidence/m16/r24-final/r20-lease-fenced-mapping.json"
+      ]
+    },
+    {
+      "stepIndex": 3,
+      "status": "done",
+      "title": "文件/进程/搜索/结果/事件/取消隔离",
+      "verified": "列表、文件、进程组、stdin/stdout、搜索游标、结果、事件与取消按主体/对话/目标隔离；已知句柄跨会话拒绝且无副作用；同域取消一路不影响其余 19 路；管理审计收紧且最小披露；跨 UID 句柄/目标越界拒绝已实测。",
+      "scopeNote": "M9 才提供的暂停/恢复/纠偏接口不在 M16 现有能力中，未把缺少接口记作隔离通过。",
+      "evidence": [
+        "evidence/m16/r19-final/01-security.json",
+        "evidence/m16/r19-final/04-access.json",
+        "evidence/m16/r19-final/05-cli-iso.json",
+        "evidence/m16/r19-final/07-search.json",
+        "evidence/m16/r19-final/10-conc20.json",
+        "evidence/m16/r24-final/cross-host-checks.json"
+      ]
+    },
+    {
+      "stepIndex": 4,
+      "status": "done",
+      "title": "两组 20 路真实重叠、重启/撤权与候选证据",
+      "verified": "同授权 20 对话 + 两业务账号各 10 路合计 40 路真实重叠完成（客户端峰值在途 40、活跃 10、排队 38）；同名私有写、共享竞争、进程、搜索分页、续查、断连重连、跨句柄与取消一路均实测；排队撤权 fixture 与重启终态、迁移、候选内脱敏证据和索引已生成。跨 UID501/503 31/31 检查通过且不在豁免范围。修订20 在同一固定构建自然命中旧代结果 validation → epoch 2 提交 → 显式 lease_fenced 拒收：目标写单次副作用、后继 0 执行、8 路峰值并发、幂等复用/冲突、跨对话拒绝、无残留锁/队列与完整清理；r24 逐项映射且未重跑/覆盖。",
+      "limits": "受控时序下 1 次自然命中不等同任意负载统计保证；不承诺任意外部进程 exactly-once，未知副作用保留 unknown 且不自动重放。",
+      "evidence": [
+        "evidence/m16/r19-final/10-conc20.json",
+        "evidence/m16/r19-final/11-restart.json",
+        "evidence/m16/r19-final/08-queue-revoke.json",
+        "evidence/m16/r19-final/12-migration.json",
+        "evidence/m16/r19-final/index.json",
+        "evidence/m16/r20-final/02-lease-fenced-timeline.json",
+        "evidence/m16/r20-final/03-target-write-and-idempotency.json",
+        "evidence/m16/r20-final/04-lanes-overlap.json",
+        "evidence/m16/r20-final/05-db-readonly.json",
+        "evidence/m16/r20-final/06-cleanup-and-scope.json",
+        "evidence/m16/r20-final/index.json",
+        "evidence/m16/r24-final/cross-host-result.json",
+        "evidence/m16/r24-final/cross-host-checks.json",
+        "evidence/m16/r24-final/r20-lease-fenced-mapping.json",
+        "evidence/m16/r24-final/index.json"
+      ]
+    }
+  ],
+  "reviewItemClosure": [
+    {
+      "item": 1,
+      "name": "fail-closed（含 host_adapters 为空）",
+      "status": "verified",
+      "detail": "私有工具无适配器/缺失/伪造/过期/重放/错误连接/撤销适配器均拒绝，公开 server_info 保留。",
+      "evidence": "evidence/m16/r19-final/01-security.json"
+    },
+    {
+      "item": 2,
+      "name": "不可移用宿主/空间/对话绑定与 tenant ACL",
+      "status": "verified",
+      "detail": "自有服务协议/适配器实测自报标签拒绝、连接/上下文绑定、跨账号与不同租户隔离；跨宿主 UID501/503 隔离 31/31 通过；原生 ChatGPT 证明属 M12，不在本卡范围。",
+      "evidence": [
+        "evidence/m16/r19-final/01-security.json",
+        "evidence/m16/r19-final/02-target-switch.json",
+        "evidence/m16/r19-final/06-idempotency.json",
+        "evidence/m16/r24-final/cross-host-checks.json"
+      ]
+    },
+    {
+      "item": 3,
+      "name": "独立真实用户确认",
+      "status": "operator_waived_not_verified",
+      "detail": "挑战一次性/短期限/CAS/陈旧与重用冲突/跨账号不能代办已用软件 WebAuthnFixture(fmt=none) 验证；真实硬件/平台认证器要求按 2026-12-22 操作者豁免记录处理，passed=false、realHardwareWebAuthnVerified=false，禁止写成真实用户确认通过。",
+      "evidence": [
+        "evidence/m16/r19-final/02-target-switch.json",
+        "evidence/m16/r24-final/operator-waiver-real-webauthn.md.txt",
+        "evidence/m16/r24-final/contract-delta.json"
+      ]
+    },
+    {
+      "item": 4,
+      "name": "read/write/exec 权限解析",
+      "status": "verified",
+      "detail": "exec-only 可确认目标并真实运行隔离只读进程，文件读写被拒；可写进程占写锁。",
+      "evidence": "evidence/m16/r19-final/04-access.json"
+    },
+    {
+      "item": 5,
+      "name": "撤销后停止派发与续租",
+      "status": "verified",
+      "detail": "OAuth 撤销后排队零派发、心跳 ACK 但租约冻结并释放，已派发 holder 保持原归属一次完成；目标切换取消旧排队调用。",
+      "evidence": [
+        "evidence/m16/r19-final/09-oauth-revoke.json",
+        "evidence/m16/r19-final/02-target-switch.json"
+      ]
+    },
+    {
+      "item": 6,
+      "name": "已知未发送安全终结",
+      "status": "verified_for_probed_paths",
+      "detail": "排队撤权、目标切换和断连场景均 failed_not_sent 且零 permit/attempt；已发送无回执未知副作用保留 unknown，不自动重放，不作 exactly-once 承诺。",
+      "evidence": [
+        "evidence/m16/r19-final/08-queue-revoke.json",
+        "evidence/m16/r19-final/02-target-switch.json",
+        "evidence/m16/r19-final/11-restart.json"
+      ]
+    },
+    {
+      "item": 7,
+      "name": "脱敏原始证据进入固定候选",
+      "status": "verified",
+      "detail": "候选内 evidence/m16/r24-final/ 含豁免原文、契约 delta、检查点/构建快照、跨宿主 31/31 脱敏投影与来源映射、r20 接管映射及完整索引；不复制 live home/DB/凭据/原始 stdout/stderr。",
+      "evidence": "evidence/m16/r24-final/index.json"
+    },
+    {
+      "item": 8,
+      "name": "全局审计授权收紧",
+      "status": "verified",
+      "detail": "普通 calls:read 无 workspace 返回 403 workspace_scope_required；独立管理员全局审计按租户过滤且最小披露。",
+      "evidence": [
+        "evidence/m16/r19-final/01-security.json",
+        "evidence/m16/r19-final/05-cli-iso.json"
+      ]
+    }
+  ],
+  "migrationProbe": {
+    "evidence": "evidence/m16/r19-final/12-migration.json",
+    "cases": {
+      "fresh": {
+        "sourceVersion": 0,
+        "repeatMigrationStable": true,
+        "firstExit": 0,
+        "secondExit": 0,
+        "schemaVersion": 19,
+        "quickCheck": "ok",
+        "foreignKeyCheck": [],
+        "m16SchemaVerified": true,
+        "beforeSha256": null,
+        "afterSha256": "7c95b97b34c19062296f4569d3eb8dda02d46481609a9e155b8930cea4211535"
+      },
+      "negative_missing_column": {
+        "sourceVersion": null,
+        "repeatMigrationStable": null,
+        "firstExit": null,
+        "secondExit": null,
+        "schemaVersion": null,
+        "quickCheck": null,
+        "foreignKeyCheck": null,
+        "m16SchemaVerified": null,
+        "beforeSha256": "3ab08c052e0bd55a6248206552cb8eede666389ab97d5cc52cd664dc38bb4902",
+        "afterSha256": "3ab08c052e0bd55a6248206552cb8eede666389ab97d5cc52cd664dc38bb4902"
+      },
+      "v17": {
+        "sourceVersion": 17,
+        "repeatMigrationStable": true,
+        "firstExit": 0,
+        "secondExit": 0,
+        "schemaVersion": 19,
+        "quickCheck": "ok",
+        "foreignKeyCheck": [],
+        "m16SchemaVerified": true,
+        "beforeSha256": "7d430bce7d22834e02859cccd53613ca915e9ae2604f788af28509af9b9e52c9",
+        "afterSha256": "f690d1c51b399956bdbb1997bd36ade99b6417037cb52bf45c2a6662fe53b609"
+      },
+      "v18": {
+        "sourceVersion": 18,
+        "repeatMigrationStable": true,
+        "firstExit": 0,
+        "secondExit": 0,
+        "schemaVersion": 19,
+        "quickCheck": "ok",
+        "foreignKeyCheck": [],
+        "m16SchemaVerified": true,
+        "beforeSha256": "7f69125c580c3b6d3af8a6881ef1b22dd79ac7c5bed40b506046f75a5e7c0714",
+        "afterSha256": "dc8eea25f3f7080bce052dab69c1c36f67f9e855ab7e6ace1f6e48d7046d4c78"
+      }
+    },
+    "negative": {
+      "fixture": "v18-missing-grant_id",
+      "refused": true,
+      "exitCode": 1,
+      "rolledBackUnchanged": true
+    },
+    "carriedForwardFrom": "reports/m16-acceptance-r19.json#/migrationProbe",
+    "rerunInRevision24": false
+  },
+  "categorizedEvidence": {
+    "actualBusinessValidation": [
+      "r19：40 路真实重叠（同授权 20 对话 + 两账号各 10 路）完成私有/共享写、进程、搜索分页与取消一路，其余 19 路继续且结果归属正确。",
+      "r20：同一固定构建自然命中 epoch 1 旧代结果在 epoch 2 提交后以 lease_fenced 拒收，目标写单次副作用、后继 0 接收、8 路重叠、无残留锁/队列。",
+      "r24 继承：真实 Mac UID501/UID503 跨宿主 OS 边界 31/31 检查通过，含 agent 双向隔离、直接 OS 探针、MCP 句柄/目标拒绝、清理与生产 9527 未变更。",
+      "r19：并发 CLI 同幂等键写复用同 call/单副作用；管理锁/队列可见 owner/epoch/expiry/waiters；排队未派发 fixture 经管理入口撤权后零派发、零目标副作用；OAuth 撤销后停续租与停派发；迁移 fresh/V17/V18→V19 稳定。"
+    ],
+    "negativeFixturesAndAssertions": [
+      "无适配器私有请求拒绝；公开只读 server_info 保留；缺失身份 401、缺失上下文 401、自报标签/篡改/过期/重放/连接不匹配/适配器撤销均拒绝。",
+      "同账号错项目、另一有效业务账号、跨宿主导入均拒绝；普通 calls:read 跨项目无 workspace 返回 403；跨会话已知句柄/结果/搜索/进程拒绝且无副作用。",
+      "同 key 异内容 idempotency_conflict；容量满载返回 capacity_exhausted 且不无限堆积；exec-only 文件读写拒绝、进程可运行且可写进程占锁。"
+    ],
+    "independentReadOnlyObservation": [
+      "r20：SQLite mode=ro 原始库不复制观察，核对 permit/attempt/sideEffect、epoch 提交顺序与无残留终态。",
+      "r19：管理 CLI/API 只读观察 locks/calls 与迁移 quick_check/foreign_key_check；r24：只读 Git 检查点/源码构建/前置回执核对。"
+    ],
+    "softwareFixturesNotRealUserConfirmation": [
+      "WebAuthnFixture(fmt=none) 仅用于协议接线、CAS、重放和拒绝负例；不是真实硬件/平台认证器确认，报告不将该软件 fixture 记作真实用户确认通过。"
+    ],
+    "operatorWaivedNotHardwareVerified": [
+      "real_user_confirmation 按操作者正式豁免记录处理：status=operator_waived、passed=false、realHardwareWebAuthnVerified=false；授权原文原样归档于 operator-waiver-real-webauthn.md.txt。"
+    ],
+    "notVerifiedOrOutOfScope": [
+      "真实硬件 WebAuthn 认证器手势未经实测（操作者豁免且 passed=false）；软件 fmt=none fixture 仅作协议/负例。",
+      "Linux 或其他 OS 未运行；OS 边界结论仅覆盖本次 Mac Darwin UID501/UID503 路径。",
+      "M9 暂停/恢复/纠偏接口与 M12 原生 ChatGPT 证明不在本卡已交付范围；未把缺少接口记作隔离通过。",
+      "不承诺任意外部进程跨崩溃 exactly-once；未知副作用保留 unknown，不自动重放。"
+    ],
+    "historicalIterationsNotUsedAsPass": [
+      "r19/r20 之前历史迭代、跨宿主前两次尝试及 r20 calibration/test1-5 仅作诊断，不作为 r24 验收通过计数。"
+    ]
+  },
+  "operatorWaiver": {
+    "status": "operator_waived",
+    "passed": false,
+    "realHardwareWebAuthnVerified": false,
+    "realUserConfirmationPassed": false,
+    "waivedByOperator": true,
+    "waivedAt": "2026-12-22",
+    "waivedBy": "需求所有者/操作者（本机控制台用户）",
+    "authorizationStatement": "授权豁免 M16 真实 WebAuthn 认证器要求",
+    "reason": "本机为 Mac mini，无内置 Touch ID 硬件；操作者不准备使用外部 FIDO2 安全密钥或移动设备 hybrid 认证器。",
+    "recordPath": "evidence/m16/r24-final/operator-waiver-real-webauthn.md.txt",
+    "bytes": 1433,
+    "sha256": "057bf5acb327b9131e6edb66b61828f5eeb029f5604264091150d509b1df22b5",
+    "originalText": "# M16 操作者豁免记录：真实 WebAuthn 硬件认证器要求\n\n- 记录时间：2026-12-22\n- 需求：req_e125b41bc5444976（meadeo-mcp · M16 并发调用隔离、工作区写锁与幂等提交）\n- 当前修订：20（Do stage_bd5b89af28893b3f paused）\n- 授权人：需求所有者/操作者（本机控制台用户）在会话中明确指示：「授权豁免 M16 真实 WebAuthn 认证器要求」\n- 原因：本机为 Mac mini，无内置 Touch ID 生物识别硬件；操作者不准备使用外部 FIDO2 安全密钥或移动设备 hybrid 认证器。\n\n## 豁免范围\n- 豁免 M16 验收中「real_user_confirmation：真实平台认证器/真实硬件用户 WebAuthn 手势」这一项硬件认证器前置要求。\n- 已有软件 WebAuthnFixture（fmt=none）仅作为协议接线/负例测试证据保留，报告中必须明确标注为软件 fixture / 未经真实硬件认证器验证，不得写成真实用户确认通过。\n- `cross_host_os_boundary` 不在豁免范围：其真实跨 UID501/UID503 agent 隔离证据已独立通过（31/31 checks，exit 0，证据见 `os-boundary-attempt/cross-host-result.json` 与 `cross-host-3f94581e/`）。\n\n## 约束\n- 不伪造真实 WebAuthn/硬件认证器记录；不降低其它验收项；不绕过独立 Review/验收/发布门禁。\n- 后续验收报告必须如实记录本操作者豁免、软件 fixture 的未验证属性、豁免时间与授权原文。\n",
+    "softwareFixture": {
+      "value": "WebAuthnFixture(fmt=none)",
+      "notRealUserConfirmation": true,
+      "realHardwareWebAuthnVerified": false,
+      "scopeNote": "软件 fixture / 未经真实硬件认证器验证，仅作为协议接线与负例证据，不得写成真实用户确认通过。"
+    }
+  },
+  "crossHostOsBoundary": {
+    "status": "verified",
+    "waived": false,
+    "executedInRevision24": false,
+    "sourceRunDate": "2026-12-22",
+    "checksTotal": 31,
+    "checksPassed": 31,
+    "failedChecks": [],
+    "exitCode": 0,
+    "exitCodeBasis": "操作者交接记录 exit 0；原始 rootPopup.rc=0 且 result.ok=true、31/31 checks 通过。",
+    "identities": {
+      "agentAUid": 501,
+      "agentBUid": 503,
+      "agentBGid": 20,
+      "distinctUids": true,
+      "distinctDevices": true,
+      "distinctWorkspaces": true
+    },
+    "osBoundary": {
+      "directOsAtoB": {
+        "probeUid": 501,
+        "peerFilesystemAndSignals": "DENIED"
+      },
+      "directOsBtoA": {
+        "probeUid": 503,
+        "peerFilesystemAndSignals": "DENIED"
+      },
+      "agentSandboxAtoB": {
+        "euid": 501,
+        "allPeerAndNetworkChecks": "DENIED",
+        "ownSeedOk": true
+      },
+      "agentSandboxBtoA": {
+        "euid": 503,
+        "allPeerAndNetworkChecks": "DENIED",
+        "ownSeedOk": true
+      }
+    },
+    "cleanup": {
+      "cleanupComplete": true,
+      "uid503BaseRemoved": true,
+      "leftoverProcesses": [],
+      "leftoverProcessesCount": 0,
+      "deviceBStatusAfterStop": "offline",
+      "deviceBLeaseEnded": true,
+      "deviceBLeaseEndReason": "disconnect",
+      "listenerStopped": true,
+      "production9527Unchanged": true,
+      "production9527Endpoint": "127.0.0.1:9527",
+      "r20ReportSha256Unchanged": "9807e94c0f4d89a9f20c881eee2f0583c9c011d0a2663ad4b0e19dbfbe8eba17"
+    },
+    "fixtureNote": "跨宿主探针中的目标确认仍使用软件 WebAuthnFixture(fmt=none)；它不构成真实用户确认，真实硬件认证器项仍为 operator_waived/passed=false。",
+    "evidencePaths": [
+      "evidence/m16/r24-final/cross-host-result.json",
+      "evidence/m16/r24-final/cross-host-checks.json",
+      "evidence/m16/r24-final/cross-host-provenance.json"
+    ]
+  },
+  "revision20Verification": {
+    "status": "verified",
+    "checksPassed": 22,
+    "checksTotal": 22,
+    "naturalLeaseFencedHit": true,
+    "attempt": 1,
+    "delayMs": 0,
+    "exitCode": 0,
+    "rerunInRevision24": false,
+    "mappingPath": "evidence/m16/r24-final/r20-lease-fenced-mapping.json",
+    "actualResults": {
+      "targetWriteCallId": "044926ad6d1543a4aaf1e59203cef0fa",
+      "fencedCandidateCallId": "b2e554b770e64051bd34a9578b2b019f",
+      "fencedCandidateMessageId": "83b2067df82d4ae0bb53cac9c4b3d00c",
+      "validationEpoch": 1,
+      "validationAt": 1797795870.894463,
+      "epoch2CommitWall": 1797795870.907443,
+      "discardedAt": 1797795870.926734,
+      "discardedReason": "lease_fenced",
+      "candidateState": "reconciling",
+      "candidateError": "device_disconnected",
+      "candidateResultPresent": false,
+      "successfulResultEvents": 0,
+      "targetDispatchCount": 1,
+      "targetSideEffectCount": 1,
+      "candidateSideEffectCount": 0,
+      "lanesPeakInFlight": 8,
+      "lanesAtEpochCommit": 5,
+      "unknownWritesNotReplayed": true,
+      "nonTerminalLeases": [],
+      "nonTerminalQueue": []
+    }
+  },
+  "environmentBlockers": [],
+  "environmentBlockersDisposition": [
+    {
+      "id": "real_user_confirmation",
+      "previousStatus": "blocked",
+      "status": "operator_waived",
+      "passed": false,
+      "realHardwareWebAuthnVerified": false,
+      "basis": "需求所有者 2026-12-22 正式豁免真实 WebAuthn 硬件认证器要求；软件 fixture 仍标注未验证。",
+      "evidence": "evidence/m16/r24-final/operator-waiver-real-webauthn.md.txt"
+    },
+    {
+      "id": "cross_host_os_boundary",
+      "previousStatus": "blocked",
+      "status": "verified",
+      "waived": false,
+      "basis": "真实 Mac UID501/UID503 agent 与直接 OS 探针 31/31 检查通过，清理无残留，生产 9527 未变更。",
+      "evidence": "evidence/m16/r24-final/cross-host-checks.json"
+    }
+  ],
+  "residualRisks": [
+    "不承诺任意外部进程跨崩溃 exactly-once；只对本次可观察标记、permit/attempt、单次副作用和调用计数作结论；无法确认时保留 unknown，不自动重放。",
+    "OS 沙箱与跨宿主边界证据覆盖本次 Mac Darwin UID501/UID503 路径；Linux 或其他平台未运行。",
+    "lease_fenced 自然命中为受控时序下的 1 次实证（8 路重叠），不等同于任意网络/负载下必然复现的统计证明。",
+    "真实硬件/平台认证器 WebAuthn 手势未经实测；按操作者豁免记录以 operator_waived、passed=false、realHardwareWebAuthnVerified=false 保留，软件 fmt=none fixture 不能写成真实用户确认。",
+    "并发公平性为受控负载下的峰值/顺序观察，不等同于任意生产负载的延迟 SLA。",
+    "M9 暂停/恢复/纠偏接口与 M12 原生 ChatGPT 证明仍不在本卡已交付范围。",
+    "r24 仅做证据归档与只读一致性核对，未重跑 r19/r20 业务；复用依据是 345 个输入路径与 63 份产品源码构建摘要 54f2cacec673e0598821926cb2352b588888452330e46d09684dbab63589d85a 未变。"
+  ],
+  "evidenceIndex": {
+    "path": "evidence/m16/r24-final/index.json",
+    "bytes": 55780,
+    "sha256": "4e156a519b3d09351de4fa1a0d6ca924bc45202d490de0407a9d676df2d9cf16",
+    "artifactCount": 51
+  },
+  "revision24Verification": {
+    "name": "修订24归档一致性与隐私边界只读校验",
+    "tool": "tools/m16/verify_r24_evidence.py",
+    "status": "verified",
+    "verificationRun": {
+      "command": "python3 tools/m16/verify_r24_evidence.py --closure-dir <local-raw-evidence>",
+      "exitCode": 0,
+      "checksTotal": 167,
+      "checksPassed": 167,
+      "readOnly": true
+    }
+  },
+  "handoff": {
+    "doCompleted": true,
+    "readyForIndependentReview": true,
+    "humanAcceptanceCompleted": false,
+    "readyForHumanAcceptance": false,
+    "notSubmittedOrPublished": true,
+    "acceptanceClaim": "not_accepted_by_do",
+    "reviewShouldInspect": [
+      "evidence/m16/r24-final/index.json",
+      "evidence/m16/r24-final/source-snapshot.json",
+      "evidence/m16/r24-final/checkpoint-verification.json",
+      "evidence/m16/r24-final/operator-waiver-real-webauthn.md.txt",
+      "evidence/m16/r24-final/contract-delta.json",
+      "evidence/m16/r24-final/cross-host-result.json",
+      "evidence/m16/r24-final/cross-host-checks.json",
+      "evidence/m16/r24-final/cross-host-provenance.json",
+      "evidence/m16/r24-final/r20-lease-fenced-mapping.json",
+      "reports/m16-acceptance-r24.json",
+      "tools/m16/verify_r24_evidence.py"
+    ],
+    "nextGate": "独立 Review 核对固定候选、证据索引与豁免/跨宿主边界；人工验收、源码提交与发布分别执行门禁。"
+  }
+}

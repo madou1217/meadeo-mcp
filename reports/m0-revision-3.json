@@ -1,0 +1,456 @@
+{
+  "requirement": "req_a477550f52a24b76",
+  "executionRevision": 3,
+  "scope": "M0 document and read-only baseline checks; M1 chain only parsed, never executed",
+  "step3": {
+    "utc": "2026-12-03T07:14:44.089265+00:00",
+    "targetSHA256": "7e21ee2d993a276720e9e4c70749deee3b66afe175022d27e24c3a99cf6b3db7",
+    "shellCheck": {
+      "argv": [
+        "/bin/sh",
+        "-n"
+      ],
+      "input": "M1 fenced shell in docs/M0-target-contract.md",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "matchedOriginalM1Steps": [
+      "M1-a1",
+      "M1-a2",
+      "M1-a3",
+      "M1-a4",
+      "M1-a5"
+    ],
+    "matchedOriginalAcceptanceGroups": [
+      "python3 -m meadeo_mcp --home \"$SERVER_HOME\" server migrate",
+      "python3 -m meadeo_mcp --home \"$SERVER_HOME\" server serve --host 127.0.0.1 --port 18977",
+      "curl --fail --silent --show-error \"$MCP_BASE/healthz\" && curl --fail --silent --show-error \"$MCP_BASE/readyz\"",
+      "python3 -m meadeo_mcp --home \"$ADMIN_HOME\" ctl --url \"$MCP_BASE\" config set logLevel info\npython3 -m meadeo_mcp --home \"$ADMIN_HOME\" ctl --url \"$MCP_BASE\" config get logLevel"
+    ],
+    "checkedChainOrder": [
+      "python3 -m meadeo_mcp --home \"$SERVER_HOME\" server migrate",
+      "start_server",
+      "python3 -m meadeo_mcp --home \"$ADMIN_HOME\" ctl --url \"$MCP_BASE\" bootstrap import --from-server-home \"$SERVER_HOME\"",
+      "expect_level warning",
+      "python3 -m meadeo_mcp --home \"$ADMIN_HOME\" ctl --url \"$MCP_BASE\" config set logLevel info",
+      "expect_level info",
+      "stop_server",
+      "python3 -m meadeo_mcp --home \"$SERVER_HOME\" server migrate",
+      "start_server",
+      "expect_level info",
+      "stop_server"
+    ],
+    "checkedAbsolutePaths": [
+      "/.well-known/oauth-protected-resource/mcp",
+      "/agent/v1/connect",
+      "/api/v1",
+      "/api/v1/audit?call=ID",
+      "/api/v1/calls",
+      "/api/v1/calls/{id}",
+      "/api/v1/calls/{id}/events?after=0&limit=100",
+      "/api/v1/calls/{id}/{pause,correct,resume,cancel,reconcile}",
+      "/api/v1/config/{key}",
+      "/api/v1/devices/pair",
+      "/api/v1/devices/pairings",
+      "/api/v1/devices/{id}",
+      "/api/v1/metrics",
+      "/api/v1/status",
+      "/api/v1/workspaces",
+      "/api/v1/workspaces/{id}",
+      "/api/v1/workspaces/{id}/locks",
+      "/healthz",
+      "/mcp",
+      "/readyz"
+    ],
+    "checkedAdminProfileKeys": [
+      "authMode",
+      "credentialRef",
+      "origin",
+      "schemaVersion"
+    ],
+    "downstreamRows": 19,
+    "referenceCapabilities": 26
+  },
+  "step4Observations": [
+    {
+      "probe": "AWS TCP listening ports",
+      "utc": "2026-12-03T07:15:05.596333+00:00",
+      "argv": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "aws",
+        "ss -ltn"
+      ],
+      "exit": 0,
+      "result": [
+        22,
+        53,
+        7788,
+        9527,
+        9528,
+        18777,
+        20241,
+        37127,
+        39167,
+        52268,
+        61029
+      ],
+      "stderr": ""
+    },
+    {
+      "probe": "Mac cloudflared process present",
+      "utc": "2026-12-03T07:15:05.599146+00:00",
+      "argv": [
+        "pgrep",
+        "-x",
+        "cloudflared"
+      ],
+      "exit": 1,
+      "result": false,
+      "stderr": ""
+    },
+    {
+      "probe": "AWS cloudflared unit",
+      "utc": "2026-12-03T07:15:05.601197+00:00",
+      "argv": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "aws",
+        "systemctl is-active cloudflared"
+      ],
+      "exit": 0,
+      "result": "active",
+      "stderr": ""
+    },
+    {
+      "probe": "AWS local ingress match proxy.meadeo.com",
+      "utc": "2026-12-03T07:15:05.608050+00:00",
+      "argv": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "aws",
+        "cloudflared --config /etc/cloudflared/config.yml tunnel ingress rule https://proxy.meadeo.com/health"
+      ],
+      "exit": 0,
+      "result": [
+        "Matched rule #0",
+        "hostname: proxy.meadeo.com",
+        "service: http://127.0.0.1:9527"
+      ],
+      "stderr": ""
+    },
+    {
+      "probe": "AWS local ingress match mcp.meadeo.com",
+      "utc": "2026-12-03T07:15:05.636983+00:00",
+      "argv": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "aws",
+        "cloudflared --config /etc/cloudflared/config.yml tunnel ingress rule https://mcp.meadeo.com/health"
+      ],
+      "exit": 0,
+      "result": [
+        "Matched rule #1",
+        "service: http_status:404"
+      ],
+      "stderr": ""
+    },
+    {
+      "probe": "public GET https://mcp.meadeo.com/health",
+      "utc": "2026-12-03T07:15:08.200725+00:00",
+      "argv": [
+        "curl",
+        "-q",
+        "--silent",
+        "--show-error",
+        "--connect-timeout",
+        "8",
+        "--max-time",
+        "16",
+        "--output",
+        "/dev/null",
+        "--write-out",
+        "%{http_code}",
+        "https://mcp.meadeo.com/health"
+      ],
+      "exit": 0,
+      "result": "404",
+      "stderr": ""
+    },
+    {
+      "probe": "public GET https://mcp.meadeo.com/healthz",
+      "utc": "2026-12-03T07:15:08.523982+00:00",
+      "argv": [
+        "curl",
+        "-q",
+        "--silent",
+        "--show-error",
+        "--connect-timeout",
+        "8",
+        "--max-time",
+        "16",
+        "--output",
+        "/dev/null",
+        "--write-out",
+        "%{http_code}",
+        "https://mcp.meadeo.com/healthz"
+      ],
+      "exit": 0,
+      "result": "404",
+      "stderr": ""
+    },
+    {
+      "probe": "public GET https://mcp.meadeo.com/mcp",
+      "utc": "2026-12-03T07:15:08.524292+00:00",
+      "argv": [
+        "curl",
+        "-q",
+        "--silent",
+        "--show-error",
+        "--connect-timeout",
+        "8",
+        "--max-time",
+        "16",
+        "--output",
+        "/dev/null",
+        "--write-out",
+        "%{http_code}",
+        "https://mcp.meadeo.com/mcp"
+      ],
+      "exit": 0,
+      "result": "404",
+      "stderr": ""
+    },
+    {
+      "probe": "public GET https://mcp.meadeo.com/.well-known/oauth-authorization-server",
+      "utc": "2026-12-03T07:15:08.679642+00:00",
+      "argv": [
+        "curl",
+        "-q",
+        "--silent",
+        "--show-error",
+        "--connect-timeout",
+        "8",
+        "--max-time",
+        "16",
+        "--output",
+        "/dev/null",
+        "--write-out",
+        "%{http_code}",
+        "https://mcp.meadeo.com/.well-known/oauth-authorization-server"
+      ],
+      "exit": 0,
+      "result": "404",
+      "stderr": ""
+    },
+    {
+      "probe": "public GET https://mcp.meadeo.com/.well-known/oauth-protected-resource/mcp",
+      "utc": "2026-12-03T07:15:09.397568+00:00",
+      "argv": [
+        "curl",
+        "-q",
+        "--silent",
+        "--show-error",
+        "--connect-timeout",
+        "8",
+        "--max-time",
+        "16",
+        "--output",
+        "/dev/null",
+        "--write-out",
+        "%{http_code}",
+        "https://mcp.meadeo.com/.well-known/oauth-protected-resource/mcp"
+      ],
+      "exit": 0,
+      "result": "404",
+      "stderr": ""
+    },
+    {
+      "probe": "public GET https://proxy.meadeo.com/health",
+      "utc": "2026-12-03T07:15:09.404668+00:00",
+      "argv": [
+        "curl",
+        "-q",
+        "--silent",
+        "--show-error",
+        "--connect-timeout",
+        "8",
+        "--max-time",
+        "16",
+        "--output",
+        "/dev/null",
+        "--write-out",
+        "%{http_code}",
+        "https://proxy.meadeo.com/health"
+      ],
+      "exit": 0,
+      "result": "404",
+      "stderr": ""
+    },
+    {
+      "probe": "AWS container inventory, formatted fields",
+      "utc": "2026-12-03T07:15:09.413151+00:00",
+      "argv": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "aws",
+        "sudo -n docker ps -a --format '{{.Names}} {{.Image}} {{.Status}} {{.Ports}}' --filter name=nexus"
+      ],
+      "exit": 0,
+      "result": "meadeo-nexus-nexusdock-run-2e96aaca44b0 agentdockio/nexusdock:latest Up 35 hours (unhealthy) 18777/tcp\nmeadeo-nexus-nexusdock-run-6ee8be23dc02 agentdockio/nexusdock:latest Up 36 hours (healthy) 18777/tcp\nmeadeo-nexus-nexusdock-1 agentdockio/nexusdock:latest Up 36 hours (healthy) 127.0.0.1:18777->18777/tcp",
+      "stderr": ""
+    },
+    {
+      "probe": "AWS private proxy origin /health status",
+      "utc": "2026-12-03T07:15:09.607001+00:00",
+      "argv": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "aws",
+        "curl -q --silent --show-error --connect-timeout 4 --max-time 8 --output /dev/null --write-out '%{http_code}' -H 'Host: proxy.meadeo.com' http://127.0.0.1:9527/health"
+      ],
+      "exit": 0,
+      "result": "404",
+      "stderr": ""
+    },
+    {
+      "probe": "Mac IPv4/IPv6 loopback TCP connect (no payload)",
+      "utc": "2026-12-03T07:15:10.431437+00:00",
+      "argv": [
+        "python3",
+        "-c",
+        "import errno, socket\nfor port in (9527, 9528, 18977, 18978):\n    for af, addr in ((socket.AF_INET, '127.0.0.1'), (socket.AF_INET6, '::1')):\n        with socket.socket(af, socket.SOCK_STREAM) as s:\n            s.settimeout(1)\n            result = s.connect_ex((addr, port))\n            print(addr, port, errno.errorcode.get(result, result))"
+      ],
+      "exit": 0,
+      "result": "127.0.0.1 9527 0\n::1 9527 ECONNREFUSED\n127.0.0.1 9528 0\n::1 9528 ECONNREFUSED\n127.0.0.1 18977 ECONNREFUSED\n::1 18977 ECONNREFUSED\n127.0.0.1 18978 ECONNREFUSED\n::1 18978 ECONNREFUSED",
+      "stderr": ""
+    }
+  ],
+  "repositoryChecks": [
+    {
+      "argv": [
+        "/bin/sh",
+        "-c",
+        "git status --short && git rev-parse HEAD"
+      ],
+      "utc": "2026-12-03T07:15:50.191505+00:00",
+      "exit": 0,
+      "stdout": " M README.md\n?? docs/M0-architecture.md\n?? docs/M0-protocol.md\n?? docs/M0-rollout.md\n?? docs/M0-target-contract.md\n?? locks/\n?? reports/m0-baseline.json\n?? reports/m0-environment.json\n?? reports/m0-protocol-check.json\n?? reports/m0-revision-3.json\n?? reports/mac-live-local-20261202.json\n?? reports/requirements-management-batch-meadeo-mcp.json\n75d60feaa047e3c5bd90d552a229f6a042340d00\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "utc": "2026-12-03T07:15:50.228317+00:00",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_all_six_platforms (test_core.CoreTests.test_all_six_platforms) ... ok\ntest_archive_traversal (test_core.CoreTests.test_archive_traversal) ... ok\ntest_atomic_private_state (test_core.CoreTests.test_atomic_private_state) ... ok\ntest_bad_port (test_core.CoreTests.test_bad_port) ... ok\ntest_credential_in_url_denied (test_core.CoreTests.test_credential_in_url_denied) ... ok\ntest_https_origin (test_core.CoreTests.test_https_origin) ... ok\ntest_loopback (test_core.CoreTests.test_loopback) ... ok\ntest_loopback_lookalike_denied (test_core.CoreTests.test_loopback_lookalike_denied) ... ok\ntest_missing_structured (test_core.CoreTests.test_missing_structured) ... ok\ntest_paths_denied (test_core.CoreTests.test_paths_denied) ... ok\ntest_query_denied (test_core.CoreTests.test_query_denied) ... ok\ntest_redirect_refused (test_core.CoreTests.test_redirect_refused) ... ok\ntest_remote_http_denied (test_core.CoreTests.test_remote_http_denied) ... ok\ntest_safe_archive_extract (test_core.CoreTests.test_safe_archive_extract) ... ok\ntest_safe_archive_name (test_core.CoreTests.test_safe_archive_name) ... ok\ntest_sse (test_core.CoreTests.test_sse) ... ok\ntest_sse_budget (test_core.CoreTests.test_sse_budget) ... ok\ntest_sse_multiline (test_core.CoreTests.test_sse_multiline) ... ok\ntest_sse_wrong_id (test_core.CoreTests.test_sse_wrong_id) ... ok\ntest_structured (test_core.CoreTests.test_structured) ... ok\ntest_tar_symlink_denied (test_core.CoreTests.test_tar_symlink_denied) ... ok\ntest_text_json (test_core.CoreTests.test_text_json) ... ok\ntest_unsupported_platform_not_mislabeled (test_core.CoreTests.test_unsupported_platform_not_mislabeled) ... ok\ntest_zip_traversal_denied (test_core.CoreTests.test_zip_traversal_denied) ... ok\n\n----------------------------------------------------------------------\nRan 24 tests in 0.005s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--help"
+      ],
+      "utc": "2026-12-03T07:15:50.369536+00:00",
+      "exit": 0,
+      "stdout": "usage: python3.15 -m meadeo_mcp [-h] [--home HOME]\n                                {install,setup,run,enable-service,status,token,bridge,doctor,verify-local,verify} ...\n\nMeadeo self-hosted MCP onboarding and acceptance\n\npositional arguments:\n  {install,setup,run,enable-service,status,token,bridge,doctor,verify-local,verify}\n    install             Download and verify a pinned native device agent\n    setup               Pair using a one-time code obtained by the owner in\n                        the Web UI\n    run                 Run the configured node in the foreground\n    enable-service      Install an own-user autostart service\n    status              Read local pairing status without printing tokens\n    token               Store an MCP-only access token typed by the owner\n    bridge              Serve stdin/stdout MCP for clients without remote HTTP\n                        support\n    doctor              Read-only public HTTPS/authentication diagnostics\n    verify-local        Real native tool tests in a temporary workspace\n    verify              Authorized remote acceptance; no administrator\n                        credential is collected\n\noptions:\n  -h, --help            show this help message and exit\n  --home HOME           Isolated state directory; does not change existing\n                        AgentDock or RDC\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "utc": "2026-12-03T07:15:50.473121+00:00",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "step4": {
+    "utc": "2026-12-03T07:15:50.493906+00:00",
+    "unchangedSHA256": {
+      "docs/M0-architecture.md": "c58378c1b4f646465aa0f4edb27bd3afdc9d707c6d03f8a503c8f2f3fd116bcc",
+      "docs/M0-protocol.md": "668d9f569496c64a44bded2c6de56f5661b52942dc5674fd722c8a6ec2e1c524",
+      "reports/m0-baseline.json": "4a3b9bdc41ea55717e91b196eea8310c6ba22f5da9a4be21306565a1b5029d25",
+      "reports/m0-protocol-check.json": "91e6fe48581dd932c37a8f542c31d236078d331fdc70d0981b3ae10a619a817c",
+      "reports/m0-environment.json": "fe4116dfe801167f578d4ca4b90b52ab5bece87cd20d82f155dcfde1d8893a93",
+      "reports/mac-live-local-20261202.json": "2a331799b11b45f8141dad611d92567f83fa3c2827f450ca738e5796e34924d1",
+      "reports/requirements-management-batch-meadeo-mcp.json": "657f8d1c9cc57c6f640fe5db99b4d7d3eac25732519815d2de5fedbb28f02340",
+      "locks/m0/package-lock.json": "e150e7edaddf1016cde46b507445718364250c003a91fe2a9b92f7c588ed1850",
+      "locks/m0/package.json": "11d43cef389bfc731f2acd3ba5d2319aca823d8ea3db5d28cb639f4fb3ebbdea",
+      "locks/m0/sdk.in": "b2a3a41cb92969a57ba10746218731ed453fe6528322ddda667df989ac494035",
+      "locks/m0/sdk.txt": "4124f01d2135004efb647fa7e488731f5baf05a7cc6b7598fea0c086719ea0ab"
+    },
+    "rolloutSHA256": "8ff89d8de5453fc5320db09a3163876f2299cde9b98a027fb1a64c537e1d45c5",
+    "dagNodes": 20,
+    "dagEdges": 55,
+    "checkedOrder": [
+      "M0",
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M7",
+      "M8",
+      "M5",
+      "M6",
+      "M13",
+      "M14",
+      "M9",
+      "M15",
+      "M16",
+      "M17",
+      "M10",
+      "M11",
+      "M18",
+      "M19",
+      "M12"
+    ],
+    "localLinksResolved": 16,
+    "observationsChecked": 14,
+    "actualLegacyCLI": [
+      "install",
+      "setup",
+      "run",
+      "enable-service",
+      "status",
+      "token",
+      "bridge",
+      "doctor",
+      "verify-local",
+      "verify"
+    ]
+  }
+}

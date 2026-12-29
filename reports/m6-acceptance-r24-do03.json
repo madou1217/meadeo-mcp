@@ -1,0 +1,255 @@
+{
+  "acceptance": {
+    "businessCommandsExecuted": 0,
+    "commands": [
+      {
+        "availability": "planned",
+        "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"start_process\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"$DEVICE_ID\\\",\\\"workspaceId\\\":\\\"$WORKSPACE_ID\\\",\\\"command\\\":\\\"python3 -u -c 'import sys; print(\\\\\\\"ready\\\\\\\",flush=True); s=input(); print(\\\\\\\"echo:\\\\\\\"+s,flush=True); print(\\\\\\\"err\\\\\\\",file=sys.stderr,flush=True)'\\\",\\\"timeout_ms\\\":1000}}\"",
+        "executed": false,
+        "expect": "返回真实 session ID，先可见 ready，进程保持等待stdin。",
+        "params": {
+          "arguments": {
+            "command": "python3 -u -c 'import sys; print(\"ready\",flush=True); s=input(); print(\"echo:\"+s,flush=True); print(\"err\",file=sys.stderr,flush=True)'",
+            "deviceId": "$DEVICE_ID",
+            "timeout_ms": 1000,
+            "workspaceId": "$WORKSPACE_ID"
+          },
+          "name": "start_process"
+        }
+      },
+      {
+        "availability": "planned",
+        "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"interact_with_process\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"$DEVICE_ID\\\",\\\"workspaceId\\\":\\\"$WORKSPACE_ID\\\",\\\"session_id\\\":\\\"$SESSION_ID\\\",\\\"input\\\":\\\"hello\\\\n\\\",\\\"timeout_ms\\\":1000}}\"",
+        "executed": false,
+        "expect": "进程收到真实stdin，输出 echo:hello 与stderr，最终 exit_code=0。",
+        "params": {
+          "arguments": {
+            "deviceId": "$DEVICE_ID",
+            "input": "hello\n",
+            "session_id": "$SESSION_ID",
+            "timeout_ms": 1000,
+            "workspaceId": "$WORKSPACE_ID"
+          },
+          "name": "interact_with_process"
+        }
+      },
+      {
+        "availability": "planned",
+        "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"read_process_output\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"$DEVICE_ID\\\",\\\"workspaceId\\\":\\\"$WORKSPACE_ID\\\",\\\"session_id\\\":\\\"$SESSION_ID\\\",\\\"offset\\\":0,\\\"length\\\":100}}\"",
+        "executed": false,
+        "expect": "游标读取无混入其它会话，最终状态与实际进程相符。",
+        "params": {
+          "arguments": {
+            "deviceId": "$DEVICE_ID",
+            "length": 100,
+            "offset": 0,
+            "session_id": "$SESSION_ID",
+            "workspaceId": "$WORKSPACE_ID"
+          },
+          "name": "read_process_output"
+        }
+      },
+      {
+        "availability": "planned",
+        "command": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"{\\\"name\\\":\\\"start_process\\\",\\\"arguments\\\":{\\\"deviceId\\\":\\\"$DEVICE_ID\\\",\\\"workspaceId\\\":\\\"$WORKSPACE_ID\\\",\\\"command\\\":\\\"python3 -c 'raise SystemExit(7)'\\\",\\\"timeout_ms\\\":3000}}\"",
+        "executed": false,
+        "expect": "真实 exit_code=7，MCP工具明确失败，不能仅以HTTP 200成功。",
+        "params": {
+          "arguments": {
+            "command": "python3 -c 'raise SystemExit(7)'",
+            "deviceId": "$DEVICE_ID",
+            "timeout_ms": 3000,
+            "workspaceId": "$WORKSPACE_ID"
+          },
+          "name": "start_process"
+        }
+      }
+    ],
+    "evidence": [],
+    "fixtureExecuted": false,
+    "independentAdmission": false,
+    "independentRuntimeObserver": false,
+    "linux": "not_run",
+    "mac": "not_run",
+    "requiredEvidence": [
+      "进程PID/session/call ID映射、stdout/stderr游标和退出码",
+      "stdin往返及信号/超时/非零退出证据",
+      "取消后的进程组清理结果"
+    ],
+    "reviewChecks": [
+      "workspace cwd不是 OS sandbox；权限模型必须明确反映shell能访问的实际边界",
+      "不能用本地验收shell代替远程 start_process 执行被测命令"
+    ],
+    "state": "not_run"
+  },
+  "actualLocalVerification": {
+    "commands": [
+      {
+        "action": "200 checkpoint blobs/git modes and exact visible path set; Do02 38 indexed files with modes",
+        "exit": 0
+      },
+      {
+        "action": "Do02 inspect_candidate.py (read-only)",
+        "exit": 0
+      },
+      {
+        "action": "specified Python -B product imports and in-memory compile",
+        "exit": 0
+      },
+      {
+        "action": "Do03 inspect_candidate.py --preflight",
+        "exit": 0
+      },
+      {
+        "action": "Do03 inspect_candidate.py --freeze (once)",
+        "exit": 0
+      },
+      {
+        "action": "Do03 inspect_candidate.py (first read-back)",
+        "exit": 0
+      }
+    ],
+    "node": "v26.14.0",
+    "python": "3.13.18",
+    "staticCheck": "runtime/m6-r24-do03/evidence/static-check.json",
+    "staticSha256": "78880d95af8835b6dab13758b8590dfb46fee953a46a6d32d4ede22012e047d1"
+  },
+  "archiveDigests": {
+    "host": "37ed33eef15179365d1d3f54475bf3940f3b59197c2caa1a6c920fe7861c3093",
+    "ops": "cf193e4aa2736bfa233d400ca9b54038c031f5d5548bb07c5f5a902fe4b190c0",
+    "product": "6142aa6f5f1f341d04a85b5f8db16429fbd02a9f3349d3dfe3ba2777f3cbe602"
+  },
+  "archiveMembers": {
+    "guest": 19,
+    "host": 30,
+    "product": 59
+  },
+  "archivedInput": {
+    "candidate": "03685a896edb7ab00eda5a593f96819f5e61488d4f956cc1a2e2dccc461e5a01",
+    "index": "ede011b772a7e8b99ce7173f801cbaf33b2e7aa1c9e80521e32830fe375c5c59",
+    "report": "4caa74383d5d1bb142964a90ac7d4415131b90c353236531600f5a0cf0bdf5de",
+    "verifiedMembers": 38
+  },
+  "attempt": 3,
+  "boundaries": {
+    "createdMountAnchor": false,
+    "fixture": false,
+    "gitCommitOrPush": false,
+    "independentBusinessObserver": false,
+    "newBusiness": false
+  },
+  "buildSha": "f067f5868b04563f6261afe93024b91c26ecaec0943debc643080aceee7a9dd4",
+  "candidateDigest": "ce01d3986f87f5f8024c77c0a76fcc008abafd4aa8a27331c5992567d863104f",
+  "checkpointPaths": 200,
+  "dependencies": {
+    "M2": {
+      "receiptObject": "5aaa06913328b60620f719fa371c8d0fca99a127",
+      "source": "389a158d58d1253e4449954dfbafac2e703c37bd"
+    },
+    "M7": {
+      "receiptObject": "329b0853c45cb72b267175839a21daf01a4d8ad3",
+      "source": "b2bce694005e40043eb09b066ba6dc3af48e1edd"
+    },
+    "M8": {
+      "receiptObject": "b33eb50f8ad82bb22476090668733aff1e2c91c8",
+      "source": "5e34dceb83f4a92d4db47526d22989a02e500cec"
+    }
+  },
+  "filesChanged": {
+    "docs/M6-processes.md": {
+      "after": "c80e383ee62c51c11570918870775b40bd26708d",
+      "before": "879e8b4b6f9c81ebc0eaf4c3d14219c7b86bdee5",
+      "mode": "100644",
+      "sha256": "906eea850e62a77694aac584dd7638d1af3b53665a84bfdd57d5bcbc51c372cd"
+    },
+    "meadeo_mcp/server/channels.py": {
+      "after": "57bbaf3bbc898c4a5bbbad9af4c252bebfa59be6",
+      "before": "1f6b12ed590c96dcd14b88489fd82098ee4e7daa",
+      "mode": "100644",
+      "sha256": "d548ebf84120cc06e8543c67ce36273ab0d635a0d9463b29ffbb99e8a816acb6"
+    },
+    "meadeo_mcp/server/process_effects.py": {
+      "after": "5fe735c9fdccafa43c575496ea7e030e82afb106",
+      "before": "471856b8c5b41cb3211f23213cf69705219a7271",
+      "mode": "100644",
+      "sha256": "9a59990d372346803b941f15ef806d99b4a993adb0429178b502464b9dc520fe"
+    }
+  },
+  "handoff": "runtime/m6-r24-do03/evidence/reviewer-handoff.md",
+  "index": "runtime/m6-r24-do03/evidence-index.json",
+  "input": "c6aaf1a50131ec6f3095dc7e5554eeedfc81843a",
+  "linuxSetupDigest": "f939e463a8c01b506705288be1485468e4be003110cbfc7643ab95e1a60db3a2",
+  "observedRuntime": {
+    "accountProjectionMatchesSession": true,
+    "nativeVersion": "0.177.3",
+    "observedEffort": null,
+    "observedModel": null,
+    "observedTier": null,
+    "os": "Darwin"
+  },
+  "operationsChanged": [
+    "frozen_build.py",
+    "inspect_candidate.py",
+    "mac.py",
+    "process_flow.py",
+    "seal.py",
+    "summarize.py",
+    "workspace_check.py"
+  ],
+  "parent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+  "requested": "#41 / gpt-6.2-astra / xhigh / fast",
+  "requirement": "req_7cefd134e230a72c",
+  "revision": 24,
+  "risks": [
+    "No evidence for concurrent stdin conflicts or actual capacity exhaustion. Unverified or unavailable evidence is not success.",
+    "Pinned mount descriptor compatibility and permission to perform an unprivileged mount are not demonstrated. Unknown ownership or teardown requires manual handling.",
+    "Same UID and cwd are not OS isolation. No Mac/Linux business acceptance, fixed-SHA Review, human acceptance, release or downstream delivery."
+  ],
+  "runId": "stage_d696907534d608ff",
+  "stage": "do",
+  "state": "blocked_pending_independent_admission",
+  "steps": [
+    {
+      "blockedReason": "没有本轮原 call/SID/PID/PGID/UID 及代次映射。",
+      "inputSummary": "树、Do02 原件、M2/M7/M8、M13 和启动模块",
+      "nextAction": "授权后经 MCP 启动并以原 call 取回。",
+      "outputSummary": "固定树 200 路径及模式无差异；Do02 38 项和冻结入口反读通过；启动实现未改。",
+      "stepIndex": 0,
+      "stepStatus": "blocked"
+    },
+    {
+      "blockedReason": "没有本轮双流游标、截断、真实退出码/信号/超时。",
+      "inputSummary": "process_output、process_protocol、process_sessions",
+      "nextAction": "同构建双端以原 SID 读取实际输出。",
+      "outputSummary": "指定 Python -B 导入退出 0；CAP=262144，PAGE=8192。",
+      "stepIndex": 1,
+      "stepStatus": "blocked"
+    },
+    {
+      "blockedReason": "没有本轮 stdin、名单、短时 handle 或实际迟到冲突回执。",
+      "inputSummary": "原 12 秒窗口、持久 ACK/结果和原调用事件",
+      "nextAction": "双端正式 stdin 交互、调用续查；自然分支单列。",
+      "outputSummary": "两产品模块及说明已改；5 模块导入与内存编译退出 0。",
+      "stepIndex": 2,
+      "stepStatus": "blocked"
+    },
+    {
+      "blockedReason": "没有控制器退出、TERM/KILL、实际角色/进程组消失或卸载清退证据。",
+      "inputSummary": "Do02 运维清单、passwd home、角色与挂载生命周期",
+      "nextAction": "独立确认存储和角色准入；按正式计划验证并只读核对。",
+      "outputSummary": "mac.py 清退分支已修；双锁预检退出 0；只核现存父链，未建锚点。",
+      "stepIndex": 3,
+      "stepStatus": "blocked"
+    },
+    {
+      "blockedReason": "未获双端运行前准入；无并发隔离、稳定终态、进程组清理实证。",
+      "inputSummary": "本轮冻结源码、30 件运维、指定离线介质和完整业务契约",
+      "nextAction": "等待管理侧独立运行前核验；本轮停止。",
+      "outputSummary": "一次封存及无参数反读退出 0；成员数 59/19/30，独立核准指引已写。",
+      "stepIndex": 4,
+      "stepStatus": "blocked"
+    }
+  ],
+  "tree": "02defdef5f19feceeb008b388d9be2966471d009",
+  "utc": "2026-12-15T04:17:30.167593+00:00"
+}

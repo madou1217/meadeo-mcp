@@ -1,0 +1,3929 @@
+{
+  "requirement": "req_7cefd134e230a72c",
+  "revision": 4,
+  "stage": "do",
+  "fixedInput": "74291466340beb3e39c8bc82e771ae2e197246e1",
+  "fixedTree": "578f8be8b955e1ff3d9acb00004ecdbf771daff9",
+  "acceptedParent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+  "inputPathCount": 156,
+  "sourceFilesInBuild": 42,
+  "buildSha": "62cbffe6ffba0d83af385d8166b1719acf16ec1f0f282f5734ffbf53fe3bda1b",
+  "deltaFromParent": [
+    "M\tdeploy/m3-issuer/provision.py",
+    "A\tdocs/M6-processes.md",
+    "M\tmeadeo_mcp/agent.py",
+    "M\tmeadeo_mcp/agent_drain.py",
+    "M\tmeadeo_mcp/oauth.py",
+    "M\tmeadeo_mcp/oauth_client.py",
+    "A\tmeadeo_mcp/process_output.py",
+    "A\tmeadeo_mcp/process_protocol.py",
+    "A\tmeadeo_mcp/process_sessions.py",
+    "M\tmeadeo_mcp/server/calls.py",
+    "M\tmeadeo_mcp/server/channels.py",
+    "M\tmeadeo_mcp/server/commands.py",
+    "M\tmeadeo_mcp/server/httpd.py",
+    "M\tmeadeo_mcp/server/mac_acl.py",
+    "M\tmeadeo_mcp/server/oauth.py",
+    "M\tmeadeo_mcp/server/protocol.py",
+    "M\tmeadeo_mcp/server/resources.py",
+    "M\tmeadeo_mcp/server/store.py",
+    "M\tmeadeo_mcp/workspace_tools.py",
+    "A\treports/m6-acceptance-r3.json"
+  ],
+  "dependencyReceipts": {
+    "req_f018e644ced0a114": {
+      "sourceRef": "refs/heads/aih/requirements/edc75d252d7ca7d4e872c7e3a16eb6ce3f23e2a467ea4796f8a91fb9b01fb6f0/req_f018e644ced0a114-r1-389a158d58d1",
+      "sourceCommit": "389a158d58d1253e4449954dfbafac2e703c37bd",
+      "sourceTree": "69bf384f5d593628a5a1d485a9c3ed1b22d5afe7",
+      "receiptRef": "refs/aih/publications/edc75d252d7ca7d4e872c7e3a16eb6ce3f23e2a467ea4796f8a91fb9b01fb6f0/db94c2284792c25f72325f21f3095c403b64903d436a59e9b8c6c9cf62a41d60",
+      "receiptObject": "5aaa06913328b60620f719fa371c8d0fca99a127"
+    },
+    "req_bf640542916aebea": {
+      "sourceRef": "refs/heads/aih/requirements/edc75d252d7ca7d4e872c7e3a16eb6ce3f23e2a467ea4796f8a91fb9b01fb6f0/req_bf640542916aebea-r3-b2bce694005e",
+      "sourceCommit": "b2bce694005e40043eb09b066ba6dc3af48e1edd",
+      "sourceTree": "a696c9bdd845bb5946ab787cd755d0e1ac8e206d",
+      "receiptRef": "refs/aih/publications/edc75d252d7ca7d4e872c7e3a16eb6ce3f23e2a467ea4796f8a91fb9b01fb6f0/a808a2f987fe2276f575e6bec27e7ed6dc36b819aed89b8df445f878f3ec6ff7",
+      "receiptObject": "329b0853c45cb72b267175839a21daf01a4d8ad3"
+    },
+    "req_54113806f4fc66dc": {
+      "sourceRef": "refs/heads/aih/requirements/edc75d252d7ca7d4e872c7e3a16eb6ce3f23e2a467ea4796f8a91fb9b01fb6f0/req_54113806f4fc66dc-r5-5e34dceb83f4",
+      "sourceCommit": "5e34dceb83f4a92d4db47526d22989a02e500cec",
+      "sourceTree": "b4c35d101c4013df199713cb9a00f5a1ca375e76",
+      "receiptRef": "refs/aih/publications/edc75d252d7ca7d4e872c7e3a16eb6ce3f23e2a467ea4796f8a91fb9b01fb6f0/b24954f25086cccf25e24c41cb3bbe7d7d27c00c8179289e28cb197c05511da4",
+      "receiptObject": "b33eb50f8ad82bb22476090668733aff1e2c91c8"
+    }
+  },
+  "historical": {
+    "revision": 3,
+    "report": {
+      "path": "reports/m6-acceptance-r3.json",
+      "bytes": 125237,
+      "sha256": "93f5b548dad3f9114827e4d1eeae85d8614a1080b5f24fcea1395bb672e69cbf"
+    },
+    "referencesChecked": 71,
+    "usedAs": "Historical only; retained unchanged. Negative no-init observation and earlier failed Do are not passes.",
+    "noInit": {
+      "instance": "instance-j0ylp491",
+      "independent": "After cancellation: /proc/63 absent, /proc/66/stat state Z, ppid=1 pgid=63. sleep was PID1. Separate --init runs recorded group gone.",
+      "killCall": "599282e9cc304808bc79c16930412557"
+    }
+  },
+  "native": {
+    "session": "01a26dde-0267-74d0-b1d0-3324fef29a4e",
+    "turn": "01a26dde-02ac-7e10-addc-a376bc12f4dc",
+    "accountProjection": "acct_c016fd7eee0f64163068",
+    "requestedAccount": 41,
+    "accountScoped": true,
+    "cli": "0.177.3",
+    "model": "gpt-6.2-astra",
+    "effort": "xhigh",
+    "requestedTier": "fast",
+    "observedTier": null,
+    "permissionProfile": {
+      "type": "disabled"
+    },
+    "sandbox": "danger-full-access",
+    "approvalPolicy": "never"
+  },
+  "boundaries": {
+    "toolPath": "Product CLI -m meadeo_mcp --home <current role> rpc --url <current route> --method tools/call --params-json <params from RPC journal>. No external shell launched or signalled the subjects. cwd is not an OS sandbox; process:exec entrusts the actual agent OS user including files, network and same-UID processes.",
+    "observers": "Read-only ps on Mac or /proc/<reported PID>/stat in the same Linux namespace, plus offline SELECT of process routes and sequenced events. Neither health nor CLI driver exit is a process result.",
+    "linux": "Non-root 1000:1000, Colima aarch64 --init; image sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7, read-only product and lock mounts, temporary verified CA; no changes to system trust.",
+    "support": "Pipe-only, no arbitrary PID controls, not a system process list. Output retention is agent-local and capped per stream. Process-group cleanup does not contain deliberate group escape.",
+    "scope": "Only new scoped, disposable roles; Mac roles on RAM disk, Linux role tmpfs. No product source/test edits in revision 4. No production, commit, push, release, or independent Review performed by Do."
+  },
+  "sourceAttribution": "The fixed input already contained 19 product/documentation changes and one R3 report over M13; this revision adds its own evidence rather than rewriting the inherited implementation.",
+  "observedRuns": {
+    "Mac": {
+      "route": {
+        "base": "http://127.0.0.1:64926",
+        "deviceId": "2d364ab3-5125-4cb3-b865-36b661834eda",
+        "workspaceId": "c2ac977c-ff2e-4405-ac7b-49e13cdf63f9",
+        "build": {
+          "service": "meadeo-server",
+          "version": "0.1.0",
+          "buildSha": "62cbffe6ffba0d83af385d8166b1719acf16ec1f0f282f5734ffbf53fe3bda1b",
+          "buildShaType": "python-source-sha256"
+        },
+        "instanceId": "2dde1d98-6c1a-4c64-82ee-57246162a399",
+        "server": 89045,
+        "agentLauncherPid": 89410,
+        "agentLauncherPlatform": "Mac",
+        "agentPid": 89410,
+        "epoch": 1
+      },
+      "versions": {
+        "server_info": {
+          "exit": 0,
+          "isError": false,
+          "result": {
+            "version": "0.1.0",
+            "pid": 89045,
+            "protocolVersion": "2026-07-28",
+            "buildSha": "62cbffe6ffba0d83af385d8166b1719acf16ec1f0f282f5734ffbf53fe3bda1b",
+            "service": "meadeo-server"
+          }
+        },
+        "get_device_info": {
+          "exit": 0,
+          "isError": false,
+          "result": {
+            "architecture": "arm64",
+            "agentVersion": "0.1.0",
+            "os": "Darwin",
+            "epoch": 1,
+            "deviceId": "2d364ab3-5125-4cb3-b865-36b661834eda",
+            "call_id": "ae083b45a1174e41b3b16bccb7925ed9"
+          }
+        }
+      },
+      "argvPattern": "Product CLI -m meadeo_mcp --home <current role> rpc --url <current route> --method tools/call --params-json <params from RPC journal>. No external shell launched or signalled the subjects. cwd is not an OS sandbox; process:exec entrusts the actual agent OS user including files, network and same-UID processes.",
+      "a1": [
+        {
+          "label": "setup",
+          "before": [
+            1,
+            1
+          ],
+          "after": [
+            3,
+            3
+          ],
+          "result": {
+            "exit_code": 0,
+            "group_gone": true,
+            "pgid": 90888,
+            "pid": 90888,
+            "process_state": "exited",
+            "session_id": "cb347f32-5770-4ef3-83f4-ea78e08a26b7",
+            "signal": null,
+            "start_call_id": "c31fb01f2b2740958d3a48081764e232",
+            "started_at": "2026-12-13T05:31:27.653063+00:00",
+            "uid": 501,
+            "stdout": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 0,
+              "nextOffset": 0,
+              "nextLineOffset": 0,
+              "totalBytes": 0,
+              "retainedBytes": 0,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "stderr": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 0,
+              "nextOffset": 0,
+              "nextLineOffset": 0,
+              "totalBytes": 0,
+              "retainedBytes": 0,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "workspaceId": "c2ac977c-ff2e-4405-ac7b-49e13cdf63f9",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "c31fb01f2b2740958d3a48081764e232",
+            "requestId": "bf6f57e87b6142ccad4a9733d7d50686",
+            "deviceId": "2d364ab3-5125-4cb3-b865-36b661834eda",
+            "messageId": "c082c2de5e3243edbb4846a095011756",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        },
+        {
+          "label": "cwd",
+          "before": [
+            3,
+            3
+          ],
+          "after": [
+            4,
+            4
+          ],
+          "result": {
+            "exit_code": 0,
+            "group_gone": true,
+            "pgid": 90893,
+            "pid": 90893,
+            "process_state": "exited",
+            "session_id": "4024f91b-404b-4225-98b5-4b60379798c5",
+            "signal": null,
+            "start_call_id": "ff224ff0b5354f2cbb24eb0e92db3ae8",
+            "started_at": "2026-12-13T05:31:27.857618+00:00",
+            "uid": 501,
+            "stdout": {
+              "data": "/Users/model/projects/meadeo-mcp/runtime/m6-r4-3324/volatile/Mac/instance-658_x60i/workspace/lane\n501\nliteral argument\n",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 119,
+              "nextOffset": 119,
+              "nextLineOffset": 0,
+              "totalBytes": 119,
+              "retainedBytes": 119,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "stderr": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 0,
+              "nextOffset": 0,
+              "nextLineOffset": 0,
+              "totalBytes": 0,
+              "retainedBytes": 0,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "workspaceId": "c2ac977c-ff2e-4405-ac7b-49e13cdf63f9",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "ff224ff0b5354f2cbb24eb0e92db3ae8",
+            "requestId": "529709ca10b6470cab4e7231b6f502b5",
+            "deviceId": "2d364ab3-5125-4cb3-b865-36b661834eda",
+            "messageId": "11d8ed30d10244db954fc2f4d04a0bc9",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        },
+        {
+          "label": "parent",
+          "before": [
+            4,
+            4
+          ],
+          "after": [
+            4,
+            4
+          ],
+          "result": {}
+        },
+        {
+          "label": "link",
+          "before": [
+            4,
+            4
+          ],
+          "after": [
+            5,
+            5
+          ],
+          "result": {
+            "code": "invalid_cwd",
+            "workspaceId": "c2ac977c-ff2e-4405-ac7b-49e13cdf63f9",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "7af26be1e9804e168dc7308798f903c6",
+            "requestId": "d5e28f0acd9644769c54c04e9ebcfa1d",
+            "deviceId": "2d364ab3-5125-4cb3-b865-36b661834eda",
+            "messageId": "82fd9a494f5f4c1f839675134f31fb0c",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "failed"
+          }
+        },
+        {
+          "label": "budget",
+          "before": [
+            5,
+            5
+          ],
+          "after": [
+            5,
+            5
+          ],
+          "result": {}
+        },
+        {
+          "label": "observation-budget",
+          "before": [
+            5,
+            5
+          ],
+          "after": [
+            5,
+            5
+          ],
+          "result": {}
+        },
+        {
+          "label": "unknown-workspace",
+          "before": [
+            5,
+            5
+          ],
+          "after": [
+            5,
+            5
+          ],
+          "result": {
+            "code": "workspace_not_found",
+            "requestId": "51db7b45d92c41719dccbd96f247521c"
+          }
+        }
+      ],
+      "a2": [
+        [
+          "stdout",
+          {
+            "encoding": "utf-8",
+            "byteOffset": 0,
+            "nextByte": 8192,
+            "nextOffset": 0,
+            "nextLineOffset": 8192,
+            "totalBytes": 9006,
+            "retainedBytes": 9006,
+            "droppedBytes": 0,
+            "truncated": false,
+            "eof": false
+          }
+        ],
+        [
+          "stdout",
+          {
+            "encoding": "utf-8",
+            "byteOffset": 8192,
+            "nextByte": 9001,
+            "nextOffset": 1,
+            "nextLineOffset": 0,
+            "totalBytes": 9006,
+            "retainedBytes": 9006,
+            "droppedBytes": 0,
+            "truncated": false,
+            "eof": false
+          }
+        ],
+        [
+          "stdout",
+          {
+            "encoding": "utf-8",
+            "byteOffset": 9001,
+            "nextByte": 9006,
+            "nextOffset": 2,
+            "nextLineOffset": 0,
+            "totalBytes": 9006,
+            "retainedBytes": 9006,
+            "droppedBytes": 0,
+            "truncated": false,
+            "eof": true
+          }
+        ],
+        [
+          "stderr",
+          {
+            "encoding": "utf-8",
+            "byteOffset": 262140,
+            "nextByte": 262144,
+            "nextOffset": 262144,
+            "nextLineOffset": 0,
+            "totalBytes": 262150,
+            "retainedBytes": 262144,
+            "droppedBytes": 6,
+            "truncated": true,
+            "eof": true
+          }
+        ],
+        [
+          "stderr",
+          {
+            "encoding": "utf-8",
+            "byteOffset": 262140,
+            "nextByte": 262144,
+            "nextOffset": 262144,
+            "nextLineOffset": 0,
+            "totalBytes": 262150,
+            "retainedBytes": 262144,
+            "droppedBytes": 6,
+            "truncated": true,
+            "eof": true
+          }
+        ],
+        [
+          "stderr",
+          {
+            "encoding": "utf-8",
+            "byteOffset": 262144,
+            "nextByte": 262144,
+            "nextOffset": 262144,
+            "nextLineOffset": 0,
+            "totalBytes": 262150,
+            "retainedBytes": 262144,
+            "droppedBytes": 6,
+            "truncated": true,
+            "eof": true
+          }
+        ],
+        {
+          "call_id": "67bcbc6065ae4c4ca4d8cbb33611b0f3",
+          "session_id": "2f4e7c16-d505-4fbe-a0cd-cd7589cddca4",
+          "process_state": "failed",
+          "exit_code": 7,
+          "signal": null,
+          "code": "process_nonzero_exit",
+          "group_gone": true
+        },
+        {
+          "call_id": "7d69849b1fc143e2b49d8def61e1ec7e",
+          "session_id": "90922e85-960c-4734-9794-09c2e99f3d32",
+          "process_state": "failed",
+          "exit_code": null,
+          "signal": 15,
+          "code": "process_signalled",
+          "group_gone": true
+        },
+        {
+          "call_id": "2f8f03ec69744a139b525410498bfebe",
+          "session_id": "b05bb9e8-bc26-45c2-bfba-995ba90fb666",
+          "process_state": "timed_out",
+          "exit_code": null,
+          "signal": 15,
+          "code": "process_timed_out",
+          "group_gone": true
+        }
+      ],
+      "a3": {
+        "short": {
+          "workspaceId": "c2ac977c-ff2e-4405-ac7b-49e13cdf63f9",
+          "permission": "exec",
+          "workspaceRevision": 1,
+          "call_id": "7eb2806b11934941980bff96846b50f6",
+          "tool": "start_process",
+          "deviceId": "2d364ab3-5125-4cb3-b865-36b661834eda",
+          "requestId": "fc79f7badf2341a49fb7aba6cfcd625c",
+          "rpcId": "34986ec8570f404a8dcfb384da4f5957",
+          "state": "dispatched",
+          "revision": 1,
+          "messageId": "8d90a02007b74568ab0869764ca2920f",
+          "epoch": 1,
+          "result": null,
+          "resultSha256": null,
+          "error": null
+        },
+        "continued": {
+          "workspaceId": "c2ac977c-ff2e-4405-ac7b-49e13cdf63f9",
+          "permission": "exec",
+          "workspaceRevision": 1,
+          "call_id": "7eb2806b11934941980bff96846b50f6",
+          "tool": "start_process",
+          "deviceId": "2d364ab3-5125-4cb3-b865-36b661834eda",
+          "requestId": "fc79f7badf2341a49fb7aba6cfcd625c",
+          "rpcId": "34986ec8570f404a8dcfb384da4f5957",
+          "state": "succeeded",
+          "revision": 1,
+          "messageId": "8d90a02007b74568ab0869764ca2920f",
+          "epoch": 1,
+          "result": {
+            "exit_code": null,
+            "group_gone": false,
+            "pgid": 93855,
+            "pid": 93855,
+            "process_state": "running",
+            "session_id": "ffad67b5-1360-404d-85ae-dd81ab2886bd",
+            "signal": null,
+            "start_call_id": "7eb2806b11934941980bff96846b50f6",
+            "started_at": "2026-12-13T05:33:43.881951+00:00",
+            "uid": 501
+          },
+          "resultSha256": "dd936a4122ed255bf8a22ddaeddb4477c5af1183bf4216596819421cb9b3b4aa",
+          "error": null
+        },
+        "accepted": "911b85aa8c8a43daa4674ee0df0330be",
+        "afterDisconnect": {
+          "exit_code": null,
+          "group_gone": false,
+          "pgid": 93860,
+          "pid": 93860,
+          "process_state": "running",
+          "session_id": "6f6e0bbd-f068-4fa4-bba1-233bfae980f2",
+          "signal": null,
+          "start_call_id": "911b85aa8c8a43daa4674ee0df0330be",
+          "started_at": "2026-12-13T05:33:44.469365+00:00",
+          "uid": 501,
+          "stdout": {
+            "data": "",
+            "encoding": "utf-8",
+            "byteOffset": 0,
+            "nextByte": 0,
+            "nextOffset": 0,
+            "nextLineOffset": 0,
+            "totalBytes": 0,
+            "retainedBytes": 0,
+            "droppedBytes": 0,
+            "truncated": false,
+            "eof": false
+          },
+          "stderr": {
+            "data": "",
+            "encoding": "utf-8",
+            "byteOffset": 0,
+            "nextByte": 0,
+            "nextOffset": 0,
+            "nextLineOffset": 0,
+            "totalBytes": 0,
+            "retainedBytes": 0,
+            "droppedBytes": 0,
+            "truncated": false,
+            "eof": false
+          },
+          "workspaceId": "c2ac977c-ff2e-4405-ac7b-49e13cdf63f9",
+          "workspaceRevision": 1,
+          "permission": "exec",
+          "call_id": "e8b22489dcb245ac848915e4280ab17c",
+          "requestId": "2eea63c25b1848b99d3301a719bf7f49",
+          "deviceId": "2d364ab3-5125-4cb3-b865-36b661834eda",
+          "messageId": "584634b8a8e546919171a6e4b63a96e8",
+          "epoch": 1,
+          "schemaVersion": 1,
+          "revision": 1,
+          "state": "succeeded"
+        },
+        "final": {
+          "workspaceId": "c2ac977c-ff2e-4405-ac7b-49e13cdf63f9",
+          "permission": "exec",
+          "workspaceRevision": 1,
+          "call_id": "911b85aa8c8a43daa4674ee0df0330be",
+          "tool": "start_process",
+          "deviceId": "2d364ab3-5125-4cb3-b865-36b661834eda",
+          "requestId": "b768f4b282374185a33b8afc2da15137",
+          "rpcId": "26d8bb967dc941cfa72c1c59d0a20d1b",
+          "state": "succeeded",
+          "revision": 1,
+          "messageId": "b4c40f7e913646ed93729c13a0c4156b",
+          "epoch": 1,
+          "result": {
+            "exit_code": null,
+            "group_gone": false,
+            "pgid": 93860,
+            "pid": 93860,
+            "process_state": "running",
+            "session_id": "6f6e0bbd-f068-4fa4-bba1-233bfae980f2",
+            "signal": null,
+            "start_call_id": "911b85aa8c8a43daa4674ee0df0330be",
+            "started_at": "2026-12-13T05:33:44.469365+00:00",
+            "uid": 501
+          },
+          "resultSha256": "968f17f7436b2f6c5dd8dad8781de40488c651574440b34e7772c5c5ea71c92b",
+          "error": null,
+          "processFinal": {
+            "agentTime": "2026-12-13T05:33:48.662850+00:00",
+            "epoch": 1,
+            "exit_code": 0,
+            "group_gone": true,
+            "pgid": 93860,
+            "pid": 93860,
+            "process_state": "exited",
+            "session_id": "6f6e0bbd-f068-4fa4-bba1-233bfae980f2",
+            "signal": null,
+            "start_call_id": "911b85aa8c8a43daa4674ee0df0330be",
+            "started_at": "2026-12-13T05:33:44.469365+00:00",
+            "uid": 501
+          }
+        }
+      },
+      "a4": {
+        "before": {
+          "at": 1797140070.108141,
+          "exit": 0,
+          "rows": "94788 89410 94788   501 Ss  \n94798 94788 94788   501 S",
+          "pids": [
+            94788,
+            94798
+          ]
+        },
+        "after": {
+          "at": 1797140070.982176,
+          "exit": 1,
+          "rows": "",
+          "pids": [
+            94788,
+            94798
+          ]
+        },
+        "start": "6385aae1a84d4749ac3e16b11fdb8dfa",
+        "session": "1aa263d7-aadd-4214-89d9-8c058eb8ff48",
+        "kill": {
+          "code": "process_cancelled",
+          "exit_code": null,
+          "group_gone": true,
+          "pgid": 94788,
+          "pid": 94788,
+          "process_state": "cancelled",
+          "session_id": "1aa263d7-aadd-4214-89d9-8c058eb8ff48",
+          "signal": 9,
+          "start_call_id": "6385aae1a84d4749ac3e16b11fdb8dfa",
+          "started_at": "2026-12-13T05:34:29.201441+00:00",
+          "uid": 501,
+          "stdout": {
+            "data": "94788 94788\n94798 94788\n",
+            "encoding": "utf-8",
+            "byteOffset": 0,
+            "nextByte": 24,
+            "nextOffset": 24,
+            "nextLineOffset": 0,
+            "totalBytes": 24,
+            "retainedBytes": 24,
+            "droppedBytes": 0,
+            "truncated": false,
+            "eof": true
+          },
+          "stderr": {
+            "data": "",
+            "encoding": "utf-8",
+            "byteOffset": 0,
+            "nextByte": 0,
+            "nextOffset": 0,
+            "nextLineOffset": 0,
+            "totalBytes": 0,
+            "retainedBytes": 0,
+            "droppedBytes": 0,
+            "truncated": false,
+            "eof": true
+          },
+          "workspaceId": "c2ac977c-ff2e-4405-ac7b-49e13cdf63f9",
+          "workspaceRevision": 1,
+          "permission": "exec",
+          "call_id": "da824e80cd1f4ad589e73663799938a3",
+          "requestId": "60df4dd3c3bd4d16bad9699ece0e3a89",
+          "deviceId": "2d364ab3-5125-4cb3-b865-36b661834eda",
+          "messageId": "74f6fbc7c87c44c1950ab0dc094162e8",
+          "epoch": 1,
+          "schemaVersion": 1,
+          "revision": 1,
+          "state": "failed"
+        },
+        "events": [
+          {
+            "event": "process.group_signal",
+            "pid": 89410,
+            "at": 1797140070.258655,
+            "session_id": "1aa263d7-aadd-4214-89d9-8c058eb8ff48",
+            "start_call_id": "6385aae1a84d4749ac3e16b11fdb8dfa",
+            "worker": 94788,
+            "pgid": 94788,
+            "signal": "SIGTERM"
+          },
+          {
+            "event": "process.group_signal",
+            "pid": 89410,
+            "at": 1797140070.8238468,
+            "session_id": "1aa263d7-aadd-4214-89d9-8c058eb8ff48",
+            "start_call_id": "6385aae1a84d4749ac3e16b11fdb8dfa",
+            "worker": 94788,
+            "pgid": 94788,
+            "signal": "SIGKILL"
+          },
+          {
+            "event": "process.final",
+            "pid": 89410,
+            "at": 1797140070.826884,
+            "worker": 94788,
+            "session_id": "1aa263d7-aadd-4214-89d9-8c058eb8ff48",
+            "start_call_id": "6385aae1a84d4749ac3e16b11fdb8dfa",
+            "pgid": 94788,
+            "uid": 501,
+            "started_at": "2026-12-13T05:34:29.201441+00:00",
+            "process_state": "cancelled",
+            "group_gone": true,
+            "exit_code": null,
+            "signal": 9,
+            "code": "process_cancelled"
+          }
+        ],
+        "final": {
+          "agentTime": "2026-12-13T05:34:32.679768+00:00",
+          "code": "process_cancelled",
+          "epoch": 1,
+          "exit_code": null,
+          "group_gone": true,
+          "pgid": 94788,
+          "pid": 94788,
+          "process_state": "cancelled",
+          "session_id": "1aa263d7-aadd-4214-89d9-8c058eb8ff48",
+          "signal": 9,
+          "start_call_id": "6385aae1a84d4749ac3e16b11fdb8dfa",
+          "started_at": "2026-12-13T05:34:29.201441+00:00",
+          "uid": 501
+        },
+        "readStates": [
+          "cancelled",
+          "cancelled"
+        ],
+        "active": false,
+        "retained": true
+      },
+      "a5": {
+        "contracts": [
+          {
+            "stage": "a5",
+            "at": 1797140199.0615602,
+            "elapsed": 0.9751508235931396,
+            "method": "tools/call",
+            "params": {
+              "name": "start_process",
+              "arguments": {
+                "deviceId": "2d364ab3-5125-4cb3-b865-36b661834eda",
+                "workspaceId": "c2ac977c-ff2e-4405-ac7b-49e13cdf63f9",
+                "command": "python3 -u -c 'import sys; print(\"ready\",flush=True); s=input(); print(\"echo:\"+s,flush=True); print(\"err\",file=sys.stderr,flush=True)'",
+                "timeout_ms": 1000
+              }
+            },
+            "clientDeadline": null,
+            "exit": 0,
+            "rpcId": "8142b0cf307f432ebebe5b2755e8daf6",
+            "isError": false,
+            "error": null,
+            "result": {
+              "exit_code": null,
+              "group_gone": false,
+              "pgid": 97714,
+              "pid": 97714,
+              "process_state": "running",
+              "session_id": "7414227f-1d61-4529-8984-1df9cc994669",
+              "signal": null,
+              "start_call_id": "a7a15d415b184d578035772c218acacb",
+              "started_at": "2026-12-13T05:36:39.258729+00:00",
+              "uid": 501,
+              "stdout": {
+                "data": "ready\n",
+                "encoding": "utf-8",
+                "byteOffset": 0,
+                "nextByte": 6,
+                "nextOffset": 6,
+                "nextLineOffset": 0,
+                "totalBytes": 6,
+                "retainedBytes": 6,
+                "droppedBytes": 0,
+                "truncated": false,
+                "eof": false
+              },
+              "stderr": {
+                "data": "",
+                "encoding": "utf-8",
+                "byteOffset": 0,
+                "nextByte": 0,
+                "nextOffset": 0,
+                "nextLineOffset": 0,
+                "totalBytes": 0,
+                "retainedBytes": 0,
+                "droppedBytes": 0,
+                "truncated": false,
+                "eof": false
+              },
+              "workspaceId": "c2ac977c-ff2e-4405-ac7b-49e13cdf63f9",
+              "workspaceRevision": 1,
+              "permission": "exec",
+              "call_id": "a7a15d415b184d578035772c218acacb",
+              "requestId": "50901a018ec44cdea413cf0ae6823502",
+              "deviceId": "2d364ab3-5125-4cb3-b865-36b661834eda",
+              "messageId": "3328bf829a3547c59175dd3d76f0636c",
+              "epoch": 1,
+              "schemaVersion": 1,
+              "revision": 1,
+              "state": "succeeded"
+            }
+          },
+          {
+            "stage": "a5",
+            "at": 1797140200.038336,
+            "elapsed": 0.2560079097747803,
+            "method": "tools/call",
+            "params": {
+              "name": "interact_with_process",
+              "arguments": {
+                "deviceId": "2d364ab3-5125-4cb3-b865-36b661834eda",
+                "workspaceId": "c2ac977c-ff2e-4405-ac7b-49e13cdf63f9",
+                "session_id": "7414227f-1d61-4529-8984-1df9cc994669",
+                "input": "hello\n",
+                "timeout_ms": 1000
+              }
+            },
+            "clientDeadline": null,
+            "exit": 0,
+            "rpcId": "667312a143dc4794bc323fc812e8d2e0",
+            "isError": false,
+            "error": null,
+            "result": {
+              "exit_code": 0,
+              "group_gone": true,
+              "pgid": 97714,
+              "pid": 97714,
+              "process_state": "exited",
+              "session_id": "7414227f-1d61-4529-8984-1df9cc994669",
+              "signal": null,
+              "start_call_id": "a7a15d415b184d578035772c218acacb",
+              "started_at": "2026-12-13T05:36:39.258729+00:00",
+              "uid": 501,
+              "writtenBytes": 6,
+              "stdout": {
+                "data": "ready\necho:hello\n",
+                "encoding": "utf-8",
+                "byteOffset": 0,
+                "nextByte": 17,
+                "nextOffset": 17,
+                "nextLineOffset": 0,
+                "totalBytes": 17,
+                "retainedBytes": 17,
+                "droppedBytes": 0,
+                "truncated": false,
+                "eof": true
+              },
+              "stderr": {
+                "data": "err\n",
+                "encoding": "utf-8",
+                "byteOffset": 0,
+                "nextByte": 4,
+                "nextOffset": 4,
+                "nextLineOffset": 0,
+                "totalBytes": 4,
+                "retainedBytes": 4,
+                "droppedBytes": 0,
+                "truncated": false,
+                "eof": true
+              },
+              "workspaceId": "c2ac977c-ff2e-4405-ac7b-49e13cdf63f9",
+              "workspaceRevision": 1,
+              "permission": "exec",
+              "call_id": "f21e84b5285a4fc08e774a6b1940a04f",
+              "requestId": "a9e9ecab69cb43258e6274ce44683b3d",
+              "deviceId": "2d364ab3-5125-4cb3-b865-36b661834eda",
+              "messageId": "726a5122e8864dbe8cd37872e2d24923",
+              "epoch": 1,
+              "schemaVersion": 1,
+              "revision": 1,
+              "state": "succeeded"
+            }
+          },
+          {
+            "stage": "a5",
+            "at": 1797140200.295321,
+            "elapsed": 0.2985968589782715,
+            "method": "tools/call",
+            "params": {
+              "name": "read_process_output",
+              "arguments": {
+                "deviceId": "2d364ab3-5125-4cb3-b865-36b661834eda",
+                "workspaceId": "c2ac977c-ff2e-4405-ac7b-49e13cdf63f9",
+                "session_id": "7414227f-1d61-4529-8984-1df9cc994669",
+                "offset": 0,
+                "length": 100
+              }
+            },
+            "clientDeadline": null,
+            "exit": 0,
+            "rpcId": "c1bbcf364da54ac7ac43634dd944eb4b",
+            "isError": false,
+            "error": null,
+            "result": {
+              "exit_code": 0,
+              "group_gone": true,
+              "pgid": 97714,
+              "pid": 97714,
+              "process_state": "exited",
+              "session_id": "7414227f-1d61-4529-8984-1df9cc994669",
+              "signal": null,
+              "start_call_id": "a7a15d415b184d578035772c218acacb",
+              "started_at": "2026-12-13T05:36:39.258729+00:00",
+              "uid": 501,
+              "stdout": {
+                "data": "ready\necho:hello\n",
+                "encoding": "utf-8",
+                "byteOffset": 0,
+                "nextByte": 17,
+                "nextOffset": 17,
+                "nextLineOffset": 0,
+                "totalBytes": 17,
+                "retainedBytes": 17,
+                "droppedBytes": 0,
+                "truncated": false,
+                "eof": true
+              },
+              "stderr": {
+                "data": "err\n",
+                "encoding": "utf-8",
+                "byteOffset": 0,
+                "nextByte": 4,
+                "nextOffset": 4,
+                "nextLineOffset": 0,
+                "totalBytes": 4,
+                "retainedBytes": 4,
+                "droppedBytes": 0,
+                "truncated": false,
+                "eof": true
+              },
+              "workspaceId": "c2ac977c-ff2e-4405-ac7b-49e13cdf63f9",
+              "workspaceRevision": 1,
+              "permission": "exec",
+              "call_id": "92d686e03acd4a47aac3e3f0fd7b40ec",
+              "requestId": "7b992927f07545d5867a8172dbce966a",
+              "deviceId": "2d364ab3-5125-4cb3-b865-36b661834eda",
+              "messageId": "627eaa924b334746bbe1c54da6dffc51",
+              "epoch": 1,
+              "schemaVersion": 1,
+              "revision": 1,
+              "state": "succeeded"
+            }
+          },
+          {
+            "stage": "a5",
+            "at": 1797140200.5946748,
+            "elapsed": 0.3534810543060303,
+            "method": "tools/call",
+            "params": {
+              "name": "start_process",
+              "arguments": {
+                "deviceId": "2d364ab3-5125-4cb3-b865-36b661834eda",
+                "workspaceId": "c2ac977c-ff2e-4405-ac7b-49e13cdf63f9",
+                "command": "python3 -c 'raise SystemExit(7)'",
+                "timeout_ms": 3000
+              }
+            },
+            "clientDeadline": null,
+            "exit": 1,
+            "rpcId": "a4d11fcb4f2a46028f90e2d167132ce5",
+            "isError": true,
+            "error": null,
+            "result": {
+              "code": "process_nonzero_exit",
+              "exit_code": 7,
+              "group_gone": true,
+              "pgid": 97732,
+              "pid": 97732,
+              "process_state": "failed",
+              "session_id": "dbc175be-90b7-4805-b422-8621c13f2ccf",
+              "signal": null,
+              "start_call_id": "a6462a2e01844764bb71c13d8d30250d",
+              "started_at": "2026-12-13T05:36:40.768887+00:00",
+              "uid": 501,
+              "stdout": {
+                "data": "",
+                "encoding": "utf-8",
+                "byteOffset": 0,
+                "nextByte": 0,
+                "nextOffset": 0,
+                "nextLineOffset": 0,
+                "totalBytes": 0,
+                "retainedBytes": 0,
+                "droppedBytes": 0,
+                "truncated": false,
+                "eof": true
+              },
+              "stderr": {
+                "data": "",
+                "encoding": "utf-8",
+                "byteOffset": 0,
+                "nextByte": 0,
+                "nextOffset": 0,
+                "nextLineOffset": 0,
+                "totalBytes": 0,
+                "retainedBytes": 0,
+                "droppedBytes": 0,
+                "truncated": false,
+                "eof": true
+              },
+              "workspaceId": "c2ac977c-ff2e-4405-ac7b-49e13cdf63f9",
+              "workspaceRevision": 1,
+              "permission": "exec",
+              "call_id": "a6462a2e01844764bb71c13d8d30250d",
+              "requestId": "7f5611a17f52447bad0bfc4f6930e575",
+              "deviceId": "2d364ab3-5125-4cb3-b865-36b661834eda",
+              "messageId": "9fd3512568f941faad8e4610834b2cee",
+              "epoch": 1,
+              "schemaVersion": 1,
+              "revision": 1,
+              "state": "failed"
+            }
+          }
+        ],
+        "streams": [
+          {
+            "session_id": "e6dac296-83f9-486a-a7a3-3ee18d2cf78d",
+            "startCall": "3aea572e32064419bb4a579fb25e10e2",
+            "tag": "A",
+            "stream": "stdout",
+            "pages": [
+              {
+                "call": "e6624248f1b248918775551efd867831",
+                "start": 0,
+                "end": 8192,
+                "eof": false
+              },
+              {
+                "call": "12f0e0b2e75e4f73a5ea84dacf9ae4ae",
+                "start": 8192,
+                "end": 16384,
+                "eof": false
+              },
+              {
+                "call": "724500917e7a4825a4a0807596bdcb44",
+                "start": 16384,
+                "end": 24576,
+                "eof": false
+              },
+              {
+                "call": "3383f6ef5fc7483e8dfd9f2884f74c3a",
+                "start": 24576,
+                "end": 24648,
+                "eof": true
+              }
+            ],
+            "retained": 24648,
+            "total": 24648,
+            "dropped": 0,
+            "truncated": false,
+            "eof": true,
+            "sha256": "28bf7c35d09d72c7fdcc2e4d4d2b40fd9eddbc5c8f2dd2f2308b3690facf1b97",
+            "matchesOwnStream": true,
+            "terminal": "exited",
+            "exit_code": 0
+          },
+          {
+            "session_id": "e6dac296-83f9-486a-a7a3-3ee18d2cf78d",
+            "startCall": "3aea572e32064419bb4a579fb25e10e2",
+            "tag": "A",
+            "stream": "stderr",
+            "pages": [
+              {
+                "call": "cc99b21b05034e1bbd52ebc3db885449",
+                "start": 0,
+                "end": 8192,
+                "eof": false
+              },
+              {
+                "call": "4b6014ddf00f4dd4847b5efa6fea0228",
+                "start": 8192,
+                "end": 16384,
+                "eof": false
+              },
+              {
+                "call": "c8065ee774d54646bf8c1be76296134d",
+                "start": 16384,
+                "end": 24576,
+                "eof": false
+              },
+              {
+                "call": "173cdaa2bdb94700a5316042afb9cb07",
+                "start": 24576,
+                "end": 32768,
+                "eof": false
+              },
+              {
+                "call": "ee4fb75213664460b9c44b412575f706",
+                "start": 32768,
+                "end": 40960,
+                "eof": false
+              },
+              {
+                "call": "ce378ccf219340898436f7726f8b56c8",
+                "start": 40960,
+                "end": 49152,
+                "eof": false
+              },
+              {
+                "call": "0e5075009623405cbdc1e2565f27ecd6",
+                "start": 49152,
+                "end": 57344,
+                "eof": false
+              },
+              {
+                "call": "34602c760b274c2e9f7b168ee878eb52",
+                "start": 57344,
+                "end": 65536,
+                "eof": false
+              },
+              {
+                "call": "84cc5504e3134860a7dafe1ae1263571",
+                "start": 65536,
+                "end": 73728,
+                "eof": false
+              },
+              {
+                "call": "526bb55f6a63468e9f22dc2ec2e755fd",
+                "start": 73728,
+                "end": 81920,
+                "eof": false
+              },
+              {
+                "call": "260ae4a3f0814d9bbd780f3da4e4aeb8",
+                "start": 81920,
+                "end": 90112,
+                "eof": false
+              },
+              {
+                "call": "faa8e347556347ab86400a216ef2ed3f",
+                "start": 90112,
+                "end": 98304,
+                "eof": false
+              },
+              {
+                "call": "768bb889ee3641fe9b079bf5d4dd5014",
+                "start": 98304,
+                "end": 106496,
+                "eof": false
+              },
+              {
+                "call": "20d41fc81bd749a7a9d09da4d25b62f9",
+                "start": 106496,
+                "end": 114688,
+                "eof": false
+              },
+              {
+                "call": "83cb7899d1e54f43b3179a102fdaa4e1",
+                "start": 114688,
+                "end": 122880,
+                "eof": false
+              },
+              {
+                "call": "cd03ae8989b64d5f9bdb3f12631237b7",
+                "start": 122880,
+                "end": 131072,
+                "eof": false
+              },
+              {
+                "call": "99b364f513ee4bee9797037a067e1759",
+                "start": 131072,
+                "end": 139264,
+                "eof": false
+              },
+              {
+                "call": "fb5594de164c43858b95a4dab51584e1",
+                "start": 139264,
+                "end": 147456,
+                "eof": false
+              },
+              {
+                "call": "b87d858976e5415c9974fe40cc27a466",
+                "start": 147456,
+                "end": 155648,
+                "eof": false
+              },
+              {
+                "call": "fb6f0b4758ba4c0fba5e9118ebf4dd62",
+                "start": 155648,
+                "end": 163840,
+                "eof": false
+              },
+              {
+                "call": "5f801bdc12664bf4ad088f8895d74951",
+                "start": 163840,
+                "end": 172032,
+                "eof": false
+              },
+              {
+                "call": "be6f9e2851a7492ba696785730161652",
+                "start": 172032,
+                "end": 180224,
+                "eof": false
+              },
+              {
+                "call": "8686053b15bf410d8db6c92d51411b67",
+                "start": 180224,
+                "end": 188416,
+                "eof": false
+              },
+              {
+                "call": "a21bd0973be14e48b6638a49f0e159a2",
+                "start": 188416,
+                "end": 196608,
+                "eof": false
+              },
+              {
+                "call": "17e831cafcb94e4ea1572683e51c4e01",
+                "start": 196608,
+                "end": 204800,
+                "eof": false
+              },
+              {
+                "call": "a4baf6f994e04c65bf414f15c2e7f7d7",
+                "start": 204800,
+                "end": 212992,
+                "eof": false
+              },
+              {
+                "call": "6eca4b1ea35c4e00976d611c4103012f",
+                "start": 212992,
+                "end": 221184,
+                "eof": false
+              },
+              {
+                "call": "c7a8d45eb4584cc9aa66dfe55dd05564",
+                "start": 221184,
+                "end": 229376,
+                "eof": false
+              },
+              {
+                "call": "d7d2c361e13c4b80aba92650cc057c71",
+                "start": 229376,
+                "end": 237568,
+                "eof": false
+              },
+              {
+                "call": "e5cf18b9a093450e83cbbfd8559df96f",
+                "start": 237568,
+                "end": 245760,
+                "eof": false
+              },
+              {
+                "call": "3c2c502508324154857619b2b497f3f7",
+                "start": 245760,
+                "end": 253952,
+                "eof": false
+              },
+              {
+                "call": "99944519d88849979afee3a5048556e2",
+                "start": 253952,
+                "end": 262144,
+                "eof": true
+              }
+            ],
+            "retained": 262144,
+            "total": 263939,
+            "dropped": 1795,
+            "truncated": true,
+            "eof": true,
+            "sha256": "2f7d489efc8cc50bd4349bc39dbeffda0d5e5675a91fd3514cc3f08fba66a9b5",
+            "matchesOwnStream": true,
+            "terminal": "exited",
+            "exit_code": 0
+          },
+          {
+            "session_id": "95428e87-d73e-4eea-885f-74fa47f1a822",
+            "startCall": "b0a9a5b98205477580705fbffaae0206",
+            "tag": "B",
+            "stream": "stdout",
+            "pages": [
+              {
+                "call": "f53a18bcf3cf412d962f7b124ff5c9c0",
+                "start": 0,
+                "end": 8192,
+                "eof": false
+              },
+              {
+                "call": "44cdf99434ce44f79a450fc87b182d8e",
+                "start": 8192,
+                "end": 16384,
+                "eof": false
+              },
+              {
+                "call": "359f7d26896d4b02a8d55104bf0160e9",
+                "start": 16384,
+                "end": 24576,
+                "eof": false
+              },
+              {
+                "call": "8a06591320a84d4e88a468a2c4bdf0b9",
+                "start": 24576,
+                "end": 24648,
+                "eof": true
+              }
+            ],
+            "retained": 24648,
+            "total": 24648,
+            "dropped": 0,
+            "truncated": false,
+            "eof": true,
+            "sha256": "75912fa76aacd4d6624921c5e8c670bb268ac378a4d93a6d91065e8fb5cfd5b2",
+            "matchesOwnStream": true,
+            "terminal": "exited",
+            "exit_code": 0
+          },
+          {
+            "session_id": "95428e87-d73e-4eea-885f-74fa47f1a822",
+            "startCall": "b0a9a5b98205477580705fbffaae0206",
+            "tag": "B",
+            "stream": "stderr",
+            "pages": [
+              {
+                "call": "bd468efb14df4c2080d5cb168b0870e6",
+                "start": 0,
+                "end": 8192,
+                "eof": false
+              },
+              {
+                "call": "8be3316e0713495ab0a473ad3a17f335",
+                "start": 8192,
+                "end": 16384,
+                "eof": false
+              },
+              {
+                "call": "2cd4ca5ace8246f2959ad57dcb13f30a",
+                "start": 16384,
+                "end": 24576,
+                "eof": false
+              },
+              {
+                "call": "06af4f545743401f8f4fca85fbab87d5",
+                "start": 24576,
+                "end": 32768,
+                "eof": false
+              },
+              {
+                "call": "29efcf214f4d459286989e57f0faf2b5",
+                "start": 32768,
+                "end": 40960,
+                "eof": false
+              },
+              {
+                "call": "00c894a373624c2f993fc5bb0488491c",
+                "start": 40960,
+                "end": 49152,
+                "eof": false
+              },
+              {
+                "call": "641bd75beb184d4d9a71975743d26607",
+                "start": 49152,
+                "end": 57344,
+                "eof": false
+              },
+              {
+                "call": "214907073e54465295883d00c4cdc040",
+                "start": 57344,
+                "end": 65536,
+                "eof": false
+              },
+              {
+                "call": "64724e137d0a4894a7aa8d20b75451e9",
+                "start": 65536,
+                "end": 73728,
+                "eof": false
+              },
+              {
+                "call": "32ee0b4587b94050a6f4470fd99f3655",
+                "start": 73728,
+                "end": 81920,
+                "eof": false
+              },
+              {
+                "call": "c9e02459be3844a4b2c182f89271c747",
+                "start": 81920,
+                "end": 90112,
+                "eof": false
+              },
+              {
+                "call": "492425e5e2454b3faac9bea94550a3e2",
+                "start": 90112,
+                "end": 98304,
+                "eof": false
+              },
+              {
+                "call": "3d1d4c94bd3b4931b88c75179cd068b3",
+                "start": 98304,
+                "end": 106496,
+                "eof": false
+              },
+              {
+                "call": "b5cf48c1f6f6407c8d89901fe7351011",
+                "start": 106496,
+                "end": 114688,
+                "eof": false
+              },
+              {
+                "call": "00110513da354c8d800f0a48f00cc331",
+                "start": 114688,
+                "end": 122880,
+                "eof": false
+              },
+              {
+                "call": "ed54c17fbf964f55a78aea1b77cba988",
+                "start": 122880,
+                "end": 131072,
+                "eof": false
+              },
+              {
+                "call": "abbbee20779a4e46bf2fd3fb7736dde6",
+                "start": 131072,
+                "end": 139264,
+                "eof": false
+              },
+              {
+                "call": "1785b7e3323a49b78929f01f8d028e23",
+                "start": 139264,
+                "end": 147456,
+                "eof": false
+              },
+              {
+                "call": "1d419d7de4a441cd93e6ca7b100129e5",
+                "start": 147456,
+                "end": 155648,
+                "eof": false
+              },
+              {
+                "call": "b97d58d5af324017b839c1c1eec6f2e3",
+                "start": 155648,
+                "end": 163840,
+                "eof": false
+              },
+              {
+                "call": "6f8de5a6eb654dd4b02336c1d94e65c5",
+                "start": 163840,
+                "end": 172032,
+                "eof": false
+              },
+              {
+                "call": "7992fcb5f08b49f186e220bda206d2ed",
+                "start": 172032,
+                "end": 180224,
+                "eof": false
+              },
+              {
+                "call": "3af1039cb93a409a81f33dbe8076b9df",
+                "start": 180224,
+                "end": 188416,
+                "eof": false
+              },
+              {
+                "call": "d7bbaa780be04443987c14ea0d3640af",
+                "start": 188416,
+                "end": 196608,
+                "eof": false
+              },
+              {
+                "call": "87557ee2151940d2969979c6aec847d5",
+                "start": 196608,
+                "end": 204800,
+                "eof": false
+              },
+              {
+                "call": "2942b614e0564c7e8615b6988052359d",
+                "start": 204800,
+                "end": 212992,
+                "eof": false
+              },
+              {
+                "call": "459256dc592c4732a46e24a42e4eb501",
+                "start": 212992,
+                "end": 221184,
+                "eof": false
+              },
+              {
+                "call": "f919f6d8ce814325b552b35774caf68e",
+                "start": 221184,
+                "end": 229376,
+                "eof": false
+              },
+              {
+                "call": "7f76586ff037469f96211cb596093489",
+                "start": 229376,
+                "end": 237568,
+                "eof": false
+              },
+              {
+                "call": "12d30a1f860849898933c735344e1be5",
+                "start": 237568,
+                "end": 245760,
+                "eof": false
+              },
+              {
+                "call": "a040d3101e424725b07fe2de101c4813",
+                "start": 245760,
+                "end": 253952,
+                "eof": false
+              },
+              {
+                "call": "26880361a9e24834b12e7adf7a354a72",
+                "start": 253952,
+                "end": 262144,
+                "eof": true
+              }
+            ],
+            "retained": 262144,
+            "total": 263939,
+            "dropped": 1795,
+            "truncated": true,
+            "eof": true,
+            "sha256": "23afb32486ae78bdf811381aeeb2b591395873ed7466f46f50c27b78dbf91950",
+            "matchesOwnStream": true,
+            "terminal": "exited",
+            "exit_code": 0
+          }
+        ],
+        "group": {
+          "before": {
+            "at": 1797140211.82882,
+            "exit": 0,
+            "rows": "98193 89410 98193   501 Ss  \n98194 98193 98193   501 S",
+            "pids": [
+              98193,
+              98194
+            ]
+          },
+          "after": {
+            "at": 1797140212.534775,
+            "exit": 1,
+            "rows": "",
+            "pids": [
+              98193,
+              98194
+            ]
+          },
+          "start": "8fad591be9d84356a94de0095e2280df",
+          "session": "7d988508-3a6e-40cb-b606-842e42a1a45b",
+          "kill": {
+            "code": "process_cancelled",
+            "exit_code": null,
+            "group_gone": true,
+            "pgid": 98193,
+            "pid": 98193,
+            "process_state": "cancelled",
+            "session_id": "7d988508-3a6e-40cb-b606-842e42a1a45b",
+            "signal": 9,
+            "start_call_id": "8fad591be9d84356a94de0095e2280df",
+            "started_at": "2026-12-13T05:36:51.070098+00:00",
+            "uid": 501,
+            "stdout": {
+              "data": "98193 98193\n98194 98193\n",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 24,
+              "nextOffset": 24,
+              "nextLineOffset": 0,
+              "totalBytes": 24,
+              "retainedBytes": 24,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "stderr": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 0,
+              "nextOffset": 0,
+              "nextLineOffset": 0,
+              "totalBytes": 0,
+              "retainedBytes": 0,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "workspaceId": "c2ac977c-ff2e-4405-ac7b-49e13cdf63f9",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "963c0af1da2e42b38d412cf814d3ef78",
+            "requestId": "62306cada8734ec8a2a6e94455adc9d5",
+            "deviceId": "2d364ab3-5125-4cb3-b865-36b661834eda",
+            "messageId": "8a339cf6209d46a9bf8570c9ab43b484",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "failed"
+          },
+          "events": [
+            {
+              "event": "process.group_signal",
+              "pid": 89410,
+              "at": 1797140211.9323342,
+              "session_id": "7d988508-3a6e-40cb-b606-842e42a1a45b",
+              "start_call_id": "8fad591be9d84356a94de0095e2280df",
+              "worker": 98193,
+              "pgid": 98193,
+              "signal": "SIGTERM"
+            },
+            {
+              "event": "process.group_signal",
+              "pid": 89410,
+              "at": 1797140212.432502,
+              "session_id": "7d988508-3a6e-40cb-b606-842e42a1a45b",
+              "start_call_id": "8fad591be9d84356a94de0095e2280df",
+              "worker": 98193,
+              "pgid": 98193,
+              "signal": "SIGKILL"
+            },
+            {
+              "event": "process.final",
+              "pid": 89410,
+              "at": 1797140212.435411,
+              "worker": 98193,
+              "session_id": "7d988508-3a6e-40cb-b606-842e42a1a45b",
+              "start_call_id": "8fad591be9d84356a94de0095e2280df",
+              "pgid": 98193,
+              "uid": 501,
+              "started_at": "2026-12-13T05:36:51.070098+00:00",
+              "process_state": "cancelled",
+              "group_gone": true,
+              "exit_code": null,
+              "signal": 9,
+              "code": "process_cancelled"
+            }
+          ],
+          "final": {
+            "agentTime": "2026-12-13T05:36:52.736777+00:00",
+            "code": "process_cancelled",
+            "epoch": 1,
+            "exit_code": null,
+            "group_gone": true,
+            "pgid": 98193,
+            "pid": 98193,
+            "process_state": "cancelled",
+            "session_id": "7d988508-3a6e-40cb-b606-842e42a1a45b",
+            "signal": 9,
+            "start_call_id": "8fad591be9d84356a94de0095e2280df",
+            "started_at": "2026-12-13T05:36:51.070098+00:00",
+            "uid": 501
+          },
+          "readStates": [
+            "cancelled",
+            "cancelled"
+          ],
+          "active": false,
+          "retained": true
+        },
+        "observedStartRoute": {
+          "session_id": "7414227f-1d61-4529-8984-1df9cc994669",
+          "start_call": "a7a15d415b184d578035772c218acacb",
+          "pid": 97714,
+          "pgid": 97714,
+          "uid": 501,
+          "started_at": "2026-12-13T05:36:39.258729+00:00"
+        },
+        "startEvents": [
+          {
+            "call_id": "a7a15d415b184d578035772c218acacb",
+            "seq": 1,
+            "revision": 1,
+            "type": "queued",
+            "server_time": "2026-12-13T05:36:39.244453+00:00",
+            "detail": {
+              "requestId": "50901a018ec44cdea413cf0ae6823502"
+            }
+          },
+          {
+            "call_id": "a7a15d415b184d578035772c218acacb",
+            "seq": 2,
+            "revision": 1,
+            "type": "dispatching",
+            "server_time": "2026-12-13T05:36:39.253162+00:00",
+            "detail": {
+              "messageId": "3328bf829a3547c59175dd3d76f0636c",
+              "epoch": 1
+            }
+          },
+          {
+            "call_id": "a7a15d415b184d578035772c218acacb",
+            "seq": 3,
+            "revision": 1,
+            "type": "dispatched",
+            "server_time": "2026-12-13T05:36:39.256382+00:00",
+            "detail": {
+              "messageId": "3328bf829a3547c59175dd3d76f0636c",
+              "epoch": 1
+            }
+          },
+          {
+            "call_id": "a7a15d415b184d578035772c218acacb",
+            "seq": 4,
+            "revision": 1,
+            "type": "acknowledged",
+            "server_time": "2026-12-13T05:36:39.260039+00:00",
+            "detail": {
+              "messageId": "3328bf829a3547c59175dd3d76f0636c",
+              "epoch": 1,
+              "agentTime": "2026-12-13T05:36:39.255279+00:00"
+            }
+          },
+          {
+            "call_id": "a7a15d415b184d578035772c218acacb",
+            "seq": 5,
+            "revision": 1,
+            "type": "succeeded",
+            "server_time": "2026-12-13T05:36:40.006993+00:00",
+            "detail": {
+              "signal": null,
+              "messageId": "3328bf829a3547c59175dd3d76f0636c",
+              "epoch": 1,
+              "process_state": "running",
+              "group_gone": false,
+              "exit_code": null,
+              "resultSha256": "d56416db5b73ce4f45cab27e36f75e7eecb15e02b2a20936e6fd50b2e598855d",
+              "agentTime": "2026-12-13T05:36:39.997463+00:00",
+              "session_id": "7414227f-1d61-4529-8984-1df9cc994669"
+            }
+          },
+          {
+            "call_id": "a7a15d415b184d578035772c218acacb",
+            "seq": 6,
+            "revision": 1,
+            "type": "process_final",
+            "server_time": "2026-12-13T05:36:40.735862+00:00",
+            "detail": {
+              "start_call_id": "a7a15d415b184d578035772c218acacb",
+              "signal": null,
+              "started_at": "2026-12-13T05:36:39.258729+00:00",
+              "epoch": 1,
+              "process_state": "exited",
+              "pid": 97714,
+              "group_gone": true,
+              "exit_code": 0,
+              "pgid": 97714,
+              "agentTime": "2026-12-13T05:36:40.733453+00:00",
+              "session_id": "7414227f-1d61-4529-8984-1df9cc994669",
+              "uid": 501
+            }
+          }
+        ],
+        "streamBodiesInExecLedger": 0
+      },
+      "negativeProcessResponses": [
+        {
+          "tool": "start_process",
+          "argv": {
+            "deviceId": "2d364ab3-5125-4cb3-b865-36b661834eda",
+            "workspaceId": "c2ac977c-ff2e-4405-ac7b-49e13cdf63f9",
+            "command": "python3 -c 'raise SystemExit(7)'",
+            "timeout_ms": 3000
+          },
+          "cliExit": 1,
+          "isError": true,
+          "result": {
+            "call_id": "67bcbc6065ae4c4ca4d8cbb33611b0f3",
+            "session_id": "2f4e7c16-d505-4fbe-a0cd-cd7589cddca4",
+            "process_state": "failed",
+            "code": "process_nonzero_exit",
+            "exit_code": 7,
+            "signal": null
+          }
+        },
+        {
+          "tool": "start_process",
+          "argv": {
+            "deviceId": "2d364ab3-5125-4cb3-b865-36b661834eda",
+            "workspaceId": "c2ac977c-ff2e-4405-ac7b-49e13cdf63f9",
+            "command": "kill -TERM $$",
+            "timeout_ms": 3000
+          },
+          "cliExit": 1,
+          "isError": true,
+          "result": {
+            "call_id": "7d69849b1fc143e2b49d8def61e1ec7e",
+            "session_id": "90922e85-960c-4734-9794-09c2e99f3d32",
+            "process_state": "failed",
+            "code": "process_signalled",
+            "exit_code": null,
+            "signal": 15
+          }
+        },
+        {
+          "tool": "start_process",
+          "argv": {
+            "deviceId": "2d364ab3-5125-4cb3-b865-36b661834eda",
+            "workspaceId": "c2ac977c-ff2e-4405-ac7b-49e13cdf63f9",
+            "command": "exec sleep 4",
+            "run_timeout_ms": 65,
+            "timeout_ms": 3000
+          },
+          "cliExit": 1,
+          "isError": true,
+          "result": {
+            "call_id": "2f8f03ec69744a139b525410498bfebe",
+            "session_id": "b05bb9e8-bc26-45c2-bfba-995ba90fb666",
+            "process_state": "timed_out",
+            "code": "process_timed_out",
+            "exit_code": null,
+            "signal": 15
+          }
+        }
+      ],
+      "rpcRecords": 137
+    },
+    "Linux": {
+      "route": {
+        "base": "https://127.0.0.1:65047",
+        "deviceId": "059e0e7c-fbc8-482e-99dd-2f00639f6e11",
+        "workspaceId": "25c38031-36d4-4ca9-b45c-4c89393c95c6",
+        "build": {
+          "service": "meadeo-server",
+          "version": "0.1.0",
+          "buildSha": "62cbffe6ffba0d83af385d8166b1719acf16ec1f0f282f5734ffbf53fe3bda1b",
+          "buildShaType": "python-source-sha256"
+        },
+        "instanceId": "50d9fa1a-d281-4349-98b4-8b73c3ee3cc0",
+        "server": 89472,
+        "agentLauncherPid": 89584,
+        "agentLauncherPlatform": "Mac",
+        "agentPid": 43,
+        "epoch": 1
+      },
+      "versions": {
+        "server_info": {
+          "exit": 0,
+          "isError": false,
+          "result": {
+            "version": "0.1.0",
+            "pid": 89472,
+            "protocolVersion": "2026-07-28",
+            "buildSha": "62cbffe6ffba0d83af385d8166b1719acf16ec1f0f282f5734ffbf53fe3bda1b",
+            "service": "meadeo-server"
+          }
+        },
+        "get_device_info": {
+          "exit": 0,
+          "isError": false,
+          "result": {
+            "architecture": "aarch64",
+            "agentVersion": "0.1.0",
+            "os": "Linux",
+            "epoch": 1,
+            "deviceId": "059e0e7c-fbc8-482e-99dd-2f00639f6e11",
+            "call_id": "1a8c176773974cb2a4980d024a20159d"
+          }
+        }
+      },
+      "argvPattern": "Product CLI -m meadeo_mcp --home <current role> rpc --url <current route> --method tools/call --params-json <params from RPC journal>. No external shell launched or signalled the subjects. cwd is not an OS sandbox; process:exec entrusts the actual agent OS user including files, network and same-UID processes.",
+      "a1": [
+        {
+          "label": "setup",
+          "before": [
+            1,
+            1
+          ],
+          "after": [
+            3,
+            3
+          ],
+          "result": {
+            "exit_code": 0,
+            "group_gone": true,
+            "pgid": 49,
+            "pid": 49,
+            "process_state": "exited",
+            "session_id": "6c07a7f1-ba46-4740-a912-d9c2cea6d71f",
+            "signal": null,
+            "start_call_id": "ca36648f480645e4a8fab671490e2c37",
+            "started_at": "2026-12-13T05:31:27.636886+00:00",
+            "uid": 1000,
+            "stdout": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 0,
+              "nextOffset": 0,
+              "nextLineOffset": 0,
+              "totalBytes": 0,
+              "retainedBytes": 0,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "stderr": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 0,
+              "nextOffset": 0,
+              "nextLineOffset": 0,
+              "totalBytes": 0,
+              "retainedBytes": 0,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "workspaceId": "25c38031-36d4-4ca9-b45c-4c89393c95c6",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "ca36648f480645e4a8fab671490e2c37",
+            "requestId": "ee4168fe824a4bc2a83499671c9c5d9f",
+            "deviceId": "059e0e7c-fbc8-482e-99dd-2f00639f6e11",
+            "messageId": "f08ecc02d25f45868b34f0976fa0890f",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        },
+        {
+          "label": "cwd",
+          "before": [
+            3,
+            3
+          ],
+          "after": [
+            4,
+            4
+          ],
+          "result": {
+            "exit_code": 0,
+            "group_gone": true,
+            "pgid": 54,
+            "pid": 54,
+            "process_state": "exited",
+            "session_id": "148d4e4d-882a-4f52-80d3-593bf9313801",
+            "signal": null,
+            "start_call_id": "03c6f1d44d54467da6355df9c447ee34",
+            "started_at": "2026-12-13T05:31:28.350713+00:00",
+            "uid": 1000,
+            "stdout": {
+              "data": "/home/meadeo/lane\n1000\nliteral argument\n",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 40,
+              "nextOffset": 40,
+              "nextLineOffset": 0,
+              "totalBytes": 40,
+              "retainedBytes": 40,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "stderr": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 0,
+              "nextOffset": 0,
+              "nextLineOffset": 0,
+              "totalBytes": 0,
+              "retainedBytes": 0,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "workspaceId": "25c38031-36d4-4ca9-b45c-4c89393c95c6",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "03c6f1d44d54467da6355df9c447ee34",
+            "requestId": "57958ef4c0f54b3d8f0166e3e6f1d819",
+            "deviceId": "059e0e7c-fbc8-482e-99dd-2f00639f6e11",
+            "messageId": "0900c0485544495b8ead234804f72c88",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        },
+        {
+          "label": "parent",
+          "before": [
+            4,
+            4
+          ],
+          "after": [
+            4,
+            4
+          ],
+          "result": {}
+        },
+        {
+          "label": "link",
+          "before": [
+            4,
+            4
+          ],
+          "after": [
+            5,
+            5
+          ],
+          "result": {
+            "code": "invalid_cwd",
+            "workspaceId": "25c38031-36d4-4ca9-b45c-4c89393c95c6",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "f7216a4932744a1786296fe0a6cf923f",
+            "requestId": "ad5986053926481aa6bec9e0813a11bf",
+            "deviceId": "059e0e7c-fbc8-482e-99dd-2f00639f6e11",
+            "messageId": "39b41a4795574b2d88e07dad741a69e2",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "failed"
+          }
+        },
+        {
+          "label": "budget",
+          "before": [
+            5,
+            5
+          ],
+          "after": [
+            5,
+            5
+          ],
+          "result": {}
+        },
+        {
+          "label": "observation-budget",
+          "before": [
+            5,
+            5
+          ],
+          "after": [
+            5,
+            5
+          ],
+          "result": {}
+        },
+        {
+          "label": "unknown-workspace",
+          "before": [
+            5,
+            5
+          ],
+          "after": [
+            5,
+            5
+          ],
+          "result": {
+            "code": "workspace_not_found",
+            "requestId": "e09e3c2b1d3b4bc7afcb04d9e7c57541"
+          }
+        }
+      ],
+      "a2": [
+        [
+          "stdout",
+          {
+            "encoding": "utf-8",
+            "byteOffset": 0,
+            "nextByte": 8192,
+            "nextOffset": 0,
+            "nextLineOffset": 8192,
+            "totalBytes": 9006,
+            "retainedBytes": 9006,
+            "droppedBytes": 0,
+            "truncated": false,
+            "eof": false
+          }
+        ],
+        [
+          "stdout",
+          {
+            "encoding": "utf-8",
+            "byteOffset": 8192,
+            "nextByte": 9001,
+            "nextOffset": 1,
+            "nextLineOffset": 0,
+            "totalBytes": 9006,
+            "retainedBytes": 9006,
+            "droppedBytes": 0,
+            "truncated": false,
+            "eof": false
+          }
+        ],
+        [
+          "stdout",
+          {
+            "encoding": "utf-8",
+            "byteOffset": 9001,
+            "nextByte": 9006,
+            "nextOffset": 2,
+            "nextLineOffset": 0,
+            "totalBytes": 9006,
+            "retainedBytes": 9006,
+            "droppedBytes": 0,
+            "truncated": false,
+            "eof": true
+          }
+        ],
+        [
+          "stderr",
+          {
+            "encoding": "utf-8",
+            "byteOffset": 262140,
+            "nextByte": 262144,
+            "nextOffset": 262144,
+            "nextLineOffset": 0,
+            "totalBytes": 262150,
+            "retainedBytes": 262144,
+            "droppedBytes": 6,
+            "truncated": true,
+            "eof": true
+          }
+        ],
+        [
+          "stderr",
+          {
+            "encoding": "utf-8",
+            "byteOffset": 262140,
+            "nextByte": 262144,
+            "nextOffset": 262144,
+            "nextLineOffset": 0,
+            "totalBytes": 262150,
+            "retainedBytes": 262144,
+            "droppedBytes": 6,
+            "truncated": true,
+            "eof": true
+          }
+        ],
+        [
+          "stderr",
+          {
+            "encoding": "utf-8",
+            "byteOffset": 262144,
+            "nextByte": 262144,
+            "nextOffset": 262144,
+            "nextLineOffset": 0,
+            "totalBytes": 262150,
+            "retainedBytes": 262144,
+            "droppedBytes": 6,
+            "truncated": true,
+            "eof": true
+          }
+        ],
+        {
+          "call_id": "7cb2635295ae4eb591d8f30275c47534",
+          "session_id": "35ec42d7-9cf3-4d86-a4d9-f884c96d2942",
+          "process_state": "failed",
+          "exit_code": 7,
+          "signal": null,
+          "code": "process_nonzero_exit",
+          "group_gone": true
+        },
+        {
+          "call_id": "a686e476ecf141f5a44c629b59d25060",
+          "session_id": "bb670d3e-3781-4b24-b7b5-c125f74cd5b1",
+          "process_state": "failed",
+          "exit_code": null,
+          "signal": 15,
+          "code": "process_signalled",
+          "group_gone": true
+        },
+        {
+          "call_id": "7bd833de9ed045a391ee24db5e6d1488",
+          "session_id": "71d05704-98ce-4e3c-9bf7-d62fed1ce731",
+          "process_state": "timed_out",
+          "exit_code": null,
+          "signal": 15,
+          "code": "process_timed_out",
+          "group_gone": true
+        }
+      ],
+      "a3": {
+        "short": {
+          "workspaceId": "25c38031-36d4-4ca9-b45c-4c89393c95c6",
+          "permission": "exec",
+          "workspaceRevision": 1,
+          "call_id": "1b49eb6f456a4e25ab1ab1352acd6b6a",
+          "tool": "start_process",
+          "deviceId": "059e0e7c-fbc8-482e-99dd-2f00639f6e11",
+          "requestId": "c6b8a99258564a1988cad2e96aba4dfd",
+          "rpcId": "0ea9f142df084b9c8edcfcf92669903e",
+          "state": "dispatched",
+          "revision": 1,
+          "messageId": "e0323b0b355341ee8b36ac727cd1699a",
+          "epoch": 1,
+          "result": null,
+          "resultSha256": null,
+          "error": null
+        },
+        "continued": {
+          "workspaceId": "25c38031-36d4-4ca9-b45c-4c89393c95c6",
+          "permission": "exec",
+          "workspaceRevision": 1,
+          "call_id": "1b49eb6f456a4e25ab1ab1352acd6b6a",
+          "tool": "start_process",
+          "deviceId": "059e0e7c-fbc8-482e-99dd-2f00639f6e11",
+          "requestId": "c6b8a99258564a1988cad2e96aba4dfd",
+          "rpcId": "0ea9f142df084b9c8edcfcf92669903e",
+          "state": "succeeded",
+          "revision": 1,
+          "messageId": "e0323b0b355341ee8b36ac727cd1699a",
+          "epoch": 1,
+          "result": {
+            "exit_code": null,
+            "group_gone": false,
+            "pgid": 75,
+            "pid": 75,
+            "process_state": "running",
+            "session_id": "9ac3a6bd-3993-4dec-a92e-ec6f847f9805",
+            "signal": null,
+            "start_call_id": "1b49eb6f456a4e25ab1ab1352acd6b6a",
+            "started_at": "2026-12-13T05:33:44.165867+00:00",
+            "uid": 1000
+          },
+          "resultSha256": "24a035f193333b4802895cfb033bb7988ae866078162c63975508bae218621ff",
+          "error": null
+        },
+        "accepted": "1d7b08d16a554a629d3261c5b40e840a",
+        "afterDisconnect": {
+          "exit_code": null,
+          "group_gone": false,
+          "pgid": 78,
+          "pid": 78,
+          "process_state": "running",
+          "session_id": "b18e6d1d-1167-45ef-b324-d12c9c056056",
+          "signal": null,
+          "start_call_id": "1d7b08d16a554a629d3261c5b40e840a",
+          "started_at": "2026-12-13T05:33:44.707290+00:00",
+          "uid": 1000,
+          "stdout": {
+            "data": "",
+            "encoding": "utf-8",
+            "byteOffset": 0,
+            "nextByte": 0,
+            "nextOffset": 0,
+            "nextLineOffset": 0,
+            "totalBytes": 0,
+            "retainedBytes": 0,
+            "droppedBytes": 0,
+            "truncated": false,
+            "eof": false
+          },
+          "stderr": {
+            "data": "",
+            "encoding": "utf-8",
+            "byteOffset": 0,
+            "nextByte": 0,
+            "nextOffset": 0,
+            "nextLineOffset": 0,
+            "totalBytes": 0,
+            "retainedBytes": 0,
+            "droppedBytes": 0,
+            "truncated": false,
+            "eof": false
+          },
+          "workspaceId": "25c38031-36d4-4ca9-b45c-4c89393c95c6",
+          "workspaceRevision": 1,
+          "permission": "exec",
+          "call_id": "f93957bafb254218b4c2a97b9f7e52e3",
+          "requestId": "450a76af6e1843a394b0fc5d04a9f3b6",
+          "deviceId": "059e0e7c-fbc8-482e-99dd-2f00639f6e11",
+          "messageId": "3d2d39aed55a4251b3bff636ac40e541",
+          "epoch": 1,
+          "schemaVersion": 1,
+          "revision": 1,
+          "state": "succeeded"
+        },
+        "final": {
+          "workspaceId": "25c38031-36d4-4ca9-b45c-4c89393c95c6",
+          "permission": "exec",
+          "workspaceRevision": 1,
+          "call_id": "1d7b08d16a554a629d3261c5b40e840a",
+          "tool": "start_process",
+          "deviceId": "059e0e7c-fbc8-482e-99dd-2f00639f6e11",
+          "requestId": "ffff7d0b4011443b8c09601d2acdb927",
+          "rpcId": "126777406e374b2c8a757ab96958ecf4",
+          "state": "succeeded",
+          "revision": 1,
+          "messageId": "7c07c2a42aa746098befc135e7d0b0e1",
+          "epoch": 1,
+          "result": {
+            "exit_code": null,
+            "group_gone": false,
+            "pgid": 78,
+            "pid": 78,
+            "process_state": "running",
+            "session_id": "b18e6d1d-1167-45ef-b324-d12c9c056056",
+            "signal": null,
+            "start_call_id": "1d7b08d16a554a629d3261c5b40e840a",
+            "started_at": "2026-12-13T05:33:44.707290+00:00",
+            "uid": 1000
+          },
+          "resultSha256": "96bbf8623781e7eae6eef1bc672970e48fac1b0eb39e3274dd062cbfe1277b3a",
+          "error": null,
+          "processFinal": {
+            "agentTime": "2026-12-13T05:33:50.270200+00:00",
+            "epoch": 1,
+            "exit_code": 0,
+            "group_gone": true,
+            "pgid": 78,
+            "pid": 78,
+            "process_state": "exited",
+            "session_id": "b18e6d1d-1167-45ef-b324-d12c9c056056",
+            "signal": null,
+            "start_call_id": "1d7b08d16a554a629d3261c5b40e840a",
+            "started_at": "2026-12-13T05:33:44.707290+00:00",
+            "uid": 1000
+          }
+        }
+      },
+      "a4": {
+        "before": {
+          "at": 1797140070.064807,
+          "exit": 0,
+          "rows": "{\"81\": [\"S\", \"43\", \"81\", \"81\"], \"84\": [\"S\", \"81\", \"81\", \"81\"]}",
+          "pids": [
+            81,
+            84
+          ]
+        },
+        "after": {
+          "at": 1797140070.901639,
+          "exit": 0,
+          "rows": "{\"81\": null, \"84\": null}",
+          "pids": [
+            81,
+            84
+          ]
+        },
+        "start": "9ebd3d5878e446c2acc4fa39cecb973d",
+        "session": "bac0d721-5439-4947-8a03-5894a06af023",
+        "kill": {
+          "code": "process_cancelled",
+          "exit_code": null,
+          "group_gone": true,
+          "pgid": 81,
+          "pid": 81,
+          "process_state": "cancelled",
+          "session_id": "bac0d721-5439-4947-8a03-5894a06af023",
+          "signal": 9,
+          "start_call_id": "9ebd3d5878e446c2acc4fa39cecb973d",
+          "started_at": "2026-12-13T05:34:29.216461+00:00",
+          "uid": 1000,
+          "stdout": {
+            "data": "81 81\n84 81\n",
+            "encoding": "utf-8",
+            "byteOffset": 0,
+            "nextByte": 12,
+            "nextOffset": 12,
+            "nextLineOffset": 0,
+            "totalBytes": 12,
+            "retainedBytes": 12,
+            "droppedBytes": 0,
+            "truncated": false,
+            "eof": true
+          },
+          "stderr": {
+            "data": "",
+            "encoding": "utf-8",
+            "byteOffset": 0,
+            "nextByte": 0,
+            "nextOffset": 0,
+            "nextLineOffset": 0,
+            "totalBytes": 0,
+            "retainedBytes": 0,
+            "droppedBytes": 0,
+            "truncated": false,
+            "eof": true
+          },
+          "workspaceId": "25c38031-36d4-4ca9-b45c-4c89393c95c6",
+          "workspaceRevision": 1,
+          "permission": "exec",
+          "call_id": "7f4cc5b54289472f82b0df911f3a2fa7",
+          "requestId": "2e67443335b0442b924cc9e38bd676b4",
+          "deviceId": "059e0e7c-fbc8-482e-99dd-2f00639f6e11",
+          "messageId": "33785aea4df643c691be33b23034b21d",
+          "epoch": 1,
+          "schemaVersion": 1,
+          "revision": 1,
+          "state": "failed"
+        },
+        "events": [
+          {
+            "event": "process.group_signal",
+            "pid": 43,
+            "at": 1797140070.2187548,
+            "session_id": "bac0d721-5439-4947-8a03-5894a06af023",
+            "start_call_id": "9ebd3d5878e446c2acc4fa39cecb973d",
+            "worker": 81,
+            "pgid": 81,
+            "signal": "SIGTERM"
+          },
+          {
+            "event": "process.group_signal",
+            "pid": 43,
+            "at": 1797140070.7189157,
+            "session_id": "bac0d721-5439-4947-8a03-5894a06af023",
+            "start_call_id": "9ebd3d5878e446c2acc4fa39cecb973d",
+            "worker": 81,
+            "pgid": 81,
+            "signal": "SIGKILL"
+          },
+          {
+            "event": "process.final",
+            "pid": 43,
+            "at": 1797140070.7202513,
+            "worker": 81,
+            "session_id": "bac0d721-5439-4947-8a03-5894a06af023",
+            "start_call_id": "9ebd3d5878e446c2acc4fa39cecb973d",
+            "pgid": 81,
+            "uid": 1000,
+            "started_at": "2026-12-13T05:34:29.216461+00:00",
+            "process_state": "cancelled",
+            "group_gone": true,
+            "exit_code": null,
+            "signal": 9,
+            "code": "process_cancelled"
+          }
+        ],
+        "final": {
+          "agentTime": "2026-12-13T05:34:32.396332+00:00",
+          "code": "process_cancelled",
+          "epoch": 1,
+          "exit_code": null,
+          "group_gone": true,
+          "pgid": 81,
+          "pid": 81,
+          "process_state": "cancelled",
+          "session_id": "bac0d721-5439-4947-8a03-5894a06af023",
+          "signal": 9,
+          "start_call_id": "9ebd3d5878e446c2acc4fa39cecb973d",
+          "started_at": "2026-12-13T05:34:29.216461+00:00",
+          "uid": 1000
+        },
+        "readStates": [
+          "cancelled",
+          "cancelled"
+        ],
+        "active": false,
+        "retained": true
+      },
+      "a5": {
+        "contracts": [
+          {
+            "stage": "a5-fresh",
+            "at": 1797140244.7350872,
+            "elapsed": 0.8757638931274414,
+            "method": "tools/call",
+            "params": {
+              "name": "start_process",
+              "arguments": {
+                "deviceId": "059e0e7c-fbc8-482e-99dd-2f00639f6e11",
+                "workspaceId": "25c38031-36d4-4ca9-b45c-4c89393c95c6",
+                "command": "python3 -u -c 'import sys; print(\"ready\",flush=True); s=input(); print(\"echo:\"+s,flush=True); print(\"err\",file=sys.stderr,flush=True)'",
+                "timeout_ms": 1000
+              }
+            },
+            "clientDeadline": null,
+            "exit": 0,
+            "rpcId": "9988b13f1f7c477b89b3586422e3f2b1",
+            "isError": false,
+            "error": null,
+            "result": {
+              "exit_code": null,
+              "group_gone": false,
+              "pgid": 134,
+              "pid": 134,
+              "process_state": "running",
+              "session_id": "6541a477-823d-49fc-824f-9e177422f413",
+              "signal": null,
+              "start_call_id": "7eb743b9876d440aa3f1a437ccd04d61",
+              "started_at": "2026-12-13T05:37:24.818240+00:00",
+              "uid": 1000,
+              "stdout": {
+                "data": "ready\n",
+                "encoding": "utf-8",
+                "byteOffset": 0,
+                "nextByte": 6,
+                "nextOffset": 6,
+                "nextLineOffset": 0,
+                "totalBytes": 6,
+                "retainedBytes": 6,
+                "droppedBytes": 0,
+                "truncated": false,
+                "eof": false
+              },
+              "stderr": {
+                "data": "",
+                "encoding": "utf-8",
+                "byteOffset": 0,
+                "nextByte": 0,
+                "nextOffset": 0,
+                "nextLineOffset": 0,
+                "totalBytes": 0,
+                "retainedBytes": 0,
+                "droppedBytes": 0,
+                "truncated": false,
+                "eof": false
+              },
+              "workspaceId": "25c38031-36d4-4ca9-b45c-4c89393c95c6",
+              "workspaceRevision": 1,
+              "permission": "exec",
+              "call_id": "7eb743b9876d440aa3f1a437ccd04d61",
+              "requestId": "7c7f76e6f8234fe48576fec66334f21f",
+              "deviceId": "059e0e7c-fbc8-482e-99dd-2f00639f6e11",
+              "messageId": "26eef6b0ee2b499cb5f906033f89d905",
+              "epoch": 1,
+              "schemaVersion": 1,
+              "revision": 1,
+              "state": "succeeded"
+            }
+          },
+          {
+            "stage": "a5-fresh",
+            "at": 1797140245.6124642,
+            "elapsed": 0.6795668601989746,
+            "method": "tools/call",
+            "params": {
+              "name": "interact_with_process",
+              "arguments": {
+                "deviceId": "059e0e7c-fbc8-482e-99dd-2f00639f6e11",
+                "workspaceId": "25c38031-36d4-4ca9-b45c-4c89393c95c6",
+                "session_id": "6541a477-823d-49fc-824f-9e177422f413",
+                "input": "hello\n",
+                "timeout_ms": 1000
+              }
+            },
+            "clientDeadline": null,
+            "exit": 0,
+            "rpcId": "b2192194c3c54b19b1d3ad6f66e13288",
+            "isError": false,
+            "error": null,
+            "result": {
+              "exit_code": 0,
+              "group_gone": true,
+              "pgid": 134,
+              "pid": 134,
+              "process_state": "exited",
+              "session_id": "6541a477-823d-49fc-824f-9e177422f413",
+              "signal": null,
+              "start_call_id": "7eb743b9876d440aa3f1a437ccd04d61",
+              "started_at": "2026-12-13T05:37:24.818240+00:00",
+              "uid": 1000,
+              "writtenBytes": 6,
+              "stdout": {
+                "data": "ready\necho:hello\n",
+                "encoding": "utf-8",
+                "byteOffset": 0,
+                "nextByte": 17,
+                "nextOffset": 17,
+                "nextLineOffset": 0,
+                "totalBytes": 17,
+                "retainedBytes": 17,
+                "droppedBytes": 0,
+                "truncated": false,
+                "eof": true
+              },
+              "stderr": {
+                "data": "err\n",
+                "encoding": "utf-8",
+                "byteOffset": 0,
+                "nextByte": 4,
+                "nextOffset": 4,
+                "nextLineOffset": 0,
+                "totalBytes": 4,
+                "retainedBytes": 4,
+                "droppedBytes": 0,
+                "truncated": false,
+                "eof": true
+              },
+              "workspaceId": "25c38031-36d4-4ca9-b45c-4c89393c95c6",
+              "workspaceRevision": 1,
+              "permission": "exec",
+              "call_id": "ba69000e5e5a4a20a0b848ffc9684235",
+              "requestId": "7e5d621a9f624bd69380c7fd62cedd4d",
+              "deviceId": "059e0e7c-fbc8-482e-99dd-2f00639f6e11",
+              "messageId": "5ccfaaec37d84970b836750b5080cfef",
+              "epoch": 1,
+              "schemaVersion": 1,
+              "revision": 1,
+              "state": "succeeded"
+            }
+          },
+          {
+            "stage": "a5-fresh",
+            "at": 1797140246.2924402,
+            "elapsed": 0.1569657325744629,
+            "method": "tools/call",
+            "params": {
+              "name": "read_process_output",
+              "arguments": {
+                "deviceId": "059e0e7c-fbc8-482e-99dd-2f00639f6e11",
+                "workspaceId": "25c38031-36d4-4ca9-b45c-4c89393c95c6",
+                "session_id": "6541a477-823d-49fc-824f-9e177422f413",
+                "offset": 0,
+                "length": 100
+              }
+            },
+            "clientDeadline": null,
+            "exit": 0,
+            "rpcId": "a6f6123819aa4b9f95ef34d6e3f515a8",
+            "isError": false,
+            "error": null,
+            "result": {
+              "exit_code": 0,
+              "group_gone": true,
+              "pgid": 134,
+              "pid": 134,
+              "process_state": "exited",
+              "session_id": "6541a477-823d-49fc-824f-9e177422f413",
+              "signal": null,
+              "start_call_id": "7eb743b9876d440aa3f1a437ccd04d61",
+              "started_at": "2026-12-13T05:37:24.818240+00:00",
+              "uid": 1000,
+              "stdout": {
+                "data": "ready\necho:hello\n",
+                "encoding": "utf-8",
+                "byteOffset": 0,
+                "nextByte": 17,
+                "nextOffset": 17,
+                "nextLineOffset": 0,
+                "totalBytes": 17,
+                "retainedBytes": 17,
+                "droppedBytes": 0,
+                "truncated": false,
+                "eof": true
+              },
+              "stderr": {
+                "data": "err\n",
+                "encoding": "utf-8",
+                "byteOffset": 0,
+                "nextByte": 4,
+                "nextOffset": 4,
+                "nextLineOffset": 0,
+                "totalBytes": 4,
+                "retainedBytes": 4,
+                "droppedBytes": 0,
+                "truncated": false,
+                "eof": true
+              },
+              "workspaceId": "25c38031-36d4-4ca9-b45c-4c89393c95c6",
+              "workspaceRevision": 1,
+              "permission": "exec",
+              "call_id": "bf659abe5bcb4ddfb50c7753c4527027",
+              "requestId": "459a0e2abd584856acd93e85b8c162cb",
+              "deviceId": "059e0e7c-fbc8-482e-99dd-2f00639f6e11",
+              "messageId": "40d0d5970da24eecab345d4280c974c6",
+              "epoch": 1,
+              "schemaVersion": 1,
+              "revision": 1,
+              "state": "succeeded"
+            }
+          },
+          {
+            "stage": "a5-fresh",
+            "at": 1797140246.449764,
+            "elapsed": 0.6866891384124756,
+            "method": "tools/call",
+            "params": {
+              "name": "start_process",
+              "arguments": {
+                "deviceId": "059e0e7c-fbc8-482e-99dd-2f00639f6e11",
+                "workspaceId": "25c38031-36d4-4ca9-b45c-4c89393c95c6",
+                "command": "python3 -c 'raise SystemExit(7)'",
+                "timeout_ms": 3000
+              }
+            },
+            "clientDeadline": null,
+            "exit": 1,
+            "rpcId": "88ada47b292d468e8fa4f5996d542b13",
+            "isError": true,
+            "error": null,
+            "result": {
+              "code": "process_nonzero_exit",
+              "exit_code": 7,
+              "group_gone": true,
+              "pgid": 138,
+              "pid": 138,
+              "process_state": "failed",
+              "session_id": "04693984-f052-4b44-b38a-8cb77d9302e4",
+              "signal": null,
+              "start_call_id": "5d200c2d53d34cb49de5b1a663fbc355",
+              "started_at": "2026-12-13T05:37:26.484432+00:00",
+              "uid": 1000,
+              "stdout": {
+                "data": "",
+                "encoding": "utf-8",
+                "byteOffset": 0,
+                "nextByte": 0,
+                "nextOffset": 0,
+                "nextLineOffset": 0,
+                "totalBytes": 0,
+                "retainedBytes": 0,
+                "droppedBytes": 0,
+                "truncated": false,
+                "eof": true
+              },
+              "stderr": {
+                "data": "",
+                "encoding": "utf-8",
+                "byteOffset": 0,
+                "nextByte": 0,
+                "nextOffset": 0,
+                "nextLineOffset": 0,
+                "totalBytes": 0,
+                "retainedBytes": 0,
+                "droppedBytes": 0,
+                "truncated": false,
+                "eof": true
+              },
+              "workspaceId": "25c38031-36d4-4ca9-b45c-4c89393c95c6",
+              "workspaceRevision": 1,
+              "permission": "exec",
+              "call_id": "5d200c2d53d34cb49de5b1a663fbc355",
+              "requestId": "72fe2e371a7f4c0a97766ed2556d6aa4",
+              "deviceId": "059e0e7c-fbc8-482e-99dd-2f00639f6e11",
+              "messageId": "2303d484150d4e3bbfb0e2636e7bd573",
+              "epoch": 1,
+              "schemaVersion": 1,
+              "revision": 1,
+              "state": "failed"
+            }
+          }
+        ],
+        "streams": [
+          {
+            "session_id": "48e9bd9c-276d-40c2-93c1-b01fd99ae246",
+            "startCall": "60b7277d6d3a4a659cf34b3f118a837e",
+            "tag": "A",
+            "stream": "stdout",
+            "pages": [
+              {
+                "call": "69bcb65cc7a844449adc00e7364ab9be",
+                "start": 0,
+                "end": 8192,
+                "eof": false
+              },
+              {
+                "call": "544d15bd82b14d4680fef1df5680c75c",
+                "start": 8192,
+                "end": 16384,
+                "eof": false
+              },
+              {
+                "call": "ed4d5207d9d24c15ba12374053fa6b18",
+                "start": 16384,
+                "end": 24576,
+                "eof": false
+              },
+              {
+                "call": "788166dc5395495c96ac7200503c1b97",
+                "start": 24576,
+                "end": 24720,
+                "eof": true
+              }
+            ],
+            "retained": 24720,
+            "total": 24720,
+            "dropped": 0,
+            "truncated": false,
+            "eof": true,
+            "sha256": "e9cc62ea5ddc99154571b0033af97e64af0d4a6497bc4994cbeb6eb6e010f31b",
+            "matchesOwnStream": true,
+            "terminal": "exited",
+            "exit_code": 0
+          },
+          {
+            "session_id": "48e9bd9c-276d-40c2-93c1-b01fd99ae246",
+            "startCall": "60b7277d6d3a4a659cf34b3f118a837e",
+            "tag": "A",
+            "stream": "stderr",
+            "pages": [
+              {
+                "call": "0ba719deb31c4b5e9d296e6bae1f6e59",
+                "start": 0,
+                "end": 8192,
+                "eof": false
+              },
+              {
+                "call": "4b02a5b3075c4c1dba2d882d1df5bc9f",
+                "start": 8192,
+                "end": 16384,
+                "eof": false
+              },
+              {
+                "call": "9976748e8c1d4d26bc6d368367f3c3ee",
+                "start": 16384,
+                "end": 24576,
+                "eof": false
+              },
+              {
+                "call": "675ca2525e21429fb5d40ddbe56debf5",
+                "start": 24576,
+                "end": 32768,
+                "eof": false
+              },
+              {
+                "call": "e381f224effc4d8b9412f1728523e0b6",
+                "start": 32768,
+                "end": 40960,
+                "eof": false
+              },
+              {
+                "call": "68d2e82dd35a42739ca8c59c941a2daa",
+                "start": 40960,
+                "end": 49152,
+                "eof": false
+              },
+              {
+                "call": "ad3851888cbb4fda9b8c927aef82e9c8",
+                "start": 49152,
+                "end": 57344,
+                "eof": false
+              },
+              {
+                "call": "17e83e04feff4244b5d17f85439b50b8",
+                "start": 57344,
+                "end": 65536,
+                "eof": false
+              },
+              {
+                "call": "df4893876cdd418f98ddb8dd0ef2ccb1",
+                "start": 65536,
+                "end": 73728,
+                "eof": false
+              },
+              {
+                "call": "e4e4d6d47a254c91ae116275c6dd4568",
+                "start": 73728,
+                "end": 81920,
+                "eof": false
+              },
+              {
+                "call": "654005b73f884ab796bf5391dc3c6cc4",
+                "start": 81920,
+                "end": 90112,
+                "eof": false
+              },
+              {
+                "call": "a8192903b2a344968e6712fff624adee",
+                "start": 90112,
+                "end": 98304,
+                "eof": false
+              },
+              {
+                "call": "09aa0e2e280f42ca88a6d1dd91889075",
+                "start": 98304,
+                "end": 106496,
+                "eof": false
+              },
+              {
+                "call": "07bc1682ab5746b9ad7ac7c48912e2d1",
+                "start": 106496,
+                "end": 114688,
+                "eof": false
+              },
+              {
+                "call": "4b26f64633e54e85aa2b4bb2eaa0b6eb",
+                "start": 114688,
+                "end": 122880,
+                "eof": false
+              },
+              {
+                "call": "84de165132c84107a406d090fcc9cd37",
+                "start": 122880,
+                "end": 131072,
+                "eof": false
+              },
+              {
+                "call": "07361e95d1014ffc86a043d25bc33b18",
+                "start": 131072,
+                "end": 139264,
+                "eof": false
+              },
+              {
+                "call": "9fff40f134e640b4b63b7551cd1f7e9a",
+                "start": 139264,
+                "end": 147456,
+                "eof": false
+              },
+              {
+                "call": "cfb4434e9c934e4189e427c7dfc7635d",
+                "start": 147456,
+                "end": 155648,
+                "eof": false
+              },
+              {
+                "call": "86a93136b4f7499d98dd9c906198e4a0",
+                "start": 155648,
+                "end": 163840,
+                "eof": false
+              },
+              {
+                "call": "91730db94a704af3b8e56e6a1c70975f",
+                "start": 163840,
+                "end": 172032,
+                "eof": false
+              },
+              {
+                "call": "827b0ef04fdc4e2792e1c448704d9b28",
+                "start": 172032,
+                "end": 180224,
+                "eof": false
+              },
+              {
+                "call": "460fb9e42d4f474ba1d6f84221891b8e",
+                "start": 180224,
+                "end": 188416,
+                "eof": false
+              },
+              {
+                "call": "cdbcfa176de74446aef5a4fbe5098a51",
+                "start": 188416,
+                "end": 196608,
+                "eof": false
+              },
+              {
+                "call": "5e86136ae9f44c7c87dfa73f5aedf4a4",
+                "start": 196608,
+                "end": 204800,
+                "eof": false
+              },
+              {
+                "call": "f32ea482fded462d932dd3716745dee8",
+                "start": 204800,
+                "end": 212992,
+                "eof": false
+              },
+              {
+                "call": "2ec0d84b4e5e4f83beedbbe942d756bf",
+                "start": 212992,
+                "end": 221184,
+                "eof": false
+              },
+              {
+                "call": "5c7e95d861434d99abcdf24564ac5600",
+                "start": 221184,
+                "end": 229376,
+                "eof": false
+              },
+              {
+                "call": "2e6537b348824714b884975fbf51a525",
+                "start": 229376,
+                "end": 237568,
+                "eof": false
+              },
+              {
+                "call": "3af166f77534410b9642033b88bf912e",
+                "start": 237568,
+                "end": 245760,
+                "eof": false
+              },
+              {
+                "call": "0969366c1c7f48d6a1640f6d81ceb03a",
+                "start": 245760,
+                "end": 253952,
+                "eof": false
+              },
+              {
+                "call": "473e413c23a44c699da1107f6942a7b2",
+                "start": 253952,
+                "end": 262144,
+                "eof": true
+              }
+            ],
+            "retained": 262144,
+            "total": 264710,
+            "dropped": 2566,
+            "truncated": true,
+            "eof": true,
+            "sha256": "14c032ebeb0ef4ea58e471b7438b75e68ace2ab4aa0996426113f6a87c08162d",
+            "matchesOwnStream": true,
+            "terminal": "exited",
+            "exit_code": 0
+          },
+          {
+            "session_id": "d9a09a83-96ee-4587-86c0-36fc662fc61b",
+            "startCall": "c897fdf0726c4148a0bacc5ff43fdd7f",
+            "tag": "B",
+            "stream": "stdout",
+            "pages": [
+              {
+                "call": "d1bd75d863644f86abb7f1ddb4f370c7",
+                "start": 0,
+                "end": 8192,
+                "eof": false
+              },
+              {
+                "call": "fde66f086e144ddeb1848cd6a96df8e7",
+                "start": 8192,
+                "end": 16384,
+                "eof": false
+              },
+              {
+                "call": "46528053c09d468fa32b261834b7ad49",
+                "start": 16384,
+                "end": 24576,
+                "eof": false
+              },
+              {
+                "call": "f9ca3b7eae05417e9db871a0c1b962d3",
+                "start": 24576,
+                "end": 24720,
+                "eof": true
+              }
+            ],
+            "retained": 24720,
+            "total": 24720,
+            "dropped": 0,
+            "truncated": false,
+            "eof": true,
+            "sha256": "117a654de8904c1fef8b5d7c9e109d1e5cbd60b27c2cc47148b679df9508ca87",
+            "matchesOwnStream": true,
+            "terminal": "exited",
+            "exit_code": 0
+          },
+          {
+            "session_id": "d9a09a83-96ee-4587-86c0-36fc662fc61b",
+            "startCall": "c897fdf0726c4148a0bacc5ff43fdd7f",
+            "tag": "B",
+            "stream": "stderr",
+            "pages": [
+              {
+                "call": "296fe4684711453399097970bd15e924",
+                "start": 0,
+                "end": 8192,
+                "eof": false
+              },
+              {
+                "call": "378369bcb6404058ae01e0ff853a6b8c",
+                "start": 8192,
+                "end": 16384,
+                "eof": false
+              },
+              {
+                "call": "99b3fb459c564d91a251ee5ee7783ec7",
+                "start": 16384,
+                "end": 24576,
+                "eof": false
+              },
+              {
+                "call": "1c53c8c8e0204c4cae64bb1773e41cb0",
+                "start": 24576,
+                "end": 32768,
+                "eof": false
+              },
+              {
+                "call": "89611f48de744e689fd04572e6d916bd",
+                "start": 32768,
+                "end": 40960,
+                "eof": false
+              },
+              {
+                "call": "93fbc828b2654aa1acc71a300f41d388",
+                "start": 40960,
+                "end": 49152,
+                "eof": false
+              },
+              {
+                "call": "54bf76127aec4fdd94a3f6cde2d60459",
+                "start": 49152,
+                "end": 57344,
+                "eof": false
+              },
+              {
+                "call": "d5590628950146c1936f525550504369",
+                "start": 57344,
+                "end": 65536,
+                "eof": false
+              },
+              {
+                "call": "3aa3882041d146b2a70aec9b4d30239a",
+                "start": 65536,
+                "end": 73728,
+                "eof": false
+              },
+              {
+                "call": "66e5fb93408c47dba0c3adae27cf8ab7",
+                "start": 73728,
+                "end": 81920,
+                "eof": false
+              },
+              {
+                "call": "2931ed97cee34aa29fecd2fdb4ae343c",
+                "start": 81920,
+                "end": 90112,
+                "eof": false
+              },
+              {
+                "call": "e1ad1ec95ad949be91b1e996ca649ced",
+                "start": 90112,
+                "end": 98304,
+                "eof": false
+              },
+              {
+                "call": "48119b437b82466181ffbef7a18e511c",
+                "start": 98304,
+                "end": 106496,
+                "eof": false
+              },
+              {
+                "call": "20fc05414fe84f9bb58c08fcf23d3980",
+                "start": 106496,
+                "end": 114688,
+                "eof": false
+              },
+              {
+                "call": "af756fb3906349eba89191fb8904aa5b",
+                "start": 114688,
+                "end": 122880,
+                "eof": false
+              },
+              {
+                "call": "204b1ae1cbd44136be3adcf0af9505b5",
+                "start": 122880,
+                "end": 131072,
+                "eof": false
+              },
+              {
+                "call": "c9cfc067027e4c04ad928f705a3486b1",
+                "start": 131072,
+                "end": 139264,
+                "eof": false
+              },
+              {
+                "call": "b80d7acfa2694e2fb411e7a1563a70bd",
+                "start": 139264,
+                "end": 147456,
+                "eof": false
+              },
+              {
+                "call": "c40074b9999d47d098a4469ac4ec0055",
+                "start": 147456,
+                "end": 155648,
+                "eof": false
+              },
+              {
+                "call": "e69dd59ba21e43dd8b5bcb9a8ccb97c2",
+                "start": 155648,
+                "end": 163840,
+                "eof": false
+              },
+              {
+                "call": "14faa87e3c3741e09544745155d70452",
+                "start": 163840,
+                "end": 172032,
+                "eof": false
+              },
+              {
+                "call": "28748834a8254904b235a782e8d28650",
+                "start": 172032,
+                "end": 180224,
+                "eof": false
+              },
+              {
+                "call": "34d60dc5ad2442a3a51b395a427fd426",
+                "start": 180224,
+                "end": 188416,
+                "eof": false
+              },
+              {
+                "call": "6447e9df0d524433acbfdbf4c0a458f7",
+                "start": 188416,
+                "end": 196608,
+                "eof": false
+              },
+              {
+                "call": "06b2acba7aaf4545828dfe2073c7e32d",
+                "start": 196608,
+                "end": 204800,
+                "eof": false
+              },
+              {
+                "call": "decc28a0a13b4dd1a6ce9eb552980565",
+                "start": 204800,
+                "end": 212992,
+                "eof": false
+              },
+              {
+                "call": "74ef764dbfb24fe28c705a2e0aeedbd5",
+                "start": 212992,
+                "end": 221184,
+                "eof": false
+              },
+              {
+                "call": "d526ef03b4424085a122975dba7942e4",
+                "start": 221184,
+                "end": 229376,
+                "eof": false
+              },
+              {
+                "call": "25ca04ff13564f5ca69d690c8cfdd029",
+                "start": 229376,
+                "end": 237568,
+                "eof": false
+              },
+              {
+                "call": "aed4ed3431ed4f5a9b158cbcf0b4da52",
+                "start": 237568,
+                "end": 245760,
+                "eof": false
+              },
+              {
+                "call": "9ea6b6ac15d54202be0a7752b47b521a",
+                "start": 245760,
+                "end": 253952,
+                "eof": false
+              },
+              {
+                "call": "ebc4cdf698444d73b265f5b7ead7f89a",
+                "start": 253952,
+                "end": 262144,
+                "eof": true
+              }
+            ],
+            "retained": 262144,
+            "total": 264710,
+            "dropped": 2566,
+            "truncated": true,
+            "eof": true,
+            "sha256": "2a1e0f163dec619216fc9f2e3ef71acda4212c3e2ff895c3cb824e80336477e7",
+            "matchesOwnStream": true,
+            "terminal": "exited",
+            "exit_code": 0
+          }
+        ],
+        "group": {
+          "before": {
+            "at": 1797140259.587872,
+            "exit": 0,
+            "rows": "{\"154\": [\"S\", \"43\", \"154\", \"154\"], \"157\": [\"S\", \"154\", \"154\", \"154\"]}",
+            "pids": [
+              154,
+              157
+            ]
+          },
+          "after": {
+            "at": 1797140260.642724,
+            "exit": 0,
+            "rows": "{\"154\": null, \"157\": null}",
+            "pids": [
+              154,
+              157
+            ]
+          },
+          "start": "0f2dd81b88f54088bf0e3c6ac7fb5a1c",
+          "session": "7a4240ca-3a01-4535-851a-b41f5d99e55a",
+          "kill": {
+            "code": "process_cancelled",
+            "exit_code": null,
+            "group_gone": true,
+            "pgid": 154,
+            "pid": 154,
+            "process_state": "cancelled",
+            "session_id": "7a4240ca-3a01-4535-851a-b41f5d99e55a",
+            "signal": 9,
+            "start_call_id": "0f2dd81b88f54088bf0e3c6ac7fb5a1c",
+            "started_at": "2026-12-13T05:37:38.601043+00:00",
+            "uid": 1000,
+            "stdout": {
+              "data": "154 154\n157 154\n",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 16,
+              "nextOffset": 16,
+              "nextLineOffset": 0,
+              "totalBytes": 16,
+              "retainedBytes": 16,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "stderr": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 0,
+              "nextOffset": 0,
+              "nextLineOffset": 0,
+              "totalBytes": 0,
+              "retainedBytes": 0,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "workspaceId": "25c38031-36d4-4ca9-b45c-4c89393c95c6",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "6cfef686714948498a2e89781354f865",
+            "requestId": "0c15191088a948a6a0c7424859c89417",
+            "deviceId": "059e0e7c-fbc8-482e-99dd-2f00639f6e11",
+            "messageId": "b7a15860422645ed895b1b6af92ff8b5",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "failed"
+          },
+          "events": [
+            {
+              "event": "process.group_signal",
+              "pid": 43,
+              "at": 1797140259.6907487,
+              "session_id": "7a4240ca-3a01-4535-851a-b41f5d99e55a",
+              "start_call_id": "0f2dd81b88f54088bf0e3c6ac7fb5a1c",
+              "worker": 154,
+              "pgid": 154,
+              "signal": "SIGTERM"
+            },
+            {
+              "event": "process.group_signal",
+              "pid": 43,
+              "at": 1797140260.1911407,
+              "session_id": "7a4240ca-3a01-4535-851a-b41f5d99e55a",
+              "start_call_id": "0f2dd81b88f54088bf0e3c6ac7fb5a1c",
+              "worker": 154,
+              "pgid": 154,
+              "signal": "SIGKILL"
+            },
+            {
+              "event": "process.final",
+              "pid": 43,
+              "at": 1797140260.1954947,
+              "worker": 154,
+              "session_id": "7a4240ca-3a01-4535-851a-b41f5d99e55a",
+              "start_call_id": "0f2dd81b88f54088bf0e3c6ac7fb5a1c",
+              "pgid": 154,
+              "uid": 1000,
+              "started_at": "2026-12-13T05:37:38.601043+00:00",
+              "process_state": "cancelled",
+              "group_gone": true,
+              "exit_code": null,
+              "signal": 9,
+              "code": "process_cancelled"
+            }
+          ],
+          "final": {
+            "agentTime": "2026-12-13T05:37:40.511269+00:00",
+            "code": "process_cancelled",
+            "epoch": 1,
+            "exit_code": null,
+            "group_gone": true,
+            "pgid": 154,
+            "pid": 154,
+            "process_state": "cancelled",
+            "session_id": "7a4240ca-3a01-4535-851a-b41f5d99e55a",
+            "signal": 9,
+            "start_call_id": "0f2dd81b88f54088bf0e3c6ac7fb5a1c",
+            "started_at": "2026-12-13T05:37:38.601043+00:00",
+            "uid": 1000
+          },
+          "readStates": [
+            "cancelled",
+            "cancelled"
+          ],
+          "active": false,
+          "retained": true
+        },
+        "observedStartRoute": {
+          "session_id": "6541a477-823d-49fc-824f-9e177422f413",
+          "start_call": "7eb743b9876d440aa3f1a437ccd04d61",
+          "pid": 134,
+          "pgid": 134,
+          "uid": 1000,
+          "started_at": "2026-12-13T05:37:24.818240+00:00"
+        },
+        "startEvents": [
+          {
+            "call_id": "7eb743b9876d440aa3f1a437ccd04d61",
+            "seq": 1,
+            "revision": 1,
+            "type": "queued",
+            "server_time": "2026-12-13T05:37:24.901430+00:00",
+            "detail": {
+              "requestId": "7c7f76e6f8234fe48576fec66334f21f"
+            }
+          },
+          {
+            "call_id": "7eb743b9876d440aa3f1a437ccd04d61",
+            "seq": 2,
+            "revision": 1,
+            "type": "dispatching",
+            "server_time": "2026-12-13T05:37:24.908141+00:00",
+            "detail": {
+              "messageId": "26eef6b0ee2b499cb5f906033f89d905",
+              "epoch": 1
+            }
+          },
+          {
+            "call_id": "7eb743b9876d440aa3f1a437ccd04d61",
+            "seq": 3,
+            "revision": 1,
+            "type": "dispatched",
+            "server_time": "2026-12-13T05:37:24.909263+00:00",
+            "detail": {
+              "messageId": "26eef6b0ee2b499cb5f906033f89d905",
+              "epoch": 1
+            }
+          },
+          {
+            "call_id": "7eb743b9876d440aa3f1a437ccd04d61",
+            "seq": 4,
+            "revision": 1,
+            "type": "acknowledged",
+            "server_time": "2026-12-13T05:37:24.915130+00:00",
+            "detail": {
+              "messageId": "26eef6b0ee2b499cb5f906033f89d905",
+              "epoch": 1,
+              "agentTime": "2026-12-13T05:37:24.817261+00:00"
+            }
+          },
+          {
+            "call_id": "7eb743b9876d440aa3f1a437ccd04d61",
+            "seq": 5,
+            "revision": 1,
+            "type": "succeeded",
+            "server_time": "2026-12-13T05:37:25.581772+00:00",
+            "detail": {
+              "signal": null,
+              "messageId": "26eef6b0ee2b499cb5f906033f89d905",
+              "epoch": 1,
+              "process_state": "running",
+              "group_gone": false,
+              "exit_code": null,
+              "resultSha256": "90d138ba2f74af2b646997f5996f06348fe87a847a949a3bbab800c73e043a8a",
+              "agentTime": "2026-12-13T05:37:25.478337+00:00",
+              "session_id": "6541a477-823d-49fc-824f-9e177422f413"
+            }
+          },
+          {
+            "call_id": "7eb743b9876d440aa3f1a437ccd04d61",
+            "seq": 6,
+            "revision": 1,
+            "type": "process_final",
+            "server_time": "2026-12-13T05:37:26.594551+00:00",
+            "detail": {
+              "start_call_id": "7eb743b9876d440aa3f1a437ccd04d61",
+              "signal": null,
+              "started_at": "2026-12-13T05:37:24.818240+00:00",
+              "epoch": 1,
+              "process_state": "exited",
+              "pid": 134,
+              "group_gone": true,
+              "exit_code": 0,
+              "pgid": 134,
+              "agentTime": "2026-12-13T05:37:26.499074+00:00",
+              "session_id": "6541a477-823d-49fc-824f-9e177422f413",
+              "uid": 1000
+            }
+          }
+        ],
+        "streamBodiesInExecLedger": 0
+      },
+      "negativeProcessResponses": [
+        {
+          "tool": "start_process",
+          "argv": {
+            "deviceId": "059e0e7c-fbc8-482e-99dd-2f00639f6e11",
+            "workspaceId": "25c38031-36d4-4ca9-b45c-4c89393c95c6",
+            "command": "python3 -c 'raise SystemExit(7)'",
+            "timeout_ms": 3000
+          },
+          "cliExit": 1,
+          "isError": true,
+          "result": {
+            "call_id": "7cb2635295ae4eb591d8f30275c47534",
+            "session_id": "35ec42d7-9cf3-4d86-a4d9-f884c96d2942",
+            "process_state": "failed",
+            "code": "process_nonzero_exit",
+            "exit_code": 7,
+            "signal": null
+          }
+        },
+        {
+          "tool": "start_process",
+          "argv": {
+            "deviceId": "059e0e7c-fbc8-482e-99dd-2f00639f6e11",
+            "workspaceId": "25c38031-36d4-4ca9-b45c-4c89393c95c6",
+            "command": "kill -TERM $$",
+            "timeout_ms": 3000
+          },
+          "cliExit": 1,
+          "isError": true,
+          "result": {
+            "call_id": "a686e476ecf141f5a44c629b59d25060",
+            "session_id": "bb670d3e-3781-4b24-b7b5-c125f74cd5b1",
+            "process_state": "failed",
+            "code": "process_signalled",
+            "exit_code": null,
+            "signal": 15
+          }
+        },
+        {
+          "tool": "start_process",
+          "argv": {
+            "deviceId": "059e0e7c-fbc8-482e-99dd-2f00639f6e11",
+            "workspaceId": "25c38031-36d4-4ca9-b45c-4c89393c95c6",
+            "command": "exec sleep 4",
+            "run_timeout_ms": 65,
+            "timeout_ms": 3000
+          },
+          "cliExit": 1,
+          "isError": true,
+          "result": {
+            "call_id": "7bd833de9ed045a391ee24db5e6d1488",
+            "session_id": "71d05704-98ce-4e3c-9bf7-d62fed1ce731",
+            "process_state": "timed_out",
+            "code": "process_timed_out",
+            "exit_code": null,
+            "signal": 15
+          }
+        }
+      ],
+      "rpcRecords": 233
+    }
+  },
+  "compatibilityControls": [
+    {
+      "role": "client",
+      "listed": true,
+      "args": {
+        "name": "start_process",
+        "arguments": {
+          "deviceId": "dda3122d-1cb8-4a33-be82-8b5e4849522b",
+          "workspaceId": "ead3fe0a-4c43-4a8c-8324-0220b52f13b9",
+          "command": "true"
+        }
+      },
+      "listExit": 0,
+      "exit": 1,
+      "isError": true,
+      "result": {
+        "code": "process_unsupported",
+        "requestId": "6c1d26d8c9bc4e1cbca271840f96ec14"
+      },
+      "before": [
+        1,
+        1
+      ],
+      "after": [
+        1,
+        1
+      ]
+    },
+    {
+      "role": "reader",
+      "listed": false,
+      "args": {
+        "name": "start_process",
+        "arguments": {
+          "deviceId": "dda3122d-1cb8-4a33-be82-8b5e4849522b",
+          "workspaceId": "ead3fe0a-4c43-4a8c-8324-0220b52f13b9",
+          "command": "true"
+        }
+      },
+      "listExit": 0,
+      "exit": 1,
+      "isError": true,
+      "result": {
+        "code": "resource_forbidden",
+        "requestId": "76242ac37144461db92aea88282375b6"
+      },
+      "before": [
+        1,
+        1
+      ],
+      "after": [
+        1,
+        1
+      ]
+    },
+    {
+      "role": "other",
+      "listed": true,
+      "args": {
+        "name": "start_process",
+        "arguments": {
+          "deviceId": "dda3122d-1cb8-4a33-be82-8b5e4849522b",
+          "workspaceId": "ead3fe0a-4c43-4a8c-8324-0220b52f13b9",
+          "command": "true"
+        }
+      },
+      "listExit": 0,
+      "exit": 1,
+      "isError": true,
+      "result": {
+        "code": "device_not_found",
+        "requestId": "00e5e78e2de6461d838f0f49a1075910"
+      },
+      "before": [
+        1,
+        1
+      ],
+      "after": [
+        1,
+        1
+      ]
+    }
+  ],
+  "offlineV9Migration": {
+    "source": {
+      "schema": 9,
+      "tables": {
+        "calls": {
+          "count": 1,
+          "sha256": "a16d7a1e37e8a013f0fc602d48adf333eda2f08ec4ad10e5516914c2df7c8858"
+        },
+        "call_details": {
+          "count": 1,
+          "sha256": "d3af63017988247a397ceaf0b34bf047e0ddf39d5d81e413e0c9f9cbe079beec"
+        },
+        "events": {
+          "count": 5,
+          "sha256": "8cb942fdbe51e838118563b2df4ec16e80e6038ecb730defe19ec9804f39cc0d"
+        },
+        "call_event_details": {
+          "count": 5,
+          "sha256": "9a9cbde95de45ba5a0af73ffa556359d2c9b09b0e22619e978296b706074937f"
+        },
+        "search_routes": {
+          "count": 1,
+          "sha256": "756081363ed977ea4d94c53c4d1d1138ccf1d62a35e3618e098e5229f3f372b0"
+        }
+      }
+    },
+    "copyRuns": [
+      {
+        "exit": 0,
+        "reply": {
+          "schemaVersion": 10,
+          "instanceId": "1df3e564-10ca-427c-8fdc-e86cc5a50983",
+          "origin": "http://127.0.0.1:52492",
+          "migration": "upgraded"
+        },
+        "after": {
+          "schema": 10,
+          "tables": {
+            "calls": {
+              "count": 1,
+              "sha256": "a16d7a1e37e8a013f0fc602d48adf333eda2f08ec4ad10e5516914c2df7c8858"
+            },
+            "call_details": {
+              "count": 1,
+              "sha256": "d3af63017988247a397ceaf0b34bf047e0ddf39d5d81e413e0c9f9cbe079beec"
+            },
+            "events": {
+              "count": 5,
+              "sha256": "8cb942fdbe51e838118563b2df4ec16e80e6038ecb730defe19ec9804f39cc0d"
+            },
+            "call_event_details": {
+              "count": 5,
+              "sha256": "9a9cbde95de45ba5a0af73ffa556359d2c9b09b0e22619e978296b706074937f"
+            },
+            "search_routes": {
+              "count": 1,
+              "sha256": "756081363ed977ea4d94c53c4d1d1138ccf1d62a35e3618e098e5229f3f372b0"
+            }
+          }
+        }
+      },
+      {
+        "exit": 0,
+        "reply": {
+          "schemaVersion": 10,
+          "instanceId": "1df3e564-10ca-427c-8fdc-e86cc5a50983",
+          "origin": "http://127.0.0.1:52492",
+          "migration": "verified"
+        },
+        "after": {
+          "schema": 10,
+          "tables": {
+            "calls": {
+              "count": 1,
+              "sha256": "a16d7a1e37e8a013f0fc602d48adf333eda2f08ec4ad10e5516914c2df7c8858"
+            },
+            "call_details": {
+              "count": 1,
+              "sha256": "d3af63017988247a397ceaf0b34bf047e0ddf39d5d81e413e0c9f9cbe079beec"
+            },
+            "events": {
+              "count": 5,
+              "sha256": "8cb942fdbe51e838118563b2df4ec16e80e6038ecb730defe19ec9804f39cc0d"
+            },
+            "call_event_details": {
+              "count": 5,
+              "sha256": "9a9cbde95de45ba5a0af73ffa556359d2c9b09b0e22619e978296b706074937f"
+            },
+            "search_routes": {
+              "count": 1,
+              "sha256": "756081363ed977ea4d94c53c4d1d1138ccf1d62a35e3618e098e5229f3f372b0"
+            }
+          }
+        }
+      }
+    ],
+    "sourceAfter": {
+      "schema": 9,
+      "tables": {
+        "calls": {
+          "count": 1,
+          "sha256": "a16d7a1e37e8a013f0fc602d48adf333eda2f08ec4ad10e5516914c2df7c8858"
+        },
+        "call_details": {
+          "count": 1,
+          "sha256": "d3af63017988247a397ceaf0b34bf047e0ddf39d5d81e413e0c9f9cbe079beec"
+        },
+        "events": {
+          "count": 5,
+          "sha256": "8cb942fdbe51e838118563b2df4ec16e80e6038ecb730defe19ec9804f39cc0d"
+        },
+        "call_event_details": {
+          "count": 5,
+          "sha256": "9a9cbde95de45ba5a0af73ffa556359d2c9b09b0e22619e978296b706074937f"
+        },
+        "search_routes": {
+          "count": 1,
+          "sha256": "756081363ed977ea4d94c53c4d1d1138ccf1d62a35e3618e098e5229f3f372b0"
+        }
+      }
+    }
+  },
+  "exceptions": [
+    "Both original a1 client probes rejected locally: parent observation named device.json triggered role marker; moved only our own observation, verified no dispatch, kept both records.",
+    "First a5 authorizations expired. Mac refused before RPC. Linux had two known long sessions: one stdin dispatched with result discarded on result auth check; the other stdin locally rejected. Refreshed via auth refresh, did not replay uncertain actions. Continued both handles: one exited 0 and one timed_out/signal 15. These are not two successful exits. The distinct a5-fresh Linux sessions used new stream markers and exited normally."
+  ],
+  "environmentTeardown": "Mac issuer/agent/server launcher and old compatibility runs returned 0. Linux launcher is a Mac docker exec client, not the Linux agent exit receipt. Dedicated Linux container removed by exact ID and Mac role RAM disk detached after metadata collection.",
+  "nextGate": "Requirement manager fixes candidate; independent read-only Review, human acceptance and source publication are separate gates.",
+  "evidenceIndex": [
+    {
+      "path": "runtime/m6-r4-3324/evidence/Legacy/agent.events.jsonl.gz",
+      "bytes": 372,
+      "sha256": "1fac1034dd9318b13095130f74c5ee16bd519d351d0578c48b668961498d6876"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Legacy/compat.json",
+      "bytes": 1583,
+      "sha256": "9ed3f8413ac0cf3b3fc9f9c0d63527035c78a81a1b7ef0723f8b04bd63022afa"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Legacy/route.json",
+      "bytes": 521,
+      "sha256": "ba237c1d8f05631f2823fe82a7910a0653d31b38f7b1644a1736f44249d40c6d"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Legacy/service.events.jsonl.gz",
+      "bytes": 1084,
+      "sha256": "7d6d9f866e4462774340b5db9d40df2438bb6ecb43c719893e03ea2bfc8afd58"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Linux/a1-role-refusal.json",
+      "bytes": 916,
+      "sha256": "4a3babfc187c843a3d96b66f8c6f818543b1ac03f17d012472b9be09d21be333"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Linux/a1.json",
+      "bytes": 4284,
+      "sha256": "106c2abfd19b3bc2436afdaad9798ae8519051f528356e137d35c202333a8590"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Linux/a2.json",
+      "bytes": 2500,
+      "sha256": "19245137e8cc00457dcb89b9fe33e72c0785984c661ef8cdc3a981e2340d7409"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Linux/a3.json",
+      "bytes": 4251,
+      "sha256": "190e06ad72077c4d8d04f5e4ae20b7dc86cf3ff92e98e6be55c707e1b7cd2c24"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Linux/a4-group.json",
+      "bytes": 3379,
+      "sha256": "c46173fa96b3cd239b714ae82701f0c88ffa249689ae2e83b1610502238c93d5"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Linux/a5-contiguous.json",
+      "bytes": 11625,
+      "sha256": "691e1cfda10352e84d2d460114c118608405afbe628d71556584af3cbc3075ca"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Linux/a5-fresh-contiguous.json",
+      "bytes": 11613,
+      "sha256": "068fb24c6d31cf792ac9f1038fd9cc94054a68e63a25c1b7a6ac1e09c88074b8"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Linux/a5-fresh-group.json",
+      "bytes": 3406,
+      "sha256": "7f4c087a41ac38138ff9951aeee08b7a41087331659966303ec94f30419ba71d"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Linux/a5-group.json",
+      "bytes": 3406,
+      "sha256": "7976fe39db869f8dee288fb01a0b3afbac55c457eacbb99ae5d29a23284b44e8"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Linux/agent.events.jsonl.gz",
+      "bytes": 26209,
+      "sha256": "8a7f060df0021dd0417c15f62e6b878784d29b725b6546a7b188d769ad03e44d"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Linux/fresh-operator.log",
+      "bytes": 11044,
+      "sha256": "38090d7fd553af918f67992f8ada0b9442f57ddfa8a1d082be526b6e83051be1"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Linux/ledger.json.gz",
+      "bytes": 37968,
+      "sha256": "53b701f88a757a101033092a86dae82ebc3b2e00189f2396c3d0227ff155cbb0"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Linux/management-operations.json",
+      "bytes": 905,
+      "sha256": "dc5d87e88a9075a6e8ab1e6c593f3fadc0414fc4bc023263559c6b7877cfbc9e"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Linux/product-version.json",
+      "bytes": 590,
+      "sha256": "91fb7e0adf93fdf094cb589315bbae669cf21ce2bb3cd5f51829578ca758ecf0"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Linux/refresh.json",
+      "bytes": 150,
+      "sha256": "d7f9eb658565cc200659fe48ffc913513c68e1c0e819d7bdc81902cf885b44e6"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Linux/route.json",
+      "bytes": 522,
+      "sha256": "614b0a6e42f27c1226edcdcdcd28fc24b5bb0f0ff2d301e40046f8ab74ec3298"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Linux/rpc.jsonl",
+      "bytes": 1584535,
+      "sha256": "5217a59c71bedea5d85f7b00b2076a45a4ba89fa95b8dfb1da5180a1bae49eb2"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Linux/service.events.jsonl.gz",
+      "bytes": 32175,
+      "sha256": "7c373d3897e10fa556dfcf9dd78f8ca71d368b715a1972d7e78d0790a509a894"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Mac/a1-role-refusal.json",
+      "bytes": 916,
+      "sha256": "4a3babfc187c843a3d96b66f8c6f818543b1ac03f17d012472b9be09d21be333"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Mac/a1.json",
+      "bytes": 4377,
+      "sha256": "8b6e9d5a51c1fe062d45511edaa636b5609189102acff2c6fb6c463af2d33e07"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Mac/a2.json",
+      "bytes": 2500,
+      "sha256": "47f66f6c961cabe40a8b40a619d2bc0d035b645c9fd3087ec7bbdec6d4c97d1e"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Mac/a3.json",
+      "bytes": 4271,
+      "sha256": "94d8589b363d072c1079abcdcc88956f8910682abe809d2c3437f8697524235e"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Mac/a4-group.json",
+      "bytes": 3382,
+      "sha256": "a5e8014f967355164eb0a5576b8087a3902254bfb41033ffa96b1a0976c0e30e"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Mac/a5-contiguous.json",
+      "bytes": 11613,
+      "sha256": "f969625abb265803ec781ea2f817cae30653252d1e3495d3667895fd0a83e44c"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Mac/a5-group.json",
+      "bytes": 3381,
+      "sha256": "9fd866f6f81916f06088e5ed011f4a904578ca72fac21c94755a0f36f64b1d20"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Mac/agent.events.jsonl.gz",
+      "bytes": 15105,
+      "sha256": "e6250c0bd93417a3f791405809e1f94707c8988ccf0d1d959f94c37c73c1ed56"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Mac/ledger.json.gz",
+      "bytes": 22088,
+      "sha256": "88425d89bf58fd88539ee23d65f7e3ab0c3085cf3bd5f63e7b06227b50337796"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Mac/management-operations.json",
+      "bytes": 807,
+      "sha256": "3bb91b86ca14e7f7b89684414f5b9fed8c3656d1c0bfd7b08703dc79e1844c2b"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Mac/product-version.json",
+      "bytes": 589,
+      "sha256": "0749684de410eb2cc56e28b12644d97e17da95406ec91cfa7b0d98ebe7df2a5f"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Mac/refresh.json",
+      "bytes": 152,
+      "sha256": "d5ed973857f53c7de60ba4d00cc5447c1238e20bfed60bf8ad2b4b654e56bed4"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Mac/route.json",
+      "bytes": 524,
+      "sha256": "d965e16a3cb7f4217fca64a1e58bc25edaef37a39fb1d435286703d542e0ab24"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Mac/rpc.jsonl",
+      "bytes": 843672,
+      "sha256": "8930863e8e9641d7152c563b62a2ebb5bc0e4f089cae52b23a586bfbb2c04337"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/Mac/service.events.jsonl.gz",
+      "bytes": 19605,
+      "sha256": "d9279ff9e4b5bc8f74cb734886659d0d06d1433c312939302aadf3c6c3eddfb9"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/V9/agent.events.jsonl.gz",
+      "bytes": 720,
+      "sha256": "42f0f577bd38fe9b12cbe7357d4cd772b6ce114ea9b564c9d2f9017fa789bed9"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/V9/offline-migration.json",
+      "bytes": 3636,
+      "sha256": "e34a0497beff4037f54d9f54294d38473e3794b59543fda6b73e2255c4dd9253"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/V9/route.json",
+      "bytes": 521,
+      "sha256": "fd2955236d8914de225f94490834704e99997a8df775c4bc9b2c81ae505ef562"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/V9/rpc.jsonl",
+      "bytes": 1149,
+      "sha256": "8eaca96942a06c10075e8d354e459c4d043575c2fe497e8268a63a4b861b94bf"
+    },
+    {
+      "path": "runtime/m6-r4-3324/evidence/V9/service.events.jsonl.gz",
+      "bytes": 1164,
+      "sha256": "42f2dff5f51051b2f1f62581c050da5079084e59c28dd8b97a86e759389137ff"
+    }
+  ]
+}

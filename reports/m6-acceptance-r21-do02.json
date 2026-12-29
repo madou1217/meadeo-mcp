@@ -1,0 +1,170 @@
+{
+  "requirement": "req_7cefd134e230a72c",
+  "revision": 21,
+  "stage": "do",
+  "attempt": 2,
+  "state": "blocked",
+  "recordedAt": "2026-12-14T17:06:56.203443+08:00",
+  "fixedInput": "140636fa24e298d611ea34bc84feb65d66cf7afd",
+  "parent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+  "tree": "9cf2507983759bb68e77a5031e103d6db0501395",
+  "build": "9f1ced43d905b481fa8fc3392e6dc07527ec915579cb88358ee849a5515b41d7",
+  "nativeRequest": {
+    "account": 41,
+    "model": "gpt-6.2-astra",
+    "effort": "xhigh",
+    "tier": "fast",
+    "nativeThread": "01a273a0-f427-7550-95bb-bceeffad8430",
+    "turn": "01a273bf-efe3-7141-abcc-1445d2d99bfb",
+    "observedTier": null
+  },
+  "supplement": "R21 Do attempt 2: classify first; one independent offline instance permitted after teardown and non-replay admission. No product changes or Mac re-execution. Earlier findings and reports unchanged.",
+  "dependencies": "Three source/receipt refs and ancestry checked in evidence/admission.json. Local, not publication/deployment.",
+  "index": "runtime/m6-r21-do02/evidence-index.json",
+  "indexSha256": "c142943986a13b31cccaa0f91de20a33a3f853539df7c2ebb327efd58e65aa54",
+  "productManifest": "runtime/m6-r21-do01/evidence/product.json",
+  "mac": {
+    "source": "runtime/m6-r21-do01/evidence/mac-complete-attempt.jsonl",
+    "dateOfOriginalReport": "2026-12-14T16:39:40.694430+08:00",
+    "originalSha256": "ff74c0468ff75a367a0a1dc1173fc2848f4dd3fb7e9dd634cdf7bd3e7a94af0e",
+    "reconciled": "runtime/m6-r21-do02/evidence/mac-audit.json",
+    "crossChecks": [
+      "RPC request, command hash, start call, SID, worker/PGID/UID/lease and registration",
+      "generated deterministic long-output hashes at actual byte positions; row/byte cursors and repeat",
+      "stdio hashes compared on same SID; CLI/isError, live and retained lists, SSE and persisted start results",
+      "one independent OS group inquiry on Do01 Mac (not a new OS observation in Do02)"
+    ]
+  },
+  "linux": {
+    "controllerEvidence": "runtime/m6-r21-do02/evidence/linux-host.jsonl",
+    "businessEvidence": null,
+    "hostExit": 1,
+    "businessExit": 1,
+    "exportExit": 1,
+    "stage": {
+      "at": 1797239103.260494,
+      "op": "controller stage",
+      "stage": "process_calls",
+      "admin": "granted",
+      "client": "granted",
+      "cause": "other",
+      "rowFailure": "enum",
+      "rowOrdinal": 78
+    },
+    "fileMetadata": {
+      "at": 1797239103.261866,
+      "op": "guest receipt validation",
+      "metadata": "verified",
+      "category": "invalidated",
+      "bytes": 45054,
+      "rowCountOrOrdinal": 77
+    },
+    "wireFailure": "no_frames",
+    "qemuExit": 0,
+    "tempDestroyed": true,
+    "onceOnly": true,
+    "sameBuild": "Pinned 54 product files transferred; controller advance past guest admission after matching build; no independently exported Linux device process result."
+  },
+  "changes": {
+    "controller": "Privileges only for guest setup, private role handoff and typed observations. Native service, CLI, browser and agent remain unprivileged. No external shell executed device business actions.",
+    "guard": "Validated each candidate row before appending; an invalidated run exports no rows. Host separately checks control vocabulary and bounds, guest metadata and row counts, envelope length, ordinal, chunk size/encoding, boundaries, digest, row schema and shutdown. No raw console, arbitrary exception string, unrecognized value or credential was persisted. No synthetic frames or fixture negatives were run.",
+    "history": "Only known redacted historical files passed through both validators. Success branch of this new guest/host framing has NOT been demonstrated on a real new envelope."
+  },
+  "commands": [
+    {
+      "invocation": "fixed input git ls-tree -rz / git ls-files --cached --others --exclude-standard / stat and hash comparisons",
+      "exitCode": 0,
+      "observed": "183/183; zero extras, outputs initially absent"
+    },
+    {
+      "invocation": "python3 -B runtime/m6-r21-do02/ops/preflight.py (initial)",
+      "exitCode": 1,
+      "observed": "syntax error in new local preflight, before any VM"
+    },
+    {
+      "invocation": "dual-lock python3 -B runtime/m6-r21-do02/ops/preflight.py",
+      "exitCode": 0,
+      "observed": "historical file validation 12/153/165, shell syntax, source, dependencies, old isolation"
+    },
+    {
+      "invocation": "/private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -B runtime/m6-r21-do02/ops/linux-run.py",
+      "exitCode": 1,
+      "observed": "one new instance; independent control and transport outcomes"
+    },
+    {
+      "invocation": "dual-lock python3 -B runtime/m6-r21-do02/ops/summarize.py mac (initial)",
+      "exitCode": 1,
+      "observed": "observer expected a dispatch epoch even on a queued handle; refined only the read-only summary for queued/zero wait"
+    },
+    {
+      "invocation": "dual-lock python3 -B runtime/m6-r21-do02/ops/summarize.py mac",
+      "exitCode": 0,
+      "observed": "Mac previously recorded 7 mappings, 100 tool calls, 11 heartbeats; two 32-page streams"
+    },
+    {
+      "invocation": "ps -p 94239 -o pid=",
+      "exitCode": 1,
+      "observed": "independent observation after cleanup: PID no longer listed"
+    }
+  ],
+  "steps": [
+    {
+      "stepIndex": 0,
+      "id": "M6-a1",
+      "input": "指定 cwd、验证身份和租期",
+      "action": "read-only Mac reconciliation and one combined Linux business attempt",
+      "mac": "7 个 Mac 原始 call、SID、worker PID、PGID、UID 和 agent.receive 租期逐项相符。",
+      "blockedReason": "Linux 无逐笔启动回执。",
+      "status": "blocked"
+    },
+    {
+      "stepIndex": 1,
+      "id": "M6-a2",
+      "input": "分流、分页、退出及错误",
+      "action": "read-only Mac reconciliation and one combined Linux business attempt",
+      "mac": "Mac 双流分别核对 32 页与重复首页；两流各 270000/262144/7856 字节（总数/保留/丢弃）；退出 7、超时均为工具错误。",
+      "blockedReason": "Linux 无页、游标、退出码和工具错误回执。",
+      "status": "blocked"
+    },
+    {
+      "stepIndex": 2,
+      "id": "M6-a3",
+      "input": "stdin、短等待、列表与事件",
+      "action": "read-only Mac reconciliation and one combined Linux business attempt",
+      "mac": "Mac 两个 SID 各写入 6 字节并完成不同往返；首包 queued 的两次 start 由原 call 得到 SID；SSE 断开后 seq 2–6。",
+      "blockedReason": "Linux 无可核对交互或订阅；不重放 stdin。",
+      "status": "blocked"
+    },
+    {
+      "stepIndex": 3,
+      "id": "M6-a4",
+      "input": "取消所属进程组",
+      "action": "read-only Mac reconciliation and one combined Linux business attempt",
+      "mac": "Mac 取消由 SID 指定，TERM、signal=15、自有组 48375 独立 ESRCH；另一会话随后正常交互。",
+      "blockedReason": "Linux 无取消 SID、信号或内核组消失观察。VM 退出只证客体生命周期。",
+      "status": "blocked"
+    },
+    {
+      "stepIndex": 4,
+      "id": "M6-a5",
+      "input": "两端原构建完整实证",
+      "action": "read-only Mac reconciliation and one combined Linux business attempt",
+      "mac": "Mac 的 100 笔 RPC 和 7 个原启动账本已从 Do01 同构建原件重新核对；各 seq 6/process_final。Linux 本轮正式业务入口失败且封包按设计拒绝。",
+      "blockedReason": "不能核实 Linux 的七个启动、会话不串线或独立持久终态，不能交 Review 作为通过候选。",
+      "status": "blocked"
+    }
+  ],
+  "sourceOnly": {
+    "P1-1": "dispatch.py, channels.py and scoped invalidation hooks: durable preparation outside writer; send entry checks authorization expiry, time budget, peer and scoped version. Receipt/heartbeat work is separated from the writer. This is not a claim that every management operation is nonblocking.",
+    "P1-2": "Before socket entry, original request and epoch bound failed disposition / guard cleanup; after entry retain uncertainty. Start/search/file receipt eligibility and drain filters distinguish not-sent.",
+    "P1-3": "process_effects.py verifies stdin receipt, byte range and original start route before accounting independently of client disclosure. Result/events redact effect for other readers.",
+    "P1-4": "channels.py and process_protocol.py correlate the same live read page after reauthorization; validate streams/cursor and provide status plus same-SID read continuation when unavailable."
+  },
+  "notObserved": [
+    "No fixture negatives or forced races. Slow ledger/writer contention, precise unsent settlement race, partial stdin at lease expiry, live read fallback race, and KILL escalation not demonstrated by these observations.",
+    "No successful real Do02 Linux envelope/receipt sequence; do not infer which field, error or operation caused the enum rejection.",
+    "Neither entire OS namespace nor files/network/processes are isolated by workspace cwd. Pipe-only process APIs operate with the agent OS user rights. No arbitrary PID kill or promise for processes leaving their owned group."
+  ],
+  "nextCondition": "Independent read-only audit of the pinned producer/protocol and allowed evidence projection must identify a safe, fail-closed mapping or authorize a more precise fixed category (without raw values or a broader allowlist). Management must separately authorize any new isolated one-off business run and establish non-replay/no retry of an unresolved refusal. Do not rerun this attempt; product changes require separate authorization and two-platform verification.",
+  "review": "Blocked; not a pass. No test cases, Git changes to index/refs, commit, push, human approval or release."
+}

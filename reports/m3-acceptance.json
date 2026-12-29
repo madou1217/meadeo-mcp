@@ -1,0 +1,1282 @@
+{
+  "startedAt": "2026-12-03T09:41:20.491866+00:00",
+  "issuer": "http://127.0.0.1:53779",
+  "resource": "http://127.0.0.1:53778/mcp",
+  "adminAudience": "http://127.0.0.1:53778/api/v1",
+  "build": {
+    "service": "meadeo-server",
+    "version": "0.1.0",
+    "buildSha": "ae8a55ebde9b33f7337d69ac5dfdf505afab1c544ea7988a16dbe7d2d594c85a",
+    "buildShaType": "python-source-sha256"
+  },
+  "checks": [
+    {
+      "check": "M2 grant before switch",
+      "at": "2026-12-03T09:41:24.864361+00:00",
+      "http": 200,
+      "requestId": "10384861e258495caaf32687744ab5c4",
+      "toolExecutions": 1,
+      "bodySha256": "d65675222bb8c13930bf18cb2b150f833dd7309320f72e2a4947b04fde56e1d6",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:53778"
+      }
+    },
+    {
+      "check": "issuer provisioning CLI",
+      "exit": 0
+    },
+    {
+      "check": "protected resource metadata",
+      "resource": "http://127.0.0.1:53778/mcp",
+      "authorization_servers": [
+        "http://127.0.0.1:53779"
+      ],
+      "scopes_supported": [
+        "devices:read"
+      ],
+      "bearer_methods_supported": [
+        "header"
+      ]
+    },
+    {
+      "check": "protected resource metadata",
+      "resource": "http://127.0.0.1:53778/api/v1",
+      "authorization_servers": [
+        "http://127.0.0.1:53779"
+      ],
+      "scopes_supported": [
+        "admin:manage"
+      ],
+      "bearer_methods_supported": [
+        "header"
+      ]
+    },
+    {
+      "check": "M2 grant after switch",
+      "at": "2026-12-03T09:41:33.773824+00:00",
+      "http": 401,
+      "requestId": "30e4321beb844844b8b388ed395ad254",
+      "toolExecutions": 0,
+      "bodySha256": "d65675222bb8c13930bf18cb2b150f833dd7309320f72e2a4947b04fde56e1d6",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:53778"
+      },
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "30e4321beb844844b8b388ed395ad254"
+      }
+    },
+    {
+      "check": "browser login and CLI status",
+      "home": "client",
+      "browser": {
+        "at": "2026-12-03T09:42:18.418Z",
+        "client": "meadeo-rpc",
+        "scope": "openid offline_access devices:read",
+        "resource": "http://127.0.0.1:53778/mcp",
+        "responseType": "code",
+        "pkce": "S256",
+        "callback": "http://127.0.0.1:54733/callback",
+        "browser": "158.0.8127.37"
+      },
+      "status": {
+        "issuer": "http://127.0.0.1:53779",
+        "resource": "http://127.0.0.1:53778/mcp",
+        "role": "client",
+        "subjectHash": "2c84bd9877997b80",
+        "scope": "devices:read",
+        "updatedAt": "2026-12-03T09:42:18.545252+00:00",
+        "expiresAt": 1796291238,
+        "expired": false,
+        "revokedLocally": false
+      },
+      "modes": {
+        ".": "0o700",
+        "client-v1.json": "0o600",
+        "private": "0o700",
+        "private/oauth.json": "0o600"
+      }
+    },
+    {
+      "check": "browser login and CLI status",
+      "home": "admin",
+      "browser": {
+        "at": "2026-12-03T09:42:21.519Z",
+        "client": "meadeo-ctl",
+        "scope": "openid offline_access admin:manage",
+        "resource": "http://127.0.0.1:53778/api/v1",
+        "responseType": "code",
+        "pkce": "S256",
+        "callback": "http://127.0.0.1:54952/callback",
+        "browser": "158.0.8127.37"
+      },
+      "status": {
+        "issuer": "http://127.0.0.1:53779",
+        "resource": "http://127.0.0.1:53778/api/v1",
+        "role": "admin",
+        "subjectHash": "31e2a3ff2c58d3e7",
+        "scope": "admin:manage",
+        "updatedAt": "2026-12-03T09:42:21.546701+00:00",
+        "expiresAt": 1796291241,
+        "expired": false,
+        "revokedLocally": false
+      },
+      "modes": {
+        ".": "0o700",
+        "admin-v1.json": "0o600",
+        "private": "0o700",
+        "private/oauth.json": "0o600"
+      }
+    },
+    {
+      "check": "refreshed user access token",
+      "at": "2026-12-03T09:42:21.981311+00:00",
+      "http": 200,
+      "requestId": "6b3fd790f86742b6a35a1ff176ed3072",
+      "toolExecutions": 1,
+      "bodySha256": "d98f4b63f70a309d9b1fda1a9ef87269a68a6a17800f79b00987bab4eb672860",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:53778"
+      }
+    },
+    {
+      "check": "explicit client refresh",
+      "changedAccessToken": true,
+      "status": {
+        "issuer": "http://127.0.0.1:53779",
+        "resource": "http://127.0.0.1:53778/mcp",
+        "role": "client",
+        "subjectHash": "2c84bd9877997b80",
+        "scope": "devices:read",
+        "updatedAt": "2026-12-03T09:42:21.940569+00:00",
+        "expiresAt": 1796291241,
+        "expired": false,
+        "revokedLocally": false
+      }
+    },
+    {
+      "check": "browser login and CLI status",
+      "home": "revocation-client",
+      "browser": {
+        "at": "2026-12-03T09:42:23.791Z",
+        "client": "meadeo-rpc",
+        "scope": "openid offline_access devices:read",
+        "resource": "http://127.0.0.1:53778/mcp",
+        "responseType": "code",
+        "pkce": "S256",
+        "callback": "http://127.0.0.1:55011/callback",
+        "browser": "158.0.8127.37"
+      },
+      "status": {
+        "issuer": "http://127.0.0.1:53779",
+        "resource": "http://127.0.0.1:53778/mcp",
+        "role": "client",
+        "subjectHash": "2c84bd9877997b80",
+        "scope": "devices:read",
+        "updatedAt": "2026-12-03T09:42:23.814911+00:00",
+        "expiresAt": 1796291243,
+        "expired": false,
+        "revokedLocally": false
+      },
+      "modes": {
+        ".": "0o700",
+        "client-v1.json": "0o600",
+        "private": "0o700",
+        "private/oauth.json": "0o600"
+      }
+    },
+    {
+      "check": "explicit revocation control",
+      "at": "2026-12-03T09:42:24.095141+00:00",
+      "http": 200,
+      "requestId": "ec7d2ff5751c43f9a23f5e5bb4c6fb19",
+      "toolExecutions": 1,
+      "bodySha256": "8048b54b344799fd7dcea3be1cbaaa7180067a700c8e168f33fa7ad384bed7da",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:53778"
+      }
+    },
+    {
+      "check": "explicit revocation original bearer",
+      "at": "2026-12-03T09:42:24.220678+00:00",
+      "http": 401,
+      "requestId": "f875bfc9e4d64c588e7c60ef6995b26f",
+      "toolExecutions": 0,
+      "bodySha256": "8048b54b344799fd7dcea3be1cbaaa7180067a700c8e168f33fa7ad384bed7da",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:53778"
+      },
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "f875bfc9e4d64c588e7c60ef6995b26f"
+      }
+    },
+    {
+      "check": "client authenticated introspection",
+      "active": true,
+      "iss": "http://127.0.0.1:53779",
+      "aud": "http://127.0.0.1:53778/mcp",
+      "scope": "devices:read",
+      "exp": 1796291241,
+      "token_type": "Bearer"
+    },
+    {
+      "check": "admin authenticated introspection",
+      "active": true,
+      "iss": "http://127.0.0.1:53779",
+      "aud": "http://127.0.0.1:53778/api/v1",
+      "scope": "admin:manage",
+      "exp": 1796291241,
+      "token_type": "Bearer"
+    },
+    {
+      "check": "introspection without client authentication",
+      "http": 400
+    },
+    {
+      "check": "MCP identity on MCP",
+      "at": "2026-12-03T09:42:24.231553+00:00",
+      "http": 200,
+      "requestId": "1c8d72ce17bf45f09714436f94351541",
+      "toolExecutions": 1,
+      "bodySha256": "2187ef8c5e730438774be77c78723d1ca05284e52fb0a86866e7b0024345d1e6",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:53778"
+      }
+    },
+    {
+      "check": "admin identity on MCP",
+      "at": "2026-12-03T09:42:24.234011+00:00",
+      "http": 401,
+      "requestId": "fe2a19509d204fa781ef2dea057ee5c6",
+      "toolExecutions": 0,
+      "bodySha256": "2187ef8c5e730438774be77c78723d1ca05284e52fb0a86866e7b0024345d1e6",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:53778"
+      },
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "fe2a19509d204fa781ef2dea057ee5c6"
+      }
+    },
+    {
+      "check": "admin identity on management",
+      "http": 200,
+      "requestId": "a93548d2e95f4cd497cc413a2bc1cc61"
+    },
+    {
+      "check": "MCP identity on management",
+      "http": 401,
+      "requestId": "2e7690bd345a41bfa4aa1d644f66b25e",
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "2e7690bd345a41bfa4aa1d644f66b25e"
+      }
+    },
+    {
+      "check": "unpaired device fixture on MCP",
+      "at": "2026-12-03T09:42:24.453370+00:00",
+      "http": 401,
+      "requestId": "cfd620318ef545ba82e59eae1aee8c24",
+      "toolExecutions": 0,
+      "bodySha256": "2187ef8c5e730438774be77c78723d1ca05284e52fb0a86866e7b0024345d1e6",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:53778"
+      },
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "cfd620318ef545ba82e59eae1aee8c24"
+      }
+    },
+    {
+      "check": "unpaired device fixture on management",
+      "http": 401,
+      "requestId": "81a632f6c3954fd5b12422c8b27c7500",
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "81a632f6c3954fd5b12422c8b27c7500"
+      }
+    },
+    {
+      "check": "unissued provider key fixture on MCP",
+      "at": "2026-12-03T09:42:24.456931+00:00",
+      "http": 401,
+      "requestId": "343699005fd548d0825d14ecbd93d4ab",
+      "toolExecutions": 0,
+      "bodySha256": "2187ef8c5e730438774be77c78723d1ca05284e52fb0a86866e7b0024345d1e6",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:53778"
+      },
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "343699005fd548d0825d14ecbd93d4ab"
+      }
+    },
+    {
+      "check": "unissued provider key fixture on management",
+      "http": 401,
+      "requestId": "993bff0d586745ffb8b055d1a12e5cc6",
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "993bff0d586745ffb8b055d1a12e5cc6"
+      }
+    },
+    {
+      "check": "legacy profile fixture on MCP",
+      "at": "2026-12-03T09:42:24.460637+00:00",
+      "http": 401,
+      "requestId": "a1df3023b4a545659f51a3ce0cb0639e",
+      "toolExecutions": 0,
+      "bodySha256": "2187ef8c5e730438774be77c78723d1ca05284e52fb0a86866e7b0024345d1e6",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:53778"
+      },
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "a1df3023b4a545659f51a3ce0cb0639e"
+      }
+    },
+    {
+      "check": "legacy profile fixture on management",
+      "http": 401,
+      "requestId": "fb7ed4913c704b89b35541c34308eebb",
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "fb7ed4913c704b89b35541c34308eebb"
+      }
+    },
+    {
+      "check": "issuer refresh token on MCP",
+      "at": "2026-12-03T09:42:24.463894+00:00",
+      "http": 401,
+      "requestId": "52320851720545218cf427549d153506",
+      "toolExecutions": 0,
+      "bodySha256": "2187ef8c5e730438774be77c78723d1ca05284e52fb0a86866e7b0024345d1e6",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:53778"
+      },
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "52320851720545218cf427549d153506"
+      }
+    },
+    {
+      "check": "issuer refresh token on management",
+      "http": 401,
+      "requestId": "9cab9da6b97048fe8a89376a505f2334",
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "9cab9da6b97048fe8a89376a505f2334"
+      }
+    },
+    {
+      "check": "introspection client secret on MCP",
+      "at": "2026-12-03T09:42:24.468295+00:00",
+      "http": 401,
+      "requestId": "d0e6f96946d14452af34448e0e14605e",
+      "toolExecutions": 0,
+      "bodySha256": "2187ef8c5e730438774be77c78723d1ca05284e52fb0a86866e7b0024345d1e6",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:53778"
+      },
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "d0e6f96946d14452af34448e0e14605e"
+      }
+    },
+    {
+      "check": "introspection client secret on management",
+      "http": 401,
+      "requestId": "987213eafb794663baca512cca84c131",
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "987213eafb794663baca512cca84c131"
+      }
+    },
+    {
+      "check": "old bootstrap admin on management",
+      "http": 401,
+      "requestId": "f7f7ab1d12c54fbab5424574c4b7ecbd",
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "f7f7ab1d12c54fbab5424574c4b7ecbd"
+      }
+    },
+    {
+      "check": "M2 issuance with valid OAuth admin",
+      "http": 404
+    },
+    {
+      "check": "Origin control",
+      "at": "2026-12-03T09:42:24.926275+00:00",
+      "http": 200,
+      "requestId": "f693885bd1f44f5c8943b7acfc4a564e",
+      "toolExecutions": 1,
+      "bodySha256": "099adf6fbcd6951891c878310e0caa826e6a48377fc941bc80c14f9e4570638f",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:53778"
+      }
+    },
+    {
+      "check": "Origin changed",
+      "at": "2026-12-03T09:42:24.926919+00:00",
+      "http": 403,
+      "requestId": "95a76a0688ff4023bbf9c4a69651b9f3",
+      "toolExecutions": 0,
+      "bodySha256": "099adf6fbcd6951891c878310e0caa826e6a48377fc941bc80c14f9e4570638f",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "https://invalid.example"
+      },
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 403,
+        "requestId": "95a76a0688ff4023bbf9c4a69651b9f3"
+      }
+    },
+    {
+      "check": "wrong-audience introspection",
+      "active": true,
+      "iss": "http://127.0.0.1:53779",
+      "aud": "http://127.0.0.1:53778/other",
+      "scope": "devices:read",
+      "exp": 1796291246,
+      "client_id": "meadeo-rpc",
+      "sameClientSubject": true
+    },
+    {
+      "check": "wrong audience control",
+      "at": "2026-12-03T09:42:26.755982+00:00",
+      "http": 200,
+      "requestId": "480a694f63ff4d13a43b7feba9ea9137",
+      "toolExecutions": 1,
+      "bodySha256": "099adf6fbcd6951891c878310e0caa826e6a48377fc941bc80c14f9e4570638f",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:53778"
+      }
+    },
+    {
+      "check": "wrong audience",
+      "at": "2026-12-03T09:42:26.767809+00:00",
+      "http": 401,
+      "requestId": "feaf5c7e980549c581c7d6e0471371e3",
+      "toolExecutions": 0,
+      "bodySha256": "099adf6fbcd6951891c878310e0caa826e6a48377fc941bc80c14f9e4570638f",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:53778"
+      },
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "feaf5c7e980549c581c7d6e0471371e3"
+      }
+    },
+    {
+      "check": "insufficient-scope introspection",
+      "active": true,
+      "iss": "http://127.0.0.1:53779",
+      "aud": "http://127.0.0.1:53778/mcp",
+      "scope": "files:read",
+      "exp": 1796291248,
+      "client_id": "meadeo-rpc",
+      "sameClientSubject": true
+    },
+    {
+      "check": "insufficient scope control",
+      "at": "2026-12-03T09:42:28.351372+00:00",
+      "http": 200,
+      "requestId": "0168dbea517d4012ae5dfd9369b37c3e",
+      "toolExecutions": 1,
+      "bodySha256": "099adf6fbcd6951891c878310e0caa826e6a48377fc941bc80c14f9e4570638f",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:53778"
+      }
+    },
+    {
+      "check": "insufficient scope",
+      "at": "2026-12-03T09:42:28.356819+00:00",
+      "http": 403,
+      "requestId": "da1649361c364c729011dab781a59300",
+      "toolExecutions": 0,
+      "bodySha256": "099adf6fbcd6951891c878310e0caa826e6a48377fc941bc80c14f9e4570638f",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:53778"
+      },
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 403,
+        "requestId": "da1649361c364c729011dab781a59300"
+      }
+    },
+    {
+      "check": "authorization-code introspection",
+      "active": true,
+      "iss": "http://127.0.0.1:53779",
+      "aud": "http://127.0.0.1:53778/mcp",
+      "scope": "devices:read",
+      "exp": 1796291249,
+      "client_id": "meadeo-rpc",
+      "sameClientSubject": true
+    },
+    {
+      "check": "first code redemption issued usable token",
+      "at": "2026-12-03T09:42:29.551263+00:00",
+      "http": 200,
+      "requestId": "cff56565e9cd46f5a594676774016ed2",
+      "toolExecutions": 1,
+      "bodySha256": "099adf6fbcd6951891c878310e0caa826e6a48377fc941bc80c14f9e4570638f",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:53778"
+      }
+    },
+    {
+      "check": "identical code redemption repeated",
+      "controlHttp": 200,
+      "http": 400,
+      "oauthError": "invalid_grant",
+      "sameCodeVerifierRedirectAndResource": true,
+      "newToolExecutions": 0
+    },
+    {
+      "check": "natural-expiry introspection",
+      "active": true,
+      "iss": "http://127.0.0.1:53779",
+      "aud": "http://127.0.0.1:53778/mcp",
+      "scope": "devices:read",
+      "exp": 1796290956,
+      "client_id": "meadeo-short",
+      "sameClientSubject": true
+    },
+    {
+      "check": "expiry control",
+      "at": "2026-12-03T09:42:31.094009+00:00",
+      "http": 200,
+      "requestId": "3454b938473845caa9c2df82efd56927",
+      "toolExecutions": 1,
+      "bodySha256": "099adf6fbcd6951891c878310e0caa826e6a48377fc941bc80c14f9e4570638f",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:53778"
+      }
+    },
+    {
+      "check": "same token after natural expiry",
+      "at": "2026-12-03T09:42:36.172093+00:00",
+      "http": 401,
+      "requestId": "16e8cb09a6734b04bd0b2de64a0b5163",
+      "toolExecutions": 0,
+      "bodySha256": "099adf6fbcd6951891c878310e0caa826e6a48377fc941bc80c14f9e4570638f",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:53778"
+      },
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "16e8cb09a6734b04bd0b2de64a0b5163"
+      }
+    },
+    {
+      "check": "issuer availability control",
+      "at": "2026-12-03T09:42:36.182298+00:00",
+      "http": 200,
+      "requestId": "9097cbbb0d2f492893bebceb00e1dfde",
+      "toolExecutions": 1,
+      "bodySha256": "099adf6fbcd6951891c878310e0caa826e6a48377fc941bc80c14f9e4570638f",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:53778"
+      }
+    },
+    {
+      "check": "issuer introspection timed out",
+      "at": "2026-12-03T09:42:39.186957+00:00",
+      "http": 503,
+      "requestId": "ce20c9197b4047a4bb5f5472ffa70e87",
+      "toolExecutions": 0,
+      "bodySha256": "099adf6fbcd6951891c878310e0caa826e6a48377fc941bc80c14f9e4570638f",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:53778"
+      },
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 503,
+        "requestId": "ce20c9197b4047a4bb5f5472ffa70e87"
+      },
+      "elapsedSeconds": 3.005
+    },
+    {
+      "check": "issuer resumed",
+      "at": "2026-12-03T09:42:39.192987+00:00",
+      "http": 200,
+      "requestId": "0f485e11168d492fa291d4ad828095f4",
+      "toolExecutions": 1,
+      "bodySha256": "099adf6fbcd6951891c878310e0caa826e6a48377fc941bc80c14f9e4570638f",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:53778"
+      }
+    },
+    {
+      "check": "invalid introspection client authentication",
+      "at": "2026-12-03T09:42:39.195292+00:00",
+      "http": 503,
+      "requestId": "ab2f2897cb724b4f9988ae35cdf8a841",
+      "toolExecutions": 0,
+      "bodySha256": "099adf6fbcd6951891c878310e0caa826e6a48377fc941bc80c14f9e4570638f",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:53778"
+      },
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 503,
+        "requestId": "ab2f2897cb724b4f9988ae35cdf8a841"
+      }
+    },
+    {
+      "check": "introspection authentication restored",
+      "at": "2026-12-03T09:42:39.198702+00:00",
+      "http": 200,
+      "requestId": "21a4364d126b4fb49ce7ffbf2cfbab56",
+      "toolExecutions": 1,
+      "bodySha256": "099adf6fbcd6951891c878310e0caa826e6a48377fc941bc80c14f9e4570638f",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:53778"
+      }
+    },
+    {
+      "check": "authorized CLI list and server_info",
+      "tools": [
+        "server_info"
+      ],
+      "serverInfo": {
+        "service": "meadeo-server",
+        "version": "0.1.0",
+        "buildSha": "ae8a55ebde9b33f7337d69ac5dfdf505afab1c544ea7988a16dbe7d2d594c85a",
+        "buildShaType": "python-source-sha256",
+        "schemaVersion": 1,
+        "instanceId": "76a0afde-7fef-4ebf-b3f0-7dfdf9d3b165",
+        "startedAt": "2026-12-03T09:41:33.397505+00:00",
+        "pid": 94808,
+        "protocolVersion": "2026-07-28",
+        "capabilities": {
+          "tools": {
+            "listChanged": false
+          }
+        }
+      },
+      "event": {
+        "event": "tool.execute",
+        "tool": "server_info",
+        "requestId": "c47de3f938094502b40b0513af57b13f"
+      },
+      "rpcImplicitRefresh": false
+    },
+    {
+      "check": "curl tools/list remove only Authorization",
+      "requests": [
+        {
+          "http": 200,
+          "requestId": "9fd0f01b8066461f870ee685c9385227",
+          "exit": 0,
+          "toolExecutions": 0
+        },
+        {
+          "http": 401,
+          "requestId": "13195444335743bb81f120a8a738eeab",
+          "exit": 0,
+          "toolExecutions": 0
+        }
+      ],
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/list",
+        "Origin": "http://127.0.0.1:53778"
+      },
+      "bodySha256": "e89e79ee61938e8228a68f6b73327b8a2e05758a65be92437f415fd32c833151",
+      "challenge": "Bearer realm=\"meadeo-mcp\", resource_metadata=\"http://127.0.0.1:53778/.well-known/oauth-protected-resource/mcp\"",
+      "metadataResource": "http://127.0.0.1:53778/mcp",
+      "cookieSent": false
+    },
+    {
+      "check": "original bearer final control",
+      "at": "2026-12-03T09:42:39.543522+00:00",
+      "http": 200,
+      "requestId": "f43448ada7db43bea61a81942e2cbdd1",
+      "toolExecutions": 1,
+      "bodySha256": "fd84f156a497cbdfa8f353cdfd38a4e768bfd4ae01f73c7e1defe36a5536f9a3",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:53778"
+      }
+    },
+    {
+      "check": "CLI original authorization after issuer revocation",
+      "http": 401,
+      "requestId": "ab27645b78b24eb299a59546be94ac96",
+      "toolExecutions": 0,
+      "issuerActive": false,
+      "sameCredentialFile": true,
+      "beforeNaturalExpiry": true
+    },
+    {
+      "check": "original bearer after issuer revocation",
+      "at": "2026-12-03T09:42:39.666004+00:00",
+      "http": 401,
+      "requestId": "5103ad1a4ca0461c8093a4aeaf1ebe77",
+      "toolExecutions": 0,
+      "bodySha256": "fd84f156a497cbdfa8f353cdfd38a4e768bfd4ae01f73c7e1defe36a5536f9a3",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:53778"
+      },
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "5103ad1a4ca0461c8093a4aeaf1ebe77"
+      }
+    },
+    {
+      "check": "separate refresh after issuer revocation",
+      "http": 400,
+      "oauthError": "invalid_grant"
+    }
+  ],
+  "commands": [
+    {
+      "at": "2026-12-03T09:41:21.383564+00:00",
+      "home": "server",
+      "args": [
+        "server",
+        "migrate"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T09:41:22.323946+00:00",
+      "home": "old-admin",
+      "args": [
+        "ctl",
+        "--url",
+        "http://127.0.0.1:53778",
+        "bootstrap",
+        "import",
+        "--from-server-home",
+        "/Users/model/projects/meadeo-mcp/runtime/m3-pa65zogm/server"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T09:41:24.834674+00:00",
+      "home": "old-admin",
+      "args": [
+        "ctl",
+        "--url",
+        "http://127.0.0.1:53778",
+        "bootstrap",
+        "issue",
+        "--resource",
+        "mcp",
+        "--output",
+        "/Users/model/projects/meadeo-mcp/runtime/m3-pa65zogm/old-client/grant"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T09:41:25.515170+00:00",
+      "home": "old-admin",
+      "args": [
+        "ctl",
+        "--url",
+        "http://127.0.0.1:53778",
+        "config",
+        "get",
+        "logLevel"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T09:41:27.737135+00:00",
+      "home": "server",
+      "args": [
+        "server",
+        "migrate"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T09:41:34.726464+00:00",
+      "home": "old-admin",
+      "args": [
+        "ctl",
+        "--url",
+        "http://127.0.0.1:53778",
+        "config",
+        "get",
+        "logLevel"
+      ],
+      "exit": 1
+    },
+    {
+      "at": "2026-12-03T09:41:46.618246+00:00",
+      "home": "refused-import",
+      "args": [
+        "ctl",
+        "--url",
+        "http://127.0.0.1:53778",
+        "bootstrap",
+        "import",
+        "--from-server-home",
+        "/Users/model/projects/meadeo-mcp/runtime/m3-pa65zogm/server"
+      ],
+      "exit": 1
+    },
+    {
+      "at": "2026-12-03T09:42:18.806924+00:00",
+      "home": "client",
+      "args": [
+        "auth",
+        "login",
+        "--url",
+        "http://127.0.0.1:53778"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T09:42:18.947925+00:00",
+      "home": "client",
+      "args": [
+        "auth",
+        "status",
+        "--url",
+        "http://127.0.0.1:53778"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T09:42:21.674742+00:00",
+      "home": "admin",
+      "args": [
+        "auth",
+        "login",
+        "--url",
+        "http://127.0.0.1:53778",
+        "--admin"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T09:42:21.814525+00:00",
+      "home": "admin",
+      "args": [
+        "auth",
+        "status",
+        "--url",
+        "http://127.0.0.1:53778",
+        "--admin"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T09:42:21.955342+00:00",
+      "home": "client",
+      "args": [
+        "auth",
+        "refresh",
+        "--url",
+        "http://127.0.0.1:53778"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T09:42:23.948477+00:00",
+      "home": "revocation-client",
+      "args": [
+        "auth",
+        "login",
+        "--url",
+        "http://127.0.0.1:53778"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T09:42:24.086724+00:00",
+      "home": "revocation-client",
+      "args": [
+        "auth",
+        "status",
+        "--url",
+        "http://127.0.0.1:53778"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T09:42:24.218042+00:00",
+      "home": "revocation-client",
+      "args": [
+        "auth",
+        "revoke",
+        "--url",
+        "http://127.0.0.1:53778"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T09:42:24.354056+00:00",
+      "home": "legacy",
+      "args": [
+        "token",
+        "--url",
+        "http://127.0.0.1:53778"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T09:42:24.449600+00:00",
+      "home": "legacy",
+      "args": [
+        "rpc",
+        "--url",
+        "http://127.0.0.1:53778",
+        "--method",
+        "tools/list"
+      ],
+      "exit": 1
+    },
+    {
+      "at": "2026-12-03T09:42:24.623692+00:00",
+      "home": "admin",
+      "args": [
+        "ctl",
+        "--url",
+        "http://127.0.0.1:53778",
+        "config",
+        "set",
+        "logLevel",
+        "info"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T09:42:24.729099+00:00",
+      "home": "admin",
+      "args": [
+        "ctl",
+        "--url",
+        "http://127.0.0.1:53778",
+        "config",
+        "get",
+        "logLevel"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T09:42:24.815155+00:00",
+      "home": "client",
+      "args": [
+        "ctl",
+        "--url",
+        "http://127.0.0.1:53778",
+        "config",
+        "get",
+        "logLevel"
+      ],
+      "exit": 1
+    },
+    {
+      "at": "2026-12-03T09:42:24.919281+00:00",
+      "home": "admin",
+      "args": [
+        "rpc",
+        "--url",
+        "http://127.0.0.1:53778",
+        "--method",
+        "tools/list"
+      ],
+      "exit": 1
+    },
+    {
+      "at": "2026-12-03T09:42:39.374276+00:00",
+      "home": "client",
+      "args": [
+        "rpc",
+        "--url",
+        "http://127.0.0.1:53778",
+        "--method",
+        "tools/list"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T09:42:39.483233+00:00",
+      "home": "client",
+      "args": [
+        "rpc",
+        "--url",
+        "http://127.0.0.1:53778",
+        "--method",
+        "tools/call",
+        "--params-json",
+        "{\"name\":\"server_info\",\"arguments\":{}}"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T09:42:39.663391+00:00",
+      "home": "client",
+      "args": [
+        "rpc",
+        "--url",
+        "http://127.0.0.1:53778",
+        "--method",
+        "tools/call",
+        "--params-json",
+        "{\"name\":\"server_info\",\"arguments\":{}}"
+      ],
+      "exit": 1
+    },
+    {
+      "at": "2026-12-03T09:42:39.767576+00:00",
+      "home": "admin",
+      "args": [
+        "ctl",
+        "--url",
+        "http://127.0.0.1:53778",
+        "config",
+        "get",
+        "logLevel"
+      ],
+      "exit": 0
+    }
+  ],
+  "accountRef": "acct_a02b6010ad8185f9b2d8",
+  "requirement": "req_034bb9a8e65bde80",
+  "revision": 1,
+  "baseline": "389a158d58d1253e4449954dfbafac2e703c37bd",
+  "node": "v26.14.0",
+  "python": "3.13.17",
+  "issuerPackage": "oidc-provider@9.16.0",
+  "sourceSha256": {
+    "deploy/m3-issuer/issuer.mjs": "a672ffbfd9c84d73069736dc603bff21cc674fc8f83090d2e2bb084961d69745",
+    "deploy/m3-issuer/package-lock.json": "ea2089945cc4d1267cef4e2d44e3b77c9fd742c90a045adeddd58c78eda61471",
+    "deploy/m3-issuer/provision.py": "53470aa93867cf456f4f868336a3cf9e3175463788a940a7ffedf5fe83d5eec6",
+    "scripts/accept_m3.py": "68290ecfdf847fde04ad76ca64148b08048396bc2b7d1f81ead3873b1243fc99",
+    "scripts/m3-browser.mjs": "5bc5c46ef8335cf76904ba4813167eda8b9b487d4f9c419d911563f6b6fc44ad",
+    "locks/m0/sdk.txt": "4124f01d2135004efb647fa7e488731f5baf05a7cc6b7598fea0c086719ea0ab"
+  },
+  "discovery": {
+    "issuer": "http://127.0.0.1:53779",
+    "authorization_endpoint": "http://127.0.0.1:53779/auth",
+    "token_endpoint": "http://127.0.0.1:53779/token",
+    "introspection_endpoint": "http://127.0.0.1:53779/token/introspection",
+    "revocation_endpoint": "http://127.0.0.1:53779/token/revocation",
+    "code_challenge_methods_supported": [
+      "S256"
+    ]
+  },
+  "serverPid": 94808,
+  "issuerPid": 94776,
+  "serverExit": 0,
+  "issuerExit": 0,
+  "suite": {
+    "command": "python3 -m unittest discover -s tests -v",
+    "exit": 0,
+    "cases": [
+      "test_all_six_platforms (test_core.CoreTests.test_all_six_platforms)",
+      "test_archive_traversal (test_core.CoreTests.test_archive_traversal)",
+      "test_atomic_private_state (test_core.CoreTests.test_atomic_private_state)",
+      "test_bad_port (test_core.CoreTests.test_bad_port)",
+      "test_credential_in_url_denied (test_core.CoreTests.test_credential_in_url_denied)",
+      "test_https_origin (test_core.CoreTests.test_https_origin)",
+      "test_loopback (test_core.CoreTests.test_loopback)",
+      "test_loopback_lookalike_denied (test_core.CoreTests.test_loopback_lookalike_denied)",
+      "test_missing_structured (test_core.CoreTests.test_missing_structured)",
+      "test_paths_denied (test_core.CoreTests.test_paths_denied)",
+      "test_query_denied (test_core.CoreTests.test_query_denied)",
+      "test_redirect_refused (test_core.CoreTests.test_redirect_refused)",
+      "test_remote_http_denied (test_core.CoreTests.test_remote_http_denied)",
+      "test_safe_archive_extract (test_core.CoreTests.test_safe_archive_extract)",
+      "test_safe_archive_name (test_core.CoreTests.test_safe_archive_name)",
+      "test_sse (test_core.CoreTests.test_sse)",
+      "test_sse_budget (test_core.CoreTests.test_sse_budget)",
+      "test_sse_multiline (test_core.CoreTests.test_sse_multiline)",
+      "test_sse_wrong_id (test_core.CoreTests.test_sse_wrong_id)",
+      "test_structured (test_core.CoreTests.test_structured)",
+      "test_tar_symlink_denied (test_core.CoreTests.test_tar_symlink_denied)",
+      "test_text_json (test_core.CoreTests.test_text_json)",
+      "test_unsupported_platform_not_mislabeled (test_core.CoreTests.test_unsupported_platform_not_mislabeled)",
+      "test_zip_traversal_denied (test_core.CoreTests.test_zip_traversal_denied)",
+      "test_bounded_shutdown_with_unfinished_request (test_m1.ServiceTests.test_bounded_shutdown_with_unfinished_request)",
+      "test_build_identity_stays_with_running_process (test_m1.ServiceTests.test_build_identity_stays_with_running_process)",
+      "test_ctl_ignores_proxy_and_refuses_redirects (test_m1.ServiceTests.test_ctl_ignores_proxy_and_refuses_redirects)",
+      "test_default_homes_coexist_with_legacy_state (test_m1.ServiceTests.test_default_homes_coexist_with_legacy_state)",
+      "test_issuance_recovery_and_no_silent_replacement (test_m1.ServiceTests.test_issuance_recovery_and_no_silent_replacement)",
+      "test_live_dependency_failures (test_m1.ServiceTests.test_live_dependency_failures)",
+      "test_non_loopback_listen_and_peer (test_m1.ServiceTests.test_non_loopback_listen_and_peer)",
+      "test_offline_lock_config_and_schema_failures (test_m1.ServiceTests.test_offline_lock_config_and_schema_failures)",
+      "test_private_profile_and_import_boundaries (test_m1.ServiceTests.test_private_profile_and_import_boundaries)",
+      "test_racing_and_incomplete_imports (test_m1.ServiceTests.test_racing_and_incomplete_imports)",
+      "test_real_management_and_trust_boundaries (test_m1.ServiceTests.test_real_management_and_trust_boundaries)",
+      "test_sigterm_drains_an_accepted_write (test_m1.ServiceTests.test_sigterm_drains_an_accepted_write)",
+      "test_progress_does_not_extend_total_deadline (test_m2.ClientTests.test_progress_does_not_extend_total_deadline)",
+      "test_expiry_integrity_and_process_scope (test_m2.GrantTests.test_expiry_integrity_and_process_scope)",
+      "test_private_client_publication_and_renewal (test_m2.GrantTests.test_private_client_publication_and_renewal)",
+      "test_disconnect_cancels_only_pending_request (test_m2.TransportTests.test_disconnect_cancels_only_pending_request)",
+      "test_tool_runtime_error_is_a_structured_tool_result (test_m2.TransportTests.test_tool_runtime_error_is_a_structured_tool_result)",
+      "test_introspection_claims (test_m3.OAuthTests.test_introspection_claims)",
+      "test_migration_switch_to_external_origin_and_no_bootstrap_on_fresh_oauth (test_m3.OAuthTests.test_migration_switch_to_external_origin_and_no_bootstrap_on_fresh_oauth)"
+    ],
+    "summary": "Ran 43 tests in 35.284s"
+  },
+  "finishedAt": "2026-12-03T09:43:15.620001+00:00"
+}

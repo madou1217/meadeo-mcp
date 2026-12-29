@@ -1,0 +1,52 @@
+{
+  "requirement": "req_a477550f52a24b76",
+  "executionRevision": 1,
+  "cwd": "/Users/model/projects/meadeo-mcp",
+  "accountRef": "acct_a02b6010ad8185f9b2d8",
+  "initialUntrackedSHA256": {
+    "reports/mac-live-local-20261202.json": "2a331799b11b45f8141dad611d92567f83fa3c2827f450ca738e5796e34924d1",
+    "reports/requirements-management-batch-meadeo-mcp.json": "657f8d1c9cc57c6f640fe5db99b4d7d3eac25732519815d2de5fedbb28f02340"
+  },
+  "commands": [
+    {
+      "argv": [
+        "zsh",
+        "-c",
+        "git status --short && git rev-parse HEAD"
+      ],
+      "utc": "2026-12-03T06:28:46.009526+00:00",
+      "exit": 0,
+      "stdout": "?? reports/mac-live-local-20261202.json\n?? reports/requirements-management-batch-meadeo-mcp.json\n75d60feaa047e3c5bd90d552a229f6a042340d00\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "utc": "2026-12-03T06:28:46.070787+00:00",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_all_six_platforms (test_core.CoreTests.test_all_six_platforms) ... ok\ntest_archive_traversal (test_core.CoreTests.test_archive_traversal) ... ok\ntest_atomic_private_state (test_core.CoreTests.test_atomic_private_state) ... ok\ntest_bad_port (test_core.CoreTests.test_bad_port) ... ok\ntest_credential_in_url_denied (test_core.CoreTests.test_credential_in_url_denied) ... ok\ntest_https_origin (test_core.CoreTests.test_https_origin) ... ok\ntest_loopback (test_core.CoreTests.test_loopback) ... ok\ntest_loopback_lookalike_denied (test_core.CoreTests.test_loopback_lookalike_denied) ... ok\ntest_missing_structured (test_core.CoreTests.test_missing_structured) ... ok\ntest_paths_denied (test_core.CoreTests.test_paths_denied) ... ok\ntest_query_denied (test_core.CoreTests.test_query_denied) ... ok\ntest_redirect_refused (test_core.CoreTests.test_redirect_refused) ... ok\ntest_remote_http_denied (test_core.CoreTests.test_remote_http_denied) ... ok\ntest_safe_archive_extract (test_core.CoreTests.test_safe_archive_extract) ... ok\ntest_safe_archive_name (test_core.CoreTests.test_safe_archive_name) ... ok\ntest_sse (test_core.CoreTests.test_sse) ... ok\ntest_sse_budget (test_core.CoreTests.test_sse_budget) ... ok\ntest_sse_multiline (test_core.CoreTests.test_sse_multiline) ... ok\ntest_sse_wrong_id (test_core.CoreTests.test_sse_wrong_id) ... ok\ntest_structured (test_core.CoreTests.test_structured) ... ok\ntest_tar_symlink_denied (test_core.CoreTests.test_tar_symlink_denied) ... ok\ntest_text_json (test_core.CoreTests.test_text_json) ... ok\ntest_unsupported_platform_not_mislabeled (test_core.CoreTests.test_unsupported_platform_not_mislabeled) ... ok\ntest_zip_traversal_denied (test_core.CoreTests.test_zip_traversal_denied) ... ok\n\n----------------------------------------------------------------------\nRan 24 tests in 0.007s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--help"
+      ],
+      "utc": "2026-12-03T06:28:46.298292+00:00",
+      "exit": 0,
+      "stdout": "usage: python3.15 -m meadeo_mcp [-h] [--home HOME]\n                                {install,setup,run,enable-service,status,token,bridge,doctor,verify-local,verify} ...\n\nMeadeo self-hosted MCP onboarding and acceptance\n\npositional arguments:\n  {install,setup,run,enable-service,status,token,bridge,doctor,verify-local,verify}\n    install             Download and verify a pinned native device agent\n    setup               Pair using a one-time code obtained by the owner in\n                        the Web UI\n    run                 Run the configured node in the foreground\n    enable-service      Install an own-user autostart service\n    status              Read local pairing status without printing tokens\n    token               Store an MCP-only access token typed by the owner\n    bridge              Serve stdin/stdout MCP for clients without remote HTTP\n                        support\n    doctor              Read-only public HTTPS/authentication diagnostics\n    verify-local        Real native tool tests in a temporary workspace\n    verify              Authorized remote acceptance; no administrator\n                        credential is collected\n\noptions:\n  -h, --help            show this help message and exit\n  --home HOME           Isolated state directory; does not change existing\n                        AgentDock or RDC\n",
+      "stderr": ""
+    }
+  ]
+}

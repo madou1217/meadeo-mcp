@@ -1,0 +1,417 @@
+{
+  "requirement": "req_b807705719a45c11",
+  "revision": 2,
+  "stage": "do",
+  "baseline": "fd425b3291b08f29b2082135b4bb8f6402ef41cd",
+  "buildSha": "30a23ba9b8662730bccb24cc9a57b76be3dc33b34afa3e9e657f7d74cb0e8c34",
+  "pythonSourceFilesVerified": 26,
+  "phaseReceipts": {
+    "accountRef": "acct_a02b6010ad8185f9b2d8",
+    "modelReceipt": "待验证",
+    "reasoningReceipt": "待验证",
+    "serviceTierReceipt": "待验证"
+  },
+  "finalM4": {
+    "path": "reports/m4-acceptance-r2-final.json",
+    "sha256": "9ff5176e002f2d30183f2d90113ccbd83e375cefd3d7275286ddd574ccfc7212",
+    "runtimeCopy": {
+      "path": "runtime/m4-evidence-8kjbmpv4/checks.json",
+      "sha256": "9ff5176e002f2d30183f2d90113ccbd83e375cefd3d7275286ddd574ccfc7212"
+    },
+    "command": "python3 scripts/accept_m4.py --through 4 --report reports/m4-acceptance-r2-final.json",
+    "checks": 52,
+    "recordedCommands": 42,
+    "redaction": {
+      "valuesChecked": 46,
+      "matches": 0
+    }
+  },
+  "regression": {
+    "unittest": {
+      "command": "python3 -m unittest discover -s tests -v",
+      "exit": 0,
+      "ran": 49,
+      "skipped": 0,
+      "transcript": {
+        "path": "runtime/m4-do.YU9kBx19/unit-reviewed-build.log",
+        "sha256": "51d6fceb9ed36b8f1d3f0ad77c240c31addcf8682f778a0fff1cf878e43f49de"
+      }
+    },
+    "m2Full": {
+      "command": "python3 scripts/accept_m2.py",
+      "path": "runtime/m4-do.YU9kBx19/review-regression/runtime/m2-evidence.191gz629/m2-acceptance.json",
+      "sha256": "e75a9e282f06095ff6c9a90980b15269f7405e7239ff9ff9f1b9f3f49fb6a050",
+      "log": {
+        "path": "runtime/m4-do.YU9kBx19/m2-reviewed-build.log",
+        "sha256": "426cc9bdad2fb8c77dc32e1da7eb049aa929ea444efe2afd96ed85ceeb548393"
+      },
+      "serverExit": 0,
+      "buildSha": "30a23ba9b8662730bccb24cc9a57b76be3dc33b34afa3e9e657f7d74cb0e8c34",
+      "cliCommands": 19,
+      "httpExchanges": 24,
+      "elapsedGrantHttp": 401,
+      "expiredRequestExecuted": false,
+      "grantExpiresAt": 1796302885,
+      "expiredRequestAt": 1796302885.05881
+    },
+    "m2Focused": {
+      "command": "python3 -m unittest discover -s tests -p test_m2.py -v",
+      "transcript": {
+        "path": "runtime/m4-do.YU9kBx19/m2-reviewed-unit.log",
+        "sha256": "af262dab1f6a8213116a961e5d2e9c628257b3e13658f6a45a6baadf97b67883"
+      },
+      "summary": "Ran 5 tests in 1.413s"
+    },
+    "m3Full": {
+      "command": "python3 scripts/accept_m3.py --stage 4",
+      "path": "runtime/m4-do.YU9kBx19/review-regression/runtime/m3-k8dvps0j/checks.json",
+      "sha256": "104e355b99adbd2340dd006bb068cbc8eed61560a664f408b9f1677e480dcf9e",
+      "log": {
+        "path": "runtime/m4-do.YU9kBx19/m3-reviewed-build.log",
+        "sha256": "56522adece501738f923858ea525f25d26dd31db24adce87334cfb0a540eb261"
+      },
+      "cliCalls": 29,
+      "checks": 63,
+      "serverExit": 0,
+      "issuerExit": 0,
+      "buildSha": "30a23ba9b8662730bccb24cc9a57b76be3dc33b34afa3e9e657f7d74cb0e8c34",
+      "storageRefusals": 21,
+      "suite": {
+        "command": "python3 -m unittest discover -s tests -v",
+        "exit": 0,
+        "cases": [
+          "test_all_six_platforms (test_core.CoreTests.test_all_six_platforms)",
+          "test_archive_traversal (test_core.CoreTests.test_archive_traversal)",
+          "test_atomic_private_state (test_core.CoreTests.test_atomic_private_state)",
+          "test_bad_port (test_core.CoreTests.test_bad_port)",
+          "test_credential_in_url_denied (test_core.CoreTests.test_credential_in_url_denied)",
+          "test_https_origin (test_core.CoreTests.test_https_origin)",
+          "test_loopback (test_core.CoreTests.test_loopback)",
+          "test_loopback_lookalike_denied (test_core.CoreTests.test_loopback_lookalike_denied)",
+          "test_missing_structured (test_core.CoreTests.test_missing_structured)",
+          "test_paths_denied (test_core.CoreTests.test_paths_denied)",
+          "test_query_denied (test_core.CoreTests.test_query_denied)",
+          "test_redirect_refused (test_core.CoreTests.test_redirect_refused)",
+          "test_remote_http_denied (test_core.CoreTests.test_remote_http_denied)",
+          "test_safe_archive_extract (test_core.CoreTests.test_safe_archive_extract)",
+          "test_safe_archive_name (test_core.CoreTests.test_safe_archive_name)",
+          "test_sse (test_core.CoreTests.test_sse)",
+          "test_sse_budget (test_core.CoreTests.test_sse_budget)",
+          "test_sse_multiline (test_core.CoreTests.test_sse_multiline)",
+          "test_sse_wrong_id (test_core.CoreTests.test_sse_wrong_id)",
+          "test_structured (test_core.CoreTests.test_structured)",
+          "test_tar_symlink_denied (test_core.CoreTests.test_tar_symlink_denied)",
+          "test_text_json (test_core.CoreTests.test_text_json)",
+          "test_unsupported_platform_not_mislabeled (test_core.CoreTests.test_unsupported_platform_not_mislabeled)",
+          "test_zip_traversal_denied (test_core.CoreTests.test_zip_traversal_denied)",
+          "test_bounded_shutdown_with_unfinished_request (test_m1.ServiceTests.test_bounded_shutdown_with_unfinished_request)",
+          "test_build_identity_stays_with_running_process (test_m1.ServiceTests.test_build_identity_stays_with_running_process)",
+          "test_ctl_ignores_proxy_and_refuses_redirects (test_m1.ServiceTests.test_ctl_ignores_proxy_and_refuses_redirects)",
+          "test_default_homes_coexist_with_legacy_state (test_m1.ServiceTests.test_default_homes_coexist_with_legacy_state)",
+          "test_issuance_recovery_and_no_silent_replacement (test_m1.ServiceTests.test_issuance_recovery_and_no_silent_replacement)",
+          "test_live_dependency_failures (test_m1.ServiceTests.test_live_dependency_failures)",
+          "test_non_loopback_listen_and_peer (test_m1.ServiceTests.test_non_loopback_listen_and_peer)",
+          "test_offline_lock_config_and_schema_failures (test_m1.ServiceTests.test_offline_lock_config_and_schema_failures)",
+          "test_private_profile_and_import_boundaries (test_m1.ServiceTests.test_private_profile_and_import_boundaries)",
+          "test_racing_and_incomplete_imports (test_m1.ServiceTests.test_racing_and_incomplete_imports)",
+          "test_real_management_and_trust_boundaries (test_m1.ServiceTests.test_real_management_and_trust_boundaries)",
+          "test_sigterm_drains_an_accepted_write (test_m1.ServiceTests.test_sigterm_drains_an_accepted_write)",
+          "test_progress_does_not_extend_total_deadline (test_m2.ClientTests.test_progress_does_not_extend_total_deadline)",
+          "test_expiry_integrity_and_process_scope (test_m2.GrantTests.test_expiry_integrity_and_process_scope)",
+          "test_private_client_publication_and_renewal (test_m2.GrantTests.test_private_client_publication_and_renewal)",
+          "test_disconnect_cancels_only_pending_request (test_m2.TransportTests.test_disconnect_cancels_only_pending_request)",
+          "test_tool_runtime_error_is_a_structured_tool_result (test_m2.TransportTests.test_tool_runtime_error_is_a_structured_tool_result)",
+          "test_introspection_claims (test_m3.OAuthTests.test_introspection_claims)",
+          "test_migration_switch_to_external_origin_and_no_bootstrap_on_fresh_oauth (test_m3.OAuthTests.test_migration_switch_to_external_origin_and_no_bootstrap_on_fresh_oauth)",
+          "test_handoff_rejects_links_acl_and_untrusted_ancestor (test_m4.MacStorageTests.test_handoff_rejects_links_acl_and_untrusted_ancestor)",
+          "test_unpaired_status_after_failed_redemption (test_m4.MacStorageTests.test_unpaired_status_after_failed_redemption)",
+          "test_conflicting_second_migration_rolls_back_first_table (test_m4.MigrationTests.test_conflicting_second_migration_rolls_back_first_table)",
+          "test_existing_v1_identity_config_and_rows (test_m4.MigrationTests.test_existing_v1_identity_config_and_rows)",
+          "test_channel_available_only_after_welcome (test_m4.TransportTests.test_channel_available_only_after_welcome)",
+          "test_device_handshake_never_follows_redirect (test_m4.TransportTests.test_device_handshake_never_follows_redirect)"
+        ],
+        "summary": "Ran 49 tests in 31.878s"
+      }
+    },
+    "m3Focused": {
+      "command": "python3 scripts/accept_m3.py --stage 2",
+      "path": "runtime/m4-do.YU9kBx19/review-regression/runtime/m3-zg4jyq8j/checks.json",
+      "sha256": "0e4185f7ba182b2d9c26c4efcb81aa187747a77cf11637c3c2c20921f8fa5ab2",
+      "log": {
+        "path": "runtime/m4-do.YU9kBx19/m3-reviewed-partial.log",
+        "sha256": "185e2c48668bdb4fc227c59819b13703b04db33615d4fa55a08c098c65b55af6"
+      },
+      "cliCalls": 23,
+      "checks": 37,
+      "serverExit": 0,
+      "issuerExit": 0,
+      "buildSha": "30a23ba9b8662730bccb24cc9a57b76be3dc33b34afa3e9e657f7d74cb0e8c34",
+      "storageRefusals": 21,
+      "suite": null
+    }
+  },
+  "migrationFromAcceptedM3": {
+    "path": "runtime/m4-do.YU9kBx19/accepted-m3-upgrade.json",
+    "sha256": "10b58290a03cc14525ae9df5b0f1b4f5c44bbc8b7acd669231c1ae67460284b5",
+    "baseline": "fd425b3291b08f29b2082135b4bb8f6402ef41cd",
+    "commands": [
+      {
+        "revision": "accepted M3",
+        "argv": [
+          "python3",
+          "-m",
+          "meadeo_mcp",
+          "--home",
+          "/Users/model/projects/meadeo-mcp/runtime/m4-do.YU9kBx19/accepted-m3-upgrade-42zl1tkb/server",
+          "server",
+          "migrate"
+        ],
+        "exit": 0
+      },
+      {
+        "revision": "accepted M3",
+        "argv": [
+          "python3",
+          "-m",
+          "meadeo_mcp",
+          "--home",
+          "/Users/model/projects/meadeo-mcp/runtime/m4-do.YU9kBx19/accepted-m3-upgrade-42zl1tkb/admin",
+          "ctl",
+          "--url",
+          "http://127.0.0.1:53505",
+          "bootstrap",
+          "import",
+          "--from-server-home",
+          "/Users/model/projects/meadeo-mcp/runtime/m4-do.YU9kBx19/accepted-m3-upgrade-42zl1tkb/server"
+        ],
+        "exit": 0
+      },
+      {
+        "revision": "accepted M3",
+        "argv": [
+          "python3",
+          "-m",
+          "meadeo_mcp",
+          "--home",
+          "/Users/model/projects/meadeo-mcp/runtime/m4-do.YU9kBx19/accepted-m3-upgrade-42zl1tkb/admin",
+          "ctl",
+          "--url",
+          "http://127.0.0.1:53505",
+          "config",
+          "set",
+          "logLevel",
+          "info"
+        ],
+        "exit": 0
+      },
+      {
+        "revision": "accepted M3",
+        "argv": [
+          "python3",
+          "-m",
+          "meadeo_mcp",
+          "--home",
+          "/Users/model/projects/meadeo-mcp/runtime/m4-do.YU9kBx19/accepted-m3-upgrade-42zl1tkb/server",
+          "server",
+          "serve"
+        ],
+        "pid": 70690,
+        "exit": 0,
+        "buildSha": "ae8a55ebde9b33f7337d69ac5dfdf505afab1c544ea7988a16dbe7d2d594c85a"
+      },
+      {
+        "revision": "accepted M3",
+        "argv": [
+          "python3",
+          "-m",
+          "meadeo_mcp",
+          "--home",
+          "/Users/model/projects/meadeo-mcp/runtime/m4-do.YU9kBx19/accepted-m3-upgrade-42zl1tkb/server",
+          "server",
+          "bootstrap",
+          "revoke"
+        ],
+        "exit": 0
+      },
+      {
+        "revision": "M4 working tree",
+        "argv": [
+          "python3",
+          "-m",
+          "meadeo_mcp",
+          "--home",
+          "/Users/model/projects/meadeo-mcp/runtime/m4-do.YU9kBx19/accepted-m3-upgrade-42zl1tkb/server",
+          "server",
+          "migrate"
+        ],
+        "exit": 0
+      },
+      {
+        "revision": "M4 working tree",
+        "argv": [
+          "python3",
+          "-m",
+          "meadeo_mcp",
+          "--home",
+          "/Users/model/projects/meadeo-mcp/runtime/m4-do.YU9kBx19/accepted-m3-upgrade-42zl1tkb/server",
+          "server",
+          "migrate"
+        ],
+        "exit": 0
+      }
+    ],
+    "before": {
+      "inode": 1212096576,
+      "version": 1,
+      "instance": [
+        "b742b18a-f350-4506-ab6b-d73c6f88181e",
+        "revoked"
+      ],
+      "config": [
+        [
+          "logLevel",
+          "info"
+        ]
+      ],
+      "integrity": "ok"
+    },
+    "after": {
+      "inode": 1212096576,
+      "version": 2,
+      "instance": [
+        "b742b18a-f350-4506-ab6b-d73c6f88181e",
+        "revoked"
+      ],
+      "config": [
+        [
+          "logLevel",
+          "info"
+        ]
+      ],
+      "integrity": "ok"
+    },
+    "handoffBytesPreserved": true,
+    "first": {
+      "schemaVersion": 2,
+      "instanceId": "b742b18a-f350-4506-ab6b-d73c6f88181e",
+      "origin": "http://127.0.0.1:53505",
+      "migration": "upgraded"
+    },
+    "reopen": {
+      "schemaVersion": 2,
+      "instanceId": "b742b18a-f350-4506-ab6b-d73c6f88181e",
+      "origin": "http://127.0.0.1:53505",
+      "migration": "verified"
+    }
+  },
+  "dependencies": {
+    "installed": {
+      "websockets": "17.4",
+      "uvicorn": "0.55.0",
+      "mcp": "2.3.0"
+    },
+    "locks": {
+      "locks/m0/sdk.txt": "4124f01d2135004efb647fa7e488731f5baf05a7cc6b7598fea0c086719ea0ab",
+      "locks/m4/websockets.txt": "7121c777d4260672f95a481a48c43211bd6fa6f5a76c9e4155b987ee73b08f7c"
+    },
+    "offlineAttempt": {
+      "exit": 1,
+      "reason": "annotated-types metadata unavailable offline"
+    },
+    "onlineExit": 0
+  },
+  "previousRuns": [
+    {
+      "path": "runtime/m4-do.YU9kBx19/a1/results.json",
+      "sha256": "5bd6dfa0600b90326566a60632fdcf6c140cfb745c72baa0761d7655bfe245ec"
+    },
+    {
+      "path": "runtime/m4-do.YU9kBx19/upgrade.json",
+      "sha256": "c428d9c706439b8bd6553c95b87b548eb6773432f80aa5ff99f9efabcdc1c544"
+    },
+    {
+      "path": "runtime/m4-evidence-3qgs33rw/checks.json",
+      "sha256": "670c1704ee1f3936558b379efa9bcf27930289d59f44732c10a26c629e2c27bb"
+    },
+    {
+      "path": "runtime/m4-evidence-v2ssndpl/checks.json",
+      "sha256": "bda84634f60604d2634f494c4c91c47a6838bab70480c42686d256affb1242b4"
+    },
+    {
+      "path": "runtime/m4-evidence-2rftlgjs/checks.json",
+      "sha256": "add83b721ddd3562e97f7737fefbcefccd757c133dbead51605449492ea1404b"
+    },
+    {
+      "path": "runtime/m4-evidence-_eynld1s/checks.json",
+      "sha256": "6352e669a84e0bfe208fabf5fdc2ce946517161402f63b436601a81cb1b2d3b8"
+    },
+    {
+      "path": "reports/m4-acceptance-r2.json",
+      "sha256": "6352e669a84e0bfe208fabf5fdc2ce946517161402f63b436601a81cb1b2d3b8"
+    }
+  ],
+  "welcomeOrderingCorrection": {
+    "test": "test_channel_available_only_after_welcome",
+    "before": {
+      "exit": 1,
+      "path": "runtime/m4-do.YU9kBx19/welcome-before.log",
+      "sha256": "211b869e271241577f1c5b13ac2f11494db9389c7f4a4f7d0cff8f2c47bf182d"
+    },
+    "after": {
+      "exit": 0,
+      "path": "runtime/m4-do.YU9kBx19/welcome-after.log",
+      "sha256": "c6d2799b787ab74941e170ec5d53c5efc89683d441cb781d5ae2ba689ecdfa04"
+    }
+  },
+  "interruptedM2": {
+    "transcript": {
+      "path": "runtime/m4-do.YU9kBx19/m2-final.log",
+      "sha256": "90e9258ed2bf9ee7e372407c12325c87d3f273464060fa6df448c274df39b4ba"
+    },
+    "completedReport": false,
+    "repeatOnPreviousBuild": {
+      "path": "runtime/m4-do.YU9kBx19/m2-resumed.log",
+      "sha256": "64e1daf7605139a81d4b6d3835da175df26c281da3a703d6690a2c77a1930db0"
+    }
+  },
+  "verifiedBaselineFiles": [
+    "docs/M0-architecture.md",
+    "docs/M0-protocol.md",
+    "docs/M0-rollout.md",
+    "docs/M0-target-contract.md",
+    "locks/m0/package-lock.json",
+    "locks/m0/package.json",
+    "locks/m0/sdk.in",
+    "locks/m0/sdk.txt",
+    "reports/acceptance-summary.json",
+    "reports/chatgpt-connection-acceptance.json",
+    "reports/ci/isolated-gateway/gateway.json",
+    "reports/ci/native-macos-latest-3.10/native.json",
+    "reports/ci/native-macos-latest-3.13/native.json",
+    "reports/ci/native-ubuntu-latest-3.10/native.json",
+    "reports/ci/native-ubuntu-latest-3.13/native.json",
+    "reports/ci/native-windows-latest-3.10/native.json",
+    "reports/ci/native-windows-latest-3.13/native.json",
+    "reports/m0-baseline.json",
+    "reports/m0-environment.json",
+    "reports/m0-protocol-check.json",
+    "reports/m0-revision-3.json",
+    "reports/m1-acceptance-r2.json",
+    "reports/m1-acceptance.json",
+    "reports/m2-acceptance.json",
+    "reports/m3-acceptance-r2.json",
+    "reports/m3-acceptance.json",
+    "reports/mac-live-local-20261202.json",
+    "reports/macos-install-acceptance.json",
+    "reports/macos-native.json",
+    "reports/macos-node-acceptance.json",
+    "reports/macos-service-acceptance.json",
+    "reports/production-public-after-ingress.json",
+    "reports/production-public.json",
+    "reports/requirements-management-batch-meadeo-mcp.json"
+  ],
+  "notRun": [
+    "Cross-machine WSS/TLS or public ingress deployment",
+    "Independent review and managed source commit"
+  ]
+}

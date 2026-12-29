@@ -1,0 +1,14 @@
+{
+  "name": "meadeo-local-issuer",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "oidc-provider": "9.16.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.2"
+  }
+}

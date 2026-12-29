@@ -1,0 +1,396 @@
+{
+  "requirement": "req_7cefd134e230a72c",
+  "revision": 21,
+  "stage": "do",
+  "attempt": 5,
+  "run": "stage_4e8a5ed52ce04497",
+  "state": "blocked",
+  "fixedInput": "438cfe5a43aed12d81faf7f277cfb6012a431c23",
+  "tree": "ea505fa086418a37d3c0604246ba2801b03cb1c9",
+  "acceptedParent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+  "build": "9f1ced43d905b481fa8fc3392e6dc07527ec915579cb88358ee849a5515b41d7",
+  "native": {
+    "accountProjection": 41,
+    "thread": "01a273a0-f427-7550-95bb-bceeffad8430",
+    "turn": "01a273fc-6c91-79d0-8c88-224793ef04ce",
+    "observedModel": "gpt-6.2-astra",
+    "observedEffort": "xhigh",
+    "requestedTier": "fast",
+    "observedTier": null
+  },
+  "changes": "Do05 operations only: dedicated lookup response observer; original and transport IDs separated, one-use audit matches; role/discovery, stored route and per-call checks; bounded waits release listener locks. Static wiring is not live verification.",
+  "artifacts": {
+    "mac": "runtime/m6-r21-do05/evidence/mac-audit.json",
+    "linux": "runtime/m6-r21-do05/evidence/linux-host.jsonl",
+    "outcome": "runtime/m6-r21-do05/evidence/outcome.json"
+  },
+  "operations": {
+    "receipts.py": "fef1173d987fc3610b56910f102515fa8e753921288e087cde71244f792269d0",
+    "lookup_observe.py": "a380751d31237df3b18635c62e7d8c86d827e61cd8d0bc63adb4463b682a9c4c",
+    "process_flow.py": "2cc2f4ceae2ef407969a576c71840bf994360282b49cbbe502e443769774f311",
+    "receive.py": "1bdfc4702382b45497a018f78fe0a9f1ea805faead51d4edbdaf3c296777e9a2",
+    "audit_surface.py": "946dd627c50b174b431fb937820296c50c83c1a4cf585dd69054ad5f5d99c3e8",
+    "admission_match.py": "b2f5ab32fa4d13522e53e96a908f1fcf01cd3ac8a212292cbe5ba22780c4ea2a",
+    "control.py": "6660c7c97c3a3908de58ceca1c00b29a076fc26980964073c17b9908b718cb3c",
+    "tool_join.py": "c8bc7b70b5713f81264f4d367cd92e0da7f79b3e1b99aa6ef71fdf9c3bd12417",
+    "guest-setup.sh": "c6f1445f31016876357ddead38b98be1c99e2fb6bd04340aeb0d2d11c57bc791",
+    "summarize.py": "ef82098b5945a1a8dca18a117846821d53167a8443d5fc4951d46115abd4e869",
+    "diagnosis.py": "56585685cf3a81b3242d39a34ae2a676aa202fccd8617c3d0ef3028e5be5b5fe",
+    "observe.py": "d634a2b02d204aeebc24ca6bbbdbf8b6d17120c3852a504871efb39ad570406b",
+    "login_observe.py": "97f201dbb231ddc020181a917953db9c1a3fd0693f402fe025b873657a5ac962",
+    "filter_rows.py": "3443a55158d053170edc2603b28b3f1d0a5e0d1c309e3c98c97bec4590c6f0dc",
+    "guest.py": "2458481fa6c6acbd34bea2b08d3575199d3bdc3d7bbe16bfe7d145994cb01c9d",
+    "packet.py": "61753804581f3cc0c516463be5bb2235bc4d16600ded9d4e9bdde8a4d07dfda2",
+    "linux-run.py": "1b67d8921d4821b889ddd7c479f9c7b2a1870742ae679329dd01dc5062e3daa4",
+    "preflight.py": "99073f52021078165a2a37dd68b5f43edfbdbedfc3a0de6d742aac58513ec5a7"
+  },
+  "evidenceIndex": "runtime/m6-r21-do05/evidence-index.json",
+  "indexSha256": "5f737d3aca9c3fb0a55955d89ee0756e35748759003a39a27752b7be5a0c17c5",
+  "oneLaunchMarkerSha256": "1a1882996dead6bae3fc78a6744890005f30b100ef98aa19b41e8b3e85ca0d2c",
+  "commands": [
+    {
+      "entry": "summarize.py mac",
+      "exit": 0,
+      "kind": "read-only historical evidence"
+    },
+    {
+      "entry": "preflight.py",
+      "exit": 0,
+      "kind": "fixed input, source, isolation and host dependencies; not device execution"
+    },
+    {
+      "entry": "linux-run.py",
+      "exit": 1,
+      "kind": "actual fresh isolated lifecycle and admission",
+      "businessExit": 1,
+      "exportExit": 1,
+      "qemuExit": 0
+    },
+    {
+      "entry": "ps -p 11593 -o pid=",
+      "exit": 1,
+      "kind": "independent read-only post-shutdown VM lookup"
+    }
+  ],
+  "mac": {
+    "firstAt": "2026-12-14T16:33:20.060265+08:00",
+    "lastAt": "2026-12-14T16:34:02.960566+08:00",
+    "rawSource": "runtime/m6-r21-do01/evidence/mac-complete-attempt.jsonl",
+    "rawSha256": "ff74c0468ff75a367a0a1dc1173fc2848f4dd3fb7e9dd634cdf7bd3e7a94af0e",
+    "newDeviceExecution": false
+  },
+  "linux": {
+    "observedAt": "2026-12-14T10:26:36.503866+00:00",
+    "linuxRunStarted": "2026-12-14T18:18:43.336305+08:00",
+    "linuxRunEnded": "2026-12-14T18:21:39.654903+08:00",
+    "firstFailure": {
+      "at": 1797243699.6086981,
+      "op": "first failure",
+      "rowOrdinal": 8,
+      "source": "background",
+      "operation": "audit",
+      "substage": "unattributed",
+      "acceptance": "unknown",
+      "isError": "unknown",
+      "linked": "unknown",
+      "fieldClass": "log",
+      "reason": "classification",
+      "decision": "stop"
+    },
+    "lastControlState": {
+      "at": 1797243699.609161,
+      "op": "controller stage",
+      "stage": "listen",
+      "admin": "started",
+      "client": "not_started",
+      "cause": "other",
+      "rowFailure": "shape",
+      "rowOrdinal": 8
+    },
+    "controllerExit": 1,
+    "guestBusinessEntryExit": 1,
+    "guestExporterExit": 1,
+    "guestFileMetadata": {
+      "at": 1797243699.610383,
+      "op": "guest receipt validation",
+      "metadata": "verified",
+      "category": "invalidated",
+      "bytes": 782,
+      "rowCountOrOrdinal": 7
+    },
+    "hostControlFailure": "guest_export_rejected",
+    "hostWireFailure": "no_frames",
+    "qemuPid": 11593,
+    "qemuExit": 0,
+    "poweredDown": true,
+    "guestDurationSeconds": 175.9,
+    "independentHostPidLookupExit": 1,
+    "overlayAbsent": true,
+    "baseReverified": true,
+    "guestSandboxPreflight": {
+      "pid": true,
+      "net": true,
+      "seccomp": true,
+      "adequate": true
+    },
+    "linuxProductFramesExported": 0,
+    "processExitCode": null,
+    "linuxLookupMatches": null,
+    "linuxProcessMappings": null,
+    "linuxDeviceBusinessVerified": false,
+    "oldAttemptsUnmodified": true,
+    "readOnlySourceAnalysis": [
+      "receipts.py:19,23,24,33-35 and guest.py:70-92 share a finite background log/classification stop; it does not encode the emitting service, byte shape, parser path, or exception branch. Do not infer a particular line, authorization result or original HTTP status.",
+      "guest.py assigns the admin started sentinel before advance(admin_login), before spawning the formal CLI. The last stage is listen, not evidence of an actual login request. No successful anonymous match or grant shown.",
+      "The invalid marker prevents packet export, including the seven preceding rows. Metadata verified is not business validation; a VM poweroff and ps rc=1 refer only to the VM."
+    ],
+    "negativeFixtures": [],
+    "historicalWholeValidatorComparison": {
+      "wholeDo01EqualsDo05": false,
+      "wholeDo04EqualsDo05": true,
+      "Do01Do04Do05VocabularyASTEqual": true,
+      "auditCommandNote": "An extra whole-file equality check against Do01 exited 1; independent comparison confirmed 0 product mismatches, 0 packaged ops mismatches and the intended frozen Do04 validator. No VM or request replay."
+    },
+    "sourcePathsRecheckedAfterTeardown": 186
+  },
+  "steps": [
+    {
+      "stepIndex": 0,
+      "status": "blocked",
+      "inputSummary": "固定产品、Do01 Mac 原件、Do05 Linux 实际控制信息。",
+      "actual": "复核历史 Mac；一次 Linux 客体未到可核验的设备业务阶段。",
+      "historicalMac": {
+        "starts": 7,
+        "first": {
+          "startCall": "ef6a9da3e93244abaa8116cd2540df7f",
+          "sid": "3f8cb5ac-14a4-4d42-ab5b-c30df8c20347",
+          "pid": 48141,
+          "pgid": 48141,
+          "uid": 501
+        }
+      },
+      "linux": null,
+      "blockedReason": "Do05 Linux 第 8 条后台审计分类失败，未导出业务帧，缺少指定设备和工作区上的启动及 call→SID→PID/PGID/UID 映射",
+      "nextAction": "保留原件；先独立定位诊断分支，不重发旧操作。"
+    },
+    {
+      "stepIndex": 1,
+      "status": "blocked",
+      "inputSummary": "固定产品、Do01 Mac 原件、Do05 Linux 实际控制信息。",
+      "actual": "复核历史 Mac；一次 Linux 客体未到可核验的设备业务阶段。",
+      "historicalMac": {
+        "streams": [
+          {
+            "stream": "stdout",
+            "mode": "bytes",
+            "pages": 32,
+            "dropped": 7856,
+            "total": 270000,
+            "retained": 262144,
+            "repeatFirst": true
+          },
+          {
+            "stream": "stderr",
+            "mode": "lines",
+            "pages": 32,
+            "dropped": 7856,
+            "total": 270000,
+            "retained": 262144,
+            "repeatFirst": true
+          }
+        ],
+        "nonSuccess": [
+          {
+            "process_state": "failed",
+            "exit_code": 7,
+            "signal": null,
+            "code": "process_nonzero_exit",
+            "group_gone": true
+          },
+          {
+            "process_state": "timed_out",
+            "exit_code": null,
+            "signal": 15,
+            "code": "process_timed_out",
+            "group_gone": true
+          },
+          {
+            "process_state": "cancelled",
+            "exit_code": null,
+            "signal": 15,
+            "code": "process_cancelled",
+            "group_gone": true
+          }
+        ]
+      },
+      "linux": null,
+      "blockedReason": "Do05 Linux 第 8 条后台审计分类失败，未导出业务帧，缺少stdout/stderr 页、游标、截断、非零和信号/超时",
+      "nextAction": "保留原件；先独立定位诊断分支，不重发旧操作。"
+    },
+    {
+      "stepIndex": 2,
+      "status": "blocked",
+      "inputSummary": "固定产品、Do01 Mac 原件、Do05 Linux 实际控制信息。",
+      "actual": "复核历史 Mac；一次 Linux 客体未到可核验的设备业务阶段。",
+      "historicalMac": {
+        "writes": [
+          {
+            "sid": "90b0981a-995c-481d-9764-ebcd725139c4",
+            "call": "bd59abf378fe4d7985c5b92d7a37d710",
+            "writtenBytes": 6,
+            "exitCode": 0
+          },
+          {
+            "sid": "86447f3b-661c-4268-9dc3-5dfb5960ad33",
+            "call": "938c5cad158f4056a82715e51916dcfa",
+            "writtenBytes": 6,
+            "exitCode": 0
+          }
+        ],
+        "zeroWait": 2,
+        "sse": [
+          {
+            "at": 1797237237.037067,
+            "action": "SSE disconnect",
+            "call_id": "faeca63e233e442b91704c3994c4eaba",
+            "requestId": "1e3ec472a4fb46ff8ee516b9d3cbb11b",
+            "after": 0,
+            "events": [
+              [
+                1,
+                "queued"
+              ]
+            ],
+            "nextAfter": null
+          },
+          {
+            "at": 1797237238.158228,
+            "action": "SSE resumed",
+            "call_id": "faeca63e233e442b91704c3994c4eaba",
+            "requestId": "1500ab99b6cd41159ddad341214942ff",
+            "after": 1,
+            "events": [
+              [
+                2,
+                "dispatching"
+              ],
+              [
+                3,
+                "dispatched"
+              ],
+              [
+                4,
+                "acknowledged"
+              ],
+              [
+                5,
+                "succeeded"
+              ],
+              [
+                6,
+                "process_final"
+              ]
+            ],
+            "nextAfter": 6
+          }
+        ]
+      },
+      "linux": null,
+      "blockedReason": "Do05 Linux 第 8 条后台审计分类失败，未导出业务帧，缺少stdin 往返、会话列表、可续查 handle 与 SSE",
+      "nextAction": "保留原件；先独立定位诊断分支，不重发旧操作。"
+    },
+    {
+      "stepIndex": 3,
+      "status": "blocked",
+      "inputSummary": "固定产品、Do01 Mac 原件、Do05 Linux 实际控制信息。",
+      "actual": "复核历史 Mac；一次 Linux 客体未到可核验的设备业务阶段。",
+      "historicalMac": {
+        "group": [
+          {
+            "at": 1797237239.329466,
+            "action": "independent group observation",
+            "pgid": 48375,
+            "errno": "ESRCH"
+          }
+        ],
+        "signals": [
+          {
+            "at": 1797237238.625841,
+            "action": "process.group_signal",
+            "role": "agent",
+            "pid": 48133,
+            "session_id": "33b56a05-e641-4d23-8dc3-7d894aee6c8d",
+            "start_call_id": "b31bb1b29fee4942bad6e4c09919e4e0",
+            "worker": 48375,
+            "pgid": 48375,
+            "signal": "SIGTERM"
+          }
+        ],
+        "killEscalationObserved": false
+      },
+      "linux": null,
+      "blockedReason": "Do05 Linux 第 8 条后台审计分类失败，未导出业务帧，缺少按 SID 取消、目标自有进程组消失及无关会话存活",
+      "nextAction": "保留原件；先独立定位诊断分支，不重发旧操作。"
+    },
+    {
+      "stepIndex": 4,
+      "status": "blocked",
+      "inputSummary": "固定产品、Do01 Mac 原件、Do05 Linux 实际控制信息。",
+      "actual": "复核历史 Mac；一次 Linux 客体未到可核验的设备业务阶段。",
+      "historicalMac": {
+        "durableLastEvents": [
+          [
+            6,
+            "process_final"
+          ],
+          [
+            6,
+            "process_final"
+          ],
+          [
+            6,
+            "process_final"
+          ],
+          [
+            6,
+            "process_final"
+          ],
+          [
+            6,
+            "process_final"
+          ],
+          [
+            6,
+            "process_final"
+          ],
+          [
+            6,
+            "process_final"
+          ]
+        ],
+        "tools": {
+          "start_process": 7,
+          "read_process_output": 76,
+          "get_tool_result": 11,
+          "list_processes": 2,
+          "list_sessions": 1,
+          "interact_with_process": 2,
+          "kill_process": 1
+        }
+      },
+      "linux": null,
+      "blockedReason": "Do05 Linux 第 8 条后台审计分类失败，未导出业务帧，缺少每次启动的持久终态、跨会话输出与独立核验",
+      "nextAction": "保留原件；先独立定位诊断分支，不重发旧操作。"
+    }
+  ],
+  "minimumNext": "授权新的只读诊断范围：区分受控服务角色、超长/不完整行、JSON/重复键、事件结构、审计判定及监听器异常等固定枚举，记录在共享首错而非新增原文。独立核对隐私、白名单与无安全拒绝重试风险后方可决定是否另行派发新客体。本轮一次授权已消耗。",
+  "boundaries": [
+    "本轮不改产品、不写测试、不造负例；未重试安全拒绝或不明结果，不读取原始串口。",
+    "cwd 不是 OS sandbox；process:exec 以 agent 的 OS 用户身份执行。只声明管道支持，主动脱组不在清理承诺内。",
+    "历史 Linux Do01/02/03 未知不反推；Do04 未起客体；本轮后台错误不能当作旧轮错误解释。",
+    "未观察 Linux 的查询、匿名发现匹配、设备命令、进程组取消或持久终态；未证明罕见竞态、SIGKILL 升级。",
+    "无共享 Git 变更操作、无自行提交/推送、无独立 Review 通过、无人工验收或发布。"
+  ],
+  "completedAt": null,
+  "recordedAt": "2026-12-14T10:26:36.849499+00:00"
+}

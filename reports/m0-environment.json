@@ -1,0 +1,355 @@
+{
+  "requirement": "req_a477550f52a24b76",
+  "executionRevision": 2,
+  "observations": [
+    {
+      "probe": "AWS TCP listening ports",
+      "utc": "2026-12-03T06:53:23.858990+00:00",
+      "argv": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "aws",
+        "ss -ltn"
+      ],
+      "exit": 0,
+      "result": [
+        22,
+        53,
+        7788,
+        9527,
+        9528,
+        18777,
+        20241,
+        37127,
+        39079,
+        52268,
+        61029
+      ],
+      "stderr": ""
+    },
+    {
+      "probe": "Mac relevant TCP listeners",
+      "utc": "2026-12-03T06:53:23.860085+00:00",
+      "argv": [
+        "lsof",
+        "-nP",
+        "-iTCP",
+        "-sTCP:LISTEN"
+      ],
+      "exit": 0,
+      "result": [
+        9527,
+        9528
+      ],
+      "stderr": "lsof: WARNING: can't stat() smbfs file system [mount path redacted]\n      Output information may be incomplete.\n      assuming \"dev=36000002\" from mount table"
+    },
+    {
+      "probe": "Mac cloudflared process present",
+      "utc": "2026-12-03T06:53:23.864270+00:00",
+      "argv": [
+        "pgrep",
+        "-x",
+        "cloudflared"
+      ],
+      "exit": 1,
+      "result": false,
+      "stderr": ""
+    },
+    {
+      "probe": "AWS cloudflared unit",
+      "utc": "2026-12-03T06:53:23.899211+00:00",
+      "argv": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "aws",
+        "systemctl is-active cloudflared"
+      ],
+      "exit": 0,
+      "result": "active",
+      "stderr": ""
+    },
+    {
+      "probe": "AWS named compose inventory",
+      "utc": "2026-12-03T06:53:24.168198+00:00",
+      "argv": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "aws",
+        "docker ps -a --filter label=com.docker.compose.project=meadeo-nexus --format '{{.Names}} {{.Image}} {{.Status}} {{.Ports}}'"
+      ],
+      "exit": 1,
+      "result": "",
+      "stderr": "permission denied while trying to connect to the docker API at unix:///var/run/docker.sock"
+    },
+    {
+      "probe": "AWS known deployment and config paths",
+      "utc": "2026-12-03T06:53:24.618428+00:00",
+      "argv": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "aws",
+        "for p in /home/ubuntu/meadeo-nexus/compose.yaml /home/ubuntu/meadeo-self /etc/cloudflared/config.yml /home/ubuntu/.local/share/meadeo-ingress/Caddyfile; do if test -e \"$p\"; then echo \"present $p\"; else echo \"not visible $p\"; fi; done"
+      ],
+      "exit": 0,
+      "result": "present /home/ubuntu/meadeo-nexus/compose.yaml\nnot visible /home/ubuntu/meadeo-self\npresent /etc/cloudflared/config.yml\nnot visible /home/ubuntu/.local/share/meadeo-ingress/Caddyfile",
+      "stderr": ""
+    },
+    {
+      "probe": "AWS local ingress match proxy.meadeo.com",
+      "utc": "2026-12-03T06:53:27.063321+00:00",
+      "argv": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "aws",
+        "cloudflared --config /etc/cloudflared/config.yml tunnel ingress rule https://proxy.meadeo.com/health"
+      ],
+      "exit": 0,
+      "result": [
+        "Matched rule #0",
+        "hostname: proxy.meadeo.com",
+        "service: http://127.0.0.1:9527"
+      ],
+      "stderr": ""
+    },
+    {
+      "probe": "AWS local ingress match mcp.meadeo.com",
+      "utc": "2026-12-03T06:53:27.141824+00:00",
+      "argv": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "aws",
+        "cloudflared --config /etc/cloudflared/config.yml tunnel ingress rule https://mcp.meadeo.com/health"
+      ],
+      "exit": 0,
+      "result": [
+        "Matched rule #1",
+        "service: http_status:404"
+      ],
+      "stderr": ""
+    },
+    {
+      "probe": "public GET https://mcp.meadeo.com/health",
+      "utc": "2026-12-03T06:53:27.278764+00:00",
+      "argv": [
+        "curl",
+        "-q",
+        "--silent",
+        "--show-error",
+        "--connect-timeout",
+        "8",
+        "--max-time",
+        "16",
+        "--output",
+        "/dev/null",
+        "--write-out",
+        "%{http_code}",
+        "https://mcp.meadeo.com/health"
+      ],
+      "exit": 0,
+      "result": "404",
+      "stderr": ""
+    },
+    {
+      "probe": "public GET https://mcp.meadeo.com/healthz",
+      "utc": "2026-12-03T06:53:27.584868+00:00",
+      "argv": [
+        "curl",
+        "-q",
+        "--silent",
+        "--show-error",
+        "--connect-timeout",
+        "8",
+        "--max-time",
+        "16",
+        "--output",
+        "/dev/null",
+        "--write-out",
+        "%{http_code}",
+        "https://mcp.meadeo.com/healthz"
+      ],
+      "exit": 0,
+      "result": "404",
+      "stderr": ""
+    },
+    {
+      "probe": "public GET https://mcp.meadeo.com/mcp",
+      "utc": "2026-12-03T06:53:28.304661+00:00",
+      "argv": [
+        "curl",
+        "-q",
+        "--silent",
+        "--show-error",
+        "--connect-timeout",
+        "8",
+        "--max-time",
+        "16",
+        "--output",
+        "/dev/null",
+        "--write-out",
+        "%{http_code}",
+        "https://mcp.meadeo.com/mcp"
+      ],
+      "exit": 0,
+      "result": "404",
+      "stderr": ""
+    },
+    {
+      "probe": "public GET https://mcp.meadeo.com/.well-known/oauth-authorization-server",
+      "utc": "2026-12-03T06:53:28.580436+00:00",
+      "argv": [
+        "curl",
+        "-q",
+        "--silent",
+        "--show-error",
+        "--connect-timeout",
+        "8",
+        "--max-time",
+        "16",
+        "--output",
+        "/dev/null",
+        "--write-out",
+        "%{http_code}",
+        "https://mcp.meadeo.com/.well-known/oauth-authorization-server"
+      ],
+      "exit": 0,
+      "result": "404",
+      "stderr": ""
+    },
+    {
+      "probe": "public GET https://mcp.meadeo.com/.well-known/oauth-protected-resource/mcp",
+      "utc": "2026-12-03T06:53:29.700632+00:00",
+      "argv": [
+        "curl",
+        "-q",
+        "--silent",
+        "--show-error",
+        "--connect-timeout",
+        "8",
+        "--max-time",
+        "16",
+        "--output",
+        "/dev/null",
+        "--write-out",
+        "%{http_code}",
+        "https://mcp.meadeo.com/.well-known/oauth-protected-resource/mcp"
+      ],
+      "exit": 0,
+      "result": "404",
+      "stderr": ""
+    },
+    {
+      "probe": "public GET https://proxy.meadeo.com/health",
+      "utc": "2026-12-03T06:53:30.215254+00:00",
+      "argv": [
+        "curl",
+        "-q",
+        "--silent",
+        "--show-error",
+        "--connect-timeout",
+        "8",
+        "--max-time",
+        "16",
+        "--output",
+        "/dev/null",
+        "--write-out",
+        "%{http_code}",
+        "https://proxy.meadeo.com/health"
+      ],
+      "exit": 0,
+      "result": "404",
+      "stderr": ""
+    },
+    {
+      "probe": "AWS container inventory, formatted fields",
+      "utc": "2026-12-03T06:53:56.178207+00:00",
+      "argv": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "aws",
+        "sudo -n docker ps -a --format '{{.Names}} {{.Image}} {{.Status}} {{.Ports}}' --filter name=nexus"
+      ],
+      "exit": 0,
+      "result": "meadeo-nexus-nexusdock-run-2e96aaca44b0 agentdockio/nexusdock:latest Up 35 hours (unhealthy) 18777/tcp\nmeadeo-nexus-nexusdock-run-6ee8be23dc02 agentdockio/nexusdock:latest Up 35 hours (healthy) 18777/tcp\nmeadeo-nexus-nexusdock-1 agentdockio/nexusdock:latest Up 35 hours (healthy) 127.0.0.1:18777->18777/tcp",
+      "stderr": ""
+    },
+    {
+      "probe": "Mac kernel TCP listening ports of interest",
+      "utc": "2026-12-03T06:53:56.178681+00:00",
+      "argv": [
+        "netstat",
+        "-an",
+        "-p",
+        "tcp"
+      ],
+      "exit": 0,
+      "result": [],
+      "stderr": "",
+      "limitation": "netstat returned no rows on this host; inconclusive, use lsof and loopback connect"
+    },
+    {
+      "probe": "AWS active service uses observed config path",
+      "utc": "2026-12-03T06:53:56.180084+00:00",
+      "argv": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "aws",
+        "systemctl show cloudflared -p ExecStart --value | python3 -c 'import sys; print(\"--config /etc/cloudflared/config.yml\" in sys.stdin.read())'"
+      ],
+      "exit": 0,
+      "result": "True",
+      "stderr": ""
+    },
+    {
+      "probe": "AWS private proxy origin /health status",
+      "utc": "2026-12-03T06:53:56.183163+00:00",
+      "argv": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "aws",
+        "curl -q --silent --show-error --connect-timeout 4 --max-time 8 --output /dev/null --write-out '%{http_code}' -H 'Host: proxy.meadeo.com' http://127.0.0.1:9527/health"
+      ],
+      "exit": 0,
+      "result": "404",
+      "stderr": ""
+    },
+    {
+      "probe": "Mac IPv4/IPv6 loopback TCP connect (no payload)",
+      "utc": "2026-12-03T06:54:18.727378+00:00",
+      "argv": [
+        "python3",
+        "-c",
+        "import errno, socket\nfor port in (9527, 9528, 18977, 18978):\n    for af, addr in ((socket.AF_INET, '127.0.0.1'), (socket.AF_INET6, '::1')):\n        with socket.socket(af, socket.SOCK_STREAM) as s:\n            s.settimeout(1)\n            result = s.connect_ex((addr, port))\n            print(addr, port, errno.errorcode.get(result, result))"
+      ],
+      "exit": 0,
+      "result": "127.0.0.1 9527 0\n::1 9527 ECONNREFUSED\n127.0.0.1 9528 0\n::1 9528 ECONNREFUSED\n127.0.0.1 18977 ECONNREFUSED\n::1 18977 ECONNREFUSED\n127.0.0.1 18978 ECONNREFUSED\n::1 18978 ECONNREFUSED",
+      "stderr": ""
+    }
+  ]
+}

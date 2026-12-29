@@ -1,0 +1,3577 @@
+{
+  "requirement": "req_54113806f4fc66dc",
+  "revision": 5,
+  "stage": "do",
+  "reviewStatus": "awaiting_independent_review",
+  "recordedAt": "2026-12-03T16:14:52.382846+00:00",
+  "native": {
+    "account": [
+      "codex",
+      43
+    ],
+    "accountRef": "acct_a02b6010ad8185f9b2d8",
+    "dependencies": {
+      "req_1780e750a3c6beb3": {
+        "status": "done",
+        "reviewedCommit": "9066bd9117e2bb28d7e092e7986c93e2efd9cf93"
+      },
+      "req_b807705719a45c11": {
+        "status": "done",
+        "reviewedCommit": "d565044c666eec9ad170755fba4cfd5ef65c3ac9"
+      }
+    },
+    "planId": "stage_a1c9f51ba0cba056",
+    "plan": {
+      "threadId": "01a23ca4-44c3-7c10-b9b8-a60d1a3ca1e2",
+      "model": "gpt-6.2-sol",
+      "effort": "xhigh",
+      "cwd": "/Users/model/projects/meadeo-mcp",
+      "turn_id": "01a23ca4-451a-7e91-892e-fe1ddb3e6d74",
+      "settingsApplied": {
+        "model": "gpt-6.2-sol",
+        "service_tier": "priority",
+        "reasoning_effort": "xhigh"
+      }
+    },
+    "doId": "stage_e89351cda18ddf67",
+    "do": {
+      "threadId": "01a23ca6-d11c-7273-b35e-8c0dd43fcf01",
+      "model": "gpt-6.2-astra",
+      "effort": "xhigh",
+      "cwd": "/Users/model/projects/meadeo-mcp",
+      "turn_id": "01a23ca6-d1a8-7b81-97bb-e923fc1f82e9",
+      "settingsApplied": {
+        "model": "gpt-6.2-astra",
+        "service_tier": "priority",
+        "reasoning_effort": "xhigh"
+      }
+    },
+    "planSummarySha256": "121c4df63f2d9fd64356601d2f7d2eed9acefe3c2721d6efd8085ac4c516d3cd"
+  },
+  "nativeReceipt": {
+    "command": [
+      "python3",
+      "runtime/m8-r5/receipts.py"
+    ],
+    "started": 1796314251.379775,
+    "elapsedSeconds": 0.063,
+    "exit": 0,
+    "receipt": {
+      "path": "runtime/m8-r5/receipts.json",
+      "sha256": "8e84a260891195e8e51b5e400505a8eb7a7f1d3c560ed715f22b6341888d71ce"
+    },
+    "output": {
+      "path": "runtime/m8-r5/receipts.log",
+      "sha256": "40dacdb95c6882dd9cfb66620dcf9892fdc6f053389fbbb037806f246d6c4d98"
+    }
+  },
+  "source": {
+    "inputCommit": "d9c47a0c7e921f323a29d9b8b0d393c7b51a7a09",
+    "inputTree": "d215d30ddfb81ddc2ee44f8aad562c0b9b897f96",
+    "existingHead": "75d60feaa047e3c5bd90d552a229f6a042340d00",
+    "sourceTree": "2adfb24234b1bfb0d48fd69f1960fb4d4f42caa6",
+    "objectType": "tree",
+    "build": {
+      "service": "meadeo-server",
+      "version": "0.1.0",
+      "buildSha": "7ac6928242e6d896a94af1280aee4e1773f5311bfd1f9559b451d4329b4b0166",
+      "buildShaType": "python-source-sha256"
+    },
+    "archive": {
+      "path": "runtime/m8-r5/source.tar",
+      "sha256": "e49b800a194f11be703aaa1411bf290d4ca649e1f15f477f1c854a8f02d18d0a"
+    },
+    "manifest": {
+      "path": "runtime/m8-r5/freeze-source.log",
+      "sha256": "7eadf86a17582b47b7ab23584dffa69f3869d66b54644d336254a9e93c33d1c5"
+    },
+    "verification": {
+      "archive": "runtime/m8-r5/source.tar",
+      "sha256": "e49b800a194f11be703aaa1411bf290d4ca649e1f15f477f1c854a8f02d18d0a",
+      "verifiedFiles": 119,
+      "tree": "2adfb24234b1bfb0d48fd69f1960fb4d4f42caa6"
+    },
+    "changeFromR4": [
+      "M\tdeploy/m3-issuer/provision.py",
+      "M\tdocs/M4-agent.md",
+      "M\tmeadeo_mcp/oauth_client.py",
+      "M\tmeadeo_mcp/server/call_api.py",
+      "M\tmeadeo_mcp/server/calls.py",
+      "M\tmeadeo_mcp/server/commands.py",
+      "M\tmeadeo_mcp/server/httpd.py",
+      "M\tmeadeo_mcp/server/oauth.py",
+      "M\tmeadeo_mcp/server/protocol.py",
+      "M\tscripts/accept_m8.py",
+      "A\tscripts/m8_upgrade_checks.py",
+      "M\ttests/test_m8.py"
+    ]
+  },
+  "historical": {
+    "R3": {
+      "path": "reports/m8-acceptance-r3.json",
+      "sha256": "2982ff5f968bf82435d58f0d17c1c35c818961c2124db92dd19dce5de61114e4"
+    },
+    "R4": {
+      "path": "reports/m8-acceptance-r4.json",
+      "sha256": "0926b56372523d20bd5ef25aca9fca861e2a057a5b0d1e5b4d9aac4bb6d342c1"
+    },
+    "R4Manifest": {
+      "path": "runtime/m8-r4/review-manifest.json",
+      "sha256": "a8d940a473cd8642c86eeeb194e1f27941c57239b3d914ebbccbbcb71bd517b4"
+    },
+    "verifiedR4References": 81
+  },
+  "versions": {
+    "os": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.13.17",
+    "node": "v26.14.0",
+    "sqlite": "3.54.1",
+    "mcp": "2.3.0",
+    "websockets": "17.4",
+    "starlette": "1.10.0",
+    "uvicorn": "0.55.0"
+  },
+  "steps": [
+    {
+      "stepIndex": 0,
+      "input": "Preserved R4 a1 and V5 schema",
+      "actions": "Checked R4 artifact digests; reran migration, rollback, atomicity and competing-writer fixtures.",
+      "output": {
+        "retained": {
+          "path": "reports/m8-acceptance-r4.json",
+          "sha256": "0926b56372523d20bd5ef25aca9fca861e2a057a5b0d1e5b4d9aac4bb6d342c1"
+        },
+        "tests": {
+          "command": [
+            "python3",
+            "-m",
+            "unittest",
+            "-v",
+            "test_m8",
+            "test_m4.MigrationTests",
+            "test_m7.UpgradeFixture",
+            "test_m1.ServiceTests.test_offline_lock_config_and_schema_failures"
+          ],
+          "started": 1796314004.237302,
+          "elapsedSeconds": 10.278,
+          "exit": 0,
+          "receipt": {
+            "path": "runtime/m8-r5/fixture.json",
+            "sha256": "acb375d0fca0a78d4bd935c9820e7dae7a66872126111fdf0069a8874b87078f"
+          },
+          "output": {
+            "path": "runtime/m8-r5/fixture.log",
+            "sha256": "906118b0119982a5ad5525aaac3067f88779afcf9035e43af587b385615cdb5d"
+          },
+          "cases": 11
+        },
+        "legacyV4Copy": {
+          "command": [
+            "python3",
+            "runtime/m8-r3/check-v4.py"
+          ],
+          "started": 1796314004.237325,
+          "elapsedSeconds": 0.472,
+          "exit": 0,
+          "receipt": {
+            "path": "runtime/m8-r5/v4.json",
+            "sha256": "e5fe6974f6d1d99c9c88dc18477a3939c12e598ed88280c29879a319966dd8b2"
+          },
+          "output": {
+            "path": "runtime/m8-r5/v4.log",
+            "sha256": "a8d907dfbe9da856967dfa98283b0cd2dc99fbb7cfe60693709dfb0068d85eb8"
+          },
+          "observations": {
+            "sourceSha256": "b4a163474bf75eea92169cf9bd40ef7ccd08a74b4f455f20e33b20a81fbf156c",
+            "cases": [
+              {
+                "missingDetailFixture": true,
+                "commands": [
+                  {
+                    "exit": 1,
+                    "result": "ERROR: Cannot establish execution revision of V4 call"
+                  }
+                ],
+                "schema": 4,
+                "events": [
+                  [
+                    1,
+                    1,
+                    "queued"
+                  ],
+                  [
+                    2,
+                    2,
+                    "dispatching"
+                  ],
+                  [
+                    3,
+                    3,
+                    "dispatched"
+                  ],
+                  [
+                    4,
+                    4,
+                    "acknowledged"
+                  ],
+                  [
+                    5,
+                    5,
+                    "succeeded"
+                  ]
+                ],
+                "mapping": [],
+                "integrity": "ok",
+                "foreignKeyErrors": [],
+                "receiptAndBindingPreserved": true
+              },
+              {
+                "missingDetailFixture": false,
+                "commands": [
+                  {
+                    "exit": 0,
+                    "result": "upgraded"
+                  },
+                  {
+                    "exit": 0,
+                    "result": "verified"
+                  }
+                ],
+                "schema": 5,
+                "events": [
+                  [
+                    1,
+                    1,
+                    "queued"
+                  ],
+                  [
+                    2,
+                    1,
+                    "dispatching"
+                  ],
+                  [
+                    3,
+                    1,
+                    "dispatched"
+                  ],
+                  [
+                    4,
+                    1,
+                    "acknowledged"
+                  ],
+                  [
+                    5,
+                    1,
+                    "succeeded"
+                  ]
+                ],
+                "mapping": [
+                  [
+                    4,
+                    1,
+                    5,
+                    1
+                  ],
+                  [
+                    4,
+                    2,
+                    5,
+                    2
+                  ],
+                  [
+                    4,
+                    3,
+                    5,
+                    3
+                  ],
+                  [
+                    4,
+                    4,
+                    5,
+                    4
+                  ],
+                  [
+                    4,
+                    5,
+                    5,
+                    5
+                  ]
+                ],
+                "integrity": "ok",
+                "foreignKeyErrors": [],
+                "receiptAndBindingPreserved": true
+              }
+            ],
+            "call_id": "2f29043882064bf49a3cf6d5e301216d",
+            "sourceUnchanged": true
+          }
+        }
+      },
+      "next": "Verify invocation, old policies and recovery before first dispatch."
+    },
+    {
+      "stepIndex": 1,
+      "input": "Reviewed M4/M7 commits and paired devices",
+      "actions": "Ran asynchronous and bounded synchronous MCP calls, old-agent negotiation, genuine old issuer provisioning and explicit offline policy upgrades.",
+      "output": {
+        "initialRead": {
+          "command": [
+            "python3",
+            "scripts/accept_m8.py",
+            "--through",
+            "2",
+            "--report",
+            "runtime/m8-r5/through2-data.json"
+          ],
+          "started": 1796314043.519103,
+          "elapsedSeconds": 12.362,
+          "exit": 0,
+          "receipt": {
+            "path": "runtime/m8-r5/through2.json",
+            "sha256": "02cbeb5a4cc2b2be7f423fa2e6fc28ce860c0159fac97f3ec152ddb96cafe265"
+          },
+          "output": {
+            "path": "runtime/m8-r5/through2.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "data": {
+            "path": "runtime/m8-r5/through2-data.json",
+            "sha256": "519f65afa3d26ad8b0a3540e8cf5d90cc8017991478555c8f85b94498acc8325"
+          }
+        },
+        "legacyUpgradesAndAgents": {
+          "M4": {
+            "issuerUpgrade": {
+              "command": [
+                "python3",
+                "scripts/accept_m8.py",
+                "--upgrade-policy",
+                "M4",
+                "--report",
+                "runtime/m8-r5/final-upgrade4-data.json"
+              ],
+              "started": 1796314360.048193,
+              "elapsedSeconds": 61.773,
+              "exit": 0,
+              "receipt": {
+                "path": "runtime/m8-r5/final-upgrade4.json",
+                "sha256": "793763bc04f1f6fd00d93eb14452baecb94fea9a7178bfc41b0f741062d662b8"
+              },
+              "output": {
+                "path": "runtime/m8-r5/final-upgrade4.log",
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "data": {
+                "path": "runtime/m8-r5/final-upgrade4-data.json",
+                "sha256": "cfb43e87c3022bf25377e3fb3e706812d02b1647bbe23d25e5cabe00bd91bf78"
+              },
+              "evidence": {
+                "legacyCommit": "d565044c666eec9ad170755fba4cfd5ef65c3ac9",
+                "archiveSha256": "a838d353aabd75ec97cd2a4971f4c71875f4e5f8c5c1bf7cb543b602af6f2a2d",
+                "oldMigration": {
+                  "schemaVersion": 2,
+                  "instanceId": "3880276c-30cb-4be3-ba49-2df9495e67b2",
+                  "origin": "http://127.0.0.1:59564",
+                  "migration": "created"
+                },
+                "oldService": {
+                  "service": "meadeo-server",
+                  "version": "0.1.0",
+                  "buildSha": "08d73d5067f4fadd187d49ef4e62a059c027ea99542442d633c187614bf5e9f9",
+                  "buildShaType": "python-source-sha256",
+                  "schemaVersion": 2,
+                  "instanceId": "3880276c-30cb-4be3-ba49-2df9495e67b2",
+                  "live": true,
+                  "ready": true
+                },
+                "oldDevice": {
+                  "deviceId": "797de708-f0fa-4bd7-97aa-a7be9df56f54",
+                  "name": "M8 Mac",
+                  "epoch": 1,
+                  "status": "online"
+                },
+                "oldSync": {
+                  "os": "Darwin",
+                  "architecture": "arm64",
+                  "agentVersion": "0.1.0",
+                  "capabilities": [
+                    "get_device_info"
+                  ],
+                  "schemaVersion": 1,
+                  "deviceId": "797de708-f0fa-4bd7-97aa-a7be9df56f54",
+                  "epoch": 1,
+                  "call_id": "254acbc194064343814046cbb6341852",
+                  "requestId": "7b04864b439940fa97640e08108bc16a",
+                  "revision": 1,
+                  "messageId": "f942d1b8c4dc436d864d9d4777cfccad",
+                  "hostnameSha256": "11aa8544ad5229d95fa04050cbe1a3f61d6dfe730e6f7b8a60d676a6f358cf32"
+                },
+                "oldServerExit": 0,
+                "migration": {
+                  "schemaVersion": 5,
+                  "instanceId": "3880276c-30cb-4be3-ba49-2df9495e67b2",
+                  "origin": "http://127.0.0.1:59564",
+                  "migration": "upgraded"
+                },
+                "migratedDevice": {
+                  "deviceId": "797de708-f0fa-4bd7-97aa-a7be9df56f54",
+                  "name": "M8 Mac",
+                  "epoch": 2,
+                  "status": "online",
+                  "agentEventTime": true
+                },
+                "acceptedBeforePolicyUpgrade": {
+                  "call_id": "90119419b39b4ce397545c22b15b4b04",
+                  "tool": "get_device_info",
+                  "deviceId": "797de708-f0fa-4bd7-97aa-a7be9df56f54",
+                  "requestId": "5a712b1f24174670b73d358955788512",
+                  "rpcId": "beff184059e3487d846a8650ff5157af",
+                  "state": "queued",
+                  "revision": 1,
+                  "messageId": null,
+                  "epoch": null,
+                  "result": null,
+                  "resultSha256": null,
+                  "error": null
+                },
+                "deniedBefore": {
+                  "code": "authorization_changed",
+                  "requestId": "ef83086d028249629ea743be9578801e"
+                },
+                "issuerDatabaseBefore": [
+                  1213618365,
+                  49152,
+                  1796314395167625571
+                ],
+                "issuerDatabaseAfter": [
+                  1213618365,
+                  49152,
+                  1796314395167625571
+                ],
+                "configAfter": [
+                  1213644185,
+                  865,
+                  1796314396592262882
+                ],
+                "configAfterRepeat": [
+                  1213644185,
+                  865,
+                  1796314396592262882
+                ],
+                "upgradedDevice": {
+                  "deviceId": "797de708-f0fa-4bd7-97aa-a7be9df56f54",
+                  "name": "M8 Mac",
+                  "epoch": 3,
+                  "status": "online",
+                  "agentEventTime": true
+                },
+                "oldGrantAfter": {
+                  "code": "authorization_changed",
+                  "requestId": "7d3f17baeb4a4fd6bd61bba54a483662"
+                },
+                "confirmed": {
+                  "call_id": "90119419b39b4ce397545c22b15b4b04",
+                  "tool": "get_device_info",
+                  "deviceId": "797de708-f0fa-4bd7-97aa-a7be9df56f54",
+                  "requestId": "5a712b1f24174670b73d358955788512",
+                  "rpcId": "beff184059e3487d846a8650ff5157af",
+                  "state": "succeeded",
+                  "revision": 1,
+                  "messageId": "57ef8127ba6a4c7888bcae8fdf4a3c79",
+                  "epoch": 2,
+                  "result": {
+                    "agentVersion": "0.1.0",
+                    "architecture": "arm64",
+                    "capabilities": [
+                      "get_device_info"
+                    ],
+                    "os": "Darwin",
+                    "hostnameSha256": "11aa8544ad5229d95fa04050cbe1a3f61d6dfe730e6f7b8a60d676a6f358cf32"
+                  },
+                  "resultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518",
+                  "error": null
+                },
+                "events": [
+                  {
+                    "call_id": "90119419b39b4ce397545c22b15b4b04",
+                    "seq": 1,
+                    "revision": 1,
+                    "type": "queued",
+                    "state": "queued",
+                    "serverTime": "2026-12-03T16:13:08.355877+00:00",
+                    "detail": {
+                      "requestId": "5a712b1f24174670b73d358955788512"
+                    },
+                    "source": "server"
+                  },
+                  {
+                    "call_id": "90119419b39b4ce397545c22b15b4b04",
+                    "seq": 2,
+                    "revision": 1,
+                    "type": "dispatching",
+                    "state": "dispatching",
+                    "serverTime": "2026-12-03T16:13:08.374878+00:00",
+                    "detail": {
+                      "epoch": 2,
+                      "messageId": "57ef8127ba6a4c7888bcae8fdf4a3c79"
+                    },
+                    "source": "server"
+                  },
+                  {
+                    "call_id": "90119419b39b4ce397545c22b15b4b04",
+                    "seq": 3,
+                    "revision": 1,
+                    "type": "dispatched",
+                    "state": "dispatched",
+                    "serverTime": "2026-12-03T16:13:08.379857+00:00",
+                    "detail": {
+                      "epoch": 2,
+                      "messageId": "57ef8127ba6a4c7888bcae8fdf4a3c79"
+                    },
+                    "source": "server"
+                  },
+                  {
+                    "call_id": "90119419b39b4ce397545c22b15b4b04",
+                    "seq": 4,
+                    "revision": 1,
+                    "type": "acknowledged",
+                    "state": "acknowledged",
+                    "serverTime": "2026-12-03T16:13:08.390263+00:00",
+                    "detail": {
+                      "agentTime": "2026-12-03T16:13:08.380570+00:00",
+                      "epoch": 2,
+                      "messageId": "57ef8127ba6a4c7888bcae8fdf4a3c79"
+                    },
+                    "source": "agent"
+                  },
+                  {
+                    "call_id": "90119419b39b4ce397545c22b15b4b04",
+                    "seq": 5,
+                    "revision": 1,
+                    "type": "succeeded",
+                    "state": "succeeded",
+                    "serverTime": "2026-12-03T16:13:08.403061+00:00",
+                    "detail": {
+                      "agentTime": "2026-12-03T16:13:08.382549+00:00",
+                      "epoch": 2,
+                      "messageId": "57ef8127ba6a4c7888bcae8fdf4a3c79",
+                      "resultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518"
+                    },
+                    "source": "agent"
+                  }
+                ],
+                "subjectHashes": {
+                  "client": "7f7c4ec8950ff6a7",
+                  "admin": "85a2f1e7fbb688cf"
+                }
+              },
+              "policyCommands": [
+                {
+                  "operation": "upgrade-calls-read",
+                  "exit": 1,
+                  "reason": "role_locked"
+                },
+                {
+                  "operation": "upgrade-calls-read",
+                  "exit": 0,
+                  "policyChanges": [
+                    {
+                      "client": "meadeo-rpc",
+                      "resource": "http://127.0.0.1:59564/mcp",
+                      "before": [
+                        "devices:read"
+                      ],
+                      "after": [
+                        "devices:read",
+                        "calls:read"
+                      ]
+                    },
+                    {
+                      "client": "meadeo-ctl",
+                      "resource": "http://127.0.0.1:59564/api/v1",
+                      "before": [
+                        "admin:manage"
+                      ],
+                      "after": [
+                        "admin:manage",
+                        "calls:read"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "operation": "upgrade-calls-read",
+                  "exit": 0,
+                  "policyChanges": []
+                }
+              ]
+            },
+            "legacyAgent": {
+              "command": [
+                "python3",
+                "scripts/accept_m8.py",
+                "--legacy-agent",
+                "M4",
+                "--report",
+                "runtime/m8-r5/final-legacy4-data.json"
+              ],
+              "started": 1796314429.1339788,
+              "elapsedSeconds": 34.01,
+              "exit": 0,
+              "receipt": {
+                "path": "runtime/m8-r5/final-legacy4.json",
+                "sha256": "fe7717f7e84b10a279963a2920465cdf330c1b111a3e04b448240d92067b1438"
+              },
+              "output": {
+                "path": "runtime/m8-r5/final-legacy4.log",
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "data": {
+                "path": "runtime/m8-r5/final-legacy4-data.json",
+                "sha256": "46c886bec0fb867e66c1971f927ff9cd7496d2e2baf1d47813908a7cf98b27fd"
+              },
+              "source": {
+                "commit": "d565044c666eec9ad170755fba4cfd5ef65c3ac9",
+                "archiveSha256": "12de8c09d50690d78199693a21def505b5d0650e724ffd601462991de0681837",
+                "build": {
+                  "service": "meadeo-server",
+                  "version": "0.1.0",
+                  "buildSha": "08d73d5067f4fadd187d49ef4e62a059c027ea99542442d633c187614bf5e9f9",
+                  "buildShaType": "python-source-sha256"
+                }
+              },
+              "evidence": {
+                "confirmed": {
+                  "call_id": "350f929feb234b41b7ec1b33fea87ca4",
+                  "tool": "get_device_info",
+                  "deviceId": "88f285f5-2c2d-444d-bb43-f07131630791",
+                  "requestId": "71f605401a1f4d5689914a3580bdc866",
+                  "rpcId": "9f5918dddc3d425a841f0829f179c463",
+                  "state": "succeeded",
+                  "revision": 1,
+                  "messageId": "8beba215534b45d7a4fe2d017484950a",
+                  "epoch": 1,
+                  "result": {
+                    "agentVersion": "0.1.0",
+                    "architecture": "arm64",
+                    "capabilities": [
+                      "get_device_info"
+                    ],
+                    "os": "Darwin",
+                    "hostnameSha256": "11aa8544ad5229d95fa04050cbe1a3f61d6dfe730e6f7b8a60d676a6f358cf32"
+                  },
+                  "resultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518",
+                  "error": null
+                },
+                "events": [
+                  {
+                    "call_id": "350f929feb234b41b7ec1b33fea87ca4",
+                    "seq": 1,
+                    "revision": 1,
+                    "type": "queued",
+                    "state": "queued",
+                    "serverTime": "2026-12-03T16:14:15.536936+00:00",
+                    "detail": {
+                      "requestId": "71f605401a1f4d5689914a3580bdc866"
+                    },
+                    "source": "server"
+                  },
+                  {
+                    "call_id": "350f929feb234b41b7ec1b33fea87ca4",
+                    "seq": 2,
+                    "revision": 1,
+                    "type": "dispatching",
+                    "state": "dispatching",
+                    "serverTime": "2026-12-03T16:14:15.553137+00:00",
+                    "detail": {
+                      "epoch": 1,
+                      "messageId": "8beba215534b45d7a4fe2d017484950a"
+                    },
+                    "source": "server"
+                  },
+                  {
+                    "call_id": "350f929feb234b41b7ec1b33fea87ca4",
+                    "seq": 3,
+                    "revision": 1,
+                    "type": "dispatched",
+                    "state": "dispatched",
+                    "serverTime": "2026-12-03T16:14:15.556061+00:00",
+                    "detail": {
+                      "epoch": 1,
+                      "messageId": "8beba215534b45d7a4fe2d017484950a"
+                    },
+                    "source": "server"
+                  },
+                  {
+                    "call_id": "350f929feb234b41b7ec1b33fea87ca4",
+                    "seq": 4,
+                    "revision": 1,
+                    "type": "acknowledged",
+                    "state": "acknowledged",
+                    "serverTime": "2026-12-03T16:14:15.564596+00:00",
+                    "detail": {
+                      "epoch": 1,
+                      "messageId": "8beba215534b45d7a4fe2d017484950a"
+                    },
+                    "source": "server_observed_receipt"
+                  },
+                  {
+                    "call_id": "350f929feb234b41b7ec1b33fea87ca4",
+                    "seq": 5,
+                    "revision": 1,
+                    "type": "succeeded",
+                    "state": "succeeded",
+                    "serverTime": "2026-12-03T16:14:15.571910+00:00",
+                    "detail": {
+                      "epoch": 1,
+                      "messageId": "8beba215534b45d7a4fe2d017484950a",
+                      "resultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518"
+                    },
+                    "source": "server_observed_receipt"
+                  }
+                ],
+                "otherSubject": {
+                  "code": "device_not_found",
+                  "requestId": "b63ff3c3f3ed4349a7cd0f519079c306"
+                },
+                "async": {
+                  "code": "agent_event_time_unsupported",
+                  "requestId": "5d306aa451fe4f3d8fdeb66c20be66fa"
+                },
+                "countsBefore": [
+                  1,
+                  1,
+                  1
+                ],
+                "countsAfter": [
+                  1,
+                  1,
+                  1
+                ],
+                "secondSync": {
+                  "agentVersion": "0.1.0",
+                  "architecture": "arm64",
+                  "capabilities": [
+                    "get_device_info"
+                  ],
+                  "os": "Darwin",
+                  "call_id": "a361d2cdee78457783d4c6fb3da4a2e3",
+                  "requestId": "cfda90b1e2754d5fb34237704875c3b1",
+                  "deviceId": "88f285f5-2c2d-444d-bb43-f07131630791",
+                  "messageId": "5e48f0bb8fa54713b17eaf2bf93532ed",
+                  "epoch": 1,
+                  "schemaVersion": 1,
+                  "revision": 1,
+                  "state": "succeeded",
+                  "hostnameSha256": "11aa8544ad5229d95fa04050cbe1a3f61d6dfe730e6f7b8a60d676a6f358cf32"
+                }
+              }
+            }
+          },
+          "M7": {
+            "issuerUpgrade": {
+              "command": [
+                "python3",
+                "scripts/accept_m8.py",
+                "--upgrade-policy",
+                "M7",
+                "--report",
+                "runtime/m8-r5/final-upgrade7-data.json"
+              ],
+              "started": 1796314440.027765,
+              "elapsedSeconds": 44.931,
+              "exit": 0,
+              "receipt": {
+                "path": "runtime/m8-r5/final-upgrade7.json",
+                "sha256": "e39eac02bfe40e6f4975c72d777cd64a9bec2fc8aa28e68d4195b7dd4655e728"
+              },
+              "output": {
+                "path": "runtime/m8-r5/final-upgrade7.log",
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "data": {
+                "path": "runtime/m8-r5/final-upgrade7-data.json",
+                "sha256": "7fb93cd11b030b4a490851e01a93c9b167157b3d69f6377b7e96f8d52c4af399"
+              },
+              "evidence": {
+                "legacyCommit": "b2bce694005e40043eb09b066ba6dc3af48e1edd",
+                "archiveSha256": "0130972b887165f573fcbb6bc2bc9acc7f3756a5b1b8f466758b25c925754ba9",
+                "oldMigration": {
+                  "schemaVersion": 3,
+                  "instanceId": "a1ba5b50-8c94-4b1a-b0cc-dfa49379c6b9",
+                  "origin": "http://127.0.0.1:61036",
+                  "migration": "created"
+                },
+                "oldService": {
+                  "service": "meadeo-server",
+                  "version": "0.1.0",
+                  "buildSha": "417a8898dbf082b039560140d03f9271c989083597d55bd2240d6750e07986b7",
+                  "buildShaType": "python-source-sha256",
+                  "schemaVersion": 3,
+                  "instanceId": "a1ba5b50-8c94-4b1a-b0cc-dfa49379c6b9",
+                  "live": true,
+                  "ready": true
+                },
+                "oldDevice": {
+                  "deviceId": "43a6b0ad-a2b8-4bb7-a2ed-f6b6246b8096",
+                  "name": "M8 Mac",
+                  "epoch": 1,
+                  "status": "online"
+                },
+                "oldSync": {
+                  "os": "Darwin",
+                  "architecture": "arm64",
+                  "agentVersion": "0.1.0",
+                  "capabilities": [
+                    "get_device_info"
+                  ],
+                  "schemaVersion": 1,
+                  "deviceId": "43a6b0ad-a2b8-4bb7-a2ed-f6b6246b8096",
+                  "epoch": 1,
+                  "call_id": "152d7e91c6664df18caf2050713738b3",
+                  "requestId": "4b521636c82e44749d0732483cd8aa8f",
+                  "revision": 1,
+                  "messageId": "e2f6d41a55c0406cac01e8008d141b71",
+                  "hostnameSha256": "11aa8544ad5229d95fa04050cbe1a3f61d6dfe730e6f7b8a60d676a6f358cf32"
+                },
+                "oldServerExit": 0,
+                "migration": {
+                  "schemaVersion": 5,
+                  "instanceId": "a1ba5b50-8c94-4b1a-b0cc-dfa49379c6b9",
+                  "origin": "http://127.0.0.1:61036",
+                  "migration": "upgraded"
+                },
+                "migratedDevice": {
+                  "deviceId": "43a6b0ad-a2b8-4bb7-a2ed-f6b6246b8096",
+                  "name": "M8 Mac",
+                  "epoch": 2,
+                  "status": "online",
+                  "agentEventTime": true
+                },
+                "acceptedBeforePolicyUpgrade": {
+                  "call_id": "95fb86ef341a425da2842a74715d19a3",
+                  "tool": "get_device_info",
+                  "deviceId": "43a6b0ad-a2b8-4bb7-a2ed-f6b6246b8096",
+                  "requestId": "8c0ecea62e9947b99d69aa2dfc6a448b",
+                  "rpcId": "12b2971fdfed49af931964d468fee2e1",
+                  "state": "queued",
+                  "revision": 1,
+                  "messageId": null,
+                  "epoch": null,
+                  "result": null,
+                  "resultSha256": null,
+                  "error": null
+                },
+                "deniedBefore": {
+                  "code": "authorization_changed",
+                  "requestId": "35dc6570ac714024a85e4bf6361abcb1"
+                },
+                "issuerDatabaseBefore": [
+                  1213669332,
+                  49152,
+                  1796314471258409232
+                ],
+                "issuerDatabaseAfter": [
+                  1213669332,
+                  49152,
+                  1796314471258409232
+                ],
+                "configAfter": [
+                  1213688951,
+                  865,
+                  1796314472219752285
+                ],
+                "configAfterRepeat": [
+                  1213688951,
+                  865,
+                  1796314472219752285
+                ],
+                "upgradedDevice": {
+                  "deviceId": "43a6b0ad-a2b8-4bb7-a2ed-f6b6246b8096",
+                  "name": "M8 Mac",
+                  "epoch": 3,
+                  "status": "online",
+                  "agentEventTime": true
+                },
+                "oldGrantAfter": {
+                  "code": "authorization_changed",
+                  "requestId": "f589455ab77e4255bafc78ab5334896d"
+                },
+                "confirmed": {
+                  "call_id": "95fb86ef341a425da2842a74715d19a3",
+                  "tool": "get_device_info",
+                  "deviceId": "43a6b0ad-a2b8-4bb7-a2ed-f6b6246b8096",
+                  "requestId": "8c0ecea62e9947b99d69aa2dfc6a448b",
+                  "rpcId": "12b2971fdfed49af931964d468fee2e1",
+                  "state": "succeeded",
+                  "revision": 1,
+                  "messageId": "6c9521e3144945af9066d87740a6ee4a",
+                  "epoch": 2,
+                  "result": {
+                    "agentVersion": "0.1.0",
+                    "architecture": "arm64",
+                    "capabilities": [
+                      "get_device_info"
+                    ],
+                    "os": "Darwin",
+                    "hostnameSha256": "11aa8544ad5229d95fa04050cbe1a3f61d6dfe730e6f7b8a60d676a6f358cf32"
+                  },
+                  "resultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518",
+                  "error": null
+                },
+                "events": [
+                  {
+                    "call_id": "95fb86ef341a425da2842a74715d19a3",
+                    "seq": 1,
+                    "revision": 1,
+                    "type": "queued",
+                    "state": "queued",
+                    "serverTime": "2026-12-03T16:14:28.709349+00:00",
+                    "detail": {
+                      "requestId": "8c0ecea62e9947b99d69aa2dfc6a448b"
+                    },
+                    "source": "server"
+                  },
+                  {
+                    "call_id": "95fb86ef341a425da2842a74715d19a3",
+                    "seq": 2,
+                    "revision": 1,
+                    "type": "dispatching",
+                    "state": "dispatching",
+                    "serverTime": "2026-12-03T16:14:28.716827+00:00",
+                    "detail": {
+                      "epoch": 2,
+                      "messageId": "6c9521e3144945af9066d87740a6ee4a"
+                    },
+                    "source": "server"
+                  },
+                  {
+                    "call_id": "95fb86ef341a425da2842a74715d19a3",
+                    "seq": 3,
+                    "revision": 1,
+                    "type": "dispatched",
+                    "state": "dispatched",
+                    "serverTime": "2026-12-03T16:14:28.719309+00:00",
+                    "detail": {
+                      "epoch": 2,
+                      "messageId": "6c9521e3144945af9066d87740a6ee4a"
+                    },
+                    "source": "server"
+                  },
+                  {
+                    "call_id": "95fb86ef341a425da2842a74715d19a3",
+                    "seq": 4,
+                    "revision": 1,
+                    "type": "acknowledged",
+                    "state": "acknowledged",
+                    "serverTime": "2026-12-03T16:14:28.724323+00:00",
+                    "detail": {
+                      "agentTime": "2026-12-03T16:14:28.718138+00:00",
+                      "epoch": 2,
+                      "messageId": "6c9521e3144945af9066d87740a6ee4a"
+                    },
+                    "source": "agent"
+                  },
+                  {
+                    "call_id": "95fb86ef341a425da2842a74715d19a3",
+                    "seq": 5,
+                    "revision": 1,
+                    "type": "succeeded",
+                    "state": "succeeded",
+                    "serverTime": "2026-12-03T16:14:28.731213+00:00",
+                    "detail": {
+                      "agentTime": "2026-12-03T16:14:28.720125+00:00",
+                      "epoch": 2,
+                      "messageId": "6c9521e3144945af9066d87740a6ee4a",
+                      "resultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518"
+                    },
+                    "source": "agent"
+                  }
+                ],
+                "subjectHashes": {
+                  "client": "f587d9435bf8a514",
+                  "admin": "58a282c3c623dff1"
+                }
+              },
+              "policyCommands": [
+                {
+                  "operation": "upgrade-calls-read",
+                  "exit": 1,
+                  "reason": "role_locked"
+                },
+                {
+                  "operation": "upgrade-calls-read",
+                  "exit": 0,
+                  "policyChanges": [
+                    {
+                      "client": "meadeo-rpc",
+                      "resource": "http://127.0.0.1:61036/mcp",
+                      "before": [
+                        "devices:read"
+                      ],
+                      "after": [
+                        "devices:read",
+                        "calls:read"
+                      ]
+                    },
+                    {
+                      "client": "meadeo-ctl",
+                      "resource": "http://127.0.0.1:61036/api/v1",
+                      "before": [
+                        "admin:manage"
+                      ],
+                      "after": [
+                        "admin:manage",
+                        "calls:read"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "operation": "upgrade-calls-read",
+                  "exit": 0,
+                  "policyChanges": []
+                }
+              ]
+            },
+            "legacyAgent": {
+              "command": [
+                "python3",
+                "scripts/accept_m8.py",
+                "--legacy-agent",
+                "M7",
+                "--report",
+                "runtime/m8-r5/final-legacy7-data.json"
+              ],
+              "started": 1796314429.133986,
+              "elapsedSeconds": 34.025,
+              "exit": 0,
+              "receipt": {
+                "path": "runtime/m8-r5/final-legacy7.json",
+                "sha256": "b0d1730ad5712da7f0d6db3bafa6a0f785658da1b24e01be16bb4c3730d28c12"
+              },
+              "output": {
+                "path": "runtime/m8-r5/final-legacy7.log",
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "data": {
+                "path": "runtime/m8-r5/final-legacy7-data.json",
+                "sha256": "28926d0cabc47da70536af5373b2870233ccac689939f955d36e1f6ae1a3ac04"
+              },
+              "source": {
+                "commit": "b2bce694005e40043eb09b066ba6dc3af48e1edd",
+                "archiveSha256": "b51cee26a4dd3e6b759ae68b224eb479050fe2d57fb1301e6d5f92937f6cfd67",
+                "build": {
+                  "service": "meadeo-server",
+                  "version": "0.1.0",
+                  "buildSha": "417a8898dbf082b039560140d03f9271c989083597d55bd2240d6750e07986b7",
+                  "buildShaType": "python-source-sha256"
+                }
+              },
+              "evidence": {
+                "confirmed": {
+                  "call_id": "1249f8f4c36c423c932ae40208c19b6d",
+                  "tool": "get_device_info",
+                  "deviceId": "5475a9af-1c99-417f-bc32-3d95146ee98f",
+                  "requestId": "b36704b417f0436ca96ab4bddcd16fa8",
+                  "rpcId": "dce8318f9083405fa47a98c390fdb1ba",
+                  "state": "succeeded",
+                  "revision": 1,
+                  "messageId": "3d143596473540bd84c5ec47c9a9beaf",
+                  "epoch": 1,
+                  "result": {
+                    "agentVersion": "0.1.0",
+                    "architecture": "arm64",
+                    "capabilities": [
+                      "get_device_info"
+                    ],
+                    "os": "Darwin",
+                    "hostnameSha256": "11aa8544ad5229d95fa04050cbe1a3f61d6dfe730e6f7b8a60d676a6f358cf32"
+                  },
+                  "resultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518",
+                  "error": null
+                },
+                "events": [
+                  {
+                    "call_id": "1249f8f4c36c423c932ae40208c19b6d",
+                    "seq": 1,
+                    "revision": 1,
+                    "type": "queued",
+                    "state": "queued",
+                    "serverTime": "2026-12-03T16:14:15.499817+00:00",
+                    "detail": {
+                      "requestId": "b36704b417f0436ca96ab4bddcd16fa8"
+                    },
+                    "source": "server"
+                  },
+                  {
+                    "call_id": "1249f8f4c36c423c932ae40208c19b6d",
+                    "seq": 2,
+                    "revision": 1,
+                    "type": "dispatching",
+                    "state": "dispatching",
+                    "serverTime": "2026-12-03T16:14:15.509098+00:00",
+                    "detail": {
+                      "epoch": 1,
+                      "messageId": "3d143596473540bd84c5ec47c9a9beaf"
+                    },
+                    "source": "server"
+                  },
+                  {
+                    "call_id": "1249f8f4c36c423c932ae40208c19b6d",
+                    "seq": 3,
+                    "revision": 1,
+                    "type": "dispatched",
+                    "state": "dispatched",
+                    "serverTime": "2026-12-03T16:14:15.512534+00:00",
+                    "detail": {
+                      "epoch": 1,
+                      "messageId": "3d143596473540bd84c5ec47c9a9beaf"
+                    },
+                    "source": "server"
+                  },
+                  {
+                    "call_id": "1249f8f4c36c423c932ae40208c19b6d",
+                    "seq": 4,
+                    "revision": 1,
+                    "type": "acknowledged",
+                    "state": "acknowledged",
+                    "serverTime": "2026-12-03T16:14:15.517589+00:00",
+                    "detail": {
+                      "epoch": 1,
+                      "messageId": "3d143596473540bd84c5ec47c9a9beaf"
+                    },
+                    "source": "server_observed_receipt"
+                  },
+                  {
+                    "call_id": "1249f8f4c36c423c932ae40208c19b6d",
+                    "seq": 5,
+                    "revision": 1,
+                    "type": "succeeded",
+                    "state": "succeeded",
+                    "serverTime": "2026-12-03T16:14:15.524722+00:00",
+                    "detail": {
+                      "epoch": 1,
+                      "messageId": "3d143596473540bd84c5ec47c9a9beaf",
+                      "resultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518"
+                    },
+                    "source": "server_observed_receipt"
+                  }
+                ],
+                "otherSubject": {
+                  "code": "device_not_found",
+                  "requestId": "ea775b1c212a4126889d949d63dd96bb"
+                },
+                "async": {
+                  "code": "agent_event_time_unsupported",
+                  "requestId": "ae6be33ad83c40a2b546d7bb261e1ae0"
+                },
+                "countsBefore": [
+                  1,
+                  1,
+                  1
+                ],
+                "countsAfter": [
+                  1,
+                  1,
+                  1
+                ],
+                "secondSync": {
+                  "agentVersion": "0.1.0",
+                  "architecture": "arm64",
+                  "capabilities": [
+                    "get_device_info"
+                  ],
+                  "os": "Darwin",
+                  "call_id": "d867e56e64744e23b016de2295c09fa3",
+                  "requestId": "72778390fdf346688827f75ba85722cf",
+                  "deviceId": "5475a9af-1c99-417f-bc32-3d95146ee98f",
+                  "messageId": "ad781bde903b4b959648a0a74dc19ef8",
+                  "epoch": 1,
+                  "schemaVersion": 1,
+                  "revision": 1,
+                  "state": "succeeded",
+                  "hostnameSha256": "11aa8544ad5229d95fa04050cbe1a3f61d6dfe730e6f7b8a60d676a6f358cf32"
+                }
+              }
+            }
+          }
+        },
+        "controlledCrashBeforeDispatch": {
+          "command": [
+            "python3",
+            "scripts/accept_m8.py",
+            "--pre-dispatch-crash",
+            "--report",
+            "runtime/m8-r5/final-queued-data.json"
+          ],
+          "started": 1796314323.9757462,
+          "elapsedSeconds": 24.971,
+          "exit": 0,
+          "receipt": {
+            "path": "runtime/m8-r5/final-queued.json",
+            "sha256": "77e5daf48140da70b5f8982d85bfb1b166b4cbcbb83d543031610160ff3be0f9"
+          },
+          "output": {
+            "path": "runtime/m8-r5/final-queued.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "data": {
+            "path": "runtime/m8-r5/final-queued-data.json",
+            "sha256": "d72e64c9c8eb40970d790c7cfda90ebda5f393287f9111a876771cf63d002b43"
+          },
+          "evidence": {
+            "accepted": {
+              "call_id": "2eca8d869593406a8a7e2ff0939be04e",
+              "tool": "get_device_info",
+              "deviceId": "7676eb1a-a9bd-41c5-9a34-248144617b8a",
+              "requestId": "b53943811f55438cbc584a55f55451d0",
+              "rpcId": "8a5f25c33f624ef292ac23de77eb96ad",
+              "state": "queued",
+              "revision": 1,
+              "messageId": null,
+              "epoch": null,
+              "result": null,
+              "resultSha256": null,
+              "error": null
+            },
+            "eventsBefore": [
+              {
+                "call_id": "2eca8d869593406a8a7e2ff0939be04e",
+                "seq": 1,
+                "revision": 1,
+                "type": "queued",
+                "state": "queued",
+                "serverTime": "2026-12-03T16:12:15.045512+00:00",
+                "detail": {
+                  "requestId": "b53943811f55438cbc584a55f55451d0"
+                },
+                "source": "server"
+              }
+            ],
+            "originalServer": {
+              "pid": 77654,
+              "exit": -9,
+              "instance": "831fd7c7-f783-400a-b869-1dac702661f7"
+            },
+            "agentPid": 77898,
+            "originalEpoch": 1,
+            "restarts": [
+              {
+                "row": {
+                  "call_id": "2eca8d869593406a8a7e2ff0939be04e",
+                  "tool": "get_device_info",
+                  "deviceId": "7676eb1a-a9bd-41c5-9a34-248144617b8a",
+                  "requestId": "b53943811f55438cbc584a55f55451d0",
+                  "rpcId": "8a5f25c33f624ef292ac23de77eb96ad",
+                  "state": "failed",
+                  "revision": 1,
+                  "messageId": null,
+                  "epoch": null,
+                  "result": null,
+                  "resultSha256": null,
+                  "error": "restart_before_first_dispatch"
+                },
+                "events": [
+                  {
+                    "call_id": "2eca8d869593406a8a7e2ff0939be04e",
+                    "seq": 1,
+                    "revision": 1,
+                    "type": "queued",
+                    "state": "queued",
+                    "serverTime": "2026-12-03T16:12:15.045512+00:00",
+                    "detail": {
+                      "requestId": "b53943811f55438cbc584a55f55451d0"
+                    },
+                    "source": "server"
+                  },
+                  {
+                    "call_id": "2eca8d869593406a8a7e2ff0939be04e",
+                    "seq": 2,
+                    "revision": 1,
+                    "type": "failed",
+                    "state": "failed",
+                    "serverTime": "2026-12-03T16:12:20.891988+00:00",
+                    "detail": {
+                      "error": "restart_before_first_dispatch"
+                    },
+                    "source": "server"
+                  }
+                ],
+                "epoch": 2,
+                "counts": {
+                  "call.dispatch": 0,
+                  "agent.receive": 0,
+                  "agent.result": 0
+                }
+              },
+              {
+                "row": {
+                  "call_id": "2eca8d869593406a8a7e2ff0939be04e",
+                  "tool": "get_device_info",
+                  "deviceId": "7676eb1a-a9bd-41c5-9a34-248144617b8a",
+                  "requestId": "b53943811f55438cbc584a55f55451d0",
+                  "rpcId": "8a5f25c33f624ef292ac23de77eb96ad",
+                  "state": "failed",
+                  "revision": 1,
+                  "messageId": null,
+                  "epoch": null,
+                  "result": null,
+                  "resultSha256": null,
+                  "error": "restart_before_first_dispatch"
+                },
+                "events": [
+                  {
+                    "call_id": "2eca8d869593406a8a7e2ff0939be04e",
+                    "seq": 1,
+                    "revision": 1,
+                    "type": "queued",
+                    "state": "queued",
+                    "serverTime": "2026-12-03T16:12:15.045512+00:00",
+                    "detail": {
+                      "requestId": "b53943811f55438cbc584a55f55451d0"
+                    },
+                    "source": "server"
+                  },
+                  {
+                    "call_id": "2eca8d869593406a8a7e2ff0939be04e",
+                    "seq": 2,
+                    "revision": 1,
+                    "type": "failed",
+                    "state": "failed",
+                    "serverTime": "2026-12-03T16:12:20.891988+00:00",
+                    "detail": {
+                      "error": "restart_before_first_dispatch"
+                    },
+                    "source": "server"
+                  }
+                ],
+                "epoch": 3,
+                "counts": {
+                  "call.dispatch": 0,
+                  "agent.receive": 0,
+                  "agent.result": 0
+                }
+              }
+            ],
+            "stoppedStore": [
+              "queued",
+              null,
+              null,
+              null
+            ]
+          }
+        }
+      },
+      "next": "Exercise operation scopes, ACL and cursors."
+    },
+    {
+      "stepIndex": 2,
+      "input": "Actual browser consent on distinct MCP and API audiences",
+      "actions": "Checked owner and manager with only calls:read, same-scope outsiders, revoked ACL, wrong audience, request close, SSE disconnect and exclusive replay.",
+      "output": {
+        "run": {
+          "command": [
+            "python3",
+            "scripts/accept_m8.py",
+            "--through",
+            "3",
+            "--report",
+            "runtime/m8-r5/through3-data.json"
+          ],
+          "started": 1796314226.796638,
+          "elapsedSeconds": 31.094,
+          "exit": 0,
+          "receipt": {
+            "path": "runtime/m8-r5/through3.json",
+            "sha256": "f7b66c146bfd029ba32f8ce11b3394013f2d8ab48a8ccfb0e1b2cfa7cdf2705c"
+          },
+          "output": {
+            "path": "runtime/m8-r5/through3.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "data": {
+            "path": "runtime/m8-r5/through3-data.json",
+            "sha256": "7e7e629d0a30ca2090972848e247089791c0b9fb7d1299729cb322c5f1db765f"
+          }
+        },
+        "cursor": {
+          "observerRequestId": "0e9e06b4e8784d6680d2db622b0fda2d",
+          "closedAtNs": 1796314240535992000,
+          "after": 1,
+          "resumed": [
+            2,
+            3
+          ],
+          "samePage": [
+            2,
+            3
+          ],
+          "remaining": [
+            4,
+            5
+          ],
+          "firstPageTruncated": true,
+          "events": [
+            {
+              "call_id": "820d2129c7444f548e85185b75054257",
+              "seq": 1,
+              "revision": 1,
+              "type": "queued",
+              "state": "queued",
+              "serverTime": "2026-12-03T16:10:35.627842+00:00",
+              "detail": {
+                "requestId": "f97df5daca9f465db536598a58034454"
+              },
+              "source": "server"
+            },
+            {
+              "call_id": "820d2129c7444f548e85185b75054257",
+              "seq": 2,
+              "revision": 1,
+              "type": "dispatching",
+              "state": "dispatching",
+              "serverTime": "2026-12-03T16:10:35.632101+00:00",
+              "detail": {
+                "epoch": 1,
+                "messageId": "1520ed3ee2574394a195005fde80bd1c"
+              },
+              "source": "server"
+            },
+            {
+              "call_id": "820d2129c7444f548e85185b75054257",
+              "seq": 3,
+              "revision": 1,
+              "type": "dispatched",
+              "state": "dispatched",
+              "serverTime": "2026-12-03T16:10:35.633557+00:00",
+              "detail": {
+                "epoch": 1,
+                "messageId": "1520ed3ee2574394a195005fde80bd1c"
+              },
+              "source": "server"
+            },
+            {
+              "call_id": "820d2129c7444f548e85185b75054257",
+              "seq": 4,
+              "revision": 1,
+              "type": "acknowledged",
+              "state": "acknowledged",
+              "serverTime": "2026-12-03T16:10:35.636259+00:00",
+              "detail": {
+                "agentTime": "2026-12-03T16:10:35.633271+00:00",
+                "epoch": 1,
+                "messageId": "1520ed3ee2574394a195005fde80bd1c"
+              },
+              "source": "agent"
+            },
+            {
+              "call_id": "820d2129c7444f548e85185b75054257",
+              "seq": 5,
+              "revision": 1,
+              "type": "succeeded",
+              "state": "succeeded",
+              "serverTime": "2026-12-03T16:10:35.640424+00:00",
+              "detail": {
+                "agentTime": "2026-12-03T16:10:35.633717+00:00",
+                "epoch": 1,
+                "messageId": "1520ed3ee2574394a195005fde80bd1c",
+                "resultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518"
+              },
+              "source": "agent"
+            }
+          ],
+          "endFrame": {
+            "nextAfter": 3,
+            "hasMore": true,
+            "truncated": true,
+            "reason": "limit"
+          }
+        },
+        "requestStreamClosures": [
+          {
+            "call_id": "870734cce1e8471982070018a5f5d380",
+            "rpcId": "43bf6f4d03f94441996209387878e880",
+            "requestId": "db7d3e9f6f864c2386eb41c8b70627fa",
+            "transport": "POST /mcp",
+            "clientClosedNs": 1796314256725958000,
+            "confirmedAt": "2026-12-03T16:10:56.745001+00:00",
+            "resultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518",
+            "confirmedAfterClose": true
+          }
+        ],
+        "fixtures": {
+          "command": [
+            "python3",
+            "-m",
+            "unittest",
+            "-v",
+            "test_m8.Ledger.test_event_cursor_and_reader_boundaries",
+            "test_m8.Ledger.test_restart_rejects_inconsistent_queued_binding_or_history",
+            "test_m8.PolicyUpgrade"
+          ],
+          "started": 1796314226.796926,
+          "elapsedSeconds": 0.192,
+          "exit": 0,
+          "receipt": {
+            "path": "runtime/m8-r5/acl-fixtures.json",
+            "sha256": "f89b613696396f228a81ecdc8d0e30df8ff89ec95ef760e8d29169285e450b5b"
+          },
+          "output": {
+            "path": "runtime/m8-r5/acl-fixtures.log",
+            "sha256": "0d07f7bb6fba9101510452213a16029a7583e2b16d536776baab8027cfcda996"
+          },
+          "cases": 3
+        }
+      },
+      "next": "Stop the server after dispatch and compare persisted records."
+    },
+    {
+      "stepIndex": 3,
+      "input": "Real running agent and two calls on one durable server instance",
+      "actions": "Killed the disposable server only after its dispatch event; inspected the stopped store read-only and restarted.",
+      "output": {
+        "run": {
+          "command": [
+            "python3",
+            "scripts/accept_m8.py",
+            "--through",
+            "4",
+            "--report",
+            "runtime/m8-r5/through4-data.json"
+          ],
+          "started": 1796314280.004317,
+          "elapsedSeconds": 18.771,
+          "exit": 0,
+          "receipt": {
+            "path": "runtime/m8-r5/through4.json",
+            "sha256": "b049e5cd736bcdf084a444e121541a49293222cc74eefb9ce2a3215032671df7"
+          },
+          "output": {
+            "path": "runtime/m8-r5/through4.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "data": {
+            "path": "runtime/m8-r5/through4-data.json",
+            "sha256": "eab7fb8056d7a46d1a52d58c8099d00b22bb75a4a0681e32df940e9f2a7001a5"
+          }
+        },
+        "servers": [
+          {
+            "pid": 76752,
+            "buildSha": "7ac6928242e6d896a94af1280aee4e1773f5311bfd1f9559b451d4329b4b0166",
+            "instanceId": "8398e791-0d4b-4016-aab6-4ce03af6af85",
+            "controlledCrash": true,
+            "exit": -9
+          },
+          {
+            "pid": 77152,
+            "buildSha": "7ac6928242e6d896a94af1280aee4e1773f5311bfd1f9559b451d4329b4b0166",
+            "instanceId": "8398e791-0d4b-4016-aab6-4ce03af6af85",
+            "exit": 0
+          }
+        ],
+        "confirmed": {
+          "call_id": "93e8a8d29f3e4bacba556a5bcc66c879",
+          "epochAfterReconnect": 2,
+          "confirmed": {
+            "call_id": "93e8a8d29f3e4bacba556a5bcc66c879",
+            "tool": "get_device_info",
+            "deviceId": "64a5a16e-207f-41a4-a74c-c0d557f6d0a9",
+            "requestId": "2bdb3111b4d94ab1b2b2c82d3751dfe8",
+            "rpcId": "11b67d499e0844f09cf0f30015a7cab2",
+            "state": "succeeded",
+            "revision": 1,
+            "messageId": "fc2dd5d43b4e468788318d1f51caaad0",
+            "epoch": 1,
+            "result": {
+              "agentVersion": "0.1.0",
+              "architecture": "arm64",
+              "capabilities": [
+                "get_device_info"
+              ],
+              "os": "Darwin",
+              "hostnameSha256": "11aa8544ad5229d95fa04050cbe1a3f61d6dfe730e6f7b8a60d676a6f358cf32"
+            },
+            "resultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518",
+            "error": null
+          },
+          "events": [
+            {
+              "call_id": "93e8a8d29f3e4bacba556a5bcc66c879",
+              "seq": 1,
+              "revision": 1,
+              "type": "queued",
+              "state": "queued",
+              "serverTime": "2026-12-03T16:11:30.547961+00:00",
+              "detail": {
+                "requestId": "2bdb3111b4d94ab1b2b2c82d3751dfe8"
+              },
+              "source": "server"
+            },
+            {
+              "call_id": "93e8a8d29f3e4bacba556a5bcc66c879",
+              "seq": 2,
+              "revision": 1,
+              "type": "dispatching",
+              "state": "dispatching",
+              "serverTime": "2026-12-03T16:11:30.553817+00:00",
+              "detail": {
+                "epoch": 1,
+                "messageId": "fc2dd5d43b4e468788318d1f51caaad0"
+              },
+              "source": "server"
+            },
+            {
+              "call_id": "93e8a8d29f3e4bacba556a5bcc66c879",
+              "seq": 3,
+              "revision": 1,
+              "type": "dispatched",
+              "state": "dispatched",
+              "serverTime": "2026-12-03T16:11:30.555627+00:00",
+              "detail": {
+                "epoch": 1,
+                "messageId": "fc2dd5d43b4e468788318d1f51caaad0"
+              },
+              "source": "server"
+            },
+            {
+              "call_id": "93e8a8d29f3e4bacba556a5bcc66c879",
+              "seq": 4,
+              "revision": 1,
+              "type": "acknowledged",
+              "state": "acknowledged",
+              "serverTime": "2026-12-03T16:11:30.558188+00:00",
+              "detail": {
+                "agentTime": "2026-12-03T16:11:30.555009+00:00",
+                "epoch": 1,
+                "messageId": "fc2dd5d43b4e468788318d1f51caaad0"
+              },
+              "source": "agent"
+            },
+            {
+              "call_id": "93e8a8d29f3e4bacba556a5bcc66c879",
+              "seq": 5,
+              "revision": 1,
+              "type": "succeeded",
+              "state": "succeeded",
+              "serverTime": "2026-12-03T16:11:30.562846+00:00",
+              "detail": {
+                "agentTime": "2026-12-03T16:11:30.555474+00:00",
+                "epoch": 1,
+                "messageId": "fc2dd5d43b4e468788318d1f51caaad0",
+                "resultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518"
+              },
+              "source": "agent"
+            }
+          ]
+        },
+        "separateInterruption": {
+          "call_id": "61a3732fcd814f3892c67f89daedf801",
+          "requestId": "ba131d2bbf5d46b69619754b3216c633",
+          "rpcId": "0851587fff50465197b7dede0aca3c6f",
+          "deviceId": "64a5a16e-207f-41a4-a74c-c0d557f6d0a9",
+          "messageId": "fe83715cb18946e1a4f0d06be8aae0e5",
+          "epoch": 1,
+          "revision": 1,
+          "acceptResponseMs": 14.346874959301203,
+          "stoppedStoreState": "dispatched",
+          "stoppedStoreEvents": [
+            [
+              1,
+              1,
+              "queued"
+            ],
+            [
+              2,
+              1,
+              "dispatching"
+            ],
+            [
+              3,
+              1,
+              "dispatched"
+            ]
+          ],
+          "serverExit": -9,
+          "recovered": {
+            "call_id": "61a3732fcd814f3892c67f89daedf801",
+            "tool": "get_device_info",
+            "deviceId": "64a5a16e-207f-41a4-a74c-c0d557f6d0a9",
+            "requestId": "ba131d2bbf5d46b69619754b3216c633",
+            "rpcId": "0851587fff50465197b7dede0aca3c6f",
+            "state": "reconciling",
+            "revision": 1,
+            "messageId": "fe83715cb18946e1a4f0d06be8aae0e5",
+            "epoch": 1,
+            "result": null,
+            "resultSha256": null,
+            "error": "restart_without_confirmed_result"
+          },
+          "events": [
+            {
+              "call_id": "61a3732fcd814f3892c67f89daedf801",
+              "seq": 1,
+              "revision": 1,
+              "type": "queued",
+              "state": "queued",
+              "serverTime": "2026-12-03T16:11:36.329293+00:00",
+              "detail": {
+                "requestId": "ba131d2bbf5d46b69619754b3216c633"
+              },
+              "source": "server"
+            },
+            {
+              "call_id": "61a3732fcd814f3892c67f89daedf801",
+              "seq": 2,
+              "revision": 1,
+              "type": "dispatching",
+              "state": "dispatching",
+              "serverTime": "2026-12-03T16:11:36.337614+00:00",
+              "detail": {
+                "epoch": 1,
+                "messageId": "fe83715cb18946e1a4f0d06be8aae0e5"
+              },
+              "source": "server"
+            },
+            {
+              "call_id": "61a3732fcd814f3892c67f89daedf801",
+              "seq": 3,
+              "revision": 1,
+              "type": "dispatched",
+              "state": "dispatched",
+              "serverTime": "2026-12-03T16:11:36.339889+00:00",
+              "detail": {
+                "epoch": 1,
+                "messageId": "fe83715cb18946e1a4f0d06be8aae0e5"
+              },
+              "source": "server"
+            },
+            {
+              "call_id": "61a3732fcd814f3892c67f89daedf801",
+              "seq": 4,
+              "revision": 1,
+              "type": "reconciling",
+              "state": "reconciling",
+              "serverTime": "2026-12-03T16:11:37.543793+00:00",
+              "detail": {
+                "error": "restart_without_confirmed_result"
+              },
+              "source": "server"
+            }
+          ],
+          "agentReceives": 1,
+          "agentReplies": 1,
+          "dispatchPids": [
+            76752
+          ],
+          "unconfirmedWindowObserved": true
+        }
+      },
+      "next": "Verify the frozen source, run full acceptance and regressions."
+    },
+    {
+      "stepIndex": 4,
+      "input": "2adfb24234b1bfb0d48fd69f1960fb4d4f42caa6",
+      "actions": "Executed full M8 paired-device scenario and legacy compatibility checks; verified immutable source archive against all file hashes.",
+      "output": {
+        "run": {
+          "command": [
+            "python3",
+            "scripts/accept_m8.py",
+            "--through",
+            "5",
+            "--report",
+            "runtime/m8-r5/final-data.json"
+          ],
+          "started": 1796314323.975744,
+          "elapsedSeconds": 54.814,
+          "exit": 0,
+          "receipt": {
+            "path": "runtime/m8-r5/final.json",
+            "sha256": "7642dbb4cc7fd735bf7d12031df9902865adcc64a916042d4660de5e11974b3c"
+          },
+          "output": {
+            "path": "runtime/m8-r5/final.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "data": {
+            "path": "runtime/m8-r5/final-data.json",
+            "sha256": "f194693ab98d7526ea0c858c17223af3359714d033b42a477be64038551e9097"
+          }
+        },
+        "finalEvidence": {
+          "requirement": "req_54113806f4fc66dc",
+          "revision": 5,
+          "started": "2026-12-03T16:12:04.097626+00:00",
+          "build": {
+            "service": "meadeo-server",
+            "version": "0.1.0",
+            "buildSha": "7ac6928242e6d896a94af1280aee4e1773f5311bfd1f9559b451d4329b4b0166",
+            "buildShaType": "python-source-sha256"
+          },
+          "commands": [
+            {
+              "operation": "provision",
+              "exit": 0
+            },
+            {
+              "role": "server",
+              "operation": "server migrate",
+              "exit": 0,
+              "ms": 120.204208
+            },
+            {
+              "role": "client",
+              "operation": "auth login",
+              "exit": 0,
+              "ms": 3827.939208
+            },
+            {
+              "role": "admin",
+              "operation": "auth login",
+              "exit": 0,
+              "ms": 4132.678833
+            },
+            {
+              "role": "admin",
+              "operation": "ctl devices create-pairing",
+              "exit": 0,
+              "ms": 260.286375
+            },
+            {
+              "role": "agent",
+              "operation": "agent pair",
+              "exit": 0,
+              "ms": 246.791458
+            },
+            {
+              "role": "client",
+              "operation": "tools/list",
+              "exit": 0,
+              "ms": 213.606209
+            },
+            {
+              "role": "client",
+              "operation": "tools/call",
+              "exit": 0,
+              "ms": 193.401709,
+              "tool": "list_devices",
+              "arguments": {},
+              "rpcId": "15d1d2c8dd7f41d082bc8cd222758287",
+              "requestId": "749888e9a5ad449c84746aacd3827daf"
+            },
+            {
+              "role": "client",
+              "operation": "tools/call",
+              "exit": 0,
+              "ms": 181.884125,
+              "tool": "get_device_info",
+              "arguments": {
+                "deviceId": "dfcc065b-1eb1-498e-94a9-2de943e61a77",
+                "async": true
+              },
+              "rpcId": "30a86f8eb23d4e4a8e0815c9667e7a12",
+              "requestId": "1950aa3614934b43bbbaeb0ddd1d5ccf",
+              "originRequestId": "1950aa3614934b43bbbaeb0ddd1d5ccf",
+              "call_id": "1af8d2157e68432bb7641a4deba0b1b3"
+            },
+            {
+              "role": "client",
+              "operation": "tools/call",
+              "exit": 0,
+              "ms": 162.468208,
+              "tool": "get_tool_result",
+              "arguments": {
+                "call_id": "1af8d2157e68432bb7641a4deba0b1b3"
+              },
+              "rpcId": "2fdc7814b3154b0999e69058a61ac67d",
+              "requestId": "a24542c3aea94dafb96d89a3b1ee9a0c",
+              "originRequestId": "1950aa3614934b43bbbaeb0ddd1d5ccf",
+              "call_id": "1af8d2157e68432bb7641a4deba0b1b3"
+            },
+            {
+              "role": "client",
+              "operation": "tools/call",
+              "exit": 0,
+              "ms": 167.448542,
+              "tool": "get_tool_result",
+              "arguments": {
+                "call_id": "1af8d2157e68432bb7641a4deba0b1b3"
+              },
+              "rpcId": "69d7e7f8fae746b69392173c498a4296",
+              "requestId": "bb127acad7ba4ec1b1cb9aeca17f8518",
+              "originRequestId": "1950aa3614934b43bbbaeb0ddd1d5ccf",
+              "call_id": "1af8d2157e68432bb7641a4deba0b1b3"
+            },
+            {
+              "role": "client",
+              "operation": "tools/call",
+              "exit": 0,
+              "ms": 146.173834,
+              "tool": "list_remote_tool_calls",
+              "arguments": {},
+              "rpcId": "1db215baf7094f119891f373541bc4d2",
+              "requestId": "72233d9f28794b64a3017ab48974fa02"
+            },
+            {
+              "role": "admin",
+              "operation": "ctl calls show",
+              "exit": 0,
+              "ms": 131.147875,
+              "targetId": "1af8d2157e68432bb7641a4deba0b1b3"
+            },
+            {
+              "role": "client",
+              "operation": "tools/call",
+              "exit": 0,
+              "ms": 185.541625,
+              "tool": "get_device_info",
+              "arguments": {
+                "deviceId": "dfcc065b-1eb1-498e-94a9-2de943e61a77"
+              },
+              "rpcId": "16025e5292d6415db7bf5adefaf299e8",
+              "requestId": "b851e8a97e574705944bdddbca299ff3",
+              "originRequestId": "b851e8a97e574705944bdddbca299ff3",
+              "call_id": "f09afe32ade1445383c0ac0e2c1a30bc"
+            },
+            {
+              "role": "admin",
+              "operation": "ctl calls show",
+              "exit": 0,
+              "ms": 216.386667,
+              "targetId": "f09afe32ade1445383c0ac0e2c1a30bc"
+            },
+            {
+              "operation": "GET",
+              "path": "/api/v1/calls/1af8d2157e68432bb7641a4deba0b1b3",
+              "accept": "application/json",
+              "http": 200,
+              "requestId": "e2de0bc7a6d64fecbb5ef018e9a24d80",
+              "ms": 54.8185
+            },
+            {
+              "operation": "GET",
+              "path": "/api/v1/calls",
+              "accept": "application/json",
+              "http": 200,
+              "requestId": "43403219299e4160bfde2645264d8f0f",
+              "ms": 13.9535
+            },
+            {
+              "operation": "GET",
+              "path": "/api/v1/calls/1af8d2157e68432bb7641a4deba0b1b3/events",
+              "accept": "application/json",
+              "http": 200,
+              "requestId": "249924f26d934fc496f92947f14755a9",
+              "ms": 15.009916
+            },
+            {
+              "operation": "curl call events",
+              "after": 0,
+              "limit": 1,
+              "exit": 0,
+              "ms": 97.557084
+            },
+            {
+              "operation": "GET product SSE",
+              "path": "/api/v1/calls/1af8d2157e68432bb7641a4deba0b1b3/events?after=0",
+              "http": 200,
+              "requestId": "e6209300b28f47448488a3c7dd845cd0",
+              "openMs": 10.873208
+            },
+            {
+              "operation": "GET",
+              "path": "/api/v1/calls/1af8d2157e68432bb7641a4deba0b1b3/events",
+              "accept": "application/json",
+              "http": 200,
+              "requestId": "9cee9377cc2e4f5ea590ee4e5efcdbec",
+              "ms": 6.492792
+            },
+            {
+              "operation": "GET product SSE",
+              "path": "/api/v1/calls/1af8d2157e68432bb7641a4deba0b1b3/events?after=1&limit=2",
+              "http": 200,
+              "requestId": "22152061dc174efbad0ea7351a525147",
+              "openMs": 5.164
+            },
+            {
+              "operation": "GET",
+              "path": "/api/v1/calls/1af8d2157e68432bb7641a4deba0b1b3/events?after=1&limit=2",
+              "accept": "application/json",
+              "http": 200,
+              "requestId": "7853b857b7704d70a4356dd714fbe485",
+              "ms": 5.252041
+            },
+            {
+              "operation": "GET",
+              "path": "/api/v1/calls/1af8d2157e68432bb7641a4deba0b1b3/events?after=1&limit=2",
+              "accept": "application/json",
+              "http": 200,
+              "requestId": "890402e6b92444deb9f2e9138eacfc17",
+              "ms": 7.197083
+            },
+            {
+              "operation": "GET",
+              "path": "/api/v1/calls/1af8d2157e68432bb7641a4deba0b1b3/events?after=3",
+              "accept": "application/json",
+              "http": 200,
+              "requestId": "8b87f09c296447bdba31bf45c9951bef",
+              "ms": 5.034666
+            },
+            {
+              "operation": "GET",
+              "path": "/api/v1/calls/1af8d2157e68432bb7641a4deba0b1b3",
+              "accept": "application/json",
+              "http": 200,
+              "requestId": "75feb67e08644d8385720a2a234be55c",
+              "ms": 8.413792
+            },
+            {
+              "operation": "GET",
+              "path": "/api/v1/calls",
+              "accept": "application/json",
+              "http": 200,
+              "requestId": "abc7e15a053640319e843543ff3950e8",
+              "ms": 8.1275
+            },
+            {
+              "operation": "GET",
+              "path": "/api/v1/calls/1af8d2157e68432bb7641a4deba0b1b3/events?after=-1",
+              "accept": "application/json",
+              "http": 400,
+              "requestId": "f3b9818f831344d894710d0be5c7dbf6",
+              "ms": 1.16425
+            },
+            {
+              "operation": "GET",
+              "path": "/api/v1/calls/1af8d2157e68432bb7641a4deba0b1b3/events?after=9223372036854775808",
+              "accept": "application/json",
+              "http": 400,
+              "requestId": "699b1bed7656450186461a7d10810112",
+              "ms": 0.897542
+            },
+            {
+              "operation": "GET",
+              "path": "/api/v1/calls/1af8d2157e68432bb7641a4deba0b1b3/events?limit=0",
+              "accept": "application/json",
+              "http": 400,
+              "requestId": "70eeaade141644e5bfa8c6178c151142",
+              "ms": 1.920959
+            },
+            {
+              "operation": "GET",
+              "path": "/api/v1/calls/1af8d2157e68432bb7641a4deba0b1b3/events?after=1&after=2",
+              "accept": "application/json",
+              "http": 400,
+              "requestId": "4c77193c12b948e790aaff7392dab14c",
+              "ms": 2.437458
+            },
+            {
+              "role": "reader",
+              "operation": "auth login",
+              "exit": 0,
+              "ms": 4806.29325
+            },
+            {
+              "role": "reader",
+              "operation": "auth refresh",
+              "exit": 0,
+              "ms": 374.473
+            },
+            {
+              "role": "reader",
+              "operation": "tools/call",
+              "exit": 0,
+              "ms": 176.440875,
+              "tool": "get_tool_result",
+              "arguments": {
+                "call_id": "1af8d2157e68432bb7641a4deba0b1b3"
+              },
+              "rpcId": "4171fa4fc6d643f0adad951842ed5fce",
+              "requestId": "ef1e44a6f624470792502c9e0c0206c8",
+              "originRequestId": "1950aa3614934b43bbbaeb0ddd1d5ccf",
+              "call_id": "1af8d2157e68432bb7641a4deba0b1b3"
+            },
+            {
+              "role": "reader",
+              "operation": "tools/call",
+              "exit": 0,
+              "ms": 158.20625,
+              "tool": "list_remote_tool_calls",
+              "arguments": {},
+              "rpcId": "c8352c2d9f7c45c3a3fdd7041d88f09b",
+              "requestId": "0d07eb03831b4d4db83948a829ae6c87"
+            },
+            {
+              "operation": "server/discover",
+              "tool": null,
+              "http": 200,
+              "error": -32003,
+              "requestId": "fb74e05990af4ef6af9cf511359e6357",
+              "rpcId": "5777382c58074bd9960030d1e9ff5435"
+            },
+            {
+              "operation": "tools/list",
+              "tool": null,
+              "http": 200,
+              "error": -32003,
+              "requestId": "b4f3db3f8adf4367a237fe057cf89f37",
+              "rpcId": "43d9179555e445bebd3379f1400cf4f9"
+            },
+            {
+              "operation": "tools/call",
+              "tool": "server_info",
+              "http": 200,
+              "error": -32003,
+              "requestId": "c7732333c0634c15ac219f55e1002e2b",
+              "rpcId": "b1d865db2d084d6fb2c6cdada7cc0a6e"
+            },
+            {
+              "operation": "tools/call",
+              "tool": "list_devices",
+              "http": 200,
+              "error": -32003,
+              "requestId": "470c9f04b10b45e4ad9ccc8d46f771a7",
+              "rpcId": "78d05d0a36db45b1a6d0642497c53c7d"
+            },
+            {
+              "operation": "tools/call",
+              "tool": "get_device_info",
+              "http": 200,
+              "error": -32003,
+              "requestId": "2ff91b200a884f6ebceb801b237d6a67",
+              "rpcId": "c439403a9c3e4b399d4912fb26f7267f"
+            },
+            {
+              "role": "read-admin",
+              "operation": "auth login",
+              "exit": 0,
+              "ms": 4107.470292
+            },
+            {
+              "role": "read-admin",
+              "operation": "ctl calls show",
+              "exit": 0,
+              "ms": 299.443625,
+              "targetId": "1af8d2157e68432bb7641a4deba0b1b3"
+            },
+            {
+              "operation": "GET",
+              "path": "/api/v1/config/logLevel",
+              "accept": "application/json",
+              "http": 403,
+              "requestId": "9d9252c8b9bd4676b9fb2d0c0ce5414a",
+              "ms": 5.581333
+            },
+            {
+              "role": "other",
+              "operation": "auth login",
+              "exit": 0,
+              "ms": 5119.901708
+            },
+            {
+              "role": "other",
+              "operation": "tools/call",
+              "exit": 1,
+              "ms": 228.304542,
+              "tool": "get_tool_result",
+              "arguments": {
+                "call_id": "1af8d2157e68432bb7641a4deba0b1b3"
+              },
+              "rpcId": "972ff999629446da9698c4e3f6d03c34",
+              "requestId": "b06040924b094519af5b94a54c218093"
+            },
+            {
+              "role": "other",
+              "operation": "tools/call",
+              "exit": 0,
+              "ms": 353.359542,
+              "tool": "list_remote_tool_calls",
+              "arguments": {},
+              "rpcId": "e9f24d19049741a09e32b0c0a7844602",
+              "requestId": "615660c53c1a4893bce6af3b9cd366b0"
+            },
+            {
+              "role": "basic",
+              "operation": "auth login",
+              "exit": 0,
+              "ms": 6592.784375
+            },
+            {
+              "role": "basic",
+              "operation": "tools/call",
+              "exit": 1,
+              "ms": 468.161583,
+              "tool": "get_tool_result",
+              "arguments": {
+                "call_id": "1af8d2157e68432bb7641a4deba0b1b3"
+              },
+              "rpcId": "f37983d28cf9491498f53da1fad1b345",
+              "requestId": "4797ffa377e240e2bfa28522731ae1a6"
+            },
+            {
+              "role": "basic",
+              "operation": "tools/call",
+              "exit": 1,
+              "ms": 287.99275,
+              "tool": "list_remote_tool_calls",
+              "arguments": {},
+              "rpcId": "e588328ee559474db08df6c921635c5e",
+              "requestId": "d6bb3ead45c64ef48408c7910dcaa78f"
+            },
+            {
+              "operation": "GET",
+              "path": "/api/v1/calls/1af8d2157e68432bb7641a4deba0b1b3",
+              "accept": "application/json",
+              "http": 404,
+              "requestId": "c495f54dd6434371bb3728376350bdc2",
+              "ms": 7.054458
+            },
+            {
+              "operation": "GET",
+              "path": "/api/v1/calls/1af8d2157e68432bb7641a4deba0b1b3/events?after=0",
+              "accept": "application/json",
+              "http": 404,
+              "requestId": "a7afd94c31c04a058641ec5c0091bdab",
+              "ms": 6.522208
+            },
+            {
+              "operation": "GET",
+              "path": "/api/v1/calls/1af8d2157e68432bb7641a4deba0b1b3/events?after=0",
+              "accept": "text/event-stream",
+              "http": 404,
+              "requestId": "9dc7ca45bb874a91a4c4d947083f736a",
+              "ms": 9.291041
+            },
+            {
+              "operation": "GET",
+              "path": "/api/v1/calls",
+              "accept": "application/json",
+              "http": 200,
+              "requestId": "67c1f5bee4944d94b0eea96ec144786e",
+              "ms": 3.818209
+            },
+            {
+              "operation": "GET",
+              "path": "/api/v1/calls/1af8d2157e68432bb7641a4deba0b1b3",
+              "accept": "application/json",
+              "http": 403,
+              "requestId": "fbe9c2721ff946298cc698b8e686c30e",
+              "ms": 6.9095
+            },
+            {
+              "operation": "GET",
+              "path": "/api/v1/calls/1af8d2157e68432bb7641a4deba0b1b3/events?after=0",
+              "accept": "application/json",
+              "http": 403,
+              "requestId": "806ae64338fe4bb7a7674117bef09fcc",
+              "ms": 3.963375
+            },
+            {
+              "operation": "GET",
+              "path": "/api/v1/calls/1af8d2157e68432bb7641a4deba0b1b3/events?after=0",
+              "accept": "text/event-stream",
+              "http": 403,
+              "requestId": "61a0761f7c264eef9825edf27de12a60",
+              "ms": 12.471334
+            },
+            {
+              "operation": "GET",
+              "path": "/api/v1/calls",
+              "accept": "application/json",
+              "http": 403,
+              "requestId": "c07c9652a2c14fcfb575f6b1af7a3215",
+              "ms": 4.108334
+            },
+            {
+              "operation": "GET",
+              "path": "/api/v1/calls/1af8d2157e68432bb7641a4deba0b1b3",
+              "accept": "application/json",
+              "http": 401,
+              "requestId": "45e8f206f8154a0bb7e61797104a6262",
+              "ms": 3.785458
+            },
+            {
+              "operation": "GET",
+              "path": "/api/v1/calls/1af8d2157e68432bb7641a4deba0b1b3/events?after=0",
+              "accept": "application/json",
+              "http": 401,
+              "requestId": "949b899749124df1aeba29a264264212",
+              "ms": 4.521958
+            },
+            {
+              "operation": "GET",
+              "path": "/api/v1/calls/1af8d2157e68432bb7641a4deba0b1b3/events?after=0",
+              "accept": "text/event-stream",
+              "http": 401,
+              "requestId": "2a6941c91f3e4b79b50ed2a5b2a1ad28",
+              "ms": 3.1895
+            },
+            {
+              "operation": "GET",
+              "path": "/api/v1/calls",
+              "accept": "application/json",
+              "http": 401,
+              "requestId": "5e0eed57e0a74289b50582b29e024a4f",
+              "ms": 5.556375
+            },
+            {
+              "operation": "management audience at MCP",
+              "tool": "get_tool_result",
+              "http": 401,
+              "requestId": "a442da4d5b594726abe604c58d074323",
+              "rpcId": "9aa8a91c9f22498b8e45bfd7a5461e52",
+              "ms": 4.315542
+            },
+            {
+              "operation": "management audience at MCP",
+              "tool": "list_remote_tool_calls",
+              "http": 401,
+              "requestId": "2f383532cc8c40cd90bd46af46451544",
+              "rpcId": "4d84b6e0b87e4c14a5ef5003744b2efe",
+              "ms": 4.375334
+            },
+            {
+              "role": "client",
+              "operation": "tools/call",
+              "exit": 0,
+              "ms": 252.685041,
+              "tool": "get_tool_result",
+              "arguments": {
+                "call_id": "56b2509983124b27b67ef40ceb5dc61b"
+              },
+              "rpcId": "3aec2ffcf7c74964b11e02ae7d8beb1d",
+              "requestId": "62c09c88691f4c0095c0c655188133b9",
+              "originRequestId": "c4705add5384418bae63857eb2e80c4e",
+              "call_id": "56b2509983124b27b67ef40ceb5dc61b"
+            },
+            {
+              "operation": "GET",
+              "path": "/api/v1/calls/56b2509983124b27b67ef40ceb5dc61b/events",
+              "accept": "application/json",
+              "http": 200,
+              "requestId": "d3de481bc8574607b9da56ef6db18765",
+              "ms": 27.642709
+            },
+            {
+              "role": "admin",
+              "operation": "ctl calls show",
+              "exit": 0,
+              "ms": 217.50675,
+              "targetId": "1af8d2157e68432bb7641a4deba0b1b3"
+            },
+            {
+              "operation": "GET",
+              "path": "/api/v1/calls/1af8d2157e68432bb7641a4deba0b1b3/events",
+              "accept": "application/json",
+              "http": 200,
+              "requestId": "00c34d86004846d5a54bd28e4ed4ec56",
+              "ms": 5.388625
+            },
+            {
+              "role": "client",
+              "operation": "tools/call",
+              "exit": 0,
+              "ms": 222.150833,
+              "tool": "get_tool_result",
+              "arguments": {
+                "call_id": "1af8d2157e68432bb7641a4deba0b1b3"
+              },
+              "rpcId": "4a24dd38c96c4de2ba84f30a3ba30d24",
+              "requestId": "fdced120209c47d681b4c428bab64148",
+              "originRequestId": "1950aa3614934b43bbbaeb0ddd1d5ccf",
+              "call_id": "1af8d2157e68432bb7641a4deba0b1b3"
+            },
+            {
+              "role": "client",
+              "operation": "tools/call",
+              "exit": 0,
+              "ms": 179.996333,
+              "tool": "list_devices",
+              "arguments": {},
+              "rpcId": "e494644628a940748d52af65ac053392",
+              "requestId": "ca6b8c4458bf4378861995a9d0b8d674"
+            },
+            {
+              "role": "admin",
+              "operation": "ctl calls show",
+              "exit": 0,
+              "ms": 204.588834,
+              "targetId": "8b166a34a83548b7880ebda5a107a34c"
+            },
+            {
+              "operation": "GET",
+              "path": "/api/v1/calls/8b166a34a83548b7880ebda5a107a34c/events",
+              "accept": "application/json",
+              "http": 200,
+              "requestId": "be2f052ef42d4baf871020f6fc277874",
+              "ms": 11.393875
+            },
+            {
+              "operation": "GET product SSE",
+              "path": "/api/v1/calls/1af8d2157e68432bb7641a4deba0b1b3/events?after=4",
+              "http": 200,
+              "requestId": "927f5fbe8dcb40fabaff1eb40f888dc3",
+              "openMs": 9.336875
+            },
+            {
+              "role": "admin",
+              "operation": "ctl devices revoke-device",
+              "exit": 0,
+              "ms": 301.678458,
+              "targetId": "dfcc065b-1eb1-498e-94a9-2de943e61a77"
+            },
+            {
+              "operation": "GET",
+              "path": "/api/v1/calls/1af8d2157e68432bb7641a4deba0b1b3/events",
+              "accept": "application/json",
+              "http": 404,
+              "requestId": "8fa868594eda43f4a110d9cfbb956f21",
+              "ms": 59.483167
+            }
+          ],
+          "observations": [
+            {
+              "source": "read-only process event correlation",
+              "requestId": "1950aa3614934b43bbbaeb0ddd1d5ccf",
+              "call_id": "1af8d2157e68432bb7641a4deba0b1b3",
+              "epoch": 1,
+              "deviceId": "dfcc065b-1eb1-498e-94a9-2de943e61a77",
+              "messageId": "e0ddbf17731f4f2b9552e2fd16e00c8b",
+              "revision": 1,
+              "server": [
+                {
+                  "event": "call.dispatch",
+                  "at": 1796314335.020642,
+                  "pid": 77653
+                },
+                {
+                  "event": "call.result",
+                  "at": 1796314335.035645,
+                  "pid": 77653
+                }
+              ],
+              "agent": [
+                {
+                  "event": "agent.receive",
+                  "at": 1796314335.019496,
+                  "pid": 77894
+                },
+                {
+                  "event": "agent.result",
+                  "at": 1796314335.020046,
+                  "pid": 77894
+                }
+              ],
+              "acceptanceMs": 1.7290840041823685
+            },
+            {
+              "source": "read-only process event correlation",
+              "requestId": "b851e8a97e574705944bdddbca299ff3",
+              "call_id": "f09afe32ade1445383c0ac0e2c1a30bc",
+              "epoch": 1,
+              "deviceId": "dfcc065b-1eb1-498e-94a9-2de943e61a77",
+              "messageId": "63442096a2614f50ae782ed2ef37fa9d",
+              "revision": 1,
+              "server": [
+                {
+                  "event": "call.dispatch",
+                  "at": 1796314335.802288,
+                  "pid": 77653
+                },
+                {
+                  "event": "call.result",
+                  "at": 1796314335.810585,
+                  "pid": 77653
+                }
+              ],
+              "agent": [
+                {
+                  "event": "agent.receive",
+                  "at": 1796314335.8014238,
+                  "pid": 77894
+                },
+                {
+                  "event": "agent.result",
+                  "at": 1796314335.8016331,
+                  "pid": 77894
+                }
+              ],
+              "acceptanceMs": 1.9829589873552322
+            },
+            {
+              "source": "read-only process event correlation",
+              "requestId": "c4705add5384418bae63857eb2e80c4e",
+              "call_id": "56b2509983124b27b67ef40ceb5dc61b",
+              "epoch": 1,
+              "deviceId": "dfcc065b-1eb1-498e-94a9-2de943e61a77",
+              "messageId": "9e3f364e51d241eeb3e73e493cc237ed",
+              "revision": 1,
+              "server": [
+                {
+                  "event": "call.dispatch",
+                  "at": 1796314374.1936169,
+                  "pid": 77653
+                },
+                {
+                  "event": "call.result",
+                  "at": 1796314374.205371,
+                  "pid": 77653
+                }
+              ],
+              "agent": [
+                {
+                  "event": "agent.receive",
+                  "at": 1796314374.192344,
+                  "pid": 77894
+                },
+                {
+                  "event": "agent.result",
+                  "at": 1796314374.1931221,
+                  "pid": 77894
+                }
+              ],
+              "acceptanceMs": 1.8132079858332872
+            }
+          ],
+          "servers": [
+            {
+              "pid": 77653,
+              "buildSha": "7ac6928242e6d896a94af1280aee4e1773f5311bfd1f9559b451d4329b4b0166",
+              "instanceId": "ba909ba4-abbc-4fc6-9a03-19164dc0b727",
+              "controlledCrash": true,
+              "exit": -9
+            },
+            {
+              "pid": 78819,
+              "buildSha": "7ac6928242e6d896a94af1280aee4e1773f5311bfd1f9559b451d4329b4b0166",
+              "instanceId": "ba909ba4-abbc-4fc6-9a03-19164dc0b727",
+              "exit": 0
+            }
+          ],
+          "migration": {
+            "schemaVersion": 5,
+            "instanceId": "ba909ba4-abbc-4fc6-9a03-19164dc0b727",
+            "origin": "http://127.0.0.1:58564",
+            "migration": "created"
+          },
+          "principals": {
+            "client": {
+              "resource": "http://127.0.0.1:58564/mcp",
+              "scope": "devices:read calls:read",
+              "subjectHash": "ffa14286e7801aa8"
+            },
+            "admin": {
+              "resource": "http://127.0.0.1:58564/api/v1",
+              "scope": "admin:manage calls:read",
+              "subjectHash": "836f80ec0d55173f"
+            },
+            "reader": {
+              "resource": "http://127.0.0.1:58564/mcp",
+              "scope": "calls:read",
+              "subjectHash": "ffa14286e7801aa8"
+            },
+            "read-admin": {
+              "resource": "http://127.0.0.1:58564/api/v1",
+              "scope": "calls:read",
+              "subjectHash": "836f80ec0d55173f"
+            },
+            "other": {
+              "resource": "http://127.0.0.1:58564/mcp",
+              "scope": "calls:read",
+              "subjectHash": "e610f568601addb7"
+            },
+            "basic": {
+              "resource": "http://127.0.0.1:58564/mcp",
+              "scope": "devices:read",
+              "subjectHash": "ffa14286e7801aa8"
+            }
+          },
+          "pairing": {
+            "grantId": "d4219e3e-694d-4d68-9f2c-464b3e8d808d",
+            "expiresAt": 1796314634,
+            "origin": "http://127.0.0.1:58564",
+            "instanceId": "ba909ba4-abbc-4fc6-9a03-19164dc0b727",
+            "deviceId": "dfcc065b-1eb1-498e-94a9-2de943e61a77"
+          },
+          "registry": [
+            "server_info",
+            "list_devices",
+            "get_device_info",
+            "get_tool_result",
+            "list_remote_tool_calls"
+          ],
+          "registeredDeviceInput": {
+            "type": "object",
+            "properties": {
+              "deviceId": {
+                "type": "string",
+                "maxLength": 128
+              },
+              "async": {
+                "type": "boolean",
+                "description": "Requires agentEventTime on the connected device."
+              }
+            },
+            "required": [
+              "deviceId"
+            ],
+            "additionalProperties": false
+          },
+          "device": {
+            "deviceId": "dfcc065b-1eb1-498e-94a9-2de943e61a77",
+            "name": "M8 Mac",
+            "epoch": 1,
+            "status": "online",
+            "agentEventTime": true
+          },
+          "accepted": {
+            "call_id": "1af8d2157e68432bb7641a4deba0b1b3",
+            "tool": "get_device_info",
+            "deviceId": "dfcc065b-1eb1-498e-94a9-2de943e61a77",
+            "requestId": "1950aa3614934b43bbbaeb0ddd1d5ccf",
+            "rpcId": "30a86f8eb23d4e4a8e0815c9667e7a12",
+            "state": "queued",
+            "revision": 1,
+            "messageId": null,
+            "epoch": null,
+            "result": null,
+            "resultSha256": null,
+            "error": null
+          },
+          "confirmed": {
+            "call_id": "1af8d2157e68432bb7641a4deba0b1b3",
+            "tool": "get_device_info",
+            "deviceId": "dfcc065b-1eb1-498e-94a9-2de943e61a77",
+            "requestId": "1950aa3614934b43bbbaeb0ddd1d5ccf",
+            "rpcId": "30a86f8eb23d4e4a8e0815c9667e7a12",
+            "state": "succeeded",
+            "revision": 1,
+            "messageId": "e0ddbf17731f4f2b9552e2fd16e00c8b",
+            "epoch": 1,
+            "result": {
+              "agentVersion": "0.1.0",
+              "architecture": "arm64",
+              "capabilities": [
+                "get_device_info"
+              ],
+              "os": "Darwin",
+              "hostnameSha256": "11aa8544ad5229d95fa04050cbe1a3f61d6dfe730e6f7b8a60d676a6f358cf32"
+            },
+            "resultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518",
+            "error": null
+          },
+          "synchronous": {
+            "agentVersion": "0.1.0",
+            "architecture": "arm64",
+            "capabilities": [
+              "get_device_info"
+            ],
+            "os": "Darwin",
+            "call_id": "f09afe32ade1445383c0ac0e2c1a30bc",
+            "requestId": "b851e8a97e574705944bdddbca299ff3",
+            "deviceId": "dfcc065b-1eb1-498e-94a9-2de943e61a77",
+            "messageId": "63442096a2614f50ae782ed2ef37fa9d",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded",
+            "hostnameSha256": "11aa8544ad5229d95fa04050cbe1a3f61d6dfe730e6f7b8a60d676a6f358cf32"
+          },
+          "deviceClocks": [
+            {
+              "state": "acknowledged",
+              "seq": 4,
+              "source": "agent",
+              "agentEvent": "agent.ack",
+              "agentTime": "2026-12-03T16:12:15.019554+00:00",
+              "serverTime": "2026-12-03T16:12:15.026402+00:00",
+              "epoch": 1
+            },
+            {
+              "state": "succeeded",
+              "seq": 5,
+              "source": "agent",
+              "agentEvent": "agent.result",
+              "agentTime": "2026-12-03T16:12:15.019900+00:00",
+              "serverTime": "2026-12-03T16:12:15.034625+00:00",
+              "epoch": 1
+            }
+          ],
+          "cursor": {
+            "observerRequestId": "e6209300b28f47448488a3c7dd845cd0",
+            "closedAtNs": 1796314343676593000,
+            "after": 1,
+            "resumed": [
+              2,
+              3
+            ],
+            "samePage": [
+              2,
+              3
+            ],
+            "remaining": [
+              4,
+              5
+            ],
+            "firstPageTruncated": true,
+            "events": [
+              {
+                "call_id": "1af8d2157e68432bb7641a4deba0b1b3",
+                "seq": 1,
+                "revision": 1,
+                "type": "queued",
+                "state": "queued",
+                "serverTime": "2026-12-03T16:12:15.008799+00:00",
+                "detail": {
+                  "requestId": "1950aa3614934b43bbbaeb0ddd1d5ccf"
+                },
+                "source": "server"
+              },
+              {
+                "call_id": "1af8d2157e68432bb7641a4deba0b1b3",
+                "seq": 2,
+                "revision": 1,
+                "type": "dispatching",
+                "state": "dispatching",
+                "serverTime": "2026-12-03T16:12:15.017652+00:00",
+                "detail": {
+                  "epoch": 1,
+                  "messageId": "e0ddbf17731f4f2b9552e2fd16e00c8b"
+                },
+                "source": "server"
+              },
+              {
+                "call_id": "1af8d2157e68432bb7641a4deba0b1b3",
+                "seq": 3,
+                "revision": 1,
+                "type": "dispatched",
+                "state": "dispatched",
+                "serverTime": "2026-12-03T16:12:15.020038+00:00",
+                "detail": {
+                  "epoch": 1,
+                  "messageId": "e0ddbf17731f4f2b9552e2fd16e00c8b"
+                },
+                "source": "server"
+              },
+              {
+                "call_id": "1af8d2157e68432bb7641a4deba0b1b3",
+                "seq": 4,
+                "revision": 1,
+                "type": "acknowledged",
+                "state": "acknowledged",
+                "serverTime": "2026-12-03T16:12:15.026402+00:00",
+                "detail": {
+                  "agentTime": "2026-12-03T16:12:15.019554+00:00",
+                  "epoch": 1,
+                  "messageId": "e0ddbf17731f4f2b9552e2fd16e00c8b"
+                },
+                "source": "agent"
+              },
+              {
+                "call_id": "1af8d2157e68432bb7641a4deba0b1b3",
+                "seq": 5,
+                "revision": 1,
+                "type": "succeeded",
+                "state": "succeeded",
+                "serverTime": "2026-12-03T16:12:15.034625+00:00",
+                "detail": {
+                  "agentTime": "2026-12-03T16:12:15.019900+00:00",
+                  "epoch": 1,
+                  "messageId": "e0ddbf17731f4f2b9552e2fd16e00c8b",
+                  "resultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518"
+                },
+                "source": "agent"
+              }
+            ],
+            "endFrame": {
+              "nextAfter": 3,
+              "hasMore": true,
+              "truncated": true,
+              "reason": "limit"
+            }
+          },
+          "refusals": [
+            {
+              "role": "other",
+              "detail": {
+                "code": "call_not_found",
+                "requestId": "b06040924b094519af5b94a54c218093"
+              },
+              "list": {
+                "calls": [],
+                "nextCursor": null
+              }
+            },
+            {
+              "role": "basic",
+              "detail": {
+                "code": "authorization_changed",
+                "requestId": "4797ffa377e240e2bfa28522731ae1a6"
+              },
+              "list": {
+                "code": "authorization_changed",
+                "requestId": "d6bb3ead45c64ef48408c7910dcaa78f"
+              }
+            }
+          ],
+          "aclDispatchCounts": [
+            2,
+            2
+          ],
+          "requestStreamClosures": [
+            {
+              "call_id": "56b2509983124b27b67ef40ceb5dc61b",
+              "rpcId": "a592ee34e2804657be91c2d721e4d030",
+              "requestId": "c4705add5384418bae63857eb2e80c4e",
+              "transport": "POST /mcp",
+              "clientClosedNs": 1796314374187713000,
+              "confirmedAt": "2026-12-03T16:12:54.204250+00:00",
+              "resultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518",
+              "confirmedAfterClose": true
+            }
+          ],
+          "interruption": {
+            "call_id": "8b166a34a83548b7880ebda5a107a34c",
+            "requestId": "98cf9ae007fa42369fc8de84f87711e7",
+            "rpcId": "f1f3417682f249ebb2a4bebf5c4e9489",
+            "deviceId": "dfcc065b-1eb1-498e-94a9-2de943e61a77",
+            "messageId": "756ab7884fb146d499e7c368709afa45",
+            "epoch": 1,
+            "revision": 1,
+            "acceptResponseMs": 28.735875035636127,
+            "stoppedStoreState": "dispatched",
+            "stoppedStoreEvents": [
+              [
+                1,
+                1,
+                "queued"
+              ],
+              [
+                2,
+                1,
+                "dispatching"
+              ],
+              [
+                3,
+                1,
+                "dispatched"
+              ]
+            ],
+            "serverExit": -9,
+            "recovered": {
+              "call_id": "8b166a34a83548b7880ebda5a107a34c",
+              "tool": "get_device_info",
+              "deviceId": "dfcc065b-1eb1-498e-94a9-2de943e61a77",
+              "requestId": "98cf9ae007fa42369fc8de84f87711e7",
+              "rpcId": "f1f3417682f249ebb2a4bebf5c4e9489",
+              "state": "reconciling",
+              "revision": 1,
+              "messageId": "756ab7884fb146d499e7c368709afa45",
+              "epoch": 1,
+              "result": null,
+              "resultSha256": null,
+              "error": "restart_without_confirmed_result"
+            },
+            "events": [
+              {
+                "call_id": "8b166a34a83548b7880ebda5a107a34c",
+                "seq": 1,
+                "revision": 1,
+                "type": "queued",
+                "state": "queued",
+                "serverTime": "2026-12-03T16:12:54.492210+00:00",
+                "detail": {
+                  "requestId": "98cf9ae007fa42369fc8de84f87711e7"
+                },
+                "source": "server"
+              },
+              {
+                "call_id": "8b166a34a83548b7880ebda5a107a34c",
+                "seq": 2,
+                "revision": 1,
+                "type": "dispatching",
+                "state": "dispatching",
+                "serverTime": "2026-12-03T16:12:54.509386+00:00",
+                "detail": {
+                  "epoch": 1,
+                  "messageId": "756ab7884fb146d499e7c368709afa45"
+                },
+                "source": "server"
+              },
+              {
+                "call_id": "8b166a34a83548b7880ebda5a107a34c",
+                "seq": 3,
+                "revision": 1,
+                "type": "dispatched",
+                "state": "dispatched",
+                "serverTime": "2026-12-03T16:12:54.513339+00:00",
+                "detail": {
+                  "epoch": 1,
+                  "messageId": "756ab7884fb146d499e7c368709afa45"
+                },
+                "source": "server"
+              },
+              {
+                "call_id": "8b166a34a83548b7880ebda5a107a34c",
+                "seq": 4,
+                "revision": 1,
+                "type": "reconciling",
+                "state": "reconciling",
+                "serverTime": "2026-12-03T16:12:56.146735+00:00",
+                "detail": {
+                  "error": "restart_without_confirmed_result"
+                },
+                "source": "server"
+              }
+            ],
+            "agentReceives": 1,
+            "agentReplies": 1,
+            "dispatchPids": [
+              77653
+            ],
+            "unconfirmedWindowObserved": true
+          },
+          "restart": {
+            "call_id": "1af8d2157e68432bb7641a4deba0b1b3",
+            "epochAfterReconnect": 2,
+            "confirmed": {
+              "call_id": "1af8d2157e68432bb7641a4deba0b1b3",
+              "tool": "get_device_info",
+              "deviceId": "dfcc065b-1eb1-498e-94a9-2de943e61a77",
+              "requestId": "1950aa3614934b43bbbaeb0ddd1d5ccf",
+              "rpcId": "30a86f8eb23d4e4a8e0815c9667e7a12",
+              "state": "succeeded",
+              "revision": 1,
+              "messageId": "e0ddbf17731f4f2b9552e2fd16e00c8b",
+              "epoch": 1,
+              "result": {
+                "agentVersion": "0.1.0",
+                "architecture": "arm64",
+                "capabilities": [
+                  "get_device_info"
+                ],
+                "os": "Darwin",
+                "hostnameSha256": "11aa8544ad5229d95fa04050cbe1a3f61d6dfe730e6f7b8a60d676a6f358cf32"
+              },
+              "resultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518",
+              "error": null
+            },
+            "events": [
+              {
+                "call_id": "1af8d2157e68432bb7641a4deba0b1b3",
+                "seq": 1,
+                "revision": 1,
+                "type": "queued",
+                "state": "queued",
+                "serverTime": "2026-12-03T16:12:15.008799+00:00",
+                "detail": {
+                  "requestId": "1950aa3614934b43bbbaeb0ddd1d5ccf"
+                },
+                "source": "server"
+              },
+              {
+                "call_id": "1af8d2157e68432bb7641a4deba0b1b3",
+                "seq": 2,
+                "revision": 1,
+                "type": "dispatching",
+                "state": "dispatching",
+                "serverTime": "2026-12-03T16:12:15.017652+00:00",
+                "detail": {
+                  "epoch": 1,
+                  "messageId": "e0ddbf17731f4f2b9552e2fd16e00c8b"
+                },
+                "source": "server"
+              },
+              {
+                "call_id": "1af8d2157e68432bb7641a4deba0b1b3",
+                "seq": 3,
+                "revision": 1,
+                "type": "dispatched",
+                "state": "dispatched",
+                "serverTime": "2026-12-03T16:12:15.020038+00:00",
+                "detail": {
+                  "epoch": 1,
+                  "messageId": "e0ddbf17731f4f2b9552e2fd16e00c8b"
+                },
+                "source": "server"
+              },
+              {
+                "call_id": "1af8d2157e68432bb7641a4deba0b1b3",
+                "seq": 4,
+                "revision": 1,
+                "type": "acknowledged",
+                "state": "acknowledged",
+                "serverTime": "2026-12-03T16:12:15.026402+00:00",
+                "detail": {
+                  "agentTime": "2026-12-03T16:12:15.019554+00:00",
+                  "epoch": 1,
+                  "messageId": "e0ddbf17731f4f2b9552e2fd16e00c8b"
+                },
+                "source": "agent"
+              },
+              {
+                "call_id": "1af8d2157e68432bb7641a4deba0b1b3",
+                "seq": 5,
+                "revision": 1,
+                "type": "succeeded",
+                "state": "succeeded",
+                "serverTime": "2026-12-03T16:12:15.034625+00:00",
+                "detail": {
+                  "agentTime": "2026-12-03T16:12:15.019900+00:00",
+                  "epoch": 1,
+                  "messageId": "e0ddbf17731f4f2b9552e2fd16e00c8b",
+                  "resultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518"
+                },
+                "source": "agent"
+              }
+            ]
+          },
+          "subscriptionRevocation": {
+            "deviceId": "dfcc065b-1eb1-498e-94a9-2de943e61a77",
+            "after": 5,
+            "end": {
+              "reason": "call_not_found",
+              "status": 404,
+              "nextAfter": 5
+            }
+          },
+          "agent": {
+            "pid": 77894,
+            "exit": 1
+          },
+          "issuer": {
+            "pid": 77644,
+            "exit": 0
+          },
+          "finished": "2026-12-03T16:12:58.368467+00:00"
+        },
+        "regressions": {
+          "unittest": {
+            "command": [
+              "python3",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests",
+              "-v"
+            ],
+            "started": 1796314175.885691,
+            "elapsedSeconds": 45.447,
+            "exit": 0,
+            "receipt": {
+              "path": "runtime/m8-r5/suite.json",
+              "sha256": "f3668400e1d2352e2d5b462262342d20ffd37a99baed5c09045c7f917fa0b030"
+            },
+            "output": {
+              "path": "runtime/m8-r5/suite.log",
+              "sha256": "64049038a4f4109ac8b260c259206a28293e0ff4f3bd2d52558f08588b759b5b"
+            },
+            "cases": 67
+          },
+          "m2": {
+            "command": [
+              "python3",
+              "scripts/accept_m2.py"
+            ],
+            "started": 1796314065.25222,
+            "elapsedSeconds": 303.73,
+            "exit": 0,
+            "receipt": {
+              "path": "runtime/m8-r5/m2.json",
+              "sha256": "bc1464c6505aee2ea8b9e7bff84fbb4dd06adf218daaea0790a311be13ab65e2"
+            },
+            "output": {
+              "path": "runtime/m8-r5/m2.log",
+              "sha256": "0c6608acd028b16d911f886026bb454f3453f9b4016d51b3eb4788bcd1926f09"
+            },
+            "data": {
+              "path": "runtime/m2-evidence.xagj8c8v/m2-acceptance.json",
+              "sha256": "1a7463cb93b2e7740096de678298306f61f68e025d62d33697eb8fe404cc5ff7"
+            },
+            "commands": 19,
+            "httpExchanges": 24,
+            "serverExit": 0
+          },
+          "m3": {
+            "command": [
+              "python3",
+              "scripts/accept_m3.py",
+              "--stage",
+              "4",
+              "--report",
+              "runtime/m8-r5/m3-data.json"
+            ],
+            "started": 1796314274.090553,
+            "elapsedSeconds": 157.258,
+            "exit": 0,
+            "receipt": {
+              "path": "runtime/m8-r5/m3.json",
+              "sha256": "3007acf3644df595cf5ef6b88cf1434e2a2f4d3b6cff6620ddba793465b9b3b6"
+            },
+            "output": {
+              "path": "runtime/m8-r5/m3.log",
+              "sha256": "f156e93d327f3810c195b7ec0f2cb1bf126dba0e08bea97cd433d18e89018480"
+            },
+            "checks": 63,
+            "commands": 29,
+            "data": {
+              "path": "runtime/m8-r5/m3-data.json",
+              "sha256": "cf1eeda17fc9e635eb61cbe36717ceb7add54bf978cefc1ad4630897e74d931c"
+            },
+            "embeddedSuite": {
+              "command": "python3 -m unittest discover -s tests -v",
+              "exit": 0,
+              "summary": "Ran 67 tests in 95.274s"
+            }
+          },
+          "m4": {
+            "command": [
+              "python3",
+              "scripts/accept_m4.py",
+              "--through",
+              "4",
+              "--report",
+              "runtime/m8-r5/m4-data.json"
+            ],
+            "started": 1796314226.796372,
+            "elapsedSeconds": 39.452,
+            "exit": 0,
+            "receipt": {
+              "path": "runtime/m8-r5/m4.json",
+              "sha256": "7b1cee112dbce62c4af5053b603c40e3525c29fe89b3b0cfd03aab007c5b58e4"
+            },
+            "output": {
+              "path": "runtime/m8-r5/m4.log",
+              "sha256": "ac753beaacfcefd13d0e0222185dfa9e0cdfb45cc97aaab774d85e8888643b02"
+            },
+            "checks": 53,
+            "commands": 46,
+            "data": {
+              "path": "runtime/m8-r5/m4-data.json",
+              "sha256": "ad820cad71fea77f40d4536de48105dd077eadf222d62094ff9e1a34b2aa0eb3"
+            }
+          },
+          "m4-isolation": {
+            "command": [
+              "python3",
+              "scripts/accept_m4_isolation.py",
+              "--report",
+              "runtime/m8-r5/m4-isolation-data.json"
+            ],
+            "started": 1796314280.004317,
+            "elapsedSeconds": 14.509,
+            "exit": 0,
+            "receipt": {
+              "path": "runtime/m8-r5/m4-isolation.json",
+              "sha256": "17bd8645c5bc7a691e21025cce8a18871601de19c36a5b93d99ff25f4afc6dfb"
+            },
+            "output": {
+              "path": "runtime/m8-r5/m4-isolation.log",
+              "sha256": "695650734f6bd86892c42fe4d6abe72ee306efd8e01ffc62bff7b678383a9fa4"
+            },
+            "checks": 25,
+            "commands": 12,
+            "data": {
+              "path": "runtime/m8-r5/m4-isolation-data.json",
+              "sha256": "c5c43fc78b3d221d95691bdd4a158de64d658483c25bed94979f82fc66b13991"
+            }
+          },
+          "m7": {
+            "command": [
+              "python3",
+              "scripts/accept_m7.py",
+              "--through",
+              "4",
+              "--upgrade-paired",
+              "--report",
+              "runtime/m8-r5/m7-data.json"
+            ],
+            "started": 1796314323.975775,
+            "elapsedSeconds": 143.8,
+            "exit": 0,
+            "receipt": {
+              "path": "runtime/m8-r5/m7.json",
+              "sha256": "d29b7ee21c278d02842086342068c643c30bbac907b00d0dcca6e84082e2ebed"
+            },
+            "output": {
+              "path": "runtime/m8-r5/m7.log",
+              "sha256": "50e411eda1d39e3002c9948dd25dfe005b03a74b6b13c5bff3e2955de60dbc49"
+            },
+            "checks": 107,
+            "commands": 98,
+            "data": {
+              "path": "runtime/m8-r5/m7-data.json",
+              "sha256": "f15c7fe020c037ebc6ebca6a8c500423632a81ada352722752bad0f9981cfa50"
+            }
+          }
+        }
+      },
+      "next": "Independent read-only Review on the frozen candidate."
+    }
+  ],
+  "runs": {
+    "through2": {
+      "command": [
+        "python3",
+        "scripts/accept_m8.py",
+        "--through",
+        "2",
+        "--report",
+        "runtime/m8-r5/through2-data.json"
+      ],
+      "started": 1796314043.519103,
+      "elapsedSeconds": 12.362,
+      "exit": 0,
+      "receipt": {
+        "path": "runtime/m8-r5/through2.json",
+        "sha256": "02cbeb5a4cc2b2be7f423fa2e6fc28ce860c0159fac97f3ec152ddb96cafe265"
+      },
+      "output": {
+        "path": "runtime/m8-r5/through2.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "data": {
+        "path": "runtime/m8-r5/through2-data.json",
+        "sha256": "519f65afa3d26ad8b0a3540e8cf5d90cc8017991478555c8f85b94498acc8325"
+      }
+    },
+    "upgrade4": {
+      "command": [
+        "python3",
+        "scripts/accept_m8.py",
+        "--upgrade-policy",
+        "M4",
+        "--report",
+        "runtime/m8-r5/upgrade4-data.json"
+      ],
+      "started": 1796314131.5259762,
+      "elapsedSeconds": 31.919,
+      "exit": 0,
+      "receipt": {
+        "path": "runtime/m8-r5/upgrade4.json",
+        "sha256": "4bfeb82b9afe385ad6145c7822e627dd45fd2cba4767e6a865a488615e66f0b0"
+      },
+      "output": {
+        "path": "runtime/m8-r5/upgrade4.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "data": {
+        "path": "runtime/m8-r5/upgrade4-data.json",
+        "sha256": "e0876c841c8aa01493a7c022d0f3b4f8397aed6fb52b3bfa2d36d6a0b014d5b6"
+      }
+    },
+    "upgrade7": {
+      "command": [
+        "python3",
+        "scripts/accept_m8.py",
+        "--upgrade-policy",
+        "M7",
+        "--report",
+        "runtime/m8-r5/upgrade7-data.json"
+      ],
+      "started": 1796314175.885175,
+      "elapsedSeconds": 28.437,
+      "exit": 0,
+      "receipt": {
+        "path": "runtime/m8-r5/upgrade7.json",
+        "sha256": "4f71fcda5d49517dbc76bfa5aec6db29febb4a1020b707f4798addb7ef18b929"
+      },
+      "output": {
+        "path": "runtime/m8-r5/upgrade7.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "data": {
+        "path": "runtime/m8-r5/upgrade7-data.json",
+        "sha256": "230c8640e6adb5d6c68dc12fbd85d188144ead631e723aeb11eb222ea75f9129"
+      }
+    },
+    "queued": {
+      "command": [
+        "python3",
+        "scripts/accept_m8.py",
+        "--pre-dispatch-crash",
+        "--report",
+        "runtime/m8-r5/queued-data.json"
+      ],
+      "started": 1796314131.525756,
+      "elapsedSeconds": 20.146,
+      "exit": 0,
+      "receipt": {
+        "path": "runtime/m8-r5/queued.json",
+        "sha256": "75fea922e823958aa5f182b6f4a894335e8b200b466842cf47c90aa7e312ccb7"
+      },
+      "output": {
+        "path": "runtime/m8-r5/queued.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "data": {
+        "path": "runtime/m8-r5/queued-data.json",
+        "sha256": "047db4b9741b7336e3805137055911b64a3b95c92e0e0aa226a6302176f3684b"
+      }
+    },
+    "legacy4": {
+      "command": [
+        "python3",
+        "scripts/accept_m8.py",
+        "--legacy-agent",
+        "M4",
+        "--report",
+        "runtime/m8-r5/legacy4-data.json"
+      ],
+      "started": 1796314175.885553,
+      "elapsedSeconds": 15.638,
+      "exit": 0,
+      "receipt": {
+        "path": "runtime/m8-r5/legacy4.json",
+        "sha256": "3621482c4a32ef34f931418fdf2c3eafecee48dbeab91db04cb068cb8748de63"
+      },
+      "output": {
+        "path": "runtime/m8-r5/legacy4.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "data": {
+        "path": "runtime/m8-r5/legacy4-data.json",
+        "sha256": "f42d9f757ad98370e566ef43b1018a6d254d7a746b7a0c2f56bc99590dd613e0"
+      }
+    },
+    "legacy7": {
+      "command": [
+        "python3",
+        "scripts/accept_m8.py",
+        "--legacy-agent",
+        "M7",
+        "--report",
+        "runtime/m8-r5/legacy7-data.json"
+      ],
+      "started": 1796314131.525749,
+      "elapsedSeconds": 19.309,
+      "exit": 0,
+      "receipt": {
+        "path": "runtime/m8-r5/legacy7.json",
+        "sha256": "36a10fa49a3b4382d4d7d9d2080841f14b9bc11bfaa44d2f2a56e3c775529b22"
+      },
+      "output": {
+        "path": "runtime/m8-r5/legacy7.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "data": {
+        "path": "runtime/m8-r5/legacy7-data.json",
+        "sha256": "417a932f357db25d022f245a48c543bce7b57e20d7f67e69f9f25407417e28ba"
+      }
+    },
+    "through3": {
+      "command": [
+        "python3",
+        "scripts/accept_m8.py",
+        "--through",
+        "3",
+        "--report",
+        "runtime/m8-r5/through3-data.json"
+      ],
+      "started": 1796314226.796638,
+      "elapsedSeconds": 31.094,
+      "exit": 0,
+      "receipt": {
+        "path": "runtime/m8-r5/through3.json",
+        "sha256": "f7b66c146bfd029ba32f8ce11b3394013f2d8ab48a8ccfb0e1b2cfa7cdf2705c"
+      },
+      "output": {
+        "path": "runtime/m8-r5/through3.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "data": {
+        "path": "runtime/m8-r5/through3-data.json",
+        "sha256": "7e7e629d0a30ca2090972848e247089791c0b9fb7d1299729cb322c5f1db765f"
+      }
+    },
+    "through4": {
+      "command": [
+        "python3",
+        "scripts/accept_m8.py",
+        "--through",
+        "4",
+        "--report",
+        "runtime/m8-r5/through4-data.json"
+      ],
+      "started": 1796314280.004317,
+      "elapsedSeconds": 18.771,
+      "exit": 0,
+      "receipt": {
+        "path": "runtime/m8-r5/through4.json",
+        "sha256": "b049e5cd736bcdf084a444e121541a49293222cc74eefb9ce2a3215032671df7"
+      },
+      "output": {
+        "path": "runtime/m8-r5/through4.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "data": {
+        "path": "runtime/m8-r5/through4-data.json",
+        "sha256": "eab7fb8056d7a46d1a52d58c8099d00b22bb75a4a0681e32df940e9f2a7001a5"
+      }
+    },
+    "final": {
+      "command": [
+        "python3",
+        "scripts/accept_m8.py",
+        "--through",
+        "5",
+        "--report",
+        "runtime/m8-r5/final-data.json"
+      ],
+      "started": 1796314323.975744,
+      "elapsedSeconds": 54.814,
+      "exit": 0,
+      "receipt": {
+        "path": "runtime/m8-r5/final.json",
+        "sha256": "7642dbb4cc7fd735bf7d12031df9902865adcc64a916042d4660de5e11974b3c"
+      },
+      "output": {
+        "path": "runtime/m8-r5/final.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "data": {
+        "path": "runtime/m8-r5/final-data.json",
+        "sha256": "f194693ab98d7526ea0c858c17223af3359714d033b42a477be64038551e9097"
+      }
+    },
+    "final-upgrade4": {
+      "command": [
+        "python3",
+        "scripts/accept_m8.py",
+        "--upgrade-policy",
+        "M4",
+        "--report",
+        "runtime/m8-r5/final-upgrade4-data.json"
+      ],
+      "started": 1796314360.048193,
+      "elapsedSeconds": 61.773,
+      "exit": 0,
+      "receipt": {
+        "path": "runtime/m8-r5/final-upgrade4.json",
+        "sha256": "793763bc04f1f6fd00d93eb14452baecb94fea9a7178bfc41b0f741062d662b8"
+      },
+      "output": {
+        "path": "runtime/m8-r5/final-upgrade4.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "data": {
+        "path": "runtime/m8-r5/final-upgrade4-data.json",
+        "sha256": "cfb43e87c3022bf25377e3fb3e706812d02b1647bbe23d25e5cabe00bd91bf78"
+      }
+    },
+    "final-legacy4": {
+      "command": [
+        "python3",
+        "scripts/accept_m8.py",
+        "--legacy-agent",
+        "M4",
+        "--report",
+        "runtime/m8-r5/final-legacy4-data.json"
+      ],
+      "started": 1796314429.1339788,
+      "elapsedSeconds": 34.01,
+      "exit": 0,
+      "receipt": {
+        "path": "runtime/m8-r5/final-legacy4.json",
+        "sha256": "fe7717f7e84b10a279963a2920465cdf330c1b111a3e04b448240d92067b1438"
+      },
+      "output": {
+        "path": "runtime/m8-r5/final-legacy4.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "data": {
+        "path": "runtime/m8-r5/final-legacy4-data.json",
+        "sha256": "46c886bec0fb867e66c1971f927ff9cd7496d2e2baf1d47813908a7cf98b27fd"
+      }
+    },
+    "final-upgrade7": {
+      "command": [
+        "python3",
+        "scripts/accept_m8.py",
+        "--upgrade-policy",
+        "M7",
+        "--report",
+        "runtime/m8-r5/final-upgrade7-data.json"
+      ],
+      "started": 1796314440.027765,
+      "elapsedSeconds": 44.931,
+      "exit": 0,
+      "receipt": {
+        "path": "runtime/m8-r5/final-upgrade7.json",
+        "sha256": "e39eac02bfe40e6f4975c72d777cd64a9bec2fc8aa28e68d4195b7dd4655e728"
+      },
+      "output": {
+        "path": "runtime/m8-r5/final-upgrade7.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "data": {
+        "path": "runtime/m8-r5/final-upgrade7-data.json",
+        "sha256": "7fb93cd11b030b4a490851e01a93c9b167157b3d69f6377b7e96f8d52c4af399"
+      }
+    },
+    "final-legacy7": {
+      "command": [
+        "python3",
+        "scripts/accept_m8.py",
+        "--legacy-agent",
+        "M7",
+        "--report",
+        "runtime/m8-r5/final-legacy7-data.json"
+      ],
+      "started": 1796314429.133986,
+      "elapsedSeconds": 34.025,
+      "exit": 0,
+      "receipt": {
+        "path": "runtime/m8-r5/final-legacy7.json",
+        "sha256": "b0d1730ad5712da7f0d6db3bafa6a0f785658da1b24e01be16bb4c3730d28c12"
+      },
+      "output": {
+        "path": "runtime/m8-r5/final-legacy7.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "data": {
+        "path": "runtime/m8-r5/final-legacy7-data.json",
+        "sha256": "28926d0cabc47da70536af5373b2870233ccac689939f955d36e1f6ae1a3ac04"
+      }
+    },
+    "final-queued": {
+      "command": [
+        "python3",
+        "scripts/accept_m8.py",
+        "--pre-dispatch-crash",
+        "--report",
+        "runtime/m8-r5/final-queued-data.json"
+      ],
+      "started": 1796314323.9757462,
+      "elapsedSeconds": 24.971,
+      "exit": 0,
+      "receipt": {
+        "path": "runtime/m8-r5/final-queued.json",
+        "sha256": "77e5daf48140da70b5f8982d85bfb1b166b4cbcbb83d543031610160ff3be0f9"
+      },
+      "output": {
+        "path": "runtime/m8-r5/final-queued.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "data": {
+        "path": "runtime/m8-r5/final-queued-data.json",
+        "sha256": "d72e64c9c8eb40970d790c7cfda90ebda5f393287f9111a876771cf63d002b43"
+      }
+    }
+  },
+  "failedAttempts": [],
+  "evidenceClasses": {
+    "actual": "Isolated local issuer, CLI, server and paired Mac agent over MCP, product event SSE and authorized management APIs.",
+    "controlled": "Pre-dispatch suspension exists only in a test subprocess. Dispatch-window kill used the real worker and observed its actual stored state.",
+    "fixture": "Unit tests for malformed ledgers, migrations, concurrency, stale receipts and policy defects. Negative fixtures in historical regression drivers retain their original labels.",
+    "readOnlyObservation": "Stopped SQLite store, correlated server/agent process events, native receipts and Git/archive hashes."
+  },
+  "boundaries": [
+    "Only device-level get_device_info, with no workspaceId. M7 protects compatibility.",
+    "A reconciling call has no confirmed durable result. Agent log observations do not promote it to success. Old-connection reconciliation remains M14; writes and single side effects remain M16; explicit execution corrections remain M9.",
+    "Independent Review, human acceptance, branch commit and remote publication have separate gates."
+  ]
+}

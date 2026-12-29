@@ -1,0 +1,389 @@
+{
+  "reportSchema": "meadeo-mcp-acceptance-report/v1",
+  "requirement": "req_e125b41bc5444976",
+  "title": "meadeo-mcp · M16 并发调用隔离、工作区写锁与幂等提交",
+  "revision": 16,
+  "stage": "do",
+  "status": "implementation-and-real-verification-evidence-complete-pending-independent-review",
+  "generatedAt": "2026-12-20T05:26:20Z",
+  "workspace": "/Users/model/projects/meadeo-mcp",
+  "inputCheckpoint": {
+    "commit": "1a445dd643fc8c380149ec1ab85ff4c68a3f4415",
+    "tree": "175af10ce924c5a6f597bf0f4a7248245e54db2d",
+    "sharedHead": "75d60feaa047e3c5bd90d552a229f6a042340d00",
+    "note": "按本轮交接固定输入 1a445dd6 核对；已接受方案正文仍出现旧快照文字，未沿用旧快照。未移动共享 HEAD/索引、未切分支、未提交或推送。"
+  },
+  "nativeIdentity": {
+    "inferredFromTaskText": false,
+    "accountOrModelDeclaredHere": false,
+    "note": "本报告不从需求文本、历史纠偏或前置资料推断执行账号、模型、effort 或档位；实际身份以阶段运行时原生回执为准。"
+  },
+  "deliveryConstraints": {
+    "unitTestsAdded": false,
+    "deviceActions": "文件、进程、搜索与取消动作均经真实 CLI → 自有 MCP → 自有隔离 server → 真实 Mac agent 执行；探针脚本不是单元测试。",
+    "managementActions": "服务/数据库/issuer 生命周期、配对、目标确认与 M7 工作区撤权经管理 CLI/API 或隔离启动脚本执行。",
+    "independentObservation": "SQLite 只读查询、ctl 只读视图、文件系统内容/SHA-256、JSON 与日志哈希核对仅作旁证。",
+    "credentialsPersisted": false,
+    "commitOrPushPerformed": false,
+    "sharedHeadOrIndexChanged": false
+  },
+  "baselineAudit": {
+    "checkpointPaths": 230,
+    "missingPaths": 0,
+    "modeChanges": 0,
+    "changedFromCheckpoint": [
+      "meadeo_mcp/agent.py",
+      "meadeo_mcp/cli.py",
+      "meadeo_mcp/search_sessions.py",
+      "meadeo_mcp/search_worker.py",
+      "meadeo_mcp/server/call_api.py",
+      "meadeo_mcp/server/channels.py",
+      "meadeo_mcp/server/dispatch.py",
+      "meadeo_mcp/server/httpd.py",
+      "meadeo_mcp/server/m16.py",
+      "meadeo_mcp/server/oauth.py",
+      "meadeo_mcp/server/observation_io.py",
+      "meadeo_mcp/server/protocol.py",
+      "meadeo_mcp/server/state.py",
+      "meadeo_mcp/server/store.py"
+    ],
+    "sourceSha256": {
+      "meadeo_mcp/agent.py": "74459bef730f57e13de3a0d2867b8a3ae474036a4aa5d77c1c221429755c727f",
+      "meadeo_mcp/cli.py": "320ed7c2156105682fc264fae3f20fc7be770ddbafacf195864ddccf6f551674",
+      "meadeo_mcp/search_sessions.py": "061dcaa6930b734aaba46c3a7dd9c405c312eabd9e7ffd3cee93e6027715e448",
+      "meadeo_mcp/search_worker.py": "319562a9d73180319c9fe014a74e11dbc936915cf47d3963c5a5194f8448d4c4",
+      "meadeo_mcp/server/call_api.py": "91e5e172b03a5fb75aafc83243198948361783ba44c1828e9053e5233ee873db",
+      "meadeo_mcp/server/channels.py": "b3af1638b06dc7c767f98536b86cb83766c479f8e7b36b1a8221e26ea567aa07",
+      "meadeo_mcp/server/dispatch.py": "11f0d347870b762c9df5761783024a10064c1913196bbc0e254040799e80d263",
+      "meadeo_mcp/server/httpd.py": "68caea62f52ce7130ea505511b425fece2d4dde568464c81b958ba7a3d01365b",
+      "meadeo_mcp/server/m16.py": "facc89ce85548aadfc6f2924b7ffcba51a81c6fa0dae2cf77ac95396bd2dcad2",
+      "meadeo_mcp/server/oauth.py": "4f6efc0e7643c8a6d170d23ec4ca19eb0c01da9dd7de9af9f9efdf0c2dc8c9e3",
+      "meadeo_mcp/server/observation_io.py": "abb3e6a7eacadaee5ff488474e6a76c2023148519c7a426d40c102a8bc78986a",
+      "meadeo_mcp/server/protocol.py": "58c1b766c2bd0f9eef320d29f78c9a3d1634a71ed763869485352c8aabeeb038",
+      "meadeo_mcp/server/state.py": "d749b4ded8aa15cb4095e1042a42fb82c9729606f535a246ce54138849b3d281",
+      "meadeo_mcp/server/store.py": "ab6d467775d951a1732df5c7f2d7ce72b37e58f9e66d907f3ec285cfaca852e9"
+    },
+    "changedSourceAggregateSha256": "b9747866da3d2f590dd6936e4b04cf3e3ae6b64df5564b5ba00fcaf0d76a4452",
+    "environmentExtrasPreserved": [
+      ".DS_Store",
+      "deploy/.DS_Store",
+      "locks/.DS_Store",
+      "reports/local-final-public.json"
+    ],
+    "note": "以 Git tree 对象逐文件比对工作区内容与模式，而非依赖共享索引的普通 git diff；既有 __pycache__ 与 runtime/ 证据未清理。M14 不宣称是共享 HEAD 祖先，而是按其已验收回执与集成能力核对。"
+  },
+  "prerequisites": [
+    {"id": "req_e4e643392799dd49", "title": "M5 核心文件工具、原子编辑与读回", "acceptedCommit": "7ddbe80a2b1d1632bf7ea130d9e8e1f2a7034cfc"},
+    {"id": "req_7cefd134e230a72c", "title": "M6 真实命令、进程会话、stdin 与输出分页", "acceptedCommit": "84e3793cf2a1e6a2fcf6eaaf9c091e665a188cf0"},
+    {"id": "req_54113806f4fc66dc", "title": "M8 持久异步调用、事件游标与实时结果 API", "acceptedCommit": "5e34dceb83f4a92d4db47526d22989a02e500cec"},
+    {"id": "req_34db71bcfa664426", "title": "M13 有界搜索会话、游标分页与停止", "acceptedCommit": "db7d8aa3c3948a053afa955d379abfdaf7105515"},
+    {"id": "req_ebd35998de4d44c2", "title": "M14 设备重连、租约 fencing 与离线任务恢复", "acceptedCommit": "795cbcbea78fa33e7e0beb72b132ad32a7bb526e"}
+  ],
+  "implementation": {
+    "centralModule": "meadeo_mcp/server/m16.py",
+    "integratedFiles": [
+      "meadeo_mcp/agent.py",
+      "meadeo_mcp/cli.py",
+      "meadeo_mcp/search_sessions.py",
+      "meadeo_mcp/search_worker.py",
+      "meadeo_mcp/server/call_api.py",
+      "meadeo_mcp/server/channels.py",
+      "meadeo_mcp/server/dispatch.py",
+      "meadeo_mcp/server/httpd.py",
+      "meadeo_mcp/server/m16.py",
+      "meadeo_mcp/server/oauth.py",
+      "meadeo_mcp/server/observation_io.py",
+      "meadeo_mcp/server/protocol.py",
+      "meadeo_mcp/server/state.py",
+      "meadeo_mcp/server/store.py"
+    ],
+    "capabilities": {
+      "trustedContext": "服务端校验已登记宿主适配器签名覆盖 method/path/body 摘要/宿主用户/空间/对话/序号/期限/目标版本/幂等键；以 contextId 隔离同名对话与不同宿主来源；不把 _meta、模型自报 ID、账号或资源 ID 作为授权凭证。",
+      "targetConfirmation": "独立管理挑战与确认绑定宿主用户、空间、对话、业务主体、设备、工作区、共享路径、权限及代次，使用版本比较交换阻止并发首次绑定和陈旧确认覆盖；切换目标撤销未派发旧操作并让已派发操作保持原归属。",
+      "boundedAdmission": "集中配额与有界队列，持久公平序号调度；满载返回 capacity_exhausted、资源类别与 retryAfter，不无限等待。",
+      "writeLease": "workspace 写租约含 lease_id、owner、device epoch、lease epoch、30 秒绝对期限与心跳续租；按真实物理作用域与共享目标判定冲突，默认对话私有副本，只有显式共享目标共用锁；断联进入 quarantine，经 M14 对账后释放或保留 unknown，不偷取仍可能活跃的锁。",
+      "idempotency": "幂等键与规范化请求摘要绑定宿主来源、对话、业务主体、目标版本、设备、工作区与授权代次；数据库唯一约束覆盖并发竞争；旧库缺少可靠授权代次的幂等行保留为 -1 且不参与新上下文复用。",
+      "isolationAndFencing": "调用、结果、队列、搜索、进程会话、stdin/stdout/stderr、取消与事件按 context/target/epoch 过滤并重验；保留 M6 进程与输出语义、M14 握手/心跳/fencing/离线对账、M13 有界搜索、M8 事件、M5 文件原子义务；保留 channels.py 的 lease_fenced/peer_replaced 拒收分支。",
+      "macOsBoundary": "Mac agent 使用私有工作根、HOME/TMPDIR/PWD 与环境白名单，并在执行命令时施加内核 Seatbelt 边界；实测拒绝访问 canonical 根、向沙箱外进程发信号和网络访问。"
+    }
+  },
+  "migrationProbe": {
+    "evidence": "runtime/m16-r16-do01/migrate-fixtures-55dacef5/results.json",
+    "successful": [
+      {"fixture": "m14_v11", "exitCode": 0, "userVersion": 16, "m16SchemaVerified": true, "quickCheck": "ok", "foreignKeyCheck": []},
+      {"fixture": "m14_v11_no_offline", "exitCode": 0, "userVersion": 16, "m16SchemaVerified": true, "quickCheck": "ok", "foreignKeyCheck": []},
+      {"fixture": "m6_v12", "exitCode": 0, "userVersion": 16, "m16SchemaVerified": true, "quickCheck": "ok", "foreignKeyCheck": []},
+      {"fixture": "v14", "exitCode": 0, "userVersion": 16, "m16SchemaVerified": true, "quickCheck": "ok", "foreignKeyCheck": [], "legacyIdempotencyGrantGeneration": -1},
+      {"fixture": "v15", "exitCode": 0, "userVersion": 16, "m16SchemaVerified": true, "quickCheck": "ok", "foreignKeyCheck": [], "legacyIdempotencyGrantGeneration": -1}
+    ],
+    "rejected": [
+      {"fixture": "unknown_m14_extra", "exitCode": 1, "error": "Unknown or conflicting database lineage", "schemaUnchangedOnFailure": true, "userVersionAfter": 11},
+      {"fixture": "unknown_v10_incomplete", "exitCode": 1, "error": "Incomplete database indexes", "schemaUnchangedOnFailure": true, "userVersionAfter": 10}
+    ],
+    "failedDiagnosticBundle": {
+      "path": "runtime/m16-r16-do01/migrate-fixtures-c1bea627/results.json",
+      "result": "全部 fixture 退出 1，原因是缺少 bootstrap-admin.json；仅保留为失败诊断，不作为通过凭证。"
+    },
+    "note": "成功项保留既有调用详情、进程路由/离线表、设备租约与观测保护；旧调用详情字段精确性检查为 true，quick_check 为 ok且外键检查为空。"
+  },
+  "acceptanceContractExecution": {
+    "state": "executed-on-isolated-real-runtime-no-unit-tests",
+    "commandsObserved": [
+      {
+        "pattern": "python -m meadeo_mcp --home <ctx> rpc --url <base> --method tools/call --params-file <file> --idempotency-key <key>",
+        "expectation": "同一真实请求并发提交两次返回同一 call/结果，文件只修改一次。",
+        "actual": "probe_contract.py 使用 Barrier 双并发真实 CLI 请求；同一 call 56efe30c07ee4f64a5313b0b109176cf，标记出现 1 次，终态后重复请求 idempotencyReused=true。",
+        "evidence": ["runtime/m16-r16-do01/contract-run-r16-final.log", "runtime/m16-r16-do01/e2e-14d2e59b/probe-results.json"]
+      },
+      {
+        "pattern": "python -m meadeo_mcp --home <admin> ctl --url <base> workspaces locks --id <workspace>",
+        "expectation": "显示实际 owner/epoch/expiry 与等待任务，无凭据。",
+        "actual": "exit 0；活动租约 owner-*、deviceEpoch/leaseEpoch、expiresAt 与等待 callId 均存在，secretMarkers=[]。",
+        "evidence": ["runtime/m16-r16-do01/e2e-14d2e59b/probe-results.json"]
+      },
+      {
+        "pattern": "python -m meadeo_mcp --home <ctx> rpc --url <base> --method tools/call --params-json '{\"name\":\"list_sessions\",...}'",
+        "expectation": "并发 session 输出与状态不混合，取消一个不影响另一个。",
+        "actual": "两上下文 list_sessions 各只返回自己的 session；跨上下文 kill 拒绝 process_session_not_found；本人取消 process_cancelled 且 group_gone=true，另一 session 继续运行；outputIsolation=true。",
+        "evidence": ["runtime/m16-r16-do01/e2e-14d2e59b/probe-results.json"]
+      },
+      {
+        "pattern": "python -m meadeo_mcp --home <admin> ctl --url <base> calls list --workspace <workspace> --include-queue",
+        "expectation": "可见配额/排队/冲突/锁等待，重启后无永久假锁。",
+        "actual": "exit 0；饱和期间 queuedByClass/activeByClass/heldLocks/limits 可见，重启与回收后所有工作区 leases=[] 且 counts 全 0。",
+        "evidence": ["runtime/m16-r16-do01/e2e-14d2e59b/probe-results.json", "runtime/m16-r16-do01/e2e-44ab8115/probe-results.json", "runtime/m16-r16-do01/e2e-b4c87a25/group-A-result.json", "runtime/m16-r16-do01/e2e-b4c87a25/group-B-result.json"]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "stepIndex": 0,
+      "id": "M16-a1",
+      "title": "每身份/设备/工作区配额、有界队列与可信对话绑定",
+      "status": "done",
+      "verificationRuns": [
+        {"script": "runtime/m16-r16-do01/probe_scale.py", "evidence": "runtime/m16-r16-do01/e2e-44ab8115/probe-results.json", "exitCode": 0},
+        {"script": "runtime/m16-r16-do01/probe_core_m16.py", "evidence": "runtime/m16-r16-do01/e2e-c42ef895/probe-results.json", "exitCode": 0},
+        {"script": "runtime/m16-r16-do01/probe_contract.py", "evidence": "runtime/m16-r16-do01/e2e-14d2e59b/probe-results.json", "exitCode": 0}
+      ],
+      "implementation": [
+        "m16.py 实现已登记宿主适配器验签、可信 contextId、目标挑战/确认版本 CAS 与目标切换撤销语义。",
+        "集中配额：server active 32/queue 512，device 8/64，context 2/8，subject 12/128，workspace 4/32；device read/write/process/search active 分别 4/2/2/2。",
+        "有界队列按持久 fairnessSeq 排序，满载返回 capacity_exhausted 与 retryAfter。"
+      ],
+      "actualResults": [
+        "缺失身份、缺失可信上下文、坏签名均 HTTP 401；重放第二次 HTTP 401。普通 _meta 无法越权，跨对话查询为 call_not_found；无可信上下文使用 _meta 为 401。",
+        "三个不同宿主用户/空间/适配器（同名对话 same-conv）得到不同 contextId；u2/u3 读取 u1 私有文件得到 not_found，u2 查询 u1 结果得到 call_not_found；同会话中另一有效业务账号访问已确认目标为 target_principal_mismatch，同账号错项目/错设备为 target_mismatch。",
+        "并发首次目标确认：一个 exit 0，另一个管理端 HTTP 409 target_version_conflict；陈旧签名确认返回 target_version_conflict（JSON-RPC error, HTTP 200），版本保持新值。",
+        "目标切换时在途 call d3a4f548c1ac4acabe33898f391f2f87 保持原 target v1 并成功，新目标查询为 call_not_found；排队写 49af23033a5744b9a63015a8eab1b201 被撤销为 target_changed、attempt_count=0、message_id=null且文件不存在。",
+        "9 路并发写：7 接受、2 拒绝（cap-write-3 / cap-write-7，capacity_exhausted，resource=conversation_queue，limit=8，current=8，retryAfter=0.25）；排队峰值 8、活跃峰值 1，7 个最终全成功，独立 lane 写读均 exit 0，最终队列与锁清零。"
+      ]
+    },
+    {
+      "stepIndex": 1,
+      "id": "M16-a2",
+      "title": "有期限/owner/epoch 的 workspace 写租约、共享目标冲突与 OS 边界",
+      "status": "done",
+      "verificationRuns": [
+        {"script": "runtime/m16-r16-do01/probe_contract.py", "evidence": "runtime/m16-r16-do01/e2e-14d2e59b/probe-results.json", "exitCode": 0},
+        {"script": "runtime/m16-r16-do01/probe_core_m16.py", "evidence": "runtime/m16-r16-do01/e2e-c42ef895/probe-results.json", "exitCode": 0},
+        {"script": "runtime/m16-r16-do01/probe_long_lease.py", "evidence": "runtime/m16-r16-do01/e2e-689852d1/probe-results.json", "exitCode": 0}
+      ],
+      "actualResults": [
+        "契约探针中两条真实重叠共享写请求的客户端窗口重叠为 true：一个成功、一个因 digest_mismatch 失败，共享文件仅保留胜者内容 overlap-b-4eb56e3f；独立目标 shared2 不受误锁并成功写入 independent-target。",
+        "core 探针的 6 路共享目标写仅 1 路成功、5 路 digest_mismatch，规范文件保持 ordered-B-0；未提供 expected digest 的写被拒为 digest_required。",
+        "ctl workspaces locks 显示 ownerLabel、deviceEpoch、leaseEpoch、expiresAt 与等待者 callId，无凭据标记；calls list --include-queue 可见 heldLocks=1、queued=2 与 limits。",
+        "真实长任务租约续租：进程 call 6d10c4fee7d243ed9f8499b4fe3223de / session efde1ff4-084e-43c2-a88f-12083c169e13 / PID 15118 持有 lease 9512ab12cc3f443194761cc1302eead3；默认 TTL 30.0 秒，在运行 37.731 秒时仍 active，观察到 16 个不同 heartbeat_at，续租后到期余量 28.074–29.965 秒；等待写 88641c054fa2487fa7cccb5a6f4932b9 始终 queued/attempts=0；进程退出 0 且 group_gone=true 后租约以 process_final 释放，等待写 attempts=1 成功，读回内容匹配，最终锁与队列全 0。",
+        "OS 边界真实进程 session 09430de6-2f7d-456f-8c1b-963adb9b52c5 退出 0；HOME/TMPDIR/PWD 均位于该请求私有根，canonical_rc=1、signal_rc=1、net_rc=1、write_rc=0；A 私有文件 B 读取为 not_found，canonical 根不存在私有副本。",
+        "M6 集成保留进程启动/输出/取消：本人取消返回 process_cancelled 且 group_gone=true，另会话继续运行；未把 cwd 切换当作沙箱。"
+      ]
+    },
+    {
+      "stepIndex": 2,
+      "id": "M16-a3",
+      "title": "幂等键、请求内容摘要、唯一约束与重启/撤销重验",
+      "status": "done",
+      "verificationRuns": [
+        {"script": "runtime/m16-r16-do01/probe_contract.py", "evidence": "runtime/m16-r16-do01/e2e-14d2e59b/probe-results.json", "exitCode": 0},
+        {"script": "runtime/m16-r16-do01/probe_core_m16.py", "evidence": "runtime/m16-r16-do01/e2e-c42ef895/probe-results.json", "exitCode": 0},
+        {"script": "runtime/m16-r16-do01/probe_restart.py", "evidence": "runtime/m16-r16-do01/e2e-a9831f25/probe-results.json", "exitCode": 0},
+        {"script": "隔离迁移 fixture harness（runtime/m16-r16-do01/migrate-fixtures-55dacef5）", "evidence": "runtime/m16-r16-do01/migrate-fixtures-55dacef5/results.json", "exitCode": "0 for 5 upgraded fixtures; 1 for 2 rejected fixtures"}
+      ],
+      "actualResults": [
+        "契约并发相同写：key=contract-idem-e9eaddfa0856，request_digest=44229fecdd70529ff0d922aa4972bad97c5f271de0bfc12bd393e85de5f890b7，两路均得 call_id=56efe30c07ee4f64a5313b0b109176cf，reusedFlags=[true,false]；数据库仅有 1 个 call/attempts=1，目标标记出现 1 次，读回 SHA-256=5118ebd1e07dea267f8e542b8a4d768fb56c5d617cb2c04f8c0ff6c5a066161a；终态后再提交同一请求 idempotencyReused=true。",
+        "同 key 不同内容返回 exit 1 / idempotency_conflict；不同对话同路径与同名 key 得到独立 call 3e0ba62d7aa44de28e4f50c8329ed9a4，不复用原结果。core 探针同样复现 866112ed84664cf88924abef84bdd361 唯一提交（attempts=1）、冲突与跨上下文新 call 12a98cebc5e642cdb2803f365de6dc65。",
+        "服务重启时 call 8d9ddb24daa44a9aab8ba50c7fea6133 保持 queued/attempts=0（device_offline），agent 以 epoch 2 重连后仅一次派发成功（attempts=1）；终态后幂等重放 exit 0/reused=true，变更内容返回 idempotency_conflict，读回匹配。",
+        "迁移旧库 v14/v15 的旧幂等行保留但授权代次为 -1，与新上下文隔离；未知或残缺 V10/V11 库拒绝升级且 schema 不变。"
+      ]
+    },
+    {
+      "stepIndex": 3,
+      "id": "M16-a4",
+      "title": "stdout/search/event/call 全链路隔离与定向取消",
+      "status": "done",
+      "verificationRuns": [
+        {"script": "runtime/m16-r16-do01/probe_contract.py", "evidence": "runtime/m16-r16-do01/e2e-14d2e59b/probe-results.json", "exitCode": 0},
+        {"script": "runtime/m16-r16-do01/probe_core_m16.py", "evidence": "runtime/m16-r16-do01/e2e-c42ef895/probe-results.json", "exitCode": 0},
+        {"script": "runtime/m16-r16-do01/probe_scale.py", "evidence": "runtime/m16-r16-do01/e2e-44ab8115/probe-results.json", "exitCode": 0}
+      ],
+      "actualResults": [
+        "跨上下文已知 call 结果查询返回 call_not_found；另一对话列表不包含该 call（A 7 条 vs B 6 条），跨搜索续查/停止返回 search_not_found，跨进程 read/kill 返回 process_session_not_found。",
+        "同域两个真实并行进程会话分别输出 A-out/A-err 与 B-out/B-err，outputIsolation 两向均无串线；跨 kill A 被拒且 A 仍 running；本人 kill A 返回 process_cancelled、group_gone=true，B 不受影响并最终 exit 0。",
+        "停止 A 搜索后，B 仍可继续分页并拿到自己的结果；跨上下文 cursor/stop 均被拒。",
+        "同账号不同对话、不同宿主用户共用一个业务账号、同对话切换账号均按上下文/目标隔离：切换后的旧 call→call_not_found、旧目标→target_mismatch、旧 cursor→search_not_found、旧 process→process_session_not_found；新账号写读成功，旧进程被回收且设备静默。",
+        "有权限管理主体可通过 calls show 审计 write/process 调用元数据与摘要（如字节数/SHA-256、进程状态，不含凭据或进程 stdout 原文），缺少 calls:read 的管理主体返回 HTTP 403；未把管理面当作普通对话读取旁路。"
+      ]
+    },
+    {
+      "stepIndex": 4,
+      "id": "M16-a5",
+      "title": "两组 20 路真实重叠、重启/重连/旧代 fencing 与排队项撤权",
+      "status": "done",
+      "verificationRuns": [
+        {"script": "runtime/m16-r16-do01/probe_twenty.py", "evidence": "runtime/m16-r16-do01/e2e-b4c87a25/probe-results.json", "exitCode": 0},
+        {"script": "runtime/m16-r16-do01/probe_restart.py", "evidence": "runtime/m16-r16-do01/e2e-a9831f25/probe-results.json", "exitCode": 0},
+        {"script": "runtime/m16-r16-do01/probe_fence_overlap.py", "evidence": "runtime/m16-r16-do01/e2e-1f4b75a7/probe-results.json", "exitCode": 0},
+        {"script": "runtime/m16-r16-do01/probe_scale.py", "evidence": "runtime/m16-r16-do01/e2e-44ab8115/probe-results.json", "exitCode": 0}
+      ],
+      "twentyWay": {
+        "groupA": {
+          "scenario": "同一授权、同一设备、同一工作区、20 个可信不同对话",
+          "inFlightPeak": 20,
+          "completedPaths": 20,
+          "verifiedPaths": 20,
+          "failedPaths": [],
+          "unknownPaths": [],
+          "workerExitCodes": "20/20 为 0（逐路见 group-A-result.json workers[0..19]）",
+          "samples": 535,
+          "queueActivePeak": 4,
+          "queueQueuedPeak": 19,
+          "leaseActivePeak": 4,
+          "sharedLeaseActivePeak": 1,
+          "activeSlotsPeak": 6,
+          "activeByClassPeak": {"write": 2, "read": 4, "process": 4, "search": 2},
+          "maxFairnessSeq": 231,
+          "queueRows": "73 行：67 finished，5 digest_mismatch，1 process_cancelled",
+          "sharedWinner": {"label": "A-04", "callId": "0ff5932efd6847e1816be6de813c412e", "content": "TW-A-04-a9df61 shared\n"},
+          "specialOutcomes": [
+            "A-17 超时路径按预期返回 process_timed_out，worker exit 0 且本路验收完成；轮询曾短暂出现 process_final_unconfirmed。",
+            "A-18 取消自身进程：process_cancelled、group_gone=true，其余 19 路继续并完成。",
+            "A-19 轮询曾见 process_final_unconfirmed，最终 exited 0 且结果归属 A-19。",
+            "A-06 在独立共享目标 shared2 写入成功，规范内容为 TW-A-06-a9df61 shared2，未被 shared/shared 的竞争误锁。"
+          ],
+          "crossChecks": "search_not_found=10，process_session_not_found=13，call_not_found=1；listLeaks=[]，foreignMarkerHits=[]。",
+          "finalState": "所有共享租约 released（7 条），所有工作区 leases=[]、counts.active/queued/heldLocks=0；CLI locks exit 0。"
+        },
+        "groupB": {
+          "scenario": "两个隔离业务账号（member/member2，10+10）各自设备根与工作区",
+          "inFlightPeak": 20,
+          "completedPaths": 20,
+          "verifiedPaths": 20,
+          "failedPaths": [],
+          "unknownPaths": [],
+          "workerExitCodes": "20/20 为 0（逐路见 group-B-result.json workers[0..19]）",
+          "samples": 282,
+          "queueActivePeak": 8,
+          "queueQueuedPeak": 17,
+          "leaseActivePeak": 7,
+          "sharedLeaseActivePeak": 1,
+          "activeSlotsPeak": 9,
+          "activeByClassPeak": {"write": 4, "read": 8, "process": 7, "search": 3},
+          "maxFairnessSeq": 338,
+          "queueRows": "72 行：70 finished，2 digest_mismatch",
+          "sharedWinners": [
+            {"label": "B-01", "account": "member", "callId": "ed33f9293fd244dcbab6227294926fbe", "content": "TW-B-M-01-a9df61 shared\n"},
+            {"label": "B-11", "account": "member2", "callId": "628626e45e1e4448a417a84b3d62fda4", "content": "TW-B-N-01-a9df61 shared\n"}
+          ],
+          "crossChecks": "target_mismatch=11，search_not_found=8，call_not_found=3；无跨账号标记或列表泄漏。",
+          "reconnect": "B-19 期间真实重启 agent：等待 call 37693d4c140248bd967e73038fadf0eb 保持 queued/attempts=0，旧 PID 消失，epoch 1→2 后成功且读回匹配。",
+          "finalState": "所有共享租约 released（4 条），两个工作区 leases=[]、counts 全 0；CLI locks exit 0。"
+        },
+        "fullPerPathEvidence": [
+          "runtime/m16-r16-do01/e2e-b4c87a25/group-A-result.json（workers[].state.intervals/events/finishedAt/done、workerExits）",
+          "runtime/m16-r16-do01/e2e-b4c87a25/group-B-result.json（同上）"
+        ]
+      },
+      "queueRevocation": {
+        "queuedCallId": "3758c20a39db4faa9b8cd7a20599949c",
+        "workspaceId": "baa29d73-d0d2-4aaf-9c54-f046d5e64700",
+        "beforeRevoke": "真实 MCP write 调用在满槽下 queued，attempt_count=0，message_id=null，blocked_on=private:b00e4de0fb97d3419719121966bb38db:baa29d73-d0d2-4aaf-9c54-f046d5e64700；同时保留真实 running process session dfa0c72a-f826-400b-8536-449fd0422191 占用槽位。",
+        "revoke": "通过 M7 管理入口 ctl workspaces revoke 成功，exit 0，revoke_at=1797742187.96389，rootStatus=revoked。",
+        "afterRevoke": "call state=failed，error=management_revoked，queue.state=revoked；attempt_count=0，message_id=null；canonical 目标文件不存在；最终 locks 空、无活动/排队项，原进程会话在 agent 日志记录 process.final（cancelled、group_gone=true）后回收。",
+        "resultAclQueries": {
+          "sameContext": "target_authorization_changed",
+          "sameConversationOtherAccount": "target_principal_mismatch",
+          "otherConversationSameAccount": "call_not_found",
+          "otherAccount": "call_not_found",
+          "otherAccountInAContext": "target_principal_mismatch",
+          "missingIdentity": "HTTP 401",
+          "missingTrustedContext": "HTTP 401",
+          "adminWithoutCallsRead": "HTTP 403"
+        },
+        "dispatchAndSideEffect": "派发次数 0（attempt_count=0、message_id=null）且目标不存在副作用。"
+      },
+      "restartAndRecovery": {
+        "s1QueuedBeforeServiceRestart": "call 8d9ddb24daa44a9aab8ba50c7fea6133 在服务重启前 queued/attempts=0；重启后保持 queued（device_offline）；agent epoch 2 后成功 attempts=1，幂等重放 reused=true、冲突 idempotency_conflict。",
+        "s2ProcessHoldingLockDuringServiceRestart": "call 7ae6909168ea4b058e6bf6dfaaba11fe 持 lease 289442bcd99246f797658238deed246a；续租 heartbeat 变化且 expiry 延长 1.2916 秒；等待写 e0766ef9a044494c960e8a3e54882c67 在重启期间 queued/attempts=0；epoch 2→3 重连后原 PID 80651 已不存在，等待写成功。",
+        "s3AgentKilled": "终止原始 agent 后 device.disconnected epoch 3；lease 8403eec8db484210aa25fdaeae8e9a8a 进入 quarantine；等待写 8f02c375e5d04f078d9009d7470c14d7 保持 queued/attempts=0；服务重启离线期间仍无假锁偷取；新 agent epoch 4 上线后等待写成功且读回匹配。",
+        "s4TokenRotationAndRevoke": "令牌轮换后写读成功；范围撤销后旧 token read/result 均 HTTP 401，其他 grant 仍成功。",
+        "s5DispatchedNoReceiptServerKill": {
+          "callId": "8f4ecf478eca41dca02575c364e8a90b",
+          "messageId": "48aca2b8a87345318106f027f5d460e2",
+          "events": "call.dispatch 于 1797742042.15902 后服务 PID 80761 被 SIGKILL（exit -9）；重启 PID 80790，agent 以 epoch 5 重连。",
+          "terminal": "原 call 从 acknowledged/reconciling 按原 messageId 补录为 succeeded，attempts=1，epoch=4；readback markerOccurrences=1 且 SHA-256 与预期一致。",
+          "isolation": "无第二次 dispatch，lease_fenced_events=[]、call_discarded_events=[]；仅证明该次已观测写入 1 次，不承诺任意进程或外部副作用 exactly-once。"
+        }
+      },
+      "leaseFencedProbe": {
+        "evidence": "runtime/m16-r16-do01/e2e-1f4b75a7/probe-results.json",
+        "summary": {"observedLeaseFenced": true, "attempts": 2, "fencedTotal": 4, "fencedAfterValidation": 1},
+        "attempt1Epoch1To2": "connectedAt=1797743269.647531；两个 call（6a04ec5da82f438f8832c48663a514f3、cc1465278b824e34a6b8fdf6cacdd7c9）在 epoch 2 连接后 .666791/.671732 被 call.discarded reason=lease_fenced detail=peer_replaced；本次 result_validation 后命中 0。",
+        "attempt2Epoch2To3": "takeoverTriggeredAt=1797743274.058079，connectedAt=1797743274.236897。call 5287322641394cf6ae3099564f127d2d（message 6ae3734c251f494f95e01c855387e7c4）在 call.result_validation 后于 1797743274.172598 被 call.discarded reason=lease_fenced detail=lease_fenced（发生在 epoch 3 connected 之前）；call d88fb1ee66b84bc3a8a3e734169acfc0（message b539de611ba44a289eff3929c1593e1c）在 connected 后 1797743274.247774 被 call.discarded reason=lease_fenced detail=peer_replaced。",
+        "terminalState": "两个 call 均为 reconciling、error=device_disconnected、result=null、attempts=1；5287322641394cf6ae3099564f127d2d 事件链为 queued→dispatching→dispatched→acknowledged→reconciling，d88fb1ee66b84bc3a8a3e734169acfc0 为 queued→dispatching→dispatched→reconciling；未声称结果被接受或被覆盖。",
+        "postFenceFreshCall": "epoch 3 连接后的新 call 7540296f0ad94221a84aa8857157bc01 读取 shared/fence-small.txt 成功（12 字节，SHA-256 cd9080e859240ed242720451f264c30a4e13e8f8ef4e85c711f014eebe0b9f7e），最终无活动租约。",
+        "misleadingRunsExcluded": "二十路组内 leaseFenced.observed=false；首轮 fence-overlap-run.log 未命中 lease_fenced，仅保留为诊断，不作为拒绝证据。真实命中仅以本轮 e2e-1f4b75a7 计时记录为准。"
+      }
+    }
+  ],
+  "categorizedEvidence": {
+    "actualBusiness": [
+      "两组各 20 路真实重叠客户端经共同屏障放行，所有文件写/读、进程、搜索分页、取消、超时与重连均经自有 MCP 到真实 Mac agent。",
+      "并发幂等写、共享目标写竞争、独立目标写、锁续租与长任务 37.731 秒运行、服务/agent 重启、令牌轮换与已派发无回执恢复。",
+      "M7 工作区撤权通过管理 CLI 真实执行，保留真实排队 call 与运行中进程会话作为容量占用。"
+    ],
+    "negativeFixtures": [
+      "HTTP 401：缺失身份、缺失可信上下文、坏签名、重放；管理主体无 calls:read 的 HTTP 403。",
+      "越权/错目标：_meta 伪造、不同宿主同名对话、跨账号/跨对话结果/搜索/进程句柄、错项目/错设备、同会话换号/换项目。",
+      "竞争与容量：并发首次目标确认、陈旧确认、9 并发触发 conversation_queue=8 满载拒绝、同键异内容冲突、共享写缺摘要或摘要不匹配。",
+      "撤权 fixture：真实 MCP 调用形成 queued 后由 M7 撤权，核对零派发与目标无副作用；查询 ACL 拒绝。",
+      "迁移负例：unknown_m14_extra、unknown_v10_incomplete 拒绝升级；migrate-fixtures-c1bea627 因缺 bootstrap-admin.json 全部退出 1，仅作失败记录。"
+    ],
+    "independentReadOnlyObservations": [
+      "SQLite 只读查询 calls/call_details/events/device_leases/workspace_write_leases/call_queue/idempotency_keys 等表，核对 attempts、message_id、grant_generation、终态与锁状态。",
+      "ctl workspaces locks / calls list --include-queue 只读管理输出与文件系统 canonical/private 根内容及 SHA-256 比对。",
+      "JSON 证据解析、报告与索引大小/SHA-256 核对；未用独立观察替代任何 MCP 设备动作。"
+    ]
+  },
+  "excludedDiagnostics": [
+    {"path": "runtime/m16-r16-do01/fence-overlap-run.log", "reason": "首轮未命中 lease_fenced，仅诊断；不当作拒绝凭证。"},
+    {"path": "runtime/m16-r16-do01/e2e-907961c2/probe-results.json", "reason": "上述未命中运行的结果，仅保留排查链。"},
+    {"path": "runtime/m16-r16-do01/migrate-fixtures-c1bea627/results.json", "reason": "缺 bootstrap-admin.json 导致的失败 fixture，保留失败证据，不当作通过。"}
+  ],
+  "boundariesAndResidualRisks": [
+    "仅在 macOS 本地自有隔离 runtime 与真实 Mac agent 实测；Linux/Windows 未运行，原生 ChatGPT 证据按契约留给 M12。",
+    "本阶段未新增单元测试，仅做真实 CLI/MCP/管理入口验证；原生执行账号/模型/effort/档位不在本报告内推断，以运行时回执为准。",
+    "不承诺任意进程或外部副作用 exactly-once：s5 只证明观测到的一次写入与单次派发；无法确认副作用时必须保留 unknown，不自动重放。",
+    "20 路运行与首轮 fencing 诊断未命中 lease_fenced；专用重叠运行在本轮组合构建上命中，且 attempt 2 中一条发生在 epoch 3 connected 前、另一条发生在 connected 后，不能泛化为所有旧帧都在新代连接后首次收到即被拒。",
+    "二十路中 A-17/A-18/A-19/B-19 轮询曾出现 process_final_unconfirmed/call_not_found 等中间态，最终按真实终态与事件核对；未隐藏而仍以最终成功和单独负例证据判定。",
+    "暂停/恢复/纠偏具体接口属后续 M9 接入与复核，本卡验证已有取消、停止、搜索续查、stdin/stdout/结果/句柄隔离，不把缺少的 M9 接口记为已验证。",
+    "测试使用独立 home/root（/Users/model/projects/m16-r16-live-<tag>）与独立数据库，保留现场未清理；结束后未发现残留 meadeo_mcp/m16-r16-live 进程。",
+    "未提交、未推送、未切分支、未重置或改写共享 HEAD/索引；源码、运行证据与报告等待独立 Review 及后续门禁。"
+  ],
+  "handoff": {
+    "reportPath": "reports/m16-acceptance-r16.json",
+    "evidenceIndexPath": "runtime/m16-r16-do01/evidence-index.json",
+    "evidenceRoot": "runtime/m16-r16-do01",
+    "independentReviewRequired": true,
+    "nextAction": "独立 Review 核对固定候选、报告、索引与逐路证据；本 Do 不自行提交、推送或宣称人工验收通过。"
+  }
+}

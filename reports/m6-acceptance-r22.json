@@ -1,0 +1,208 @@
+{
+  "requirement": "req_7cefd134e230a72c",
+  "revision": 22,
+  "stage": "do",
+  "observedAt": "2026-12-14T11:14:14.287546+00:00",
+  "state": "blocked",
+  "input": "1062b7a9d8af569ae9dd0de1dfac488b02dc5ec0",
+  "tree": "b838642943e7df0be0f6f6530ee411bba231bf29",
+  "parent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+  "build": "9f1ced43d905b481fa8fc3392e6dc07527ec915579cb88358ee849a5515b41d7",
+  "reviewedBaseImpact": "M13 search/registration/cleanup stays baseline, not evidence of M6 execution.",
+  "dependencies": {
+    "M2": {
+      "source": "389a158d58d1253e4449954dfbafac2e703c37bd",
+      "receiptObject": "5aaa06913328b60620f719fa371c8d0fca99a127"
+    },
+    "M7": {
+      "source": "b2bce694005e40043eb09b066ba6dc3af48e1edd",
+      "receiptObject": "329b0853c45cb72b267175839a21daf01a4d8ad3"
+    },
+    "M8": {
+      "source": "5e34dceb83f4a92d4db47526d22989a02e500cec",
+      "receiptObject": "b33eb50f8ad82bb22476090668733aff1e2c91c8"
+    }
+  },
+  "runtime": {
+    "requested": "native Mac Codex #41 / gpt-6.2-astra / xhigh / fast",
+    "nativeVersion": "0.177.3",
+    "accountProjectionMatchesDispatch": true,
+    "actualModel": null,
+    "actualEffort": null,
+    "actualTier": null,
+    "nativeSubagentUsed": false
+  },
+  "operationsScope": "R22 pre-login diagnostic only; no device tools or auth requests. No product changes, tests, fixtures, approval, commit, push or release.",
+  "commands": [
+    {
+      "action": "initial read-only preflight.py",
+      "exit": 1,
+      "reason": "local result formatting: TarInfo.lineno; before seal/VM; corrected observer variable only"
+    },
+    {
+      "action": "python3 -B runtime/m6-r22-do01/ops/preflight.py",
+      "exit": 0
+    },
+    {
+      "action": "bash -n (assembled guest shell via stdin)",
+      "exit": 0
+    },
+    {
+      "action": "python3 -B runtime/m6-r22-do01/ops/host.py",
+      "exit": 0,
+      "invocations": 1
+    }
+  ],
+  "evidenceIndex": "runtime/m6-r22-do01/evidence-index.json",
+  "evidenceIndexSha256": "2a6f36909a030e24c8cc6702a444ca768dc902d5948c28b9c3198ba95c3d9b6a",
+  "diagnostic": {
+    "productFilesChecked": 54,
+    "productFilesPackaged": 53,
+    "browserAdapterExcluded": true,
+    "independentObservation": "Both live service PIDs held their expected loopback LISTEN socket inode as seen through guest /proc; no health/probe traffic. Dynamic identifiers and addresses intentionally not exported.",
+    "actual": {
+      "cleanup": 0,
+      "counts": {
+        "dependency_pair": 1,
+        "issuer_eof": 2,
+        "issuer_join": 2,
+        "issuer_owner": 1,
+        "issuer_spawn": 1,
+        "issuer_term": 1,
+        "listening": 1,
+        "migrate": 1,
+        "provision": 1,
+        "server_eof": 2,
+        "server_join": 2,
+        "server_owner": 1,
+        "server_spawn": 1,
+        "server_term": 1,
+        "sources": 2,
+        "stopped": 1,
+        "warning_pair": 1
+      },
+      "exits": {
+        "dependency": 0,
+        "issuer": 0,
+        "migrate": 0,
+        "provision": 0,
+        "server": 0
+      },
+      "first": null,
+      "ready": true
+    },
+    "host": [
+      {
+        "op": "qemu_spawn",
+        "count": 1
+      },
+      {
+        "op": "qemu_exit",
+        "rc": 0,
+        "poweredDown": true,
+        "stderrPresent": false
+      },
+      {
+        "op": "base_reverified"
+      },
+      {
+        "op": "assembly_exit",
+        "phase": "diagnostic",
+        "rc": 0
+      },
+      {
+        "op": "diagnostic_envelope",
+        "valid": true,
+        "accepted": true
+      },
+      {
+        "op": "snapshot_directory_removed",
+        "confirmed": true
+      }
+    ],
+    "scope": "Real isolated startup only; dependency and server each emitted the byte-exact pair once. Not evidence of the cause of Do05.",
+    "opportunityConsumed": true
+  },
+  "historicalMac": {
+    "artifact": "runtime/m6-r21-do01/evidence/mac-complete-attempt.jsonl",
+    "sha256": "ff74c0468ff75a367a0a1dc1173fc2848f4dd3fb7e9dd634cdf7bd3e7a94af0e",
+    "timeUTC": [
+      "2026-12-14T08:33:20.060265+00:00",
+      "2026-12-14T08:34:02.960566+00:00"
+    ],
+    "currentReview": "runtime/m6-r22-do01/evidence/mac-archive-check.json",
+    "toolCounts": {
+      "start_process": 7,
+      "read_process_output": 76,
+      "get_tool_result": 11,
+      "list_processes": 2,
+      "list_sessions": 1,
+      "interact_with_process": 2,
+      "kill_process": 1
+    },
+    "ledgerFinals": 7,
+    "kind": "R21 Do01 sealed real business; not current execution"
+  },
+  "historicalLinux": "Do05 first category background/audit/log/classification; admin intent not dispatch. Prior unknowns remain unknown.",
+  "staticOnly": "runtime/m6-r22-do01/evidence/source-check.json",
+  "fixtureNegativesExecuted": false,
+  "acceptance": {
+    "state": "not_run",
+    "deviceCallsThisTurn": 0,
+    "commandsExecuted": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "steps": [
+    {
+      "stepIndex": 0,
+      "state": "blocked",
+      "input": "固定候选；R21 Do01 Mac 封存原件（只读）；R22 Linux 登录前诊断",
+      "action": "核对候选与启动接线，正式 provision/migrate，实起 issuer/server，仅观察监听后关闭",
+      "actualResult": "单个离线客体的两个服务均有监听归属；非设备业务",
+      "blockedReason": "未授权启动 agent、配对或登记；没有 Linux 设备启动回执及 call/SID/PID/归属映射。",
+      "next": "独立复核本轮启动、排空、退出与销毁凭证，取得新的明确 Linux 业务授权；本次机会不可重用。"
+    },
+    {
+      "stepIndex": 1,
+      "state": "blocked",
+      "input": "固定候选；R21 Do01 Mac 封存原件（只读）；R22 Linux 登录前诊断",
+      "action": "比对 Mac 原件两流按字节/行的 EOF 和摘要、非零与超时；静态核对交付页",
+      "actualResult": "仅历史：两流各 32 页，退出 7 及超时不是成功",
+      "blockedReason": "没有 Linux 设备双流页、游标、退出 7 或超时回执。",
+      "next": "独立复核本轮启动、排空、退出与销毁凭证，取得新的明确 Linux 业务授权；本次机会不可重用。"
+    },
+    {
+      "stepIndex": 2,
+      "state": "blocked",
+      "input": "固定候选；R21 Do01 Mac 封存原件（只读）；R22 Linux 登录前诊断",
+      "action": "按原 SID 核对 Mac stdin、按原 call 核对 SSE 续读",
+      "actualResult": "仅历史：两个不同 SID 各 6 字节并退出 0；after=1 至 seq=6",
+      "blockedReason": "没有 Linux stdin、会话列表、短等待 handle、授权续查或 SSE。",
+      "next": "独立复核本轮启动、排空、退出与销毁凭证，取得新的明确 Linux 业务授权；本次机会不可重用。"
+    },
+    {
+      "stepIndex": 3,
+      "state": "blocked",
+      "input": "固定候选；R21 Do01 Mac 封存原件（只读）；R22 Linux 登录前诊断",
+      "action": "关联 Mac 原组信号、终态与独立只读 ESRCH",
+      "actualResult": "仅历史：PGID 48375，TERM、ESRCH 与 cancelled；未观察 KILL 升级",
+      "blockedReason": "服务生命周期不是设备进程组取消；无 Linux 信号链和独立组消失凭证。",
+      "next": "独立复核本轮启动、排空、退出与销毁凭证，取得新的明确 Linux 业务授权；本次机会不可重用。"
+    },
+    {
+      "stepIndex": 4,
+      "state": "blocked",
+      "input": "固定候选；R21 Do01 Mac 封存原件（只读）；R22 Linux 登录前诊断",
+      "action": "比对每一原始启动与独立持久事件、核对 Linux 诊断边界和最终证据清单",
+      "actualResult": "仅历史：Mac 七个启动均关联 seq=6/process_final；Linux 没有设备调用",
+      "blockedReason": "没有本轮 Linux 进程业务包，不能验证跨会话输出、持久终态和组消失。",
+      "next": "独立复核本轮启动、排空、退出与销毁凭证，取得新的明确 Linux 业务授权；本次机会不可重用。"
+    }
+  ],
+  "remainingRisk": "No new double-platform business proof. No slow-I/O, unsent/unknown, partial effect or live-page race proof in this turn. cwd is not an OS sandbox. No M14/M16 or 20-conversation claim.",
+  "nextCondition": "独立复核本轮启动、排空、退出与销毁凭证，取得新的明确 Linux 业务授权；本次机会不可重用。"
+}

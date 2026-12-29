@@ -1,0 +1,3935 @@
+{
+  "startedAt": "2026-12-03T10:21:18.109256+00:00",
+  "issuer": "http://127.0.0.1:61778",
+  "resource": "http://127.0.0.1:61777/mcp",
+  "adminAudience": "http://127.0.0.1:61777/api/v1",
+  "build": {
+    "service": "meadeo-server",
+    "version": "0.1.0",
+    "buildSha": "ae8a55ebde9b33f7337d69ac5dfdf505afab1c544ea7988a16dbe7d2d594c85a",
+    "buildShaType": "python-source-sha256"
+  },
+  "checks": [
+    {
+      "check": "M2 grant before switch",
+      "at": "2026-12-03T10:21:19.156143+00:00",
+      "http": 200,
+      "requestId": "46c2330f1fc64bd0b2f55a4f2574390a",
+      "toolExecutions": 1,
+      "bodySha256": "0dacf66dfb38879d2bb29f0d17e2368e5686d100017b6e35707d6dd53c12ceb8",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:61777"
+      }
+    },
+    {
+      "check": "issuer provisioning CLI",
+      "exit": 0
+    },
+    {
+      "check": "protected resource metadata",
+      "resource": "http://127.0.0.1:61777/mcp",
+      "authorization_servers": [
+        "http://127.0.0.1:61778"
+      ],
+      "scopes_supported": [
+        "devices:read"
+      ],
+      "bearer_methods_supported": [
+        "header"
+      ]
+    },
+    {
+      "check": "protected resource metadata",
+      "resource": "http://127.0.0.1:61777/api/v1",
+      "authorization_servers": [
+        "http://127.0.0.1:61778"
+      ],
+      "scopes_supported": [
+        "admin:manage"
+      ],
+      "bearer_methods_supported": [
+        "header"
+      ]
+    },
+    {
+      "check": "M2 grant after switch",
+      "at": "2026-12-03T10:21:27.041953+00:00",
+      "http": 401,
+      "requestId": "5aacab6afb544d7581cdfd6adb83d32d",
+      "toolExecutions": 0,
+      "bodySha256": "0dacf66dfb38879d2bb29f0d17e2368e5686d100017b6e35707d6dd53c12ceb8",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:61777"
+      },
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "5aacab6afb544d7581cdfd6adb83d32d"
+      }
+    },
+    {
+      "check": "browser login and CLI status",
+      "home": "client",
+      "browser": {
+        "at": "2026-12-03T10:21:29.515Z",
+        "client": "meadeo-rpc",
+        "scope": "openid offline_access devices:read",
+        "resource": "http://127.0.0.1:61777/mcp",
+        "responseType": "code",
+        "pkce": "S256",
+        "callback": "http://127.0.0.1:62017/callback",
+        "browser": "158.0.8127.37"
+      },
+      "status": {
+        "issuer": "http://127.0.0.1:61778",
+        "resource": "http://127.0.0.1:61777/mcp",
+        "role": "client",
+        "subjectHash": "4b5068e01b3bd482",
+        "scope": "devices:read",
+        "updatedAt": "2026-12-03T10:21:29.577771+00:00",
+        "expiresAt": 1796293589,
+        "expired": false,
+        "revokedLocally": false
+      },
+      "modes": {
+        ".": "0o700",
+        "client-v1.json": "0o600",
+        "private": "0o700",
+        "private/oauth.json": "0o600"
+      }
+    },
+    {
+      "check": "browser login and CLI status",
+      "home": "admin",
+      "browser": {
+        "at": "2026-12-03T10:21:32.628Z",
+        "client": "meadeo-ctl",
+        "scope": "openid offline_access admin:manage",
+        "resource": "http://127.0.0.1:61777/api/v1",
+        "responseType": "code",
+        "pkce": "S256",
+        "callback": "http://127.0.0.1:62082/callback",
+        "browser": "158.0.8127.37"
+      },
+      "status": {
+        "issuer": "http://127.0.0.1:61778",
+        "resource": "http://127.0.0.1:61777/api/v1",
+        "role": "admin",
+        "subjectHash": "f8a188d01b49a6f8",
+        "scope": "admin:manage",
+        "updatedAt": "2026-12-03T10:21:32.730087+00:00",
+        "expiresAt": 1796293592,
+        "expired": false,
+        "revokedLocally": false
+      },
+      "modes": {
+        ".": "0o700",
+        "admin-v1.json": "0o600",
+        "private": "0o700",
+        "private/oauth.json": "0o600"
+      }
+    },
+    {
+      "check": "refreshed user access token",
+      "at": "2026-12-03T10:21:33.473939+00:00",
+      "http": 200,
+      "requestId": "4b27c69356374f5c9736ec2b25ec017e",
+      "toolExecutions": 1,
+      "bodySha256": "4ee56c2e1abc8c9a65a45c0e8110c7c740014d8d36072fe4b09774c0597a1807",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:61777"
+      }
+    },
+    {
+      "check": "explicit client refresh",
+      "changedAccessToken": true,
+      "status": {
+        "issuer": "http://127.0.0.1:61778",
+        "resource": "http://127.0.0.1:61777/mcp",
+        "role": "client",
+        "subjectHash": "4b5068e01b3bd482",
+        "scope": "devices:read",
+        "updatedAt": "2026-12-03T10:21:33.409237+00:00",
+        "expiresAt": 1796293593,
+        "expired": false,
+        "revokedLocally": false
+      }
+    },
+    {
+      "check": "browser login and CLI status",
+      "home": "revocation-client",
+      "browser": {
+        "at": "2026-12-03T10:21:36.217Z",
+        "client": "meadeo-rpc",
+        "scope": "openid offline_access devices:read",
+        "resource": "http://127.0.0.1:61777/mcp",
+        "responseType": "code",
+        "pkce": "S256",
+        "callback": "http://127.0.0.1:62167/callback",
+        "browser": "158.0.8127.37"
+      },
+      "status": {
+        "issuer": "http://127.0.0.1:61778",
+        "resource": "http://127.0.0.1:61777/mcp",
+        "role": "client",
+        "subjectHash": "4b5068e01b3bd482",
+        "scope": "devices:read",
+        "updatedAt": "2026-12-03T10:21:36.250783+00:00",
+        "expiresAt": 1796293596,
+        "expired": false,
+        "revokedLocally": false
+      },
+      "modes": {
+        ".": "0o700",
+        "client-v1.json": "0o600",
+        "private": "0o700",
+        "private/oauth.json": "0o600"
+      }
+    },
+    {
+      "check": "explicit revocation control",
+      "at": "2026-12-03T10:21:36.575527+00:00",
+      "http": 200,
+      "requestId": "a5d365678f004f0e9a99efcc874f229f",
+      "toolExecutions": 1,
+      "bodySha256": "c9d6ca15bfa91b394701da75678decebc01df612a19cbd23fffa222f800c5aaa",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:61777"
+      }
+    },
+    {
+      "check": "explicit revocation original bearer",
+      "at": "2026-12-03T10:21:36.702166+00:00",
+      "http": 401,
+      "requestId": "d04410ca728b47ad950d769aef491c38",
+      "toolExecutions": 0,
+      "bodySha256": "c9d6ca15bfa91b394701da75678decebc01df612a19cbd23fffa222f800c5aaa",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:61777"
+      },
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "d04410ca728b47ad950d769aef491c38"
+      }
+    },
+    {
+      "check": "before issuer restart",
+      "at": "2026-12-03T10:21:36.708490+00:00",
+      "http": 200,
+      "requestId": "d5db003ae0074e6386b69a2da6febe6d",
+      "toolExecutions": 1,
+      "bodySha256": "375f8cc07692a64e0f05c4da89ac37da0be04c2033297293eec7bb3a116a2a57",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:61777"
+      }
+    },
+    {
+      "check": "same original grant after issuer restart",
+      "at": "2026-12-03T10:21:38.172639+00:00",
+      "http": 200,
+      "requestId": "0b13386c7fa84098b84623bcf4b2d09f",
+      "toolExecutions": 1,
+      "bodySha256": "375f8cc07692a64e0f05c4da89ac37da0be04c2033297293eec7bb3a116a2a57",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:61777"
+      }
+    },
+    {
+      "check": "original revoked grant after issuer restart",
+      "at": "2026-12-03T10:21:38.175185+00:00",
+      "http": 401,
+      "requestId": "615aaa19c8f546c58307c5b2972b5b18",
+      "toolExecutions": 0,
+      "bodySha256": "c9d6ca15bfa91b394701da75678decebc01df612a19cbd23fffa222f800c5aaa",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:61777"
+      },
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "615aaa19c8f546c58307c5b2972b5b18"
+      }
+    },
+    {
+      "check": "formal member sign-in on management client",
+      "browserHttp": 403,
+      "objectsBefore": {
+        "AccessToken": 3,
+        "AuthorizationCode": 2,
+        "Grant": 2
+      },
+      "objectsAfter": {
+        "AccessToken": 3,
+        "AuthorizationCode": 2,
+        "Grant": 2
+      },
+      "credentialWritten": false,
+      "nativeClientGrants": {
+        "meadeo-rpc": [
+          "http://127.0.0.1:61777/mcp"
+        ],
+        "meadeo-ctl": [
+          "http://127.0.0.1:61777/api/v1"
+        ]
+      },
+      "configSha256": "79507ea8a13478470fb6a2d1cda1dcdf4730c06aea0be55b685e964a826a80b2"
+    },
+    {
+      "check": "formal member native client authorization for management resource",
+      "callbackError": "invalid_target",
+      "codeIssued": false,
+      "sameClientAndRequestedScopeAsMemberLogin": true
+    },
+    {
+      "check": "formal member refresh targeting management then MCP resource",
+      "managementHttp": 400,
+      "managementError": "invalid_target",
+      "mcpHttp": 200,
+      "sameInputGrantAndClient": true,
+      "managementTokenIssued": false
+    },
+    {
+      "check": "client authenticated introspection",
+      "active": true,
+      "iss": "http://127.0.0.1:61778",
+      "aud": "http://127.0.0.1:61777/mcp",
+      "scope": "devices:read",
+      "exp": 1796293609,
+      "token_type": "Bearer"
+    },
+    {
+      "check": "admin authenticated introspection",
+      "active": true,
+      "iss": "http://127.0.0.1:61778",
+      "aud": "http://127.0.0.1:61777/api/v1",
+      "scope": "admin:manage",
+      "exp": 1796293592,
+      "token_type": "Bearer"
+    },
+    {
+      "check": "introspection without client authentication",
+      "http": 400
+    },
+    {
+      "check": "MCP identity on MCP",
+      "at": "2026-12-03T10:21:49.292959+00:00",
+      "http": 200,
+      "requestId": "ca1eedd72e2d4d60bb42a5fe0bb178ed",
+      "toolExecutions": 1,
+      "bodySha256": "8f66c44a0f0b81725dbfd4050d7b517e5bfd1c3444dbd94796f415cf82e1f012",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:61777"
+      }
+    },
+    {
+      "check": "admin identity on MCP",
+      "at": "2026-12-03T10:21:49.295176+00:00",
+      "http": 401,
+      "requestId": "49a6124715df4041be977c6f0a69f140",
+      "toolExecutions": 0,
+      "bodySha256": "8f66c44a0f0b81725dbfd4050d7b517e5bfd1c3444dbd94796f415cf82e1f012",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:61777"
+      },
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "49a6124715df4041be977c6f0a69f140"
+      }
+    },
+    {
+      "check": "admin identity on management",
+      "http": 200,
+      "requestId": "59c21eb48a5e4704b20e69f027c79bd1"
+    },
+    {
+      "check": "MCP identity on management",
+      "http": 401,
+      "requestId": "8a667f0420f44ebaa5f45729c09f0406",
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "8a667f0420f44ebaa5f45729c09f0406"
+      }
+    },
+    {
+      "check": "unpaired device fixture on MCP",
+      "at": "2026-12-03T10:21:49.476899+00:00",
+      "http": 401,
+      "requestId": "e815828b12e344949648189ee676b33f",
+      "toolExecutions": 0,
+      "bodySha256": "8f66c44a0f0b81725dbfd4050d7b517e5bfd1c3444dbd94796f415cf82e1f012",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:61777"
+      },
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "e815828b12e344949648189ee676b33f"
+      }
+    },
+    {
+      "check": "unpaired device fixture on management",
+      "http": 401,
+      "requestId": "a7ace68d76864f43beec4ec36abe3ff6",
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "a7ace68d76864f43beec4ec36abe3ff6"
+      }
+    },
+    {
+      "check": "unissued provider key fixture on MCP",
+      "at": "2026-12-03T10:21:49.480856+00:00",
+      "http": 401,
+      "requestId": "a0e6b6f50a6644f0819626c455f7818a",
+      "toolExecutions": 0,
+      "bodySha256": "8f66c44a0f0b81725dbfd4050d7b517e5bfd1c3444dbd94796f415cf82e1f012",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:61777"
+      },
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "a0e6b6f50a6644f0819626c455f7818a"
+      }
+    },
+    {
+      "check": "unissued provider key fixture on management",
+      "http": 401,
+      "requestId": "37920198b0ec4b46adcdb7c08c6522af",
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "37920198b0ec4b46adcdb7c08c6522af"
+      }
+    },
+    {
+      "check": "legacy profile fixture on MCP",
+      "at": "2026-12-03T10:21:49.483903+00:00",
+      "http": 401,
+      "requestId": "dea3e647c5df4263b3cced58ca0db7f7",
+      "toolExecutions": 0,
+      "bodySha256": "8f66c44a0f0b81725dbfd4050d7b517e5bfd1c3444dbd94796f415cf82e1f012",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:61777"
+      },
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "dea3e647c5df4263b3cced58ca0db7f7"
+      }
+    },
+    {
+      "check": "legacy profile fixture on management",
+      "http": 401,
+      "requestId": "562d67ef7881431a9f1048132c5f21b6",
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "562d67ef7881431a9f1048132c5f21b6"
+      }
+    },
+    {
+      "check": "issuer refresh token on MCP",
+      "at": "2026-12-03T10:21:49.487573+00:00",
+      "http": 401,
+      "requestId": "cea43c9038634bf4ae92abd14c2c95a6",
+      "toolExecutions": 0,
+      "bodySha256": "8f66c44a0f0b81725dbfd4050d7b517e5bfd1c3444dbd94796f415cf82e1f012",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:61777"
+      },
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "cea43c9038634bf4ae92abd14c2c95a6"
+      }
+    },
+    {
+      "check": "issuer refresh token on management",
+      "http": 401,
+      "requestId": "f12ae8a4f442418884b16fbe269eb3fb",
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "f12ae8a4f442418884b16fbe269eb3fb"
+      }
+    },
+    {
+      "check": "introspection client secret on MCP",
+      "at": "2026-12-03T10:21:49.491292+00:00",
+      "http": 401,
+      "requestId": "42a4eb9c0f224ad8bd1e157f3704f6f8",
+      "toolExecutions": 0,
+      "bodySha256": "8f66c44a0f0b81725dbfd4050d7b517e5bfd1c3444dbd94796f415cf82e1f012",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:61777"
+      },
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "42a4eb9c0f224ad8bd1e157f3704f6f8"
+      }
+    },
+    {
+      "check": "introspection client secret on management",
+      "http": 401,
+      "requestId": "ada3bb3fbbd6427e93d0a97a78dc82dd",
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "ada3bb3fbbd6427e93d0a97a78dc82dd"
+      }
+    },
+    {
+      "check": "old bootstrap admin on management",
+      "http": 401,
+      "requestId": "d76b905c5a5d43bb8dcd8118311ee4de",
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "d76b905c5a5d43bb8dcd8118311ee4de"
+      }
+    },
+    {
+      "check": "M2 issuance with valid OAuth admin",
+      "http": 404
+    },
+    {
+      "check": "browser login and CLI status",
+      "home": "fixture-control",
+      "browser": {
+        "at": "2026-12-03T10:21:52.614Z",
+        "client": "meadeo-fixture",
+        "scope": "openid offline_access devices:read",
+        "resource": "http://127.0.0.1:61777/mcp",
+        "responseType": "code",
+        "pkce": "S256",
+        "callback": "http://127.0.0.1:62425/callback",
+        "browser": "158.0.8127.37"
+      },
+      "status": {
+        "issuer": "http://127.0.0.1:61778",
+        "resource": "http://127.0.0.1:61777/mcp",
+        "role": "client",
+        "subjectHash": "30449cce69b958a6",
+        "scope": "devices:read",
+        "updatedAt": "2026-12-03T10:21:52.647791+00:00",
+        "expiresAt": 1796293612,
+        "expired": false,
+        "revokedLocally": false
+      },
+      "modes": {
+        ".": "0o700",
+        "client-v1.json": "0o600",
+        "private": "0o700",
+        "private/oauth.json": "0o600"
+      }
+    },
+    {
+      "check": "Origin control",
+      "at": "2026-12-03T10:21:52.913005+00:00",
+      "http": 200,
+      "requestId": "81c02c0446aa4a0dbcc3e0b414b8636a",
+      "toolExecutions": 1,
+      "bodySha256": "e32cf97b7084fda4de6c68538c987984884a346fa41485fa8c6178e7956c2dd9",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:61777"
+      }
+    },
+    {
+      "check": "Origin changed",
+      "at": "2026-12-03T10:21:52.913680+00:00",
+      "http": 403,
+      "requestId": "2757901421d34ab098c6741c84a34e04",
+      "toolExecutions": 0,
+      "bodySha256": "e32cf97b7084fda4de6c68538c987984884a346fa41485fa8c6178e7956c2dd9",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "https://invalid.example"
+      },
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 403,
+        "requestId": "2757901421d34ab098c6741c84a34e04"
+      }
+    },
+    {
+      "check": "wrong-audience introspection",
+      "active": true,
+      "iss": "http://127.0.0.1:61778",
+      "aud": "http://127.0.0.1:61777/other",
+      "scope": "devices:read",
+      "exp": 1796293614,
+      "client_id": "meadeo-fixture",
+      "sameClientSubject": true
+    },
+    {
+      "check": "wrong audience control",
+      "at": "2026-12-03T10:21:54.039764+00:00",
+      "http": 200,
+      "requestId": "8f0be4d414204546a40166934454ad34",
+      "toolExecutions": 1,
+      "bodySha256": "e32cf97b7084fda4de6c68538c987984884a346fa41485fa8c6178e7956c2dd9",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:61777"
+      }
+    },
+    {
+      "check": "wrong audience",
+      "at": "2026-12-03T10:21:54.042660+00:00",
+      "http": 401,
+      "requestId": "77d42833f3a2401ba6b2934c7bb2e9d6",
+      "toolExecutions": 0,
+      "bodySha256": "e32cf97b7084fda4de6c68538c987984884a346fa41485fa8c6178e7956c2dd9",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:61777"
+      },
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "77d42833f3a2401ba6b2934c7bb2e9d6"
+      }
+    },
+    {
+      "check": "insufficient-scope introspection",
+      "active": true,
+      "iss": "http://127.0.0.1:61778",
+      "aud": "http://127.0.0.1:61777/mcp",
+      "scope": "files:read",
+      "exp": 1796293615,
+      "client_id": "meadeo-fixture",
+      "sameClientSubject": true
+    },
+    {
+      "check": "insufficient scope control",
+      "at": "2026-12-03T10:21:55.281659+00:00",
+      "http": 200,
+      "requestId": "58bee2df3372446dae15f35c7b05df41",
+      "toolExecutions": 1,
+      "bodySha256": "e32cf97b7084fda4de6c68538c987984884a346fa41485fa8c6178e7956c2dd9",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:61777"
+      }
+    },
+    {
+      "check": "insufficient scope",
+      "at": "2026-12-03T10:21:55.284276+00:00",
+      "http": 403,
+      "requestId": "cff27ccbddbe493daa98bb544e3d169c",
+      "toolExecutions": 0,
+      "bodySha256": "e32cf97b7084fda4de6c68538c987984884a346fa41485fa8c6178e7956c2dd9",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:61777"
+      },
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 403,
+        "requestId": "cff27ccbddbe493daa98bb544e3d169c"
+      }
+    },
+    {
+      "check": "authorization-code introspection",
+      "active": true,
+      "iss": "http://127.0.0.1:61778",
+      "aud": "http://127.0.0.1:61777/mcp",
+      "scope": "devices:read",
+      "exp": 1796293616,
+      "client_id": "meadeo-fixture",
+      "sameClientSubject": true
+    },
+    {
+      "check": "first code redemption issued usable token",
+      "at": "2026-12-03T10:21:56.596720+00:00",
+      "http": 200,
+      "requestId": "272b3d1674bf455885a0d491fc9080d9",
+      "toolExecutions": 1,
+      "bodySha256": "e32cf97b7084fda4de6c68538c987984884a346fa41485fa8c6178e7956c2dd9",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:61777"
+      }
+    },
+    {
+      "check": "identical code redemption repeated",
+      "controlHttp": 200,
+      "http": 400,
+      "oauthError": "invalid_grant",
+      "sameCodeVerifierRedirectAndResource": true,
+      "newToolExecutions": 0
+    },
+    {
+      "check": "natural-expiry introspection",
+      "active": true,
+      "iss": "http://127.0.0.1:61778",
+      "aud": "http://127.0.0.1:61777/mcp",
+      "scope": "devices:read",
+      "exp": 1796293322,
+      "client_id": "meadeo-short",
+      "sameClientSubject": true
+    },
+    {
+      "check": "expiry control",
+      "at": "2026-12-03T10:21:57.803602+00:00",
+      "http": 200,
+      "requestId": "30101e1e3ad94d668479b6015e4698a6",
+      "toolExecutions": 1,
+      "bodySha256": "e32cf97b7084fda4de6c68538c987984884a346fa41485fa8c6178e7956c2dd9",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:61777"
+      }
+    },
+    {
+      "check": "same token after natural expiry",
+      "at": "2026-12-03T10:22:02.177209+00:00",
+      "http": 401,
+      "requestId": "42b2eb34c96c4cb3ae90f749a3172729",
+      "toolExecutions": 0,
+      "bodySha256": "e32cf97b7084fda4de6c68538c987984884a346fa41485fa8c6178e7956c2dd9",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:61777"
+      },
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "42b2eb34c96c4cb3ae90f749a3172729"
+      }
+    },
+    {
+      "check": "issuer availability control",
+      "at": "2026-12-03T10:22:02.182422+00:00",
+      "http": 200,
+      "requestId": "f635b8db718c40459b162658d32d2b6f",
+      "toolExecutions": 1,
+      "bodySha256": "e32cf97b7084fda4de6c68538c987984884a346fa41485fa8c6178e7956c2dd9",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:61777"
+      }
+    },
+    {
+      "check": "issuer introspection timed out",
+      "at": "2026-12-03T10:22:05.184433+00:00",
+      "http": 503,
+      "requestId": "254bcf755e114c1f9a6578fa6b81f1f6",
+      "toolExecutions": 0,
+      "bodySha256": "e32cf97b7084fda4de6c68538c987984884a346fa41485fa8c6178e7956c2dd9",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:61777"
+      },
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 503,
+        "requestId": "254bcf755e114c1f9a6578fa6b81f1f6"
+      },
+      "elapsedSeconds": 3.002
+    },
+    {
+      "check": "issuer resumed",
+      "at": "2026-12-03T10:22:05.189964+00:00",
+      "http": 200,
+      "requestId": "f21ed74bdbb446c7882c969c85d7693a",
+      "toolExecutions": 1,
+      "bodySha256": "e32cf97b7084fda4de6c68538c987984884a346fa41485fa8c6178e7956c2dd9",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:61777"
+      }
+    },
+    {
+      "check": "invalid introspection client authentication",
+      "at": "2026-12-03T10:22:05.192261+00:00",
+      "http": 503,
+      "requestId": "8f7172da23644ed7bd0a8346ab716035",
+      "toolExecutions": 0,
+      "bodySha256": "e32cf97b7084fda4de6c68538c987984884a346fa41485fa8c6178e7956c2dd9",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:61777"
+      },
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 503,
+        "requestId": "8f7172da23644ed7bd0a8346ab716035"
+      }
+    },
+    {
+      "check": "introspection authentication restored",
+      "at": "2026-12-03T10:22:05.196550+00:00",
+      "http": 200,
+      "requestId": "b0dacc4a1a9248f383b23bad6511d40d",
+      "toolExecutions": 1,
+      "bodySha256": "e32cf97b7084fda4de6c68538c987984884a346fa41485fa8c6178e7956c2dd9",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:61777"
+      }
+    },
+    {
+      "check": "authorized CLI list and server_info",
+      "tools": [
+        "server_info"
+      ],
+      "serverInfo": {
+        "service": "meadeo-server",
+        "version": "0.1.0",
+        "buildSha": "ae8a55ebde9b33f7337d69ac5dfdf505afab1c544ea7988a16dbe7d2d594c85a",
+        "buildShaType": "python-source-sha256",
+        "schemaVersion": 1,
+        "instanceId": "f9bfcf7b-0e91-444c-a701-833470169288",
+        "startedAt": "2026-12-03T10:22:06.404748+00:00",
+        "pid": 32156,
+        "protocolVersion": "2026-07-28",
+        "capabilities": {
+          "tools": {
+            "listChanged": false
+          }
+        }
+      },
+      "event": {
+        "event": "tool.execute",
+        "tool": "server_info",
+        "requestId": "f53f79f78d074806b38f0ceb3bf9a4df"
+      },
+      "rpcImplicitRefresh": false
+    },
+    {
+      "check": "curl tools/list remove only Authorization",
+      "requests": [
+        {
+          "http": 200,
+          "requestId": "7c6e58c3b5f847cc9afd58ff6e7e294e",
+          "exit": 0,
+          "toolExecutions": 0
+        },
+        {
+          "http": 401,
+          "requestId": "b5b5421b907c4b99a88d29cde6ca9ca2",
+          "exit": 0,
+          "toolExecutions": 0
+        }
+      ],
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/list",
+        "Origin": "http://127.0.0.1:61777"
+      },
+      "bodySha256": "73cf11be9df67c0f196ad5f71502a41fca4e9321e1836bcbabd0aa5241115c89",
+      "challenge": "Bearer realm=\"meadeo-mcp\", resource_metadata=\"http://127.0.0.1:61777/.well-known/oauth-protected-resource/mcp\"",
+      "metadataResource": "http://127.0.0.1:61777/mcp",
+      "cookieSent": false
+    },
+    {
+      "check": "original bearer final control",
+      "at": "2026-12-03T10:22:06.679533+00:00",
+      "http": 200,
+      "requestId": "b19153974fab4eeb9e9117b5f20282b1",
+      "toolExecutions": 1,
+      "bodySha256": "87fe7b3879bfec0cbcaf7fb7226358eb1a29f48e5297bdf75cea41de1545fbdf",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:61777"
+      }
+    },
+    {
+      "check": "CLI original authorization after issuer revocation",
+      "http": 401,
+      "requestId": "cb4d0adc30d64d009805e60399024947",
+      "toolExecutions": 0,
+      "issuerActive": false,
+      "sameCredentialFile": true,
+      "beforeNaturalExpiry": true
+    },
+    {
+      "check": "original bearer after issuer revocation",
+      "at": "2026-12-03T10:22:06.775566+00:00",
+      "http": 401,
+      "requestId": "6cd4acd793554d5a88c45cac9ad3850a",
+      "toolExecutions": 0,
+      "bodySha256": "87fe7b3879bfec0cbcaf7fb7226358eb1a29f48e5297bdf75cea41de1545fbdf",
+      "publicHeaders": {
+        "Accept": "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        "Mcp-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "server_info",
+        "Origin": "http://127.0.0.1:61777"
+      },
+      "serverEvent": {
+        "event": "request.refused",
+        "status": 401,
+        "requestId": "6cd4acd793554d5a88c45cac9ad3850a"
+      }
+    },
+    {
+      "check": "separate refresh after issuer revocation",
+      "http": 400,
+      "oauthError": "invalid_grant"
+    }
+  ],
+  "commands": [
+    {
+      "at": "2026-12-03T10:21:18.371323+00:00",
+      "home": "server",
+      "args": [
+        "server",
+        "migrate"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T10:21:18.452540+00:00",
+      "home": "old-admin",
+      "args": [
+        "ctl",
+        "--url",
+        "http://127.0.0.1:61777",
+        "bootstrap",
+        "import",
+        "--from-server-home",
+        "/Users/model/projects/meadeo-mcp/runtime/m3-mxafhtt0/server"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T10:21:19.152606+00:00",
+      "home": "old-admin",
+      "args": [
+        "ctl",
+        "--url",
+        "http://127.0.0.1:61777",
+        "bootstrap",
+        "issue",
+        "--resource",
+        "mcp",
+        "--output",
+        "/Users/model/projects/meadeo-mcp/runtime/m3-mxafhtt0/old-client/grant"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T10:21:19.240844+00:00",
+      "home": "old-admin",
+      "args": [
+        "ctl",
+        "--url",
+        "http://127.0.0.1:61777",
+        "config",
+        "get",
+        "logLevel"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T10:21:19.701174+00:00",
+      "home": "server",
+      "args": [
+        "server",
+        "migrate"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T10:21:27.153666+00:00",
+      "home": "old-admin",
+      "args": [
+        "ctl",
+        "--url",
+        "http://127.0.0.1:61777",
+        "config",
+        "get",
+        "logLevel"
+      ],
+      "exit": 1
+    },
+    {
+      "at": "2026-12-03T10:21:27.238784+00:00",
+      "home": "refused-import",
+      "args": [
+        "ctl",
+        "--url",
+        "http://127.0.0.1:61777",
+        "bootstrap",
+        "import",
+        "--from-server-home",
+        "/Users/model/projects/meadeo-mcp/runtime/m3-mxafhtt0/server"
+      ],
+      "exit": 1
+    },
+    {
+      "at": "2026-12-03T10:21:29.829128+00:00",
+      "home": "client",
+      "args": [
+        "auth",
+        "login",
+        "--url",
+        "http://127.0.0.1:61777"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T10:21:30.008696+00:00",
+      "home": "client",
+      "args": [
+        "auth",
+        "status",
+        "--url",
+        "http://127.0.0.1:61777"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T10:21:32.958931+00:00",
+      "home": "admin",
+      "args": [
+        "auth",
+        "login",
+        "--url",
+        "http://127.0.0.1:61777",
+        "--admin"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T10:21:33.106282+00:00",
+      "home": "admin",
+      "args": [
+        "auth",
+        "status",
+        "--url",
+        "http://127.0.0.1:61777",
+        "--admin"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T10:21:33.458724+00:00",
+      "home": "client",
+      "args": [
+        "auth",
+        "refresh",
+        "--url",
+        "http://127.0.0.1:61777"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T10:21:36.445980+00:00",
+      "home": "revocation-client",
+      "args": [
+        "auth",
+        "login",
+        "--url",
+        "http://127.0.0.1:61777"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T10:21:36.563398+00:00",
+      "home": "revocation-client",
+      "args": [
+        "auth",
+        "status",
+        "--url",
+        "http://127.0.0.1:61777"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T10:21:36.699039+00:00",
+      "home": "revocation-client",
+      "args": [
+        "auth",
+        "revoke",
+        "--url",
+        "http://127.0.0.1:61777"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T10:21:47.982226+00:00",
+      "home": "denied-admin",
+      "args": [
+        "auth",
+        "login",
+        "--admin",
+        "--url",
+        "http://127.0.0.1:61777"
+      ],
+      "exit": 1
+    },
+    {
+      "at": "2026-12-03T10:21:49.280549+00:00",
+      "home": "client",
+      "args": [
+        "auth",
+        "refresh",
+        "--url",
+        "http://127.0.0.1:61777"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T10:21:49.383287+00:00",
+      "home": "legacy",
+      "args": [
+        "token",
+        "--url",
+        "http://127.0.0.1:61777"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T10:21:49.473827+00:00",
+      "home": "legacy",
+      "args": [
+        "rpc",
+        "--url",
+        "http://127.0.0.1:61777",
+        "--method",
+        "tools/list"
+      ],
+      "exit": 1
+    },
+    {
+      "at": "2026-12-03T10:21:49.602615+00:00",
+      "home": "admin",
+      "args": [
+        "ctl",
+        "--url",
+        "http://127.0.0.1:61777",
+        "config",
+        "set",
+        "logLevel",
+        "info"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T10:21:49.700392+00:00",
+      "home": "admin",
+      "args": [
+        "ctl",
+        "--url",
+        "http://127.0.0.1:61777",
+        "config",
+        "get",
+        "logLevel"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T10:21:49.787270+00:00",
+      "home": "client",
+      "args": [
+        "ctl",
+        "--url",
+        "http://127.0.0.1:61777",
+        "config",
+        "get",
+        "logLevel"
+      ],
+      "exit": 1
+    },
+    {
+      "at": "2026-12-03T10:21:49.869716+00:00",
+      "home": "admin",
+      "args": [
+        "rpc",
+        "--url",
+        "http://127.0.0.1:61777",
+        "--method",
+        "tools/list"
+      ],
+      "exit": 1
+    },
+    {
+      "at": "2026-12-03T10:21:52.805007+00:00",
+      "home": "fixture-control",
+      "args": [
+        "auth",
+        "login",
+        "--url",
+        "http://127.0.0.1:61777",
+        "--client-id",
+        "meadeo-fixture"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T10:21:52.905080+00:00",
+      "home": "fixture-control",
+      "args": [
+        "auth",
+        "status",
+        "--url",
+        "http://127.0.0.1:61777"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T10:22:06.541386+00:00",
+      "home": "client",
+      "args": [
+        "rpc",
+        "--url",
+        "http://127.0.0.1:61777",
+        "--method",
+        "tools/list"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T10:22:06.641068+00:00",
+      "home": "client",
+      "args": [
+        "rpc",
+        "--url",
+        "http://127.0.0.1:61777",
+        "--method",
+        "tools/call",
+        "--params-json",
+        "{\"name\":\"server_info\",\"arguments\":{}}"
+      ],
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T10:22:06.772882+00:00",
+      "home": "client",
+      "args": [
+        "rpc",
+        "--url",
+        "http://127.0.0.1:61777",
+        "--method",
+        "tools/call",
+        "--params-json",
+        "{\"name\":\"server_info\",\"arguments\":{}}"
+      ],
+      "exit": 1
+    },
+    {
+      "at": "2026-12-03T10:22:06.877136+00:00",
+      "home": "admin",
+      "args": [
+        "ctl",
+        "--url",
+        "http://127.0.0.1:61777",
+        "config",
+        "get",
+        "logLevel"
+      ],
+      "exit": 0
+    }
+  ],
+  "accountRef": "acct_a02b6010ad8185f9b2d8",
+  "requirement": "req_034bb9a8e65bde80",
+  "revision": 2,
+  "baseline": "389a158d58d1253e4449954dfbafac2e703c37bd",
+  "node": "v26.14.0",
+  "python": "3.13.17",
+  "processes": [
+    {
+      "phase": "fresh formal provisioning",
+      "startedAt": "2026-12-03T10:21:25.984865+00:00",
+      "finishedAt": "2026-12-03T10:21:37.120621+00:00",
+      "configSha256": "79507ea8a13478470fb6a2d1cda1dcdf4730c06aea0be55b685e964a826a80b2",
+      "issuerPid": 31388,
+      "serverPid": 31398,
+      "issuerExit": 0,
+      "serverExit": 0,
+      "discoveryHttp": 200,
+      "jwksSha256": "cf117169fae07428225421a68c87046f3534dd9cb41a0a59ae458313c65694e7",
+      "database": {
+        "kind": "-",
+        "mode": "0600",
+        "inode": "1211333298",
+        "device": "16777233",
+        "links": 1,
+        "ownerUid": 501,
+        "sha256": "27f79e0a6d14fc12116cf0292ad29cf6d88d7cbe9d4a04ef1c9467d3697292ef"
+      },
+      "storedKeyHashes": {
+        "signing": "27b5f9fdd4d9972856022b5d0c0ac6871e22025dc2bb421c5ccdccbaeae36e0c",
+        "cookies": "6f6f8840103f07da590294a8c05ac1a1a800ee30990bf726d0cb2860025d241b"
+      }
+    },
+    {
+      "phase": "reopen formal provisioning",
+      "startedAt": "2026-12-03T10:21:37.121863+00:00",
+      "finishedAt": "2026-12-03T10:21:50.194790+00:00",
+      "configSha256": "79507ea8a13478470fb6a2d1cda1dcdf4730c06aea0be55b685e964a826a80b2",
+      "issuerPid": 31767,
+      "serverPid": 31772,
+      "issuerExit": 0,
+      "serverExit": 0,
+      "discoveryHttp": 200,
+      "jwksSha256": "cf117169fae07428225421a68c87046f3534dd9cb41a0a59ae458313c65694e7",
+      "database": {
+        "kind": "-",
+        "mode": "0600",
+        "inode": "1211333298",
+        "device": "16777233",
+        "links": 1,
+        "ownerUid": 501,
+        "sha256": "3bbce4e44c6bddb43d3b96757d33165d7c878d90413251c44c6c1f3dc16bb3b6"
+      },
+      "storedKeyHashes": {
+        "signing": "27b5f9fdd4d9972856022b5d0c0ac6871e22025dc2bb421c5ccdccbaeae36e0c",
+        "cookies": "6f6f8840103f07da590294a8c05ac1a1a800ee30990bf726d0cb2860025d241b"
+      }
+    },
+    {
+      "phase": "separate test clients and test account",
+      "startedAt": "2026-12-03T10:21:50.232392+00:00",
+      "finishedAt": "2026-12-03T10:22:05.525192+00:00",
+      "configSha256": "ed3a39c3f7de9a2a58edba2a94d016651299fd192cf30eb6f340bb0111ea1534",
+      "issuerPid": 31906,
+      "serverPid": 31914,
+      "issuerExit": 0,
+      "serverExit": 0,
+      "discoveryHttp": 200,
+      "jwksSha256": "cf117169fae07428225421a68c87046f3534dd9cb41a0a59ae458313c65694e7",
+      "database": {
+        "kind": "-",
+        "mode": "0600",
+        "inode": "1211333298",
+        "device": "16777233",
+        "links": 1,
+        "ownerUid": 501,
+        "sha256": "06082d30113fc79218b08c0b8a196043ad0ee37bc06dfa96abbfbd0f65c2ad52"
+      },
+      "storedKeyHashes": {
+        "signing": "27b5f9fdd4d9972856022b5d0c0ac6871e22025dc2bb421c5ccdccbaeae36e0c",
+        "cookies": "6f6f8840103f07da590294a8c05ac1a1a800ee30990bf726d0cb2860025d241b"
+      }
+    },
+    {
+      "phase": "final formal provisioning",
+      "startedAt": "2026-12-03T10:22:05.526254+00:00",
+      "finishedAt": "2026-12-03T10:22:07.266227+00:00",
+      "configSha256": "79507ea8a13478470fb6a2d1cda1dcdf4730c06aea0be55b685e964a826a80b2",
+      "issuerPid": 32154,
+      "serverPid": 32156,
+      "issuerExit": 0,
+      "serverExit": 0,
+      "discoveryHttp": 200,
+      "jwksSha256": "cf117169fae07428225421a68c87046f3534dd9cb41a0a59ae458313c65694e7",
+      "database": {
+        "kind": "-",
+        "mode": "0600",
+        "inode": "1211333298",
+        "device": "16777233",
+        "links": 1,
+        "ownerUid": 501,
+        "sha256": "009fec558ce0096b66bd10baae37909b2e93c1b775f70bcc53301831355f79ad"
+      },
+      "storedKeyHashes": {
+        "signing": "27b5f9fdd4d9972856022b5d0c0ac6871e22025dc2bb421c5ccdccbaeae36e0c",
+        "cookies": "6f6f8840103f07da590294a8c05ac1a1a800ee30990bf726d0cb2860025d241b"
+      }
+    }
+  ],
+  "rejectedCandidate": "e567f8357283b203319e93e7db48f506ac0cbb80",
+  "previousReportSha256": "e84b8b97334ea44a34299d9ebbb01aa6d84838b3575dc8cd21c4cc20aa2d12f5",
+  "sourceSha256": {
+    "deploy/m3-issuer/issuer.mjs": "ba253665f6c9300b21a2bfa90b6e7a4359d01b000f4a0116b0e37b44b3e346c2",
+    "deploy/m3-issuer/package-lock.json": "ea2089945cc4d1267cef4e2d44e3b77c9fd742c90a045adeddd58c78eda61471",
+    "deploy/m3-issuer/provision.py": "cda530527269da4c057e1856b66193170e6b29a69ff0e347d16d745340507e5d",
+    "deploy/m3-issuer/storage.py": "5a45cbdeb9da070dba04fb6ed909b58ded46ae17289af51d3f7b3a4d3e4070a3",
+    "scripts/m3_storage_checks.py": "8320dd13468c36c59a6bb866fa42d812642583a77ad0a8a0d6c28a0a9f4b4709",
+    "scripts/accept_m3.py": "54484170005db6834841c9fe069f2877b91f37840c3f100c20102f1416e04ab9",
+    "scripts/m3-browser.mjs": "7c5eae5ef1c6eb8a712b779189c7958ef014bf96faa9dc4ef817c4081116f37b",
+    "locks/m0/sdk.txt": "4124f01d2135004efb647fa7e488731f5baf05a7cc6b7598fea0c086719ea0ab"
+  },
+  "issuerPackage": "oidc-provider@9.16.0",
+  "deployedSha256": {
+    "issuer.mjs": "ba253665f6c9300b21a2bfa90b6e7a4359d01b000f4a0116b0e37b44b3e346c2",
+    "storage.py": "5a45cbdeb9da070dba04fb6ed909b58ded46ae17289af51d3f7b3a4d3e4070a3",
+    "package-lock.json": "ea2089945cc4d1267cef4e2d44e3b77c9fd742c90a045adeddd58c78eda61471",
+    "m3-browser.mjs": "7c5eae5ef1c6eb8a712b779189c7958ef014bf96faa9dc4ef817c4081116f37b"
+  },
+  "storage": {
+    "refusals": [
+      {
+        "entry": "issuer.sqlite3",
+        "condition": "0644",
+        "pid": 31293,
+        "exit": 1,
+        "startedAt": "2026-12-03T10:21:19.703810+00:00",
+        "discoveryAttempts": 10,
+        "discoveryResponses": 0,
+        "elapsedSeconds": 0.375,
+        "before": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211332968",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "c61aff95fcb41f663a98aedea736c9c6acf4955f197b695e5c502095d487e7b9"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0644",
+            "inode": "1211332969",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": null,
+          "target": null,
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211332967",
+            "device": "16777233",
+            "links": 4,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211332966",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        },
+        "after": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211332968",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "c61aff95fcb41f663a98aedea736c9c6acf4955f197b695e5c502095d487e7b9"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0644",
+            "inode": "1211332969",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": null,
+          "target": null,
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211332967",
+            "device": "16777233",
+            "links": 4,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211332966",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        }
+      },
+      {
+        "entry": "issuer.sqlite3",
+        "condition": "symlink",
+        "pid": 31296,
+        "exit": 1,
+        "startedAt": "2026-12-03T10:21:20.079671+00:00",
+        "discoveryAttempts": 5,
+        "discoveryResponses": 0,
+        "elapsedSeconds": 0.213,
+        "before": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211332980",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "d5d8f58b956326d54bb8eea83caa9a60b36ca94e09acf2406f328e1fb191cbdc"
+          },
+          "issuer.sqlite3": {
+            "kind": "l",
+            "mode": "0700",
+            "inode": "1211332982",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "linkSha256": "b5d93c632fd3f94493d808c09f2608ac10eb4e2ac6349dcd82f5b821dd12a987"
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": null,
+          "target": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211332981",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211332979",
+            "device": "16777233",
+            "links": 4,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211332978",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        },
+        "after": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211332980",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "d5d8f58b956326d54bb8eea83caa9a60b36ca94e09acf2406f328e1fb191cbdc"
+          },
+          "issuer.sqlite3": {
+            "kind": "l",
+            "mode": "0700",
+            "inode": "1211332982",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "linkSha256": "b5d93c632fd3f94493d808c09f2608ac10eb4e2ac6349dcd82f5b821dd12a987"
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": null,
+          "target": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211332981",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211332979",
+            "device": "16777233",
+            "links": 4,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211332978",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        }
+      },
+      {
+        "entry": "issuer.sqlite3",
+        "condition": "hardlink",
+        "pid": 31299,
+        "exit": 1,
+        "startedAt": "2026-12-03T10:21:20.294344+00:00",
+        "discoveryAttempts": 7,
+        "discoveryResponses": 0,
+        "elapsedSeconds": 0.251,
+        "before": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211332988",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "55f99c2f4f00861ae39420488cbe31588b0d155f532c56005d3f7521609cbb41"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211332989",
+            "device": "16777233",
+            "links": 2,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": null,
+          "target": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211332989",
+            "device": "16777233",
+            "links": 2,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211332987",
+            "device": "16777233",
+            "links": 4,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211332986",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        },
+        "after": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211332988",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "55f99c2f4f00861ae39420488cbe31588b0d155f532c56005d3f7521609cbb41"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211332989",
+            "device": "16777233",
+            "links": 2,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": null,
+          "target": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211332989",
+            "device": "16777233",
+            "links": 2,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211332987",
+            "device": "16777233",
+            "links": 4,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211332986",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        }
+      },
+      {
+        "entry": "issuer.sqlite3-journal",
+        "condition": "0644",
+        "pid": 31302,
+        "exit": 1,
+        "startedAt": "2026-12-03T10:21:20.546175+00:00",
+        "discoveryAttempts": 5,
+        "discoveryResponses": 0,
+        "elapsedSeconds": 0.282,
+        "before": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211332997",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "0a7191c2947a68f1b604fb5fad7c816a36cea6fda89358cef042e5a1ec0a178a"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211332998",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": {
+            "kind": "-",
+            "mode": "0644",
+            "inode": "1211332999",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "05a8e8461435e757f4fe2316cdad6e0eb8a0624f8b2806164a28d88361040b07"
+          },
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": null,
+          "target": null,
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211332996",
+            "device": "16777233",
+            "links": 5,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211332995",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        },
+        "after": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211332997",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "0a7191c2947a68f1b604fb5fad7c816a36cea6fda89358cef042e5a1ec0a178a"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211332998",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": {
+            "kind": "-",
+            "mode": "0644",
+            "inode": "1211332999",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "05a8e8461435e757f4fe2316cdad6e0eb8a0624f8b2806164a28d88361040b07"
+          },
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": null,
+          "target": null,
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211332996",
+            "device": "16777233",
+            "links": 5,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211332995",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        }
+      },
+      {
+        "entry": "issuer.sqlite3-journal",
+        "condition": "symlink",
+        "pid": 31312,
+        "exit": 1,
+        "startedAt": "2026-12-03T10:21:20.828869+00:00",
+        "discoveryAttempts": 5,
+        "discoveryResponses": 0,
+        "elapsedSeconds": 0.267,
+        "before": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333006",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "31e286ad26dc7d072cee10fff52af77fe4587b8df02fb57bc692d7d889142726"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333007",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": {
+            "kind": "l",
+            "mode": "0700",
+            "inode": "1211333009",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "linkSha256": "db3ee6f73f641dadf182ff00558866d915e87c95faf36c34229b7c35b4d1f63f"
+          },
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": null,
+          "target": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333008",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "05a8e8461435e757f4fe2316cdad6e0eb8a0624f8b2806164a28d88361040b07"
+          },
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333005",
+            "device": "16777233",
+            "links": 5,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333004",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        },
+        "after": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333006",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "31e286ad26dc7d072cee10fff52af77fe4587b8df02fb57bc692d7d889142726"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333007",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": {
+            "kind": "l",
+            "mode": "0700",
+            "inode": "1211333009",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "linkSha256": "db3ee6f73f641dadf182ff00558866d915e87c95faf36c34229b7c35b4d1f63f"
+          },
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": null,
+          "target": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333008",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "05a8e8461435e757f4fe2316cdad6e0eb8a0624f8b2806164a28d88361040b07"
+          },
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333005",
+            "device": "16777233",
+            "links": 5,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333004",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        }
+      },
+      {
+        "entry": "issuer.sqlite3-journal",
+        "condition": "hardlink",
+        "pid": 31314,
+        "exit": 1,
+        "startedAt": "2026-12-03T10:21:21.097723+00:00",
+        "discoveryAttempts": 6,
+        "discoveryResponses": 0,
+        "elapsedSeconds": 0.231,
+        "before": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333019",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "79e264dd0eacd322f0141361c556d6c033dd137da701c290e0d819d6d1aa7ed6"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333020",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333021",
+            "device": "16777233",
+            "links": 2,
+            "ownerUid": 501,
+            "sha256": "05a8e8461435e757f4fe2316cdad6e0eb8a0624f8b2806164a28d88361040b07"
+          },
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": null,
+          "target": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333021",
+            "device": "16777233",
+            "links": 2,
+            "ownerUid": 501,
+            "sha256": "05a8e8461435e757f4fe2316cdad6e0eb8a0624f8b2806164a28d88361040b07"
+          },
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333018",
+            "device": "16777233",
+            "links": 5,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333017",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        },
+        "after": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333019",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "79e264dd0eacd322f0141361c556d6c033dd137da701c290e0d819d6d1aa7ed6"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333020",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333021",
+            "device": "16777233",
+            "links": 2,
+            "ownerUid": 501,
+            "sha256": "05a8e8461435e757f4fe2316cdad6e0eb8a0624f8b2806164a28d88361040b07"
+          },
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": null,
+          "target": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333021",
+            "device": "16777233",
+            "links": 2,
+            "ownerUid": 501,
+            "sha256": "05a8e8461435e757f4fe2316cdad6e0eb8a0624f8b2806164a28d88361040b07"
+          },
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333018",
+            "device": "16777233",
+            "links": 5,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333017",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        }
+      },
+      {
+        "entry": "issuer.sqlite3-wal",
+        "condition": "0644",
+        "pid": 31317,
+        "exit": 1,
+        "startedAt": "2026-12-03T10:21:21.330016+00:00",
+        "discoveryAttempts": 6,
+        "discoveryResponses": 0,
+        "elapsedSeconds": 0.278,
+        "before": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333031",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "2a2614fc09d33ba541903922be99ef896a06023e3cda74ac11d3d32d094e3577"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333032",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": {
+            "kind": "-",
+            "mode": "0644",
+            "inode": "1211333033",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "05a8e8461435e757f4fe2316cdad6e0eb8a0624f8b2806164a28d88361040b07"
+          },
+          "issuer.sqlite3-shm": null,
+          "target": null,
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333030",
+            "device": "16777233",
+            "links": 5,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333029",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        },
+        "after": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333031",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "2a2614fc09d33ba541903922be99ef896a06023e3cda74ac11d3d32d094e3577"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333032",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": {
+            "kind": "-",
+            "mode": "0644",
+            "inode": "1211333033",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "05a8e8461435e757f4fe2316cdad6e0eb8a0624f8b2806164a28d88361040b07"
+          },
+          "issuer.sqlite3-shm": null,
+          "target": null,
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333030",
+            "device": "16777233",
+            "links": 5,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333029",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        }
+      },
+      {
+        "entry": "issuer.sqlite3-wal",
+        "condition": "symlink",
+        "pid": 31322,
+        "exit": 1,
+        "startedAt": "2026-12-03T10:21:21.609284+00:00",
+        "discoveryAttempts": 7,
+        "discoveryResponses": 0,
+        "elapsedSeconds": 0.236,
+        "before": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333041",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "1dfe13c2422a085e55f6df568b75938de27d793cec4688663f74391e8e32481f"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333042",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": {
+            "kind": "l",
+            "mode": "0700",
+            "inode": "1211333044",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "linkSha256": "6e4c6378a8ef280d6e235f45657c857eea6dc38abe0a88b14c78fde8b41239a1"
+          },
+          "issuer.sqlite3-shm": null,
+          "target": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333043",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "05a8e8461435e757f4fe2316cdad6e0eb8a0624f8b2806164a28d88361040b07"
+          },
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333040",
+            "device": "16777233",
+            "links": 5,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333039",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        },
+        "after": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333041",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "1dfe13c2422a085e55f6df568b75938de27d793cec4688663f74391e8e32481f"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333042",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": {
+            "kind": "l",
+            "mode": "0700",
+            "inode": "1211333044",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "linkSha256": "6e4c6378a8ef280d6e235f45657c857eea6dc38abe0a88b14c78fde8b41239a1"
+          },
+          "issuer.sqlite3-shm": null,
+          "target": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333043",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "05a8e8461435e757f4fe2316cdad6e0eb8a0624f8b2806164a28d88361040b07"
+          },
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333040",
+            "device": "16777233",
+            "links": 5,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333039",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        }
+      },
+      {
+        "entry": "issuer.sqlite3-wal",
+        "condition": "hardlink",
+        "pid": 31325,
+        "exit": 1,
+        "startedAt": "2026-12-03T10:21:21.846380+00:00",
+        "discoveryAttempts": 7,
+        "discoveryResponses": 0,
+        "elapsedSeconds": 0.234,
+        "before": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333052",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "99bceb638192e924af65d62a133b080727b23438e851d112ab806e1bd39acb7c"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333053",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333054",
+            "device": "16777233",
+            "links": 2,
+            "ownerUid": 501,
+            "sha256": "05a8e8461435e757f4fe2316cdad6e0eb8a0624f8b2806164a28d88361040b07"
+          },
+          "issuer.sqlite3-shm": null,
+          "target": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333054",
+            "device": "16777233",
+            "links": 2,
+            "ownerUid": 501,
+            "sha256": "05a8e8461435e757f4fe2316cdad6e0eb8a0624f8b2806164a28d88361040b07"
+          },
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333051",
+            "device": "16777233",
+            "links": 5,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333050",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        },
+        "after": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333052",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "99bceb638192e924af65d62a133b080727b23438e851d112ab806e1bd39acb7c"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333053",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333054",
+            "device": "16777233",
+            "links": 2,
+            "ownerUid": 501,
+            "sha256": "05a8e8461435e757f4fe2316cdad6e0eb8a0624f8b2806164a28d88361040b07"
+          },
+          "issuer.sqlite3-shm": null,
+          "target": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333054",
+            "device": "16777233",
+            "links": 2,
+            "ownerUid": 501,
+            "sha256": "05a8e8461435e757f4fe2316cdad6e0eb8a0624f8b2806164a28d88361040b07"
+          },
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333051",
+            "device": "16777233",
+            "links": 5,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333050",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        }
+      },
+      {
+        "entry": "issuer.sqlite3-shm",
+        "condition": "0644",
+        "pid": 31327,
+        "exit": 1,
+        "startedAt": "2026-12-03T10:21:22.082107+00:00",
+        "discoveryAttempts": 6,
+        "discoveryResponses": 0,
+        "elapsedSeconds": 0.238,
+        "before": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333066",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "4ea515cb555d4c082b9cc7f91f6ac5a60ca520b0b419055efd050e3a0313ed76"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333067",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": {
+            "kind": "-",
+            "mode": "0644",
+            "inode": "1211333068",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "05a8e8461435e757f4fe2316cdad6e0eb8a0624f8b2806164a28d88361040b07"
+          },
+          "target": null,
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333065",
+            "device": "16777233",
+            "links": 5,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333064",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        },
+        "after": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333066",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "4ea515cb555d4c082b9cc7f91f6ac5a60ca520b0b419055efd050e3a0313ed76"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333067",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": {
+            "kind": "-",
+            "mode": "0644",
+            "inode": "1211333068",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "05a8e8461435e757f4fe2316cdad6e0eb8a0624f8b2806164a28d88361040b07"
+          },
+          "target": null,
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333065",
+            "device": "16777233",
+            "links": 5,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333064",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        }
+      },
+      {
+        "entry": "issuer.sqlite3-shm",
+        "condition": "symlink",
+        "pid": 31330,
+        "exit": 1,
+        "startedAt": "2026-12-03T10:21:22.321283+00:00",
+        "discoveryAttempts": 7,
+        "discoveryResponses": 0,
+        "elapsedSeconds": 0.258,
+        "before": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333075",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "d58701d81197238a9357c98b2b8e48fb6336f6cf207f881f00a9ac61558a94f9"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333076",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": {
+            "kind": "l",
+            "mode": "0700",
+            "inode": "1211333078",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "linkSha256": "875854124f7719f924af2b3e6e317c0fef3ba0f15a75f5ae0a420296797f27f8"
+          },
+          "target": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333077",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "05a8e8461435e757f4fe2316cdad6e0eb8a0624f8b2806164a28d88361040b07"
+          },
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333074",
+            "device": "16777233",
+            "links": 5,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333073",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        },
+        "after": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333075",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "d58701d81197238a9357c98b2b8e48fb6336f6cf207f881f00a9ac61558a94f9"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333076",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": {
+            "kind": "l",
+            "mode": "0700",
+            "inode": "1211333078",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "linkSha256": "875854124f7719f924af2b3e6e317c0fef3ba0f15a75f5ae0a420296797f27f8"
+          },
+          "target": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333077",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "05a8e8461435e757f4fe2316cdad6e0eb8a0624f8b2806164a28d88361040b07"
+          },
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333074",
+            "device": "16777233",
+            "links": 5,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333073",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        }
+      },
+      {
+        "entry": "issuer.sqlite3-shm",
+        "condition": "hardlink",
+        "pid": 31333,
+        "exit": 1,
+        "startedAt": "2026-12-03T10:21:22.580996+00:00",
+        "discoveryAttempts": 5,
+        "discoveryResponses": 0,
+        "elapsedSeconds": 0.264,
+        "before": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333088",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b8f2ef42bd2eec3344a65695ff22850e1945a399d60005417604935072f7988c"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333089",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333090",
+            "device": "16777233",
+            "links": 2,
+            "ownerUid": 501,
+            "sha256": "05a8e8461435e757f4fe2316cdad6e0eb8a0624f8b2806164a28d88361040b07"
+          },
+          "target": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333090",
+            "device": "16777233",
+            "links": 2,
+            "ownerUid": 501,
+            "sha256": "05a8e8461435e757f4fe2316cdad6e0eb8a0624f8b2806164a28d88361040b07"
+          },
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333087",
+            "device": "16777233",
+            "links": 5,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333086",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        },
+        "after": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333088",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b8f2ef42bd2eec3344a65695ff22850e1945a399d60005417604935072f7988c"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333089",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333090",
+            "device": "16777233",
+            "links": 2,
+            "ownerUid": 501,
+            "sha256": "05a8e8461435e757f4fe2316cdad6e0eb8a0624f8b2806164a28d88361040b07"
+          },
+          "target": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333090",
+            "device": "16777233",
+            "links": 2,
+            "ownerUid": 501,
+            "sha256": "05a8e8461435e757f4fe2316cdad6e0eb8a0624f8b2806164a28d88361040b07"
+          },
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333087",
+            "device": "16777233",
+            "links": 5,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333086",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        }
+      },
+      {
+        "entry": "issuer-v1.json",
+        "condition": "0644",
+        "pid": 31335,
+        "exit": 1,
+        "startedAt": "2026-12-03T10:21:22.846026+00:00",
+        "discoveryAttempts": 6,
+        "discoveryResponses": 0,
+        "elapsedSeconds": 0.233,
+        "before": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0644",
+            "inode": "1211333099",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "c02c663427ceb2319dbd8c176adc1b6d4cbbcf8738403858e0470f1b4965a05a"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333100",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": null,
+          "target": null,
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333098",
+            "device": "16777233",
+            "links": 4,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333097",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        },
+        "after": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0644",
+            "inode": "1211333099",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "c02c663427ceb2319dbd8c176adc1b6d4cbbcf8738403858e0470f1b4965a05a"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333100",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": null,
+          "target": null,
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333098",
+            "device": "16777233",
+            "links": 4,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333097",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        }
+      },
+      {
+        "entry": "issuer-v1.json",
+        "condition": "symlink",
+        "pid": 31343,
+        "exit": 1,
+        "startedAt": "2026-12-03T10:21:23.079603+00:00",
+        "discoveryAttempts": 6,
+        "discoveryResponses": 0,
+        "elapsedSeconds": 0.222,
+        "before": {
+          "issuer-v1.json": {
+            "kind": "l",
+            "mode": "0700",
+            "inode": "1211333112",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "linkSha256": "af5c00bed00f3e4e4bdb9b3ffebbafcc7d0cdc3bd95add68459b335eb193c829"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333111",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": null,
+          "target": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333110",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "ea9fb1ff3c18f39d1d5c1552d22048e14e6df6a696a60cd6b239b173b4df6b53"
+          },
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333109",
+            "device": "16777233",
+            "links": 4,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333108",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        },
+        "after": {
+          "issuer-v1.json": {
+            "kind": "l",
+            "mode": "0700",
+            "inode": "1211333112",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "linkSha256": "af5c00bed00f3e4e4bdb9b3ffebbafcc7d0cdc3bd95add68459b335eb193c829"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333111",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": null,
+          "target": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333110",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "ea9fb1ff3c18f39d1d5c1552d22048e14e6df6a696a60cd6b239b173b4df6b53"
+          },
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333109",
+            "device": "16777233",
+            "links": 4,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333108",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        }
+      },
+      {
+        "entry": "issuer-v1.json",
+        "condition": "hardlink",
+        "pid": 31345,
+        "exit": 1,
+        "startedAt": "2026-12-03T10:21:23.302429+00:00",
+        "discoveryAttempts": 5,
+        "discoveryResponses": 0,
+        "elapsedSeconds": 0.251,
+        "before": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333118",
+            "device": "16777233",
+            "links": 2,
+            "ownerUid": 501,
+            "sha256": "2cc7e4c292047fc8a4c5b5d2081f87f1f151145f8a6b4bb4d2b479f7efef32f9"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333119",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": null,
+          "target": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333118",
+            "device": "16777233",
+            "links": 2,
+            "ownerUid": 501,
+            "sha256": "2cc7e4c292047fc8a4c5b5d2081f87f1f151145f8a6b4bb4d2b479f7efef32f9"
+          },
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333117",
+            "device": "16777233",
+            "links": 4,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333116",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        },
+        "after": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333118",
+            "device": "16777233",
+            "links": 2,
+            "ownerUid": 501,
+            "sha256": "2cc7e4c292047fc8a4c5b5d2081f87f1f151145f8a6b4bb4d2b479f7efef32f9"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333119",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": null,
+          "target": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333118",
+            "device": "16777233",
+            "links": 2,
+            "ownerUid": 501,
+            "sha256": "2cc7e4c292047fc8a4c5b5d2081f87f1f151145f8a6b4bb4d2b479f7efef32f9"
+          },
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333117",
+            "device": "16777233",
+            "links": 4,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333116",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        }
+      },
+      {
+        "entry": "issuer.sqlite3",
+        "condition": "fifo",
+        "pid": 31349,
+        "exit": 1,
+        "startedAt": "2026-12-03T10:21:23.554382+00:00",
+        "discoveryAttempts": 7,
+        "discoveryResponses": 0,
+        "elapsedSeconds": 0.291,
+        "before": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333128",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "ffc2da4ffb9023785d3bd0316d349e6799d084a5bfeba9c440793ceb935fa9e5"
+          },
+          "issuer.sqlite3": {
+            "kind": "p",
+            "mode": "0600",
+            "inode": "1211333129",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": null,
+          "target": null,
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333127",
+            "device": "16777233",
+            "links": 4,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333126",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        },
+        "after": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333128",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "ffc2da4ffb9023785d3bd0316d349e6799d084a5bfeba9c440793ceb935fa9e5"
+          },
+          "issuer.sqlite3": {
+            "kind": "p",
+            "mode": "0600",
+            "inode": "1211333129",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": null,
+          "target": null,
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333127",
+            "device": "16777233",
+            "links": 4,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333126",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        }
+      },
+      {
+        "entry": "issuer.sqlite3-wal",
+        "condition": "orphan",
+        "pid": 31352,
+        "exit": 1,
+        "startedAt": "2026-12-03T10:21:23.846187+00:00",
+        "discoveryAttempts": 6,
+        "discoveryResponses": 0,
+        "elapsedSeconds": 0.233,
+        "before": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333136",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "2e38cafb004043e13272533c427c89bc678ac3e1ffc9cb3a4ed66c680291a651"
+          },
+          "issuer.sqlite3": null,
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333137",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "2e8961513187249aafac6e77300ee1d6da17721b1eb2bb1278ae14dd493dbded"
+          },
+          "issuer.sqlite3-shm": null,
+          "target": null,
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333135",
+            "device": "16777233",
+            "links": 4,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333134",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        },
+        "after": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333136",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "2e38cafb004043e13272533c427c89bc678ac3e1ffc9cb3a4ed66c680291a651"
+          },
+          "issuer.sqlite3": null,
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333137",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "2e8961513187249aafac6e77300ee1d6da17721b1eb2bb1278ae14dd493dbded"
+          },
+          "issuer.sqlite3-shm": null,
+          "target": null,
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333135",
+            "device": "16777233",
+            "links": 4,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333134",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        }
+      },
+      {
+        "entry": "issuer",
+        "condition": "0755",
+        "pid": 31356,
+        "exit": 1,
+        "startedAt": "2026-12-03T10:21:24.079896+00:00",
+        "discoveryAttempts": 9,
+        "discoveryResponses": 0,
+        "elapsedSeconds": 0.257,
+        "before": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333145",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "6127cee5d4c4af94fa86cf1600ebc7cca24669fdda4396df2fd65f77e5d7510e"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333146",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": null,
+          "target": null,
+          "home": {
+            "kind": "d",
+            "mode": "0755",
+            "inode": "1211333144",
+            "device": "16777233",
+            "links": 4,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333143",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        },
+        "after": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333145",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "6127cee5d4c4af94fa86cf1600ebc7cca24669fdda4396df2fd65f77e5d7510e"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333146",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": null,
+          "target": null,
+          "home": {
+            "kind": "d",
+            "mode": "0755",
+            "inode": "1211333144",
+            "device": "16777233",
+            "links": 4,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333143",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        }
+      },
+      {
+        "entry": "ancestor",
+        "condition": "symlink",
+        "pid": 31363,
+        "exit": 1,
+        "startedAt": "2026-12-03T10:21:24.337937+00:00",
+        "discoveryAttempts": 5,
+        "discoveryResponses": 0,
+        "elapsedSeconds": 0.261,
+        "before": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333161",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "fd38189f2208b3fe2dac99115964210a39fbe5ae150187cd077fa9f7d039abc4"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333162",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": null,
+          "target": null,
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333160",
+            "device": "16777233",
+            "links": 4,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333159",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": {
+            "kind": "l",
+            "mode": "0700",
+            "inode": "1211333163",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "linkSha256": "1b3a08ad35abcb30a4374b7fd4d840bee0bdb107db3a870167f65885d72baa2d"
+          }
+        },
+        "after": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333161",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "fd38189f2208b3fe2dac99115964210a39fbe5ae150187cd077fa9f7d039abc4"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333162",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": null,
+          "target": null,
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333160",
+            "device": "16777233",
+            "links": 4,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333159",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": {
+            "kind": "l",
+            "mode": "0700",
+            "inode": "1211333163",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "linkSha256": "1b3a08ad35abcb30a4374b7fd4d840bee0bdb107db3a870167f65885d72baa2d"
+          }
+        }
+      },
+      {
+        "entry": "ancestor",
+        "condition": "0770",
+        "pid": 31365,
+        "exit": 1,
+        "startedAt": "2026-12-03T10:21:24.599938+00:00",
+        "discoveryAttempts": 8,
+        "discoveryResponses": 0,
+        "elapsedSeconds": 0.277,
+        "before": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333179",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "0198d27a6d13151878fb15be1ba66c41d1fc0add2d6db7bc2a9e01668d91a8e4"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333180",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": null,
+          "target": null,
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333178",
+            "device": "16777233",
+            "links": 4,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0770",
+            "inode": "1211333177",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        },
+        "after": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333179",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "0198d27a6d13151878fb15be1ba66c41d1fc0add2d6db7bc2a9e01668d91a8e4"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333180",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": null,
+          "target": null,
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333178",
+            "device": "16777233",
+            "links": 4,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0770",
+            "inode": "1211333177",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        }
+      },
+      {
+        "entry": "issuer.sqlite3",
+        "condition": "allow-acl",
+        "pid": 31370,
+        "exit": 1,
+        "startedAt": "2026-12-03T10:21:24.886694+00:00",
+        "discoveryAttempts": 7,
+        "discoveryResponses": 0,
+        "elapsedSeconds": 0.231,
+        "aclListingSha256": "7921012cf1596d6d82a9c320c2a82817381981d4a30404f1f30fceb0c26f79cc",
+        "before": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333191",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "95eaf3bc4c01f8cb1c81958a93fd52baaf7d43d8cbdd30e3cd169687800ae393"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333192",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": null,
+          "target": null,
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333190",
+            "device": "16777233",
+            "links": 4,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333189",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        },
+        "after": {
+          "issuer-v1.json": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333191",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "95eaf3bc4c01f8cb1c81958a93fd52baaf7d43d8cbdd30e3cd169687800ae393"
+          },
+          "issuer.sqlite3": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333192",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "b4512f6152a1b4e1fc79db8ecd998e1c458a37727547afb583e755a263521dfc"
+          },
+          "issuer.sqlite3-journal": null,
+          "issuer.sqlite3-wal": null,
+          "issuer.sqlite3-shm": null,
+          "target": null,
+          "home": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333190",
+            "device": "16777233",
+            "links": 4,
+            "ownerUid": 501
+          },
+          "ancestor": {
+            "kind": "d",
+            "mode": "0700",
+            "inode": "1211333189",
+            "device": "16777233",
+            "links": 3,
+            "ownerUid": 501
+          },
+          "alias": null
+        }
+      }
+    ],
+    "recovery": [
+      {
+        "mode": "WAL",
+        "pid": 31377,
+        "exit": 0,
+        "discoveryHttp": 200,
+        "before": {
+          "-wal": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333267",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "21c124b15ee52229da4b4d1e0822bec04ad67a78288e3a7b1b70ffbe0f6899b5"
+          },
+          "-shm": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333268",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "9317c382aca110843f52454e8df9c4fdab98d5a50856c177944f171112b8058d"
+          }
+        },
+        "whileServing": {
+          "-wal": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333267",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "a16b378977d28fc7e3af1abcb9a67720c4866859c9fe3c94e9b39c54950b80c3"
+          },
+          "-shm": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333268",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "73b7e7019fd86851f5abcc80fad95e7229f1c9898076c0af2a2590e2dffdac61"
+          }
+        },
+        "afterStop": {
+          "-wal": null,
+          "-shm": null
+        },
+        "verifiedMarkerRows": [
+          [
+            2,
+            80
+          ]
+        ],
+        "database": {
+          "kind": "-",
+          "mode": "0600",
+          "inode": "1211333265",
+          "device": "16777233",
+          "links": 1,
+          "ownerUid": 501,
+          "sha256": "83cf3c1f0ab69bd52d83046058bdd9bfde1958b9f29334714896ec1eb6b26c54"
+        }
+      },
+      {
+        "mode": "DELETE",
+        "pid": 31383,
+        "exit": 0,
+        "discoveryHttp": 200,
+        "before": {
+          "-journal": {
+            "kind": "-",
+            "mode": "0600",
+            "inode": "1211333283",
+            "device": "16777233",
+            "links": 1,
+            "ownerUid": 501,
+            "sha256": "873881fd918a7c9add3ed5356660ac41c3b43deb326a59c975fa73a542333a3b"
+          }
+        },
+        "whileServing": {
+          "-journal": null
+        },
+        "afterStop": {
+          "-journal": null
+        },
+        "verifiedMarkerRows": [
+          [
+            1,
+            80
+          ]
+        ],
+        "database": {
+          "kind": "-",
+          "mode": "0600",
+          "inode": "1211333280",
+          "device": "16777233",
+          "links": 1,
+          "ownerUid": 501,
+          "sha256": "5f266e1b22548a1eec321d121d2b02027ac9db9bf7699837c7c3357cc72aff9f"
+        }
+      }
+    ],
+    "boundary": "macOS local filesystem, current effective UID, trusted root/owner ancestry, exclusive issuer-directory lock",
+    "limits": [
+      "Same UID and privileged processes are trusted",
+      "Different-owner fixture not created without privilege",
+      "Other platforms fail preflight",
+      "Paired device credential checks belong to M4"
+    ],
+    "concurrentOpenExit": 1
+  },
+  "discovery": {
+    "issuer": "http://127.0.0.1:61778",
+    "authorization_endpoint": "http://127.0.0.1:61778/auth",
+    "token_endpoint": "http://127.0.0.1:61778/token",
+    "introspection_endpoint": "http://127.0.0.1:61778/token/introspection",
+    "revocation_endpoint": "http://127.0.0.1:61778/token/revocation",
+    "code_challenge_methods_supported": [
+      "S256"
+    ]
+  },
+  "serverPid": 32156,
+  "issuerPid": 32154,
+  "serverExit": 0,
+  "issuerExit": 0,
+  "suite": {
+    "command": "python3 -m unittest discover -s tests -v",
+    "exit": 0,
+    "cases": [
+      "test_all_six_platforms (test_core.CoreTests.test_all_six_platforms)",
+      "test_archive_traversal (test_core.CoreTests.test_archive_traversal)",
+      "test_atomic_private_state (test_core.CoreTests.test_atomic_private_state)",
+      "test_bad_port (test_core.CoreTests.test_bad_port)",
+      "test_credential_in_url_denied (test_core.CoreTests.test_credential_in_url_denied)",
+      "test_https_origin (test_core.CoreTests.test_https_origin)",
+      "test_loopback (test_core.CoreTests.test_loopback)",
+      "test_loopback_lookalike_denied (test_core.CoreTests.test_loopback_lookalike_denied)",
+      "test_missing_structured (test_core.CoreTests.test_missing_structured)",
+      "test_paths_denied (test_core.CoreTests.test_paths_denied)",
+      "test_query_denied (test_core.CoreTests.test_query_denied)",
+      "test_redirect_refused (test_core.CoreTests.test_redirect_refused)",
+      "test_remote_http_denied (test_core.CoreTests.test_remote_http_denied)",
+      "test_safe_archive_extract (test_core.CoreTests.test_safe_archive_extract)",
+      "test_safe_archive_name (test_core.CoreTests.test_safe_archive_name)",
+      "test_sse (test_core.CoreTests.test_sse)",
+      "test_sse_budget (test_core.CoreTests.test_sse_budget)",
+      "test_sse_multiline (test_core.CoreTests.test_sse_multiline)",
+      "test_sse_wrong_id (test_core.CoreTests.test_sse_wrong_id)",
+      "test_structured (test_core.CoreTests.test_structured)",
+      "test_tar_symlink_denied (test_core.CoreTests.test_tar_symlink_denied)",
+      "test_text_json (test_core.CoreTests.test_text_json)",
+      "test_unsupported_platform_not_mislabeled (test_core.CoreTests.test_unsupported_platform_not_mislabeled)",
+      "test_zip_traversal_denied (test_core.CoreTests.test_zip_traversal_denied)",
+      "test_bounded_shutdown_with_unfinished_request (test_m1.ServiceTests.test_bounded_shutdown_with_unfinished_request)",
+      "test_build_identity_stays_with_running_process (test_m1.ServiceTests.test_build_identity_stays_with_running_process)",
+      "test_ctl_ignores_proxy_and_refuses_redirects (test_m1.ServiceTests.test_ctl_ignores_proxy_and_refuses_redirects)",
+      "test_default_homes_coexist_with_legacy_state (test_m1.ServiceTests.test_default_homes_coexist_with_legacy_state)",
+      "test_issuance_recovery_and_no_silent_replacement (test_m1.ServiceTests.test_issuance_recovery_and_no_silent_replacement)",
+      "test_live_dependency_failures (test_m1.ServiceTests.test_live_dependency_failures)",
+      "test_non_loopback_listen_and_peer (test_m1.ServiceTests.test_non_loopback_listen_and_peer)",
+      "test_offline_lock_config_and_schema_failures (test_m1.ServiceTests.test_offline_lock_config_and_schema_failures)",
+      "test_private_profile_and_import_boundaries (test_m1.ServiceTests.test_private_profile_and_import_boundaries)",
+      "test_racing_and_incomplete_imports (test_m1.ServiceTests.test_racing_and_incomplete_imports)",
+      "test_real_management_and_trust_boundaries (test_m1.ServiceTests.test_real_management_and_trust_boundaries)",
+      "test_sigterm_drains_an_accepted_write (test_m1.ServiceTests.test_sigterm_drains_an_accepted_write)",
+      "test_progress_does_not_extend_total_deadline (test_m2.ClientTests.test_progress_does_not_extend_total_deadline)",
+      "test_expiry_integrity_and_process_scope (test_m2.GrantTests.test_expiry_integrity_and_process_scope)",
+      "test_private_client_publication_and_renewal (test_m2.GrantTests.test_private_client_publication_and_renewal)",
+      "test_disconnect_cancels_only_pending_request (test_m2.TransportTests.test_disconnect_cancels_only_pending_request)",
+      "test_tool_runtime_error_is_a_structured_tool_result (test_m2.TransportTests.test_tool_runtime_error_is_a_structured_tool_result)",
+      "test_introspection_claims (test_m3.OAuthTests.test_introspection_claims)",
+      "test_migration_switch_to_external_origin_and_no_bootstrap_on_fresh_oauth (test_m3.OAuthTests.test_migration_switch_to_external_origin_and_no_bootstrap_on_fresh_oauth)"
+    ],
+    "summary": "Ran 43 tests in 24.262s"
+  },
+  "finishedAt": "2026-12-03T10:22:31.734670+00:00",
+  "redaction": {
+    "comparedPrivateValues": 51,
+    "matches": 0
+  }
+}

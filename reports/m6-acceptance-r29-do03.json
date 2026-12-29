@@ -1,0 +1,123 @@
+{
+  "actualExecution": {
+    "businessEffects": "unknown; no accepted business or audit export",
+    "businessTicket": "consumed",
+    "command": "env -i PATH=/usr/bin:/bin LANG=C /private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -B runtime/m6-r29-do02/ops/mac.py --independently-reviewed-seal b7dfbee945938f92d51946100c99b3e91dcd2b047c3d41c984bab52d97751b91 7aaefda6d5fa50dbb20bf997daa3b5762e019b03bb61faae220bda4e053145c8",
+    "controller": 22457,
+    "controllerExit": 1,
+    "deviceCallId": null,
+    "devicePid": null,
+    "diagnostic": null,
+    "execSession": 68426,
+    "expectedControllerGroup": 22457,
+    "first": "rejected_or_unconfirmed",
+    "firstPhase": "control",
+    "fixture": "none",
+    "launches": 1,
+    "managementExit": 1,
+    "managementSignals": [],
+    "polledSameSession": true,
+    "processSessionId": null
+  },
+  "attempt": 3,
+  "checkpoint": {
+    "commit": "9497663b4a0c52473531904397064e531679f5cf",
+    "deltaFromDo02Input": "仅新增已交接 Do02 报告；相对 M13 保留共享通道、搜索及清退实现，原五步不变。",
+    "diskPaths": 212,
+    "extraNonignoredPathsBefore": 0,
+    "parent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+    "tree": "bd10a7af76de8af846570bc74390c81628788b93"
+  },
+  "cleanup": {
+    "errors": [
+      "role_cleanup_unconfirmed",
+      "storage_cleanup_unconfirmed"
+    ],
+    "interpretation": "以上 false 表示未证实，不证明角色存活、端口仍占用或目录一定存在。仅确认控制器已退出。未读取角色私有现场，未扫描名称、发信号或追删。",
+    "portsReleased": false,
+    "rolesConfirmed": false,
+    "storageRemoved": false
+  },
+  "limits": "未提交或推送；没有以静态检查代替独立 Review、人工验收或发布。cwd 与同 UID 私有目录不代表 OS 隔离。",
+  "newExecutorFiles": {
+    "runtime/m6-r29-do02/evidence/mac-control.json": {
+      "bytes": 510,
+      "mode": "0o600",
+      "sha256": "f0b7e9952b25c6762fdf2dfb230c5397af2a413aacbe73ae4e3c9a7e0c9e4eae"
+    },
+    "runtime/m6-r29-do02/evidence/mac-controller-owner.json": {
+      "bytes": 52,
+      "mode": "0o600",
+      "sha256": "f4e780eb21fb311e35ffdc9d2a401d82d5562ecb9054ca0794de92361912c9ab"
+    },
+    "runtime/m6-r29-do02/mac-launch-once": {
+      "bytes": 222,
+      "mode": "0o600",
+      "sha256": "fe0528eb381f21b6932606c2c0609fe837cea1c2fe74acfb2a4bd66a3f7e6e19"
+    }
+  },
+  "next": "由管理方先依本轮原始归属证据确认角色组、监听和业务目录的处置；当前票不得再用。无独立核验和新授权不再执行；Mac 关账后另行决定 Linux。",
+  "prelaunch": {
+    "admissionDirectoryReceiptSha256": "7aaefda6d5fa50dbb20bf997daa3b5762e019b03bb61faae220bda4e053145c8",
+    "archivedIndex": "4791c01c6ab6b9464a45b1a5024afb5edc3f814aa3470af7f29c3628c1011a4f",
+    "before": "无业务票、业务产物或 Do03 报告。无参数反查无业务副作用。",
+    "build": "5d9bc137b994266ac7f5ac7eb3ea5121b7339f33ffdbf0eeb3078f4af8754ed5",
+    "candidateSha256": "b7dfbee945938f92d51946100c99b3e91dcd2b047c3d41c984bab52d97751b91",
+    "inspectionRc": 0,
+    "members": 42,
+    "oldReceiptBoundary": "目录回执仅证明 Do02 空目录清退；不是 Do03 业务目录证据。",
+    "preflightSha256": "03cadc58b66d8c8199c19ba073277dbdc27b805278f8410e22190fa01add573a",
+    "product": {
+      "bytes": 686080,
+      "mode": "0o600",
+      "sha256": "855ba5b0e726143a09cbc1f3a8d126ca402386a9d9ba04277ebce3988f4734e3"
+    }
+  },
+  "readOnlyObservations": {
+    "acceptedMacAuditArtifact": false,
+    "acceptedMacBusinessArtifact": false,
+    "artifactCheck": "第一次差集检查因漏列合法的 mac-controller-owner.json 返回 1；对照封印代码核实其来源，随后精确核对三个新增文件。此为只读观察错误，不是执行器首错，未重跑业务。",
+    "linuxTicket": false,
+    "original42Reverified": true
+  },
+  "recordedAt": "2026-12-17T01:00:35.119631+00:00",
+  "requirement": "req_7cefd134e230a72c",
+  "revision": 29,
+  "runtimeIdentity": "本轮未取得可核验的原生模型、effort、tier 或账号回执；不由历史身份文字推断。",
+  "scope": "仅一次 Mac；不重试、不添加探针、不运行 Linux。",
+  "stage": "do",
+  "stageRun": "stage_004a963bf5bb03ec",
+  "status": "blocked",
+  "steps": [
+    {
+      "evidenceGap": "无经自有 MCP 验证的 device/workspace/cwd 或 call/SID/PID/PGID 映射。",
+      "name": "进程启动",
+      "status": "blocked",
+      "stepIndex": 0
+    },
+    {
+      "evidenceGap": "无真实页、退出 7、信号或超时回执；越界失败后超过 12 秒同 SID 继续操作未证。",
+      "name": "双流与失败终态",
+      "status": "blocked",
+      "stepIndex": 1
+    },
+    {
+      "evidenceGap": "无输入写入或回显、会话列表、短等待 handle 或 SSE 对账。",
+      "name": "stdin、列表及续查",
+      "status": "blocked",
+      "stepIndex": 2
+    },
+    {
+      "evidenceGap": "未获可归属的被测 PGID、信号升级或组消失回执，不能以控制器退出代替。",
+      "name": "取消和清退",
+      "status": "blocked",
+      "stepIndex": 3
+    },
+    {
+      "evidenceGap": "无可接受的七组逐笔终态、审计和跨会话输出核验；Mac 未关账，Linux 未运行。",
+      "name": "双端业务验收",
+      "status": "blocked",
+      "stepIndex": 4
+    }
+  ]
+}

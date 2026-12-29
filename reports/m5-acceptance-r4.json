@@ -1,0 +1,2736 @@
+{
+  "requirement": "req_e4e643392799dd49",
+  "revision": 4,
+  "stage": "do",
+  "finishedAt": "2026-12-03T18:09:54.383099+00:00",
+  "fixedSource": {
+    "gitObjectType": "tree",
+    "tree": "3a89f4854f92bca93dc872801bdbe875023c131f",
+    "files": 126,
+    "parentCandidate": "d6898d9ad7e15db9d7bcab415e0c028fe7dbed9c",
+    "diffCheckExit": 0,
+    "changes": [
+      "M\tdocs/M4-agent.md",
+      "M\tmeadeo_mcp/agent.py",
+      "M\tmeadeo_mcp/agent_protocol.py",
+      "M\tmeadeo_mcp/file_tools.py",
+      "M\tmeadeo_mcp/server/admin.py",
+      "M\tmeadeo_mcp/server/channels.py",
+      "M\tmeadeo_mcp/server/commands.py",
+      "M\tmeadeo_mcp/server/httpd.py",
+      "M\tmeadeo_mcp/server/resources.py",
+      "M\tmeadeo_mcp/server/store.py",
+      "A\tmeadeo_mcp/server/workspace_roots.py",
+      "M\tmeadeo_mcp/server/workspaces.py",
+      "M\tscripts/accept_m5.py",
+      "M\tscripts/accept_m7.py",
+      "M\tscripts/accept_m8.py",
+      "M\ttests/test_m4.py",
+      "M\ttests/test_m5.py",
+      "M\ttests/test_m7.py",
+      "M\ttests/test_m8.py"
+    ],
+    "build": {
+      "service": "meadeo-server",
+      "version": "0.1.0",
+      "buildSha": "86073ee88b0d83672426b250e254676fe58b17d7d6ce0109a0e89460e7fc8889",
+      "buildShaType": "python-source-sha256"
+    }
+  },
+  "prerequisites": [
+    "389a158d58d1253e4449954dfbafac2e703c37bd",
+    "b2bce694005e40043eb09b066ba6dc3af48e1edd",
+    "5e34dceb83f4a92d4db47526d22989a02e500cec"
+  ],
+  "native": {
+    "accountRef": "acct_a02b6010ad8185f9b2d8",
+    "platform": "Darwin",
+    "stages": {
+      "plan": {
+        "requested": [
+          "gpt-6.2-sol",
+          "xhigh",
+          "fast"
+        ],
+        "thread": "01a23d0a-ef6e-7552-8d14-86c6d376a28d",
+        "origin": "rollout-2026-12-04T01-54-16-01a23d0a-ef6e-7552-8d14-86c6d376a28d.jsonl",
+        "turnContexts": [
+          {
+            "turn_id": "01a23d0a-ef9d-7520-9186-c0c83e17a4c9",
+            "model": "gpt-6.2-sol",
+            "effort": "xhigh",
+            "service_tier": null,
+            "cwd": "/Users/model/projects/meadeo-mcp",
+            "recordSha256": "339c9f1062fdd28a83be9fd8cfa7349c8363bbe87a1407b3a500b6429ddef7c6"
+          }
+        ]
+      },
+      "do": {
+        "requested": [
+          "gpt-6.2-astra",
+          "xhigh",
+          "fast"
+        ],
+        "thread": "01a23d0d-c935-75c3-a03f-e2bfc491d57d",
+        "origin": "rollout-2026-12-04T01-57-23-01a23d0d-c935-75c3-a03f-e2bfc491d57d.jsonl",
+        "turnContexts": [
+          {
+            "turn_id": "01a23d0d-c97c-7860-aaf3-d2ca82062c60",
+            "model": "gpt-6.2-astra",
+            "effort": "xhigh",
+            "service_tier": null,
+            "cwd": "/Users/model/projects/meadeo-mcp",
+            "recordSha256": "3979038bc800b9b556c74afaf8cfe5bc68047c34388ea7f57a7feef4c7e3163f"
+          }
+        ]
+      },
+      "review": {
+        "requested": [
+          "gpt-6.2-astra",
+          "xhigh",
+          "fast"
+        ],
+        "status": "awaiting_independent_stage"
+      }
+    }
+  },
+  "runtime": {
+    "python": "3.13.17",
+    "platform": "Darwin",
+    "arch": "arm64",
+    "libraries": {
+      "mcp": "2.3.0",
+      "websockets": "17.4",
+      "uvicorn": "0.55.0",
+      "starlette": "1.10.0"
+    }
+  },
+  "doRevisionInput": {
+    "guidance": "guidance_5ee5adaa6df26542",
+    "priorReviewCandidate": "d6898d9ad7e15db9d7bcab415e0c028fe7dbed9c",
+    "startAtStepIndex": 3,
+    "priorGuidance": [
+      "guidance_8a08d833834271ac",
+      "guidance_d9076a6ded156e59"
+    ]
+  },
+  "steps": [
+    {
+      "stepIndex": 0,
+      "origin": "retained",
+      "input": "R1 read contract",
+      "output": "R2 report and R3 seal",
+      "currentEvidence": "699e0d094d9e4b8d966e6c4c4309f475",
+      "next": "retain create/write/move contract"
+    },
+    {
+      "stepIndex": 1,
+      "origin": "retained",
+      "input": "R2 effective access and atomic publication correction",
+      "output": "R2 report and R3 seal",
+      "currentEvidence": [
+        "cc97adcf2b444b0e8bdcc6993cb022b9",
+        "3c1002831f904ca7a698b1bd6f2783a0",
+        "db605d4e15d0418bba66f15ba7c9b14f"
+      ],
+      "next": "retain exact edit contract"
+    },
+    {
+      "stepIndex": 2,
+      "origin": "retained",
+      "input": "R2 receipt visibility correction",
+      "output": "R2 report and R3 seal",
+      "currentEvidence": [
+        "14f4c9ed3bc44c10a336dc8f11ba434d",
+        "fcad2dd12c7a4f5d9f00559dce73d41e",
+        "5e1216e621cd4b32b85417aac936540a"
+      ],
+      "next": "preserve root identity across lifecycle"
+    },
+    {
+      "stepIndex": 3,
+      "origin": "R4 implementation",
+      "input": "d6898d9ad7e15db9d7bcab415e0c028fe7dbed9c",
+      "output": {
+        "schemaVersion": 7,
+        "sourceTree": "3a89f4854f92bca93dc872801bdbe875023c131f",
+        "unit": {
+          "command": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-p",
+            "test_m5.py",
+            "-v"
+          ],
+          "started": 1796321002.338491,
+          "elapsedSeconds": 0.175,
+          "exit": 0
+        }
+      },
+      "next": "fixed-source device acceptance"
+    },
+    {
+      "stepIndex": 4,
+      "origin": "R4 live MCP and independent read-only observations",
+      "input": "3a89f4854f92bca93dc872801bdbe875023c131f",
+      "output": {
+        "m5": {
+          "command": [
+            "python3",
+            "scripts/accept_m5.py",
+            "--report",
+            "runtime/m5-r4/m5-seal-data.json"
+          ],
+          "started": 1796321121.094527,
+          "elapsedSeconds": 54.622,
+          "exit": 0
+        },
+        "suite": {
+          "command": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-v"
+          ],
+          "started": 1796321085.591649,
+          "elapsedSeconds": 35.454,
+          "exit": 0
+        },
+        "readback": "17cbbec0b19b84e7729ef8bba7e45944bfa331f56fa873b4e796d1730b8f953f"
+      },
+      "next": "independent read-only review on reviewTree in runtime/m5-r4/review-manifest.json"
+    }
+  ],
+  "reviewStatus": "awaiting independent review",
+  "history": {
+    "verifiedArtifacts": 116,
+    "inputs": [
+      {
+        "path": "reports/m5-acceptance-r2.json",
+        "bytes": 71607,
+        "sha256": "c6bfdf1daab87743f1d309be3de70a987ed360e2ac6392004fe5ed7f12db2c55"
+      },
+      {
+        "path": "runtime/m5-r2/review-manifest.json",
+        "bytes": 20368,
+        "sha256": "723fe91d93c4ebd7fa14caf72338765c76b81e9df578ee21fb3549bb624c3867"
+      },
+      {
+        "path": "runtime/m5-r3/acceptance-r3.json",
+        "bytes": 16019,
+        "sha256": "0e2a9e1ad76a83c543d2a9f33e0e630c407d0af96d1c9e9962f5002e9fbb715d"
+      }
+    ],
+    "steps0to2": "Retained R1/R2/R3 results. R4 executed the core contract on the final source."
+  },
+  "codeFingerprint": {
+    "sourceArchive": {
+      "path": "runtime/m5-r4/source-final.tar.gz",
+      "bytes": 491835,
+      "sha256": "8fcd1158e331f15b9fb8407a0e8e3bcc27d2b25fabda54302b34a3edef530019"
+    },
+    "digestAlgorithm": "python-source-sha256",
+    "outerCLI": "/Users/model/projects/meadeo-mcp/runtime/m7-r1/venv/bin/python",
+    "m2": {
+      "liveBuild": "86073ee88b0d83672426b250e254676fe58b17d7d6ce0109a0e89460e7fc8889",
+      "independentBuild": "86073ee88b0d83672426b250e254676fe58b17d7d6ce0109a0e89460e7fc8889"
+    }
+  },
+  "actualExecution": {
+    "deviceId": "74928063-d2d0-4483-9abb-2e649fb238cb",
+    "workspaceId": "328b23ed-9e8d-4f0b-a5d4-b873abe52e14",
+    "version": {
+      "service": "meadeo-server",
+      "version": "0.1.0",
+      "buildSha": "86073ee88b0d83672426b250e254676fe58b17d7d6ce0109a0e89460e7fc8889",
+      "buildShaType": "python-source-sha256"
+    },
+    "servers": [
+      {
+        "pid": 4045,
+        "buildSha": "86073ee88b0d83672426b250e254676fe58b17d7d6ce0109a0e89460e7fc8889",
+        "instanceId": "5a5dc9dc-17e4-489c-802e-fa92dbd6b2ae",
+        "controlledCrash": true,
+        "exit": -9
+      },
+      {
+        "pid": 4547,
+        "buildSha": "86073ee88b0d83672426b250e254676fe58b17d7d6ce0109a0e89460e7fc8889",
+        "instanceId": "5a5dc9dc-17e4-489c-802e-fa92dbd6b2ae",
+        "exit": 0
+      }
+    ],
+    "agent": {
+      "pid": 4059,
+      "exit": 0
+    },
+    "issuer": {
+      "pid": 3718,
+      "exit": 0
+    },
+    "migration": [
+      {
+        "schemaVersion": 7,
+        "instanceId": "5a5dc9dc-17e4-489c-802e-fa92dbd6b2ae",
+        "origin": "http://127.0.0.1:63067",
+        "migration": "upgraded"
+      },
+      {
+        "schemaVersion": 7,
+        "instanceId": "5a5dc9dc-17e4-489c-802e-fa92dbd6b2ae",
+        "origin": "http://127.0.0.1:63067",
+        "migration": "verified"
+      }
+    ],
+    "priorM8": {
+      "server": {
+        "service": "meadeo-server",
+        "version": "0.1.0",
+        "buildSha": "7ac6928242e6d896a94af1280aee4e1773f5311bfd1f9559b451d4329b4b0166",
+        "buildShaType": "python-source-sha256",
+        "schemaVersion": 5,
+        "instanceId": "5a5dc9dc-17e4-489c-802e-fa92dbd6b2ae",
+        "live": true,
+        "ready": true
+      },
+      "registration": {
+        "workspaceId": "3439dc63-4345-4365-9a89-69da4910efd6",
+        "owner": "d3a09384-9d61-48ad-b50b-3e5d9fd13705",
+        "subject": "d3a09384-9d61-48ad-b50b-3e5d9fd13705",
+        "requestedPath": "/Users/model/projects/meadeo-mcp/runtime/m5-private-zia6xx83/m8-workspace",
+        "permissions": [
+          "read",
+          "write"
+        ],
+        "deviceId": "74928063-d2d0-4483-9abb-2e649fb238cb",
+        "instanceId": "5a5dc9dc-17e4-489c-802e-fa92dbd6b2ae",
+        "issuer": "http://127.0.0.1:63068",
+        "approvedBy": "120c3f44-e63d-4264-8182-df2dbc6c227b",
+        "label": "M8 registration",
+        "canonicalRoot": "/Users/model/projects/meadeo-mcp/runtime/m5-private-zia6xx83/m8-workspace",
+        "status": "active",
+        "revision": 1,
+        "registeredAt": "2026-12-03T18:05:28.479211+00:00",
+        "updatedAt": "2026-12-03T18:05:28.489617+00:00"
+      },
+      "serverExit": 0,
+      "agentExit": 0
+    },
+    "previouslyIdentified": {
+      "commit": "d6898d9ad7e15db9d7bcab415e0c028fe7dbed9c",
+      "archiveSha256": "f54352496cdf54d82d77f0e1aaff6893563b6bc0ddcff6ae05263234566d33c1",
+      "version": {
+        "service": "meadeo-server",
+        "version": "0.1.0",
+        "buildSha": "d0509155f753957df755b6ef3cd31dc68d76e374b8304065e3b1dda8fcf40c2b",
+        "buildShaType": "python-source-sha256",
+        "schemaVersion": 6,
+        "instanceId": "5a5dc9dc-17e4-489c-802e-fa92dbd6b2ae",
+        "live": true,
+        "ready": true
+      },
+      "workspaceId": "feb2671f-89ac-4b6e-b228-aae1d455010f",
+      "write": "53f8bf6c2ed94b129b261e1469bf14ef",
+      "afterSha256": "16cb5e500e092b0312bb543727174e140823b37ca63876eaaee9d72e68ae032d",
+      "serverExit": 0,
+      "agentExit": 0,
+      "durable": {
+        "root": {
+          "workspace_id": "feb2671f-89ac-4b6e-b228-aae1d455010f",
+          "device_id": "74928063-d2d0-4483-9abb-2e649fb238cb",
+          "owner": "d3a09384-9d61-48ad-b50b-3e5d9fd13705",
+          "subject": "d3a09384-9d61-48ad-b50b-3e5d9fd13705",
+          "canonical_root": "/Users/model/projects/meadeo-mcp/runtime/m5-private-zia6xx83/r3-workspace",
+          "state": "confirmed",
+          "root_identity": "[16777233,1214716110]",
+          "source_event": 6
+        },
+        "confirmEvents": 0
+      },
+      "read": "3c77f8d42994427fbc5cbe93226dc9b5"
+    },
+    "explicitConfirmation": {
+      "before": {
+        "rootStatus": "needs_confirmation",
+        "workspaceId": "3439dc63-4345-4365-9a89-69da4910efd6",
+        "owner": "d3a09384-9d61-48ad-b50b-3e5d9fd13705",
+        "subject": "d3a09384-9d61-48ad-b50b-3e5d9fd13705",
+        "requestedPath": "/Users/model/projects/meadeo-mcp/runtime/m5-private-zia6xx83/m8-workspace",
+        "permissions": [
+          "read",
+          "write"
+        ],
+        "deviceId": "74928063-d2d0-4483-9abb-2e649fb238cb",
+        "instanceId": "5a5dc9dc-17e4-489c-802e-fa92dbd6b2ae",
+        "issuer": "http://127.0.0.1:63068",
+        "approvedBy": "120c3f44-e63d-4264-8182-df2dbc6c227b",
+        "label": "M8 registration",
+        "canonicalRoot": "/Users/model/projects/meadeo-mcp/runtime/m5-private-zia6xx83/m8-workspace",
+        "status": "active",
+        "revision": 1,
+        "registeredAt": "2026-12-03T18:05:28.479211+00:00",
+        "updatedAt": "2026-12-03T18:05:28.489617+00:00"
+      },
+      "pendingRecord": {
+        "root": {
+          "workspace_id": "3439dc63-4345-4365-9a89-69da4910efd6",
+          "device_id": "74928063-d2d0-4483-9abb-2e649fb238cb",
+          "owner": "d3a09384-9d61-48ad-b50b-3e5d9fd13705",
+          "subject": "d3a09384-9d61-48ad-b50b-3e5d9fd13705",
+          "canonical_root": "/Users/model/projects/meadeo-mcp/runtime/m5-private-zia6xx83/m8-workspace",
+          "state": "needs_confirmation",
+          "root_identity": null,
+          "source_event": 2
+        },
+        "confirmEvents": 0
+      },
+      "after": {
+        "rootStatus": "confirmed",
+        "workspaceId": "3439dc63-4345-4365-9a89-69da4910efd6",
+        "owner": "d3a09384-9d61-48ad-b50b-3e5d9fd13705",
+        "subject": "d3a09384-9d61-48ad-b50b-3e5d9fd13705",
+        "requestedPath": "/Users/model/projects/meadeo-mcp/runtime/m5-private-zia6xx83/m8-workspace",
+        "permissions": [
+          "read",
+          "write"
+        ],
+        "deviceId": "74928063-d2d0-4483-9abb-2e649fb238cb",
+        "instanceId": "5a5dc9dc-17e4-489c-802e-fa92dbd6b2ae",
+        "issuer": "http://127.0.0.1:63068",
+        "approvedBy": "120c3f44-e63d-4264-8182-df2dbc6c227b",
+        "label": "upgraded label",
+        "canonicalRoot": "/Users/model/projects/meadeo-mcp/runtime/m5-private-zia6xx83/m8-workspace",
+        "status": "active",
+        "revision": 4,
+        "registeredAt": "2026-12-03T18:05:28.479211+00:00",
+        "updatedAt": "2026-12-03T18:05:51.035216+00:00"
+      },
+      "confirmedRecord": {
+        "root": {
+          "workspace_id": "3439dc63-4345-4365-9a89-69da4910efd6",
+          "device_id": "74928063-d2d0-4483-9abb-2e649fb238cb",
+          "owner": "d3a09384-9d61-48ad-b50b-3e5d9fd13705",
+          "subject": "d3a09384-9d61-48ad-b50b-3e5d9fd13705",
+          "canonical_root": "/Users/model/projects/meadeo-mcp/runtime/m5-private-zia6xx83/m8-workspace",
+          "state": "confirmed",
+          "root_identity": "[16777233,1214703093]",
+          "source_event": 15
+        },
+        "confirmEvents": 1
+      },
+      "write": "da94f20741fa45f68cecb1acb22eed2d",
+      "read": "97283a0a05624620b3d7fc3d8d7b0330",
+      "restartedRead": "523b0a09b9394e448f2f3c3c0cf43d9c"
+    },
+    "confirmRefusals": [
+      {
+        "role": "reader",
+        "status": 401,
+        "requestId": "a85b0e2b63224aaea1ee116dcd870566",
+        "error": "Invalid access token"
+      },
+      {
+        "role": "other-admin",
+        "status": 404,
+        "requestId": "1b21add469424bc09b0abe06606dd372",
+        "error": "workspace_not_found"
+      }
+    ],
+    "concurrentCompareAndSwap": {
+      "initial": {
+        "path": "shared",
+        "inode": 1214784933,
+        "device": 16777233,
+        "uid": 501,
+        "gid": 20,
+        "mode": 384,
+        "bytes": 5,
+        "sha256": "cced28c6dc3f99c2396a5eaad732bf6b28142335892b1cd0e6af6cdb53f5ccfa"
+      },
+      "final": {
+        "path": "shared",
+        "inode": 1214784943,
+        "device": 16777233,
+        "uid": 501,
+        "gid": 20,
+        "mode": 384,
+        "bytes": 5,
+        "sha256": "27042f4e6eca7d0b2a7ee4026df2ecfa51d3339e6d122aa099118ecd8563bad9"
+      },
+      "rows": [
+        {
+          "exit": 1,
+          "rpcId": "f3324fb1aa4f4f4da4032cf48e984529",
+          "desired": "left",
+          "beforeBytes": 5,
+          "beforeSha256": "27042f4e6eca7d0b2a7ee4026df2ecfa51d3339e6d122aa099118ecd8563bad9",
+          "code": "digest_mismatch",
+          "workspaceId": "c33c1a8f-9d45-41d5-8502-f66ef3a45d27",
+          "workspaceRevision": 1,
+          "permission": "write",
+          "call_id": "d7c3372a90e04648bbf93e2709c48215",
+          "requestId": "8894dbca9b614708a160a78c4af27ba0",
+          "deviceId": "257d14ad-e57e-474b-809f-1501488f3273",
+          "messageId": "47c6860715d74e4fbdcfeadc7ddffbcb",
+          "epoch": 1,
+          "schemaVersion": 1,
+          "revision": 1,
+          "state": "failed"
+        },
+        {
+          "exit": 0,
+          "rpcId": "b5cecaebcce84a6d9164867120bbba06",
+          "desired": "right",
+          "afterBytes": 5,
+          "afterSha256": "27042f4e6eca7d0b2a7ee4026df2ecfa51d3339e6d122aa099118ecd8563bad9",
+          "beforeBytes": 5,
+          "beforeSha256": "cced28c6dc3f99c2396a5eaad732bf6b28142335892b1cd0e6af6cdb53f5ccfa",
+          "operation": "rewrite",
+          "path": "shared",
+          "workspaceId": "c33c1a8f-9d45-41d5-8502-f66ef3a45d27",
+          "workspaceRevision": 1,
+          "permission": "write",
+          "call_id": "6a267ce944224e6f94ce9852850b81de",
+          "requestId": "7378d5e660434a82a062bb63e727e5fc",
+          "deviceId": "257d14ad-e57e-474b-809f-1501488f3273",
+          "messageId": "01a08a19e3fe4e47a9605e2cb418ee5d",
+          "epoch": 1,
+          "schemaVersion": 1,
+          "revision": 1,
+          "state": "succeeded"
+        }
+      ]
+    },
+    "inflightRevocation": {
+      "accepted": {
+        "workspaceId": "c33c1a8f-9d45-41d5-8502-f66ef3a45d27",
+        "permission": "read",
+        "workspaceRevision": 1,
+        "call_id": "0b26e75056784738ae0b690afca20ef1",
+        "tool": "read_file",
+        "deviceId": "257d14ad-e57e-474b-809f-1501488f3273",
+        "requestId": "73e0a443e5564411b4a3378b9e2815e0",
+        "rpcId": "dfcb737efb2744bdbbaaffe70d8e300a",
+        "state": "queued",
+        "revision": 1,
+        "messageId": null,
+        "epoch": null,
+        "result": null,
+        "resultSha256": null,
+        "error": null
+      },
+      "workspaceStatus": "revoked",
+      "stoppedAgentPid": 6257,
+      "independentStore": [
+        "reconciling",
+        "workspace_forbidden",
+        null,
+        "915780950afd43438279d586f055b056",
+        1
+      ],
+      "events": [
+        [
+          1,
+          1,
+          "queued",
+          "{\"requestId\":\"73e0a443e5564411b4a3378b9e2815e0\"}"
+        ],
+        [
+          2,
+          1,
+          "dispatching",
+          "{\"epoch\":1,\"messageId\":\"915780950afd43438279d586f055b056\"}"
+        ],
+        [
+          3,
+          1,
+          "dispatched",
+          "{\"epoch\":1,\"messageId\":\"915780950afd43438279d586f055b056\"}"
+        ],
+        [
+          4,
+          1,
+          "reconciling",
+          "{\"error\":\"workspace_forbidden\"}"
+        ]
+      ],
+      "actualAgentReply": [
+        {
+          "event": "agent.result",
+          "pid": 6257,
+          "at": 1796321268.437333,
+          "agentTime": "2026-12-03T18:07:48.437289+00:00",
+          "tool": "read_file",
+          "schemaVersion": 1,
+          "deviceId": "257d14ad-e57e-474b-809f-1501488f3273",
+          "epoch": 1,
+          "requestId": "73e0a443e5564411b4a3378b9e2815e0",
+          "messageId": "915780950afd43438279d586f055b056",
+          "revision": 1,
+          "call_id": "0b26e75056784738ae0b690afca20ef1"
+        }
+      ],
+      "dispatched": [
+        {
+          "event": "call.dispatch",
+          "pid": 6147,
+          "at": 1796321268.3244002,
+          "operation": "file_call",
+          "schemaVersion": 1,
+          "deviceId": "257d14ad-e57e-474b-809f-1501488f3273",
+          "epoch": 1,
+          "call_id": "0b26e75056784738ae0b690afca20ef1",
+          "requestId": "73e0a443e5564411b4a3378b9e2815e0",
+          "revision": 1,
+          "messageId": "915780950afd43438279d586f055b056"
+        }
+      ],
+      "discarded": [
+        {
+          "event": "call.discarded",
+          "pid": 6147,
+          "at": 1796321268.438396,
+          "reason": "authorization_changed",
+          "schemaVersion": 1,
+          "deviceId": "257d14ad-e57e-474b-809f-1501488f3273",
+          "epoch": 1,
+          "revision": 1,
+          "call_id": "0b26e75056784738ae0b690afca20ef1",
+          "requestId": "73e0a443e5564411b4a3378b9e2815e0",
+          "messageId": "915780950afd43438279d586f055b056"
+        },
+        {
+          "event": "call.discarded",
+          "pid": 6147,
+          "at": 1796321268.441498,
+          "schemaVersion": 1,
+          "deviceId": "257d14ad-e57e-474b-809f-1501488f3273",
+          "epoch": 1,
+          "revision": 1,
+          "call_id": "0b26e75056784738ae0b690afca20ef1",
+          "requestId": "73e0a443e5564411b4a3378b9e2815e0",
+          "messageId": "915780950afd43438279d586f055b056"
+        }
+      ]
+    },
+    "toolsList": {
+      "rpcId": "3080af5c3e22415da2cd786140f8832c",
+      "requestId": "cef57ad3ec934d1abeb8ebb23ac6b8fd",
+      "names": [
+        "server_info",
+        "list_devices",
+        "get_device_info",
+        "get_tool_result",
+        "list_remote_tool_calls",
+        "list_directory",
+        "get_file_info",
+        "read_file",
+        "read_multiple_files",
+        "create_directory",
+        "write_file",
+        "move_file",
+        "edit_block"
+      ]
+    },
+    "rpcCalls": 165,
+    "durableReceipts": 57,
+    "contract": {
+      "write": {
+        "exit": 0,
+        "rpcId": "e61459d25cbf4eeb8f231bd2d54742e3",
+        "response": {
+          "workspaceId": "328b23ed-9e8d-4f0b-a5d4-b873abe52e14",
+          "workspaceRevision": 1,
+          "deviceId": "74928063-d2d0-4483-9abb-2e649fb238cb",
+          "epoch": 4,
+          "messageId": "fc3c84e6a5974a49bfafce0c38194819",
+          "call_id": "cc97adcf2b444b0e8bdcc6993cb022b9",
+          "requestId": "764bcb45b4a84a06aa01b1ab5368a840",
+          "state": "succeeded",
+          "beforeBytes": null,
+          "afterBytes": 11,
+          "beforeSha256": null,
+          "afterSha256": "e49c81e2d2f84e259d40e2fb8192f3bcd198b355184845d76d8f58807d0d78ee"
+        }
+      },
+      "edit": {
+        "exit": 0,
+        "rpcId": "ad0f84754f494a8c816ab557e9699fb0",
+        "response": {
+          "workspaceId": "328b23ed-9e8d-4f0b-a5d4-b873abe52e14",
+          "workspaceRevision": 1,
+          "deviceId": "74928063-d2d0-4483-9abb-2e649fb238cb",
+          "epoch": 4,
+          "messageId": "2017037260f54250b949eac771dfa7a2",
+          "call_id": "14f4c9ed3bc44c10a336dc8f11ba434d",
+          "requestId": "77453bb411f84f48b911d372aed14f08",
+          "state": "succeeded",
+          "matchCount": 1,
+          "diff": "--- a/acceptance.txt\n+++ b/acceptance.txt\n@@ -2,1 +2,1 @@\n-beta\n+gamma\n",
+          "beforeBytes": 11,
+          "afterBytes": 12,
+          "beforeSha256": "e49c81e2d2f84e259d40e2fb8192f3bcd198b355184845d76d8f58807d0d78ee",
+          "afterSha256": "17cbbec0b19b84e7729ef8bba7e45944bfa331f56fa873b4e796d1730b8f953f"
+        }
+      },
+      "repeat": {
+        "exit": 1,
+        "rpcId": "40969e6a47534375b08667b685c799de",
+        "response": {
+          "workspaceId": "328b23ed-9e8d-4f0b-a5d4-b873abe52e14",
+          "workspaceRevision": 1,
+          "deviceId": "74928063-d2d0-4483-9abb-2e649fb238cb",
+          "epoch": 4,
+          "messageId": "fd4c8bfd8ed843379e2c31eaca1d0662",
+          "call_id": "fcad2dd12c7a4f5d9f00559dce73d41e",
+          "requestId": "95f2b1b127ac4ed49f1e3bcbe66fd605",
+          "state": "failed",
+          "matchCount": 0,
+          "beforeBytes": 12,
+          "beforeSha256": "17cbbec0b19b84e7729ef8bba7e45944bfa331f56fa873b4e796d1730b8f953f",
+          "code": "match_count_mismatch"
+        }
+      },
+      "read10": {
+        "exit": 0,
+        "rpcId": "c1e6c4e71e08493f9890f3e2efefdeb7",
+        "response": {
+          "workspaceId": "328b23ed-9e8d-4f0b-a5d4-b873abe52e14",
+          "workspaceRevision": 1,
+          "deviceId": "74928063-d2d0-4483-9abb-2e649fb238cb",
+          "epoch": 4,
+          "messageId": "894b7393ba8f413992e3fab5801c1745",
+          "call_id": "ef6e637dd34246c9bf86b3821143c313",
+          "requestId": "b7ef622f7e8441d38f6b5ab4f8cc60ca",
+          "state": "succeeded",
+          "sha256": "17cbbec0b19b84e7729ef8bba7e45944bfa331f56fa873b4e796d1730b8f953f",
+          "hasMore": true,
+          "offset": 0,
+          "nextOffset": 10,
+          "content": "alpha\ngamm"
+        }
+      },
+      "read2": {
+        "exit": 0,
+        "rpcId": "b2c26a9f2af04c62a17cd3561a45fe52",
+        "response": {
+          "workspaceId": "328b23ed-9e8d-4f0b-a5d4-b873abe52e14",
+          "workspaceRevision": 1,
+          "deviceId": "74928063-d2d0-4483-9abb-2e649fb238cb",
+          "epoch": 4,
+          "messageId": "a11164a2561c483aa479f04177e6181d",
+          "call_id": "e4c0ac3afe47472080cbf2151f9c4aa3",
+          "requestId": "d7341e4d616b4cba85225b567bbc0382",
+          "state": "succeeded",
+          "sha256": "17cbbec0b19b84e7729ef8bba7e45944bfa331f56fa873b4e796d1730b8f953f",
+          "hasMore": false,
+          "offset": 10,
+          "nextOffset": 12,
+          "content": "a\n"
+        }
+      },
+      "move": {
+        "exit": 0,
+        "rpcId": "34ecbc4ca0534204b339367ae4338974",
+        "response": {
+          "workspaceId": "328b23ed-9e8d-4f0b-a5d4-b873abe52e14",
+          "workspaceRevision": 1,
+          "deviceId": "74928063-d2d0-4483-9abb-2e649fb238cb",
+          "epoch": 4,
+          "messageId": "5a4053e6c1e44166ab253a829db4378a",
+          "call_id": "3c1002831f904ca7a698b1bd6f2783a0",
+          "requestId": "dafaa4f42e5f4b00b983845dedceee37",
+          "state": "succeeded",
+          "beforeBytes": 12,
+          "afterBytes": 12,
+          "beforeSha256": "17cbbec0b19b84e7729ef8bba7e45944bfa331f56fa873b4e796d1730b8f953f",
+          "afterSha256": "17cbbec0b19b84e7729ef8bba7e45944bfa331f56fa873b4e796d1730b8f953f"
+        }
+      },
+      "movedRead": {
+        "exit": 0,
+        "rpcId": "204e548d19fb46b29eef93d485e17736",
+        "response": {
+          "workspaceId": "328b23ed-9e8d-4f0b-a5d4-b873abe52e14",
+          "workspaceRevision": 1,
+          "deviceId": "74928063-d2d0-4483-9abb-2e649fb238cb",
+          "epoch": 4,
+          "messageId": "473ba611a3454583a3c6e47117100a18",
+          "call_id": "a88866cafb3148ffada93a8eb4f8b7c3",
+          "requestId": "b0fb8eed58b54ac984536aea42a1b26f",
+          "state": "succeeded",
+          "sha256": "17cbbec0b19b84e7729ef8bba7e45944bfa331f56fa873b4e796d1730b8f953f",
+          "hasMore": false,
+          "offset": 0,
+          "nextOffset": 12,
+          "content": "alpha\ngamma\n"
+        }
+      }
+    },
+    "asyncCursor": {
+      "call_id": "05c0117f9f0b44acb4318e09d3cce3ad",
+      "firstSeq": [
+        1,
+        2
+      ],
+      "resumedSeq": [
+        3,
+        4,
+        5
+      ]
+    },
+    "interrupted": {
+      "call_id": "90a41f883e1f4e9c8174a31dee503e5b",
+      "agentPid": 4537,
+      "serverPid": 4045,
+      "serverExit": -9,
+      "stoppedState": "dispatched",
+      "messageId": "b9fa1b453b724cbcb8314fde8464483a",
+      "epoch": 7,
+      "events": [
+        {
+          "call_id": "90a41f883e1f4e9c8174a31dee503e5b",
+          "seq": 1,
+          "revision": 1,
+          "type": "queued",
+          "state": "queued",
+          "serverTime": "2026-12-03T18:06:12.741664+00:00",
+          "detail": {
+            "requestId": "c719f60b3ab047b6a39c62bf6f6ceeb3"
+          },
+          "source": "server"
+        },
+        {
+          "call_id": "90a41f883e1f4e9c8174a31dee503e5b",
+          "seq": 2,
+          "revision": 1,
+          "type": "dispatching",
+          "state": "dispatching",
+          "serverTime": "2026-12-03T18:06:12.749425+00:00",
+          "detail": {
+            "epoch": 7,
+            "messageId": "b9fa1b453b724cbcb8314fde8464483a"
+          },
+          "source": "server"
+        },
+        {
+          "call_id": "90a41f883e1f4e9c8174a31dee503e5b",
+          "seq": 3,
+          "revision": 1,
+          "type": "dispatched",
+          "state": "dispatched",
+          "serverTime": "2026-12-03T18:06:12.750833+00:00",
+          "detail": {
+            "epoch": 7,
+            "messageId": "b9fa1b453b724cbcb8314fde8464483a"
+          },
+          "source": "server"
+        },
+        {
+          "call_id": "90a41f883e1f4e9c8174a31dee503e5b",
+          "seq": 4,
+          "revision": 1,
+          "type": "reconciling",
+          "state": "reconciling",
+          "serverTime": "2026-12-03T18:06:13.259611+00:00",
+          "detail": {
+            "error": "restart_without_confirmed_result"
+          },
+          "source": "server"
+        }
+      ],
+      "dispatch": [
+        {
+          "event": "call.dispatch",
+          "pid": 4045,
+          "at": 1796321172.751358,
+          "operation": "file_call",
+          "schemaVersion": 1,
+          "deviceId": "74928063-d2d0-4483-9abb-2e649fb238cb",
+          "epoch": 7,
+          "call_id": "90a41f883e1f4e9c8174a31dee503e5b",
+          "requestId": "c719f60b3ab047b6a39c62bf6f6ceeb3",
+          "revision": 1,
+          "messageId": "b9fa1b453b724cbcb8314fde8464483a"
+        }
+      ],
+      "receives": [
+        {
+          "event": "agent.receive",
+          "pid": 4537,
+          "at": 1796321172.765196,
+          "operation": "file_call",
+          "schemaVersion": 1,
+          "deviceId": "74928063-d2d0-4483-9abb-2e649fb238cb",
+          "epoch": 7,
+          "messageId": "b9fa1b453b724cbcb8314fde8464483a",
+          "revision": 1,
+          "call_id": "90a41f883e1f4e9c8174a31dee503e5b",
+          "requestId": "c719f60b3ab047b6a39c62bf6f6ceeb3"
+        }
+      ],
+      "replies": []
+    },
+    "historicalVisibility": {
+      "legacyCall": "9febe7794d0947d5b0804064d8e12ae3",
+      "writerCall": "5e1216e621cd4b32b85417aac936540a",
+      "restrictedCall": "b9717af646314d359eec7464811a8121",
+      "updated": {
+        "rootStatus": "confirmed",
+        "workspaceId": "b012ee49-bd8d-4794-858b-c4db163bea81",
+        "owner": "d3a09384-9d61-48ad-b50b-3e5d9fd13705",
+        "subject": "d3a09384-9d61-48ad-b50b-3e5d9fd13705",
+        "requestedPath": "/Users/model/projects/meadeo-mcp/runtime/m5-private-zia6xx83/workspace",
+        "permissions": [
+          "read"
+        ],
+        "deviceId": "74928063-d2d0-4483-9abb-2e649fb238cb",
+        "instanceId": "5a5dc9dc-17e4-489c-802e-fa92dbd6b2ae",
+        "issuer": "http://127.0.0.1:63068",
+        "approvedBy": "120c3f44-e63d-4264-8182-df2dbc6c227b",
+        "label": "access lifecycle",
+        "canonicalRoot": "/Users/model/projects/meadeo-mcp/runtime/m5-private-zia6xx83/workspace",
+        "status": "active",
+        "revision": 2,
+        "registeredAt": "2026-12-03T18:06:07.363666+00:00",
+        "updatedAt": "2026-12-03T18:06:07.914351+00:00"
+      },
+      "renamed": {
+        "rootStatus": "confirmed",
+        "workspaceId": "328b23ed-9e8d-4f0b-a5d4-b873abe52e14",
+        "owner": "d3a09384-9d61-48ad-b50b-3e5d9fd13705",
+        "subject": "d3a09384-9d61-48ad-b50b-3e5d9fd13705",
+        "requestedPath": "/Users/model/projects/meadeo-mcp/runtime/m5-private-zia6xx83/workspace",
+        "permissions": [
+          "read",
+          "write"
+        ],
+        "deviceId": "74928063-d2d0-4483-9abb-2e649fb238cb",
+        "instanceId": "5a5dc9dc-17e4-489c-802e-fa92dbd6b2ae",
+        "issuer": "http://127.0.0.1:63068",
+        "approvedBy": "120c3f44-e63d-4264-8182-df2dbc6c227b",
+        "label": "display name changed",
+        "canonicalRoot": "/Users/model/projects/meadeo-mcp/runtime/m5-private-zia6xx83/workspace",
+        "status": "active",
+        "revision": 2,
+        "registeredAt": "2026-12-03T18:05:52.660426+00:00",
+        "updatedAt": "2026-12-03T18:06:09.229730+00:00"
+      },
+      "eventsAfterLabel": {
+        "call_id": "5e1216e621cd4b32b85417aac936540a",
+        "after": 0,
+        "events": [
+          {
+            "call_id": "5e1216e621cd4b32b85417aac936540a",
+            "seq": 1,
+            "revision": 1,
+            "type": "queued",
+            "state": "queued",
+            "serverTime": "2026-12-03T18:06:06.708370+00:00",
+            "detail": {
+              "requestId": "d6af8c50fc3247989bfdb51be217ed03"
+            },
+            "source": "server"
+          },
+          {
+            "call_id": "5e1216e621cd4b32b85417aac936540a",
+            "seq": 2,
+            "revision": 1,
+            "type": "dispatching",
+            "state": "dispatching",
+            "serverTime": "2026-12-03T18:06:06.713806+00:00",
+            "detail": {
+              "epoch": 4,
+              "messageId": "aaadcf72716d4877afea354234fc9371"
+            },
+            "source": "server"
+          },
+          {
+            "call_id": "5e1216e621cd4b32b85417aac936540a",
+            "seq": 3,
+            "revision": 1,
+            "type": "dispatched",
+            "state": "dispatched",
+            "serverTime": "2026-12-03T18:06:06.714878+00:00",
+            "detail": {
+              "epoch": 4,
+              "messageId": "aaadcf72716d4877afea354234fc9371"
+            },
+            "source": "server"
+          },
+          {
+            "call_id": "5e1216e621cd4b32b85417aac936540a",
+            "seq": 4,
+            "revision": 1,
+            "type": "acknowledged",
+            "state": "acknowledged",
+            "serverTime": "2026-12-03T18:06:06.717754+00:00",
+            "detail": {
+              "agentTime": "2026-12-03T18:06:06.714626+00:00",
+              "epoch": 4,
+              "messageId": "aaadcf72716d4877afea354234fc9371"
+            },
+            "source": "agent"
+          },
+          {
+            "call_id": "5e1216e621cd4b32b85417aac936540a",
+            "seq": 5,
+            "revision": 1,
+            "type": "succeeded",
+            "state": "succeeded",
+            "serverTime": "2026-12-03T18:06:06.721891+00:00",
+            "detail": {
+              "afterBytes": 13,
+              "afterSha256": "e1c655ffaac967ec22e654431ed3bcf3bd9206dcee1130e7491bb9c4c302a609",
+              "agentTime": "2026-12-03T18:06:06.715852+00:00",
+              "beforeBytes": 14,
+              "beforeSha256": "811ec34c7770efc5f1082f1d8eade20027a88702d164f4eb6ed386b371a1a9a0",
+              "epoch": 4,
+              "matchCount": 1,
+              "messageId": "aaadcf72716d4877afea354234fc9371",
+              "operation": "edit_block",
+              "receiptSha256": "b9dd9a9de52b12616a78c98fdac1f458a70e8e7bd67301a1d264ce37c12ef4e1"
+            },
+            "source": "agent"
+          }
+        ],
+        "nextAfter": 5,
+        "earliestSeq": 1,
+        "latestSeq": 5,
+        "hasMore": false,
+        "truncated": false,
+        "reason": null
+      }
+    },
+    "workspaceBindings": [
+      {
+        "event": "agent.workspace_binding",
+        "pid": 4019,
+        "at": 1796321147.803735,
+        "workspaceId": "feb2671f-89ac-4b6e-b228-aae1d455010f",
+        "rootIdentity": [
+          16777233,
+          1214716110
+        ],
+        "reason": null,
+        "schemaVersion": 1,
+        "epoch": 3,
+        "deviceId": "74928063-d2d0-4483-9abb-2e649fb238cb",
+        "messageId": "7219632947e94af0b05477e8da55620f",
+        "call_id": "f8c58b2d46ab476aa706118b9c629962",
+        "requestId": "52f6514199c9458e909cbc09ff72cb24",
+        "revision": 1
+      },
+      {
+        "event": "agent.workspace_binding",
+        "pid": 4059,
+        "at": 1796321150.202019,
+        "workspaceId": "feb2671f-89ac-4b6e-b228-aae1d455010f",
+        "rootIdentity": [
+          16777233,
+          1214716110
+        ],
+        "reason": null,
+        "epoch": 4,
+        "deviceId": "74928063-d2d0-4483-9abb-2e649fb238cb",
+        "schemaVersion": 1,
+        "call_id": "ed07e838d27d4d80a2680c5eae7d76b8",
+        "revision": 2,
+        "messageId": "6cf7d9c11728417a8cdbe29b3e40752e",
+        "requestId": "800d4ad41a064a8abb866931c8d576bf"
+      },
+      {
+        "event": "agent.workspace_binding",
+        "pid": 4059,
+        "at": 1796321151.55188,
+        "workspaceId": "3439dc63-4345-4365-9a89-69da4910efd6",
+        "rootIdentity": [
+          16777233,
+          1214703093
+        ],
+        "reason": null,
+        "epoch": 4,
+        "deviceId": "74928063-d2d0-4483-9abb-2e649fb238cb",
+        "schemaVersion": 1,
+        "call_id": "bdd6c6771e4a4a39a157b5ba61552520",
+        "revision": 4,
+        "messageId": "de4690f0235c4f5eb97cd1d3f0c268da",
+        "requestId": "63e48e9283b54372a13054574b7571bd"
+      },
+      {
+        "event": "agent.workspace_binding",
+        "pid": 4059,
+        "at": 1796321152.825557,
+        "workspaceId": "328b23ed-9e8d-4f0b-a5d4-b873abe52e14",
+        "rootIdentity": [
+          16777233,
+          1214703050
+        ],
+        "reason": null,
+        "epoch": 4,
+        "deviceId": "74928063-d2d0-4483-9abb-2e649fb238cb",
+        "schemaVersion": 1,
+        "call_id": "a362c054e83b46989bdd803a4ff382d9",
+        "revision": 1,
+        "messageId": "fddfd0bdac0f4d7cb78c8a341becc9d0",
+        "requestId": "764bcb45b4a84a06aa01b1ab5368a840"
+      },
+      {
+        "event": "agent.workspace_binding",
+        "pid": 4059,
+        "at": 1796321162.6447191,
+        "workspaceId": "3739651d-474c-4a91-a766-82c28b6145f2",
+        "rootIdentity": [
+          16777233,
+          1214721423
+        ],
+        "reason": null,
+        "epoch": 4,
+        "deviceId": "74928063-d2d0-4483-9abb-2e649fb238cb",
+        "schemaVersion": 1,
+        "call_id": "5c53946cc12143fbb4cf4c194b1a9f72",
+        "revision": 1,
+        "messageId": "a3f44fc3ca674de9948b46b5f69c8199",
+        "requestId": "4c4891dca6474c6d9e4806146c3ef467"
+      },
+      {
+        "event": "agent.workspace_binding",
+        "pid": 4059,
+        "at": 1796321167.6030002,
+        "workspaceId": "b012ee49-bd8d-4794-858b-c4db163bea81",
+        "rootIdentity": [
+          16777233,
+          1214703050
+        ],
+        "reason": null,
+        "epoch": 4,
+        "deviceId": "74928063-d2d0-4483-9abb-2e649fb238cb",
+        "schemaVersion": 1,
+        "call_id": "0c8edc4121bb4edab20a57f6d1126ece",
+        "revision": 1,
+        "messageId": "8e0c099fc54a4658b2b4506e03a7f9df",
+        "requestId": "64bbe01b20744eafbe73c82c6b686f8c"
+      },
+      {
+        "event": "agent.workspace_binding",
+        "pid": 4059,
+        "at": 1796321168.489863,
+        "workspaceId": "b012ee49-bd8d-4794-858b-c4db163bea81",
+        "rootIdentity": [
+          16777233,
+          1214703050
+        ],
+        "reason": null,
+        "epoch": 4,
+        "deviceId": "74928063-d2d0-4483-9abb-2e649fb238cb",
+        "schemaVersion": 1,
+        "call_id": "24afaf610f074c7fa02f371b038ad529",
+        "revision": 2,
+        "messageId": "ec55781e0547404a82233e408618801c",
+        "requestId": "48f85527ca2047feb80a01799060abe3"
+      },
+      {
+        "event": "agent.workspace_binding",
+        "pid": 4537,
+        "at": 1796321172.500628,
+        "workspaceId": "328b23ed-9e8d-4f0b-a5d4-b873abe52e14",
+        "rootIdentity": [
+          16777233,
+          1214703050
+        ],
+        "reason": null,
+        "schemaVersion": 1,
+        "deviceId": "74928063-d2d0-4483-9abb-2e649fb238cb",
+        "epoch": 7,
+        "messageId": "92aebcb1a49548d4a1a8cf6fb6afb9f3",
+        "revision": 1,
+        "call_id": "580e328aab7c47afb691db50624abab3",
+        "requestId": "c9d84088575843049c60e582c600236a"
+      },
+      {
+        "event": "agent.workspace_binding",
+        "pid": 4554,
+        "at": 1796321174.030263,
+        "workspaceId": "3439dc63-4345-4365-9a89-69da4910efd6",
+        "rootIdentity": [
+          16777233,
+          1214703093
+        ],
+        "reason": null,
+        "epoch": 8,
+        "deviceId": "74928063-d2d0-4483-9abb-2e649fb238cb",
+        "schemaVersion": 1,
+        "call_id": "d0bab2cf1ae74556884222a57051bf3e",
+        "revision": 4,
+        "requestId": "06e853871eee42deb03b104db7023b0f",
+        "messageId": "314819d9566a464e8d71873068d0578b"
+      }
+    ],
+    "noDeliveryOnDenial": [
+      {
+        "reason": "workspace_root_confirmation_required",
+        "requestId": "ae4cb011a731446dbd6afe382478b3eb",
+        "before": [
+          4,
+          10,
+          10
+        ],
+        "after": [
+          4,
+          10,
+          10
+        ]
+      },
+      {
+        "reason": "workspace_root_confirmation_required",
+        "requestId": "0c0a04feb1f9442e86dc29e78a813e08",
+        "before": [
+          4,
+          12,
+          12
+        ],
+        "after": [
+          4,
+          12,
+          12
+        ]
+      },
+      {
+        "reason": "resource_forbidden",
+        "requestId": "cf7bbc7675e94885a745bf07898c3d2d",
+        "before": [
+          37,
+          51,
+          51
+        ],
+        "after": [
+          37,
+          51,
+          51
+        ]
+      },
+      {
+        "reason": "device_not_found",
+        "requestId": "eef3d738ec304e42b1507f5666fb6aa3",
+        "before": [
+          37,
+          51,
+          51
+        ],
+        "after": [
+          37,
+          51,
+          51
+        ]
+      },
+      {
+        "reason": "workspace_not_found",
+        "requestId": "71bead699193418b9a01315fcffdd74e",
+        "before": [
+          37,
+          51,
+          51
+        ],
+        "after": [
+          37,
+          51,
+          51
+        ]
+      },
+      {
+        "reason": "resource_forbidden",
+        "requestId": "6b4a7f53cab34e83994aaa311306b477",
+        "before": [
+          37,
+          51,
+          51
+        ],
+        "after": [
+          37,
+          51,
+          51
+        ]
+      },
+      {
+        "reason": "workspace_forbidden",
+        "requestId": "5b4e0c27ce0f4bd78d76f97b6297d36a",
+        "before": [
+          43,
+          60,
+          60
+        ],
+        "after": [
+          43,
+          60,
+          60
+        ]
+      },
+      {
+        "reason": "resource_forbidden",
+        "requestId": "9ea090b608f944b3b6c2ba20fb0abf4c",
+        "before": [
+          48,
+          65,
+          65
+        ],
+        "after": [
+          48,
+          65,
+          65
+        ]
+      },
+      {
+        "reason": "resource_forbidden",
+        "requestId": "04ca6a503edd4474b97bef80bf0b7d83",
+        "before": [
+          48,
+          65,
+          65
+        ],
+        "after": [
+          48,
+          65,
+          65
+        ]
+      },
+      {
+        "reason": "workspace_forbidden",
+        "requestId": "f559ecb86e1940da9c2a6deafc8c3438",
+        "before": [
+          51,
+          69,
+          69
+        ],
+        "after": [
+          51,
+          69,
+          69
+        ]
+      },
+      {
+        "reason": "workspace_forbidden",
+        "requestId": "c8c381ff367742118cb2380309df6c91",
+        "before": [
+          52,
+          72,
+          72
+        ],
+        "after": [
+          52,
+          72,
+          72
+        ]
+      },
+      {
+        "reason": "workspace_forbidden",
+        "requestId": "3cf2d6ce45c3436baedd6e68e5ac915a",
+        "before": [
+          53,
+          74,
+          74
+        ],
+        "after": [
+          53,
+          74,
+          74
+        ]
+      },
+      {
+        "reason": "file_tools_unsupported",
+        "requestId": "f265f0563ce64bbd9232768eeb2adec1",
+        "before": [
+          55,
+          76,
+          76
+        ],
+        "after": [
+          55,
+          76,
+          76
+        ]
+      },
+      {
+        "reason": "file_tools_unsupported",
+        "requestId": "99efff022b724f9082864c6f9773c38e",
+        "before": [
+          56,
+          77,
+          77
+        ],
+        "after": [
+          56,
+          77,
+          77
+        ]
+      },
+      {
+        "reason": "workspace_forbidden",
+        "requestId": "dba1ba30c423470a94bc24bdd234af33",
+        "before": [
+          60,
+          83,
+          83
+        ],
+        "after": [
+          60,
+          83,
+          83
+        ]
+      }
+    ],
+    "batch": {
+      "call_id": "699e0d094d9e4b8d966e6c4c4309f475",
+      "bytesByItem": [
+        8191,
+        0,
+        1,
+        0,
+        0,
+        null,
+        null,
+        0
+      ],
+      "cjkWindow": {
+        "content": "",
+        "contentType": "text",
+        "encoding": "utf-8",
+        "hasMore": true,
+        "mode": 384,
+        "nextOffset": 0,
+        "offset": 0,
+        "path": "cjk",
+        "returnedBytes": 0,
+        "sha256": "24020535da021e7ff093482e873aba57e3b55dd01e52bfd001029d05ad6b9d10",
+        "size": 12,
+        "type": "file"
+      }
+    },
+    "permissionFixture": {
+      "path": "permission-fixture",
+      "setup": [
+        {
+          "command": [
+            "/bin/chmod",
+            "0640",
+            "/Users/model/projects/meadeo-mcp/runtime/m5-private-zia6xx83/workspace/permission-fixture"
+          ],
+          "exit": 0
+        },
+        {
+          "command": [
+            "/bin/chmod",
+            "+a",
+            "everyone deny execute",
+            "/Users/model/projects/meadeo-mcp/runtime/m5-private-zia6xx83/workspace/permission-fixture"
+          ],
+          "exit": 0
+        }
+      ],
+      "observations": [
+        {
+          "call_id": "0c974d2281bd4588a6db0635aff52768",
+          "before": {
+            "path": "permission-fixture",
+            "inode": 1214721488,
+            "device": 16777233,
+            "uid": 501,
+            "gid": 20,
+            "mode": 416,
+            "bytes": 5,
+            "sha256": "923fe53966c6cd9343e11af776cd4b05be315ea4b200b02e4d5dfb0f929b73bf"
+          },
+          "after": {
+            "path": "permission-fixture",
+            "inode": 1214721494,
+            "device": 16777233,
+            "uid": 501,
+            "gid": 20,
+            "mode": 416,
+            "bytes": 4,
+            "sha256": "4a33eacd5fa65f2b2e2871cd131286b53c415b131666d71173bb6e3fe59361b3"
+          }
+        },
+        {
+          "call_id": "b37955c331a4473e8c967e4d38e0ceac",
+          "before": {
+            "path": "permission-fixture",
+            "inode": 1214721494,
+            "device": 16777233,
+            "uid": 501,
+            "gid": 20,
+            "mode": 416,
+            "bytes": 4,
+            "sha256": "4a33eacd5fa65f2b2e2871cd131286b53c415b131666d71173bb6e3fe59361b3"
+          },
+          "after": {
+            "path": "permission-fixture",
+            "inode": 1214721506,
+            "device": 16777233,
+            "uid": 501,
+            "gid": 20,
+            "mode": 416,
+            "bytes": 6,
+            "sha256": "1ac9287d194c6608e5090fa83dc5b5b08ec91d8525ac6fbbfb98f96fde1258dd"
+          }
+        },
+        {
+          "call_id": "f849a2a4edbe413cb720331689c5cbb0",
+          "before": {
+            "path": "permission-fixture",
+            "inode": 1214721506,
+            "device": 16777233,
+            "uid": 501,
+            "gid": 20,
+            "mode": 416,
+            "bytes": 6,
+            "sha256": "1ac9287d194c6608e5090fa83dc5b5b08ec91d8525ac6fbbfb98f96fde1258dd"
+          },
+          "after": {
+            "path": "permission-fixture",
+            "inode": 1214721515,
+            "device": 16777233,
+            "uid": 501,
+            "gid": 20,
+            "mode": 416,
+            "bytes": 7,
+            "sha256": "31ae033175762be5600efdc6d9711565d35352f803b51c9cb89175264531caf4"
+          }
+        }
+      ],
+      "created": "3a80cef08317479b8845b313585cb58b",
+      "refused": "db605d4e15d0418bba66f15ba7c9b14f",
+      "aclBefore": "-rw-r-----@ 1 model  staff  7 Dec  4 02:06 /Users/model/projects/meadeo-mcp/runtime/m5-private-zia6xx83/workspace/permission-fixture\n 0: group:everyone deny execute\n",
+      "aclAfter": "-rw-r-----@ 1 model  staff  7 Dec  4 02:06 /Users/model/projects/meadeo-mcp/runtime/m5-private-zia6xx83/workspace/permission-fixture\n 0: group:everyone deny execute\n"
+    },
+    "effectiveAccessRefusals": [
+      {
+        "label": "owner read-only mode",
+        "before": {
+          "path": "effective-access",
+          "inode": 1214779959,
+          "device": 16777233,
+          "uid": 501,
+          "gid": 20,
+          "mode": 256,
+          "bytes": 15,
+          "sha256": "91b172346dd8b6a26765fc89f252757736515c0cedcdc5602afb86169093f57f"
+        },
+        "after": {
+          "path": "effective-access",
+          "inode": 1214779959,
+          "device": 16777233,
+          "uid": 501,
+          "gid": 20,
+          "mode": 256,
+          "bytes": 15,
+          "sha256": "91b172346dd8b6a26765fc89f252757736515c0cedcdc5602afb86169093f57f"
+        },
+        "aclBefore": "-r--------@ 1 model  staff  15 Dec  4 02:07 /Users/model/projects/meadeo-mcp/runtime/m5-r4/tmp/m5-access-7qsluda2/workspace/effective-access\n",
+        "aclAfter": "-r--------@ 1 model  staff  15 Dec  4 02:07 /Users/model/projects/meadeo-mcp/runtime/m5-r4/tmp/m5-access-7qsluda2/workspace/effective-access\n",
+        "refused": {
+          "code": "permission_denied",
+          "workspaceId": "71d8d990-20c1-4d3e-803b-afaa30b483a6",
+          "workspaceRevision": 1,
+          "permission": "write",
+          "call_id": "ec1e9fc2e8f2480ca0f2cb317ee024d1",
+          "requestId": "7d7dcf4a6aed4bfd950b587a5f528285",
+          "deviceId": "013d5a69-6dc1-4bd3-8dd6-bef2a8b49b62",
+          "messageId": "cc1d4b43ecc0453eaa0f0c2f7a216b93",
+          "epoch": 1,
+          "schemaVersion": 1,
+          "revision": 1,
+          "state": "failed"
+        },
+        "readBack": "97925428c5e04acf88d4c500b4bb4a6b"
+      },
+      {
+        "label": "ACL denies write despite owner writable mode",
+        "before": {
+          "path": "effective-access",
+          "inode": 1214779959,
+          "device": 16777233,
+          "uid": 501,
+          "gid": 20,
+          "mode": 384,
+          "bytes": 15,
+          "sha256": "91b172346dd8b6a26765fc89f252757736515c0cedcdc5602afb86169093f57f"
+        },
+        "after": {
+          "path": "effective-access",
+          "inode": 1214779959,
+          "device": 16777233,
+          "uid": 501,
+          "gid": 20,
+          "mode": 384,
+          "bytes": 15,
+          "sha256": "91b172346dd8b6a26765fc89f252757736515c0cedcdc5602afb86169093f57f"
+        },
+        "aclBefore": "-rw-------@ 1 model  staff  15 Dec  4 02:07 /Users/model/projects/meadeo-mcp/runtime/m5-r4/tmp/m5-access-7qsluda2/workspace/effective-access\n 0: group:everyone deny write\n",
+        "aclAfter": "-rw-------@ 1 model  staff  15 Dec  4 02:07 /Users/model/projects/meadeo-mcp/runtime/m5-r4/tmp/m5-access-7qsluda2/workspace/effective-access\n 0: group:everyone deny write\n",
+        "refused": {
+          "code": "permission_denied",
+          "workspaceId": "71d8d990-20c1-4d3e-803b-afaa30b483a6",
+          "workspaceRevision": 1,
+          "permission": "write",
+          "call_id": "98bc10aab5944112b703872feea0d73b",
+          "requestId": "bb60165086a841f484c2fddbb335e2ba",
+          "deviceId": "013d5a69-6dc1-4bd3-8dd6-bef2a8b49b62",
+          "messageId": "a7997d6568004472aa62a50373e856cf",
+          "epoch": 1,
+          "schemaVersion": 1,
+          "revision": 1,
+          "state": "failed"
+        },
+        "readBack": "02304d318c834ecbaa433eb93634eea0"
+      }
+    ],
+    "rawRpc": {
+      "path": "runtime/m5-r4/m5-seal-data.rpc.jsonl.gz",
+      "bytes": 53086,
+      "sha256": "8c838aa7b536d7885301352ba6dba2236488f91ef899ee78ff26bf34cf783fdd"
+    },
+    "rawAudit": {
+      "path": "runtime/m5-r4/m5-seal-data.audit.json.gz",
+      "bytes": 25303,
+      "sha256": "d02eab89fef670bc465bc093ab30bcb95533e2fdb9ca0dd467ce30c47b92ce4f"
+    },
+    "fullResults": {
+      "path": "runtime/m5-r4/m5-seal-data.json",
+      "bytes": 533236,
+      "sha256": "9be506611e998d35d24ad53459d8676ae44c6f6fd4590c1b0927ecfb7f808fc5"
+    }
+  },
+  "independentReadOnly": {
+    "before": {
+      "path": "acceptance.txt",
+      "inode": 1214717928,
+      "device": 16777233,
+      "uid": 501,
+      "gid": 20,
+      "mode": 384,
+      "bytes": 11,
+      "sha256": "e49c81e2d2f84e259d40e2fb8192f3bcd198b355184845d76d8f58807d0d78ee"
+    },
+    "edited": {
+      "path": "acceptance.txt",
+      "inode": 1214717999,
+      "device": 16777233,
+      "uid": 501,
+      "gid": 20,
+      "mode": 384,
+      "bytes": 12,
+      "sha256": "17cbbec0b19b84e7729ef8bba7e45944bfa331f56fa873b4e796d1730b8f953f"
+    },
+    "readBackSha256": "17cbbec0b19b84e7729ef8bba7e45944bfa331f56fa873b4e796d1730b8f953f",
+    "independentContract": {
+      "command": [
+        "/Users/model/projects/meadeo-mcp/runtime/m7-r1/venv/bin/python3",
+        "-c",
+        "import os,pathlib; p=pathlib.Path(os.environ[\"FIXTURE_ROOT\"])/\"acceptance.txt\"; assert p.read_text()==\"alpha\\ngamma\\n\"; print(p.stat().st_size)"
+      ],
+      "exit": 0,
+      "stdout": "12"
+    },
+    "privateRootRemoved": true
+  },
+  "fixtureNegativeEvidence": {
+    "m4Regression": "M4 labels its secondary coordinator WebSocket as a negative protocol fixture. The real M5 workspace tests used product management and MCP; no synthetic frames were sent to a device.",
+    "unit": {
+      "path": "runtime/m5-r4/a4-final-unit.log",
+      "bytes": 1700,
+      "sha256": "ad6b18b3fe57c02909182f25befef9553ebc2415d1081bb78f4868a265fc97b2"
+    },
+    "migration": {
+      "path": "runtime/m5-r4/copy-migration.log",
+      "bytes": 2599,
+      "sha256": "8306f0d834f395bce2eaff73ac880b2ba5d976fdccb94a68651d69b35f919834"
+    },
+    "rolesAndBoundaries": {
+      "path": "runtime/m5-r4/m5-seal-data.json",
+      "bytes": 533236,
+      "sha256": "9be506611e998d35d24ad53459d8676ae44c6f6fd4590c1b0927ecfb7f808fc5"
+    },
+    "classification": "Malformed/missing identity records are isolated fixtures. Local chmod and symlink creation are explicit fixture setup. Device file operations use the authenticated MCP CLI."
+  },
+  "regression": {
+    "commands": {
+      "a4-final-unit": {
+        "command": [
+          "python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-p",
+          "test_m5.py",
+          "-v"
+        ],
+        "started": 1796321002.338491,
+        "elapsedSeconds": 0.175,
+        "exit": 0
+      },
+      "cursor-recheck": {
+        "command": [
+          "python3",
+          "-m",
+          "unittest",
+          "test_m8.Ledger.test_event_cursor_and_reader_boundaries",
+          "-v"
+        ],
+        "started": 1796321079.253966,
+        "elapsedSeconds": 0.133,
+        "exit": 0
+      },
+      "suite-final": {
+        "command": [
+          "python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "started": 1796321085.591649,
+        "elapsedSeconds": 35.454,
+        "exit": 0
+      },
+      "m2-final": {
+        "command": [
+          "python3",
+          "scripts/accept_m2.py"
+        ],
+        "started": 1796321079.5193112,
+        "elapsedSeconds": 302.174,
+        "exit": 0
+      },
+      "m3-seal": {
+        "command": [
+          "python3",
+          "scripts/accept_m3.py",
+          "--stage",
+          "4",
+          "--report",
+          "runtime/m5-r4/m3-seal-data.json"
+        ],
+        "started": 1796321283.5917609,
+        "elapsedSeconds": 91.463,
+        "exit": 0
+      },
+      "m4": {
+        "command": [
+          "python3",
+          "scripts/accept_m4.py",
+          "--through",
+          "4",
+          "--report",
+          "runtime/m5-r4/m4-data.json"
+        ],
+        "started": 1796321149.353181,
+        "elapsedSeconds": 36.975,
+        "exit": 0
+      },
+      "m4-isolation": {
+        "command": [
+          "python3",
+          "scripts/accept_m4_isolation.py",
+          "--report",
+          "runtime/m5-r4/m4-isolation-data.json"
+        ],
+        "started": 1796321186.375283,
+        "elapsedSeconds": 11.867,
+        "exit": 0
+      },
+      "m7": {
+        "command": [
+          "python3",
+          "scripts/accept_m7.py",
+          "--through",
+          "4",
+          "--upgrade-paired",
+          "--report",
+          "runtime/m5-r4/m7-data.json"
+        ],
+        "started": 1796321198.334591,
+        "elapsedSeconds": 81.302,
+        "exit": 0
+      },
+      "m8": {
+        "command": [
+          "python3",
+          "scripts/accept_m8.py",
+          "--through",
+          "5",
+          "--report",
+          "runtime/m5-r4/m8-data.json"
+        ],
+        "started": 1796321279.673472,
+        "elapsedSeconds": 31.77,
+        "exit": 0
+      },
+      "m8-policy4": {
+        "command": [
+          "python3",
+          "scripts/accept_m8.py",
+          "--upgrade-policy",
+          "M4",
+          "--report",
+          "runtime/m5-r4/m8-policy4-data.json"
+        ],
+        "started": 1796321175.761503,
+        "elapsedSeconds": 25.605,
+        "exit": 0
+      },
+      "m8-policy7": {
+        "command": [
+          "python3",
+          "scripts/accept_m8.py",
+          "--upgrade-policy",
+          "M7",
+          "--report",
+          "runtime/m5-r4/m8-policy7-data.json"
+        ],
+        "started": 1796321201.42402,
+        "elapsedSeconds": 25.478,
+        "exit": 0
+      },
+      "m8-queued": {
+        "command": [
+          "python3",
+          "scripts/accept_m8.py",
+          "--pre-dispatch-crash",
+          "--report",
+          "runtime/m5-r4/m8-queued-data.json"
+        ],
+        "started": 1796321226.945088,
+        "elapsedSeconds": 13.295,
+        "exit": 0
+      },
+      "m8-legacy4": {
+        "command": [
+          "python3",
+          "scripts/accept_m8.py",
+          "--legacy-agent",
+          "M4",
+          "--report",
+          "runtime/m5-r4/m8-legacy4-data.json"
+        ],
+        "started": 1796321311.485434,
+        "elapsedSeconds": 12.251,
+        "exit": 0
+      },
+      "m8-legacy7": {
+        "command": [
+          "python3",
+          "scripts/accept_m8.py",
+          "--legacy-agent",
+          "M7",
+          "--report",
+          "runtime/m5-r4/m8-legacy7-data.json"
+        ],
+        "started": 1796321323.776088,
+        "elapsedSeconds": 13.935,
+        "exit": 0
+      },
+      "copy-migration": {
+        "command": [
+          "python3",
+          "runtime/m5-r4/migrate.py"
+        ],
+        "started": 1796321148.892996,
+        "elapsedSeconds": 0.635,
+        "exit": 0
+      },
+      "m5-seal": {
+        "command": [
+          "python3",
+          "scripts/accept_m5.py",
+          "--report",
+          "runtime/m5-r4/m5-seal-data.json"
+        ],
+        "started": 1796321121.094527,
+        "elapsedSeconds": 54.622,
+        "exit": 0
+      },
+      "verify-seal": {
+        "command": [
+          "python3",
+          "runtime/m5-r4/verify.py",
+          "m5-seal",
+          "source-final.json"
+        ],
+        "started": 1796321211.5162072,
+        "elapsedSeconds": 0.061,
+        "exit": 0
+      },
+      "effective-run": {
+        "command": [
+          "python3",
+          "runtime/m5-r4/effective.py"
+        ],
+        "started": 1796321246.256788,
+        "elapsedSeconds": 12.733,
+        "exit": 0
+      },
+      "inflight-run": {
+        "command": [
+          "python3",
+          "runtime/m5-r4/inflight.py"
+        ],
+        "started": 1796321259.044252,
+        "elapsedSeconds": 9.891,
+        "exit": 0
+      }
+    },
+    "unitSummary": "Ran 82 tests in 35.169s",
+    "attempts": {
+      "a4-final-unit": {
+        "exit": 0,
+        "command": [
+          "python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-p",
+          "test_m5.py",
+          "-v"
+        ]
+      },
+      "a4-unit": {
+        "exit": 0,
+        "command": [
+          "python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-p",
+          "test_m5.py",
+          "-v"
+        ]
+      },
+      "a4-unit2": {
+        "exit": 0,
+        "command": [
+          "python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-p",
+          "test_m5.py",
+          "-v"
+        ]
+      },
+      "cleanup-m3-seal": {
+        "exit": 0,
+        "command": [
+          "python3",
+          "runtime/m5-r4/cleanup.py",
+          "m3-seal"
+        ]
+      },
+      "cleanup-m3": {
+        "exit": 0,
+        "command": [
+          "python3",
+          "runtime/m5-r4/cleanup.py",
+          "m3"
+        ]
+      },
+      "copy-migration": {
+        "exit": 0,
+        "command": [
+          "python3",
+          "runtime/m5-r4/migrate.py"
+        ]
+      },
+      "cursor-recheck": {
+        "exit": 0,
+        "command": [
+          "python3",
+          "-m",
+          "unittest",
+          "test_m8.Ledger.test_event_cursor_and_reader_boundaries",
+          "-v"
+        ]
+      },
+      "effective-run": {
+        "exit": 0,
+        "command": [
+          "python3",
+          "runtime/m5-r4/effective.py"
+        ]
+      },
+      "inflight-run": {
+        "exit": 0,
+        "command": [
+          "python3",
+          "runtime/m5-r4/inflight.py"
+        ]
+      },
+      "m2-01": {
+        "exit": 0,
+        "command": [
+          "python3",
+          "scripts/accept_m2.py"
+        ]
+      },
+      "m2-final": {
+        "exit": 0,
+        "command": [
+          "python3",
+          "scripts/accept_m2.py"
+        ]
+      },
+      "m3-seal": {
+        "exit": 0,
+        "command": [
+          "python3",
+          "scripts/accept_m3.py",
+          "--stage",
+          "4",
+          "--report",
+          "runtime/m5-r4/m3-seal-data.json"
+        ]
+      },
+      "m3": {
+        "exit": 0,
+        "command": [
+          "python3",
+          "scripts/accept_m3.py",
+          "--stage",
+          "4",
+          "--report",
+          "runtime/m5-r4/m3-data.json"
+        ]
+      },
+      "m4-isolation": {
+        "exit": 0,
+        "command": [
+          "python3",
+          "scripts/accept_m4_isolation.py",
+          "--report",
+          "runtime/m5-r4/m4-isolation-data.json"
+        ]
+      },
+      "m4": {
+        "exit": 0,
+        "command": [
+          "python3",
+          "scripts/accept_m4.py",
+          "--through",
+          "4",
+          "--report",
+          "runtime/m5-r4/m4-data.json"
+        ]
+      },
+      "m5-01": {
+        "exit": 0,
+        "command": [
+          "python3",
+          "scripts/accept_m5.py",
+          "--report",
+          "runtime/m5-r4/m5-01-data.json"
+        ]
+      },
+      "m5-final": {
+        "exit": 0,
+        "command": [
+          "python3",
+          "scripts/accept_m5.py",
+          "--report",
+          "runtime/m5-r4/m5-final-data.json"
+        ]
+      },
+      "m5-seal": {
+        "exit": 0,
+        "command": [
+          "python3",
+          "scripts/accept_m5.py",
+          "--report",
+          "runtime/m5-r4/m5-seal-data.json"
+        ]
+      },
+      "m7": {
+        "exit": 0,
+        "command": [
+          "python3",
+          "scripts/accept_m7.py",
+          "--through",
+          "4",
+          "--upgrade-paired",
+          "--report",
+          "runtime/m5-r4/m7-data.json"
+        ]
+      },
+      "m8-legacy4": {
+        "exit": 0,
+        "command": [
+          "python3",
+          "scripts/accept_m8.py",
+          "--legacy-agent",
+          "M4",
+          "--report",
+          "runtime/m5-r4/m8-legacy4-data.json"
+        ]
+      },
+      "m8-legacy7": {
+        "exit": 0,
+        "command": [
+          "python3",
+          "scripts/accept_m8.py",
+          "--legacy-agent",
+          "M7",
+          "--report",
+          "runtime/m5-r4/m8-legacy7-data.json"
+        ]
+      },
+      "m8-policy4": {
+        "exit": 0,
+        "command": [
+          "python3",
+          "scripts/accept_m8.py",
+          "--upgrade-policy",
+          "M4",
+          "--report",
+          "runtime/m5-r4/m8-policy4-data.json"
+        ]
+      },
+      "m8-policy7": {
+        "exit": 0,
+        "command": [
+          "python3",
+          "scripts/accept_m8.py",
+          "--upgrade-policy",
+          "M7",
+          "--report",
+          "runtime/m5-r4/m8-policy7-data.json"
+        ]
+      },
+      "m8-queued": {
+        "exit": 0,
+        "command": [
+          "python3",
+          "scripts/accept_m8.py",
+          "--pre-dispatch-crash",
+          "--report",
+          "runtime/m5-r4/m8-queued-data.json"
+        ]
+      },
+      "m8": {
+        "exit": 0,
+        "command": [
+          "python3",
+          "scripts/accept_m8.py",
+          "--through",
+          "5",
+          "--report",
+          "runtime/m5-r4/m8-data.json"
+        ]
+      },
+      "suite-final": {
+        "exit": 0,
+        "command": [
+          "python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ]
+      },
+      "suite": {
+        "exit": 1,
+        "command": [
+          "python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ]
+      },
+      "verify-01": {
+        "exit": 0,
+        "command": [
+          "python3",
+          "runtime/m5-r4/verify.py",
+          "m5-01",
+          "source-01.json"
+        ]
+      },
+      "verify-final": {
+        "exit": 0,
+        "command": [
+          "python3",
+          "runtime/m5-r4/verify.py",
+          "m5-final",
+          "source-final.json"
+        ]
+      },
+      "verify-seal": {
+        "exit": 0,
+        "command": [
+          "python3",
+          "runtime/m5-r4/verify.py",
+          "m5-seal",
+          "source-final.json"
+        ]
+      }
+    },
+    "initialSuiteFailure": "The M8 ledger test fixture used a pre-V7 in-memory schema. Three errors from one test. The final suite retains all assertions.",
+    "initialM2": "Intermediate run spanned a source change. Final acceptance uses m2-final on the final product build."
+  },
+  "boundaries": [
+    "An extended macOS ACL that cannot be preserved causes publication to fail before replacement.",
+    "Cross-process edits outside the paired agent and the complete adversarial matrix remain assigned to M16 and M15.",
+    "Review, human acceptance, source branch commit and remote release use their own gates. Actual service tier was unobserved."
+  ],
+  "artifacts": [
+    {
+      "path": "runtime/m5-r4/a4-final-unit.json",
+      "bytes": 211,
+      "sha256": "a2fc0008726829d3715097f908c5e3f09ef6729ddd261f41645b595dfc4f5852"
+    },
+    {
+      "path": "runtime/m5-r4/a4-final-unit.log",
+      "bytes": 1700,
+      "sha256": "ad6b18b3fe57c02909182f25befef9553ebc2415d1081bb78f4868a265fc97b2"
+    },
+    {
+      "path": "runtime/m5-r4/a4-initial-m7.log",
+      "bytes": 2202,
+      "sha256": "fd50156cf452827b40efddd8d9b86058e8908c5be25e2605b98dbe05ba4b5637"
+    },
+    {
+      "path": "runtime/m5-r4/a4-initial-unit.log",
+      "bytes": 1102,
+      "sha256": "d5766384370bb69aa5e617f955786f979a1dbd8dc19c8d500011af650591205a"
+    },
+    {
+      "path": "runtime/m5-r4/a4-unit.json",
+      "bytes": 210,
+      "sha256": "3d2a85af779897e2bb67cd97e7521dce9534c49a1849a029b0bd933951921794"
+    },
+    {
+      "path": "runtime/m5-r4/a4-unit.log",
+      "bytes": 1546,
+      "sha256": "c90c85cfc4cb17ebfc8a0fb40143cb6aee348e6770b59cefd107cfde8199462f"
+    },
+    {
+      "path": "runtime/m5-r4/a4-unit2.json",
+      "bytes": 212,
+      "sha256": "371985e8541ecf016bdfa28d2c2a6ee016f7f2175f2ed134531cd6557e7f1b04"
+    },
+    {
+      "path": "runtime/m5-r4/a4-unit2.log",
+      "bytes": 1700,
+      "sha256": "63d2122a17c6554d95e9e96c76d998725d9c2c6289aff8ef41a8a9120cc6a111"
+    },
+    {
+      "path": "runtime/m5-r4/blob-check.json",
+      "bytes": 208,
+      "sha256": "9a5fc6dc429f93e8d34ed294e1265811e1af5e0d8dd1c62ca0d0d9222362c947"
+    },
+    {
+      "path": "runtime/m5-r4/cleanup-m3-seal.json",
+      "bytes": 155,
+      "sha256": "8d8ea13905592a34cc5ef0a77c1ce3187040304b25869ba50aec8ee749464223"
+    },
+    {
+      "path": "runtime/m5-r4/cleanup-m3-seal.log",
+      "bytes": 336,
+      "sha256": "913622418b6579cf94fa9ae070f402498265389289a1d48c429f95b9fbac80da"
+    },
+    {
+      "path": "runtime/m5-r4/cleanup-m3.json",
+      "bytes": 150,
+      "sha256": "aa555b8c6f7326bc6f1994a7069a31c9c2070e6d99a74b3151ba09de625ab83e"
+    },
+    {
+      "path": "runtime/m5-r4/cleanup-m3.log",
+      "bytes": 325,
+      "sha256": "b90faa97510a664bc3339c3b9c26140d098798611b674cb40277080158f797e7"
+    },
+    {
+      "path": "runtime/m5-r4/cleanup.py",
+      "bytes": 1279,
+      "sha256": "ed152e3f9d90dd71e9d47727cfe9b7cda945c8df15a3297a2d1b5700300382a1"
+    },
+    {
+      "path": "runtime/m5-r4/concurrent-r4-data.json",
+      "bytes": 34209,
+      "sha256": "8e637b53e8fc9ede414f4c5405c08fa1d84a21af45254e343521f26767f88560"
+    },
+    {
+      "path": "runtime/m5-r4/concurrent-r4.rpc.jsonl.gz",
+      "bytes": 2744,
+      "sha256": "77eb56f984efce820600ea5865d21a56e2e85b5c36d5311f3c4ba1ce9248d879"
+    },
+    {
+      "path": "runtime/m5-r4/copy-migration.json",
+      "bytes": 140,
+      "sha256": "daafea855ffe1c2c3f6382af16952da66bd4fbf127dd27d6cb0df7a500ae30fe"
+    },
+    {
+      "path": "runtime/m5-r4/copy-migration.log",
+      "bytes": 2599,
+      "sha256": "8306f0d834f395bce2eaff73ac880b2ba5d976fdccb94a68651d69b35f919834"
+    },
+    {
+      "path": "runtime/m5-r4/cursor-recheck.json",
+      "bytes": 206,
+      "sha256": "15f991dec488209977780c50da598428b4c3cc40a334acdc875f8d3c95c4afb8"
+    },
+    {
+      "path": "runtime/m5-r4/cursor-recheck.log",
+      "bytes": 201,
+      "sha256": "4ef36b2224e73d77cc270b1f72744df727d7bf57fa7ed94fcec9880622f64116"
+    },
+    {
+      "path": "runtime/m5-r4/effective-data.json",
+      "bytes": 39084,
+      "sha256": "3483ba14d9f87362b834e1b7da4048722181132546bdc72d0978dbbee0fd2910"
+    },
+    {
+      "path": "runtime/m5-r4/effective-run.json",
+      "bytes": 143,
+      "sha256": "2d0d0e0df4fd8e66f3889a7052544ff3cf65e6d9d9e03e81db2e7328b71647a8"
+    },
+    {
+      "path": "runtime/m5-r4/effective-run.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r4/effective.py",
+      "bytes": 3915,
+      "sha256": "567a1bdc43ed580aeb5c86859b02ac83eb7e1174a0d9857bddf8134b7d5e1b57"
+    },
+    {
+      "path": "runtime/m5-r4/effective.rpc.jsonl.gz",
+      "bytes": 2631,
+      "sha256": "b8cfcd2e79cda1e7c46939ec875628be90a3413cee7c48e08e43f3c574ea1154"
+    },
+    {
+      "path": "runtime/m5-r4/freeze.py",
+      "bytes": 1313,
+      "sha256": "0f2bf4d92a4506c92e695355eb571d93d74aa077ce992814b224e7b9d031ddc7"
+    },
+    {
+      "path": "runtime/m5-r4/inflight-run.json",
+      "bytes": 141,
+      "sha256": "4fb0864e89c16d0ce7f827372a3b68e00473576141cf3d56dcff576524607819"
+    },
+    {
+      "path": "runtime/m5-r4/inflight-run.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r4/inflight.py",
+      "bytes": 7086,
+      "sha256": "ddfb51bd6a805003a0a5cd5d0b01a0a2fb50c43d0d19b32b19b40506cdf34ef1"
+    },
+    {
+      "path": "runtime/m5-r4/m2-01-data.json",
+      "bytes": 43061,
+      "sha256": "b0a1c6f1159ba603e19027f413250f9cf931b5d2bd59c02636906ec563af4cd8"
+    },
+    {
+      "path": "runtime/m5-r4/m2-01.json",
+      "bytes": 138,
+      "sha256": "ef36096af45e3265134d110a64bb8c36c4f267d2c091e0f2074411913e73a751"
+    },
+    {
+      "path": "runtime/m5-r4/m2-01.log",
+      "bytes": 368,
+      "sha256": "618b65a70ecc94d560ffb58303de04f972a3216f59d00bd763cc1e919b23055d"
+    },
+    {
+      "path": "runtime/m5-r4/m2-final-data.json",
+      "bytes": 43072,
+      "sha256": "39db6798df81419d227a9d5b9eb39aa291b060a2019f74985a26025564f43e4b"
+    },
+    {
+      "path": "runtime/m5-r4/m2-final.json",
+      "bytes": 139,
+      "sha256": "c14d77e2974d154764e3ee04922b3b3a167da27b6663e3eab45f147c4082779d"
+    },
+    {
+      "path": "runtime/m5-r4/m2-final.log",
+      "bytes": 368,
+      "sha256": "8aa8cef459f773db09378a35e178db14c3201319fc8ccdeed58505594dbe4d22"
+    },
+    {
+      "path": "runtime/m5-r4/m3-data.json",
+      "bytes": 127463,
+      "sha256": "214297eb6d5cb38a0cf962380a68f73c9c3319330413f1c00002a256c9304d91"
+    },
+    {
+      "path": "runtime/m5-r4/m3-seal-data.json",
+      "bytes": 127460,
+      "sha256": "68745a4475a2fb9826080d1b46844181d00a5af62b90afe07d7636ba4fc893fa"
+    },
+    {
+      "path": "runtime/m5-r4/m3-seal-suite.log",
+      "bytes": 11642,
+      "sha256": "e6f46e6f1364e1071ed8dd2e58d11c9c60fde69c387918930c50654d0b315f72"
+    },
+    {
+      "path": "runtime/m5-r4/m3-seal.json",
+      "bytes": 217,
+      "sha256": "2d9ab79affc086962fcbe88ff81e7b1b930a990d5fccc05e0110440323984660"
+    },
+    {
+      "path": "runtime/m5-r4/m3-seal.log",
+      "bytes": 43,
+      "sha256": "7006dddd843f733fdbb1a7bdb2d4ad84d99d1d35b85f896fb07af7f12b6cd6da"
+    },
+    {
+      "path": "runtime/m5-r4/m3-suite.log",
+      "bytes": 11759,
+      "sha256": "e0b704a9bfa010421829fb58727a692d8351910094e8edd7856ea8b7cb59d919"
+    },
+    {
+      "path": "runtime/m5-r4/m3.json",
+      "bytes": 211,
+      "sha256": "c77396432965fb7d1dbebbfbcf7492998d4f3f266268595d3ea81f716080ae6e"
+    },
+    {
+      "path": "runtime/m5-r4/m3.log",
+      "bytes": 43,
+      "sha256": "b274d287ff4eac74fecf521d368a90bc19e68742dfdc562b15de3e7e621405cf"
+    },
+    {
+      "path": "runtime/m5-r4/m4-data.json",
+      "bytes": 74908,
+      "sha256": "c806fb249b5dcba9d548d56c90703d91a21b2a140cb79f798674d674c4ccc96c"
+    },
+    {
+      "path": "runtime/m5-r4/m4-isolation-data.json",
+      "bytes": 27043,
+      "sha256": "0baffc7d11587a85b295ad9f6ec1915ed31449c3d062987ce9ec4dd63c788aaa"
+    },
+    {
+      "path": "runtime/m5-r4/m4-isolation.json",
+      "bytes": 207,
+      "sha256": "b08aa54c0560a3dfee1295c30bf4952706800a35b3c99a5ef0603e80fc6bc018"
+    },
+    {
+      "path": "runtime/m5-r4/m4-isolation.log",
+      "bytes": 138,
+      "sha256": "00ed9161c05cc50fa47361197103c096ee4ca7be13506663b5751383b4b8a258"
+    },
+    {
+      "path": "runtime/m5-r4/m4.json",
+      "bytes": 213,
+      "sha256": "4fb9af3e93967b68a283fef3cf33385c690814ab08d5830d2273b8672b97b28f"
+    },
+    {
+      "path": "runtime/m5-r4/m4.log",
+      "bytes": 156,
+      "sha256": "298fc0be31ae27096937aad81599b28784d0f053c20e203c7f17a07f25c98df2"
+    },
+    {
+      "path": "runtime/m5-r4/m5-01-data.audit.json.gz",
+      "bytes": 23271,
+      "sha256": "428b36e413147948c007c27db25e36db33c87ab7639682ce279f5a0b968c097e"
+    },
+    {
+      "path": "runtime/m5-r4/m5-01-data.json",
+      "bytes": 513641,
+      "sha256": "d0832020242a07a9a816e6075322ad48c7b2aa0f438a375b03904f70397aae40"
+    },
+    {
+      "path": "runtime/m5-r4/m5-01-data.rpc.jsonl.gz",
+      "bytes": 51519,
+      "sha256": "01b693dd01a1d36c1d3b691ec8ab962146b27f0779ebb3ab3c382493571c5d82"
+    },
+    {
+      "path": "runtime/m5-r4/m5-01.json",
+      "bytes": 190,
+      "sha256": "bbcb6b269923032ccf89fb3a8ad49bd15e057919ff40c727f10a8e7403391f2a"
+    },
+    {
+      "path": "runtime/m5-r4/m5-01.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r4/m5-final-data.audit.json.gz",
+      "bytes": 25238,
+      "sha256": "3115d64a426b1dd3038195b21a00e1ff4ddd85cd03a9fb9387ed33c4c45fc826"
+    },
+    {
+      "path": "runtime/m5-r4/m5-final-data.json",
+      "bytes": 533019,
+      "sha256": "0899b790143fec36a8af4c9718ffc9af4129438487fc158b03e262de5f64189a"
+    },
+    {
+      "path": "runtime/m5-r4/m5-final-data.rpc.jsonl.gz",
+      "bytes": 53354,
+      "sha256": "3e972df8faa75db84036ace3c1b28d94e585a79f8d139efedf93324288a647ed"
+    },
+    {
+      "path": "runtime/m5-r4/m5-final.json",
+      "bytes": 194,
+      "sha256": "4886b683c8c6b0b99383cfe9bf9b7477f18f002631d32b4f651864d8770eb7ad"
+    },
+    {
+      "path": "runtime/m5-r4/m5-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r4/m5-seal-data.audit.json.gz",
+      "bytes": 25303,
+      "sha256": "d02eab89fef670bc465bc093ab30bcb95533e2fdb9ca0dd467ce30c47b92ce4f"
+    },
+    {
+      "path": "runtime/m5-r4/m5-seal-data.json",
+      "bytes": 533236,
+      "sha256": "9be506611e998d35d24ad53459d8676ae44c6f6fd4590c1b0927ecfb7f808fc5"
+    },
+    {
+      "path": "runtime/m5-r4/m5-seal-data.rpc.jsonl.gz",
+      "bytes": 53086,
+      "sha256": "8c838aa7b536d7885301352ba6dba2236488f91ef899ee78ff26bf34cf783fdd"
+    },
+    {
+      "path": "runtime/m5-r4/m5-seal.json",
+      "bytes": 192,
+      "sha256": "fc40fb12cbf6f66bf381c5272e5b5919dbb94457acef5de954dbcd1abd739f0e"
+    },
+    {
+      "path": "runtime/m5-r4/m5-seal.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r4/m7-data.json",
+      "bytes": 224327,
+      "sha256": "5c6a1bd0210a7498e735b877b39a8755bbcccadb4321557f0993bfadfd0af81d"
+    },
+    {
+      "path": "runtime/m5-r4/m7.json",
+      "bytes": 237,
+      "sha256": "c5792e98f0cb8a2fb26be043065a859102e989a334fafefedabd3f30b341024c"
+    },
+    {
+      "path": "runtime/m5-r4/m7.log",
+      "bytes": 157,
+      "sha256": "729b598f00011bbc4a5900b05874db7b7349b20ebc12b52762df0428dff354d0"
+    },
+    {
+      "path": "runtime/m5-r4/m8-data.json",
+      "bytes": 34458,
+      "sha256": "9cafd13ee6c79efefd3e3d9485cbb22da4aa97c4ac48936a204cc4c9bd38ddd8"
+    },
+    {
+      "path": "runtime/m5-r4/m8-legacy4-data.json",
+      "bytes": 10841,
+      "sha256": "b0be6a2a86e51c55ec2e7e1712e2fb3edb9196569345234c731b0fcc68b12619"
+    },
+    {
+      "path": "runtime/m5-r4/m8-legacy4.json",
+      "bytes": 227,
+      "sha256": "dd6201042caab27f8b608c7b875c2d4259bfb90dc86b1e31e32e3fb7e33d8647"
+    },
+    {
+      "path": "runtime/m5-r4/m8-legacy4.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r4/m8-legacy7-data.json",
+      "bytes": 10840,
+      "sha256": "a9e123c8bd40d3346bc777dbbad1f593034f7f68e5bb0741e097388e6de37f22"
+    },
+    {
+      "path": "runtime/m5-r4/m8-legacy7.json",
+      "bytes": 227,
+      "sha256": "1ef3f727b3515544385477fba170aec29ceec5fc50f6b8ba5bf47ac9311eca90"
+    },
+    {
+      "path": "runtime/m5-r4/m8-legacy7.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r4/m8-policy4-data.json",
+      "bytes": 15359,
+      "sha256": "a099783574f6893f80abd2f6585ff901e10be019cb1b5108fe787d19b3ad3b2b"
+    },
+    {
+      "path": "runtime/m5-r4/m8-policy4.json",
+      "bytes": 229,
+      "sha256": "1bd4566b9a0d7aed2e9c700bf13ad6e722786885bb8ba8d1dff47f79226bf291"
+    },
+    {
+      "path": "runtime/m5-r4/m8-policy4.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r4/m8-policy7-data.json",
+      "bytes": 15351,
+      "sha256": "9ac172b60d72a67baaa2894dbfd0872036e52989f9faa1a0f40c01cdf764c4c3"
+    },
+    {
+      "path": "runtime/m5-r4/m8-policy7.json",
+      "bytes": 228,
+      "sha256": "2d7d51d015f41e613729259b408cf9e9cc74359dd08fc20fa6fce64a1635be67"
+    },
+    {
+      "path": "runtime/m5-r4/m8-policy7.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r4/m8-queued-data.json",
+      "bytes": 11490,
+      "sha256": "1aedf08a14cb7200a8d2cbf72aefbbec71cbdef0c49eeae574e37ea95f6b23cb"
+    },
+    {
+      "path": "runtime/m5-r4/m8-queued.json",
+      "bytes": 222,
+      "sha256": "8baf2cf9a7aa2dec1d5d6fb158691fb98503c4326011d4f49131e63801eab353"
+    },
+    {
+      "path": "runtime/m5-r4/m8-queued.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r4/m8.json",
+      "bytes": 212,
+      "sha256": "b1f31610505a4034b7fd7d0f00a7a33aa516b482a4c313d5c9bb57508107122a"
+    },
+    {
+      "path": "runtime/m5-r4/m8.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r4/migrate.py",
+      "bytes": 2834,
+      "sha256": "167cc5198444cd0371af4a4315195c0e3ce97407a004ba188a5b33c0f3969cc5"
+    },
+    {
+      "path": "runtime/m5-r4/native.json",
+      "bytes": 1458,
+      "sha256": "3d674b37da72601d62931028dffc59f6db409ab58f36b25ad97c3bbdde7f2b2b"
+    },
+    {
+      "path": "runtime/m5-r4/recheck.py",
+      "bytes": 658,
+      "sha256": "1b7800f5b1aa805eb6b47fd72cbebc4e619dfa07e4fa77936fb6b01bd48ec967"
+    },
+    {
+      "path": "runtime/m5-r4/regress.py",
+      "bytes": 951,
+      "sha256": "9b11678f19139269974a048265e5cc11b0ad261388de596fef327d39192629e7"
+    },
+    {
+      "path": "runtime/m5-r4/run.py",
+      "bytes": 753,
+      "sha256": "5dcaf66ebbdc166f4680ea9bab4ff389c36b5255258667a9bc010788af060142"
+    },
+    {
+      "path": "runtime/m5-r4/seal.py",
+      "bytes": 12635,
+      "sha256": "8139932dfe9f52453bd5f179dde5ea5d2b481900eed8ed34ef949feac3c12478"
+    },
+    {
+      "path": "runtime/m5-r4/source-01.json",
+      "bytes": 1032,
+      "sha256": "8dc36c308341c2a680a003082304ba65b193e92fedaec3f7bb63339a93b2bb29"
+    },
+    {
+      "path": "runtime/m5-r4/source-02.json",
+      "bytes": 1032,
+      "sha256": "a2eeee5cc88edda277d85b19c6fd7af0f63813fb5d22d2a4e5388c894d6482aa"
+    },
+    {
+      "path": "runtime/m5-r4/source-final.json",
+      "bytes": 1059,
+      "sha256": "dcf3e4c1a7ea3e92e82f54b3bbb2bcbfe7cf4788702630fa6a998ec76a300604"
+    },
+    {
+      "path": "runtime/m5-r4/source-final.tar.gz",
+      "bytes": 491835,
+      "sha256": "8fcd1158e331f15b9fb8407a0e8e3bcc27d2b25fabda54302b34a3edef530019"
+    },
+    {
+      "path": "runtime/m5-r4/suite-final.json",
+      "bytes": 184,
+      "sha256": "98789b1e170a26687c5edc35f19cacb53337162520eaad470415484a824ceb66"
+    },
+    {
+      "path": "runtime/m5-r4/suite-final.log",
+      "bytes": 11760,
+      "sha256": "275cc369416c438d0986da54a3bcdd70242a8ddd0d0e5b2779c24074d6421f91"
+    },
+    {
+      "path": "runtime/m5-r4/suite.json",
+      "bytes": 184,
+      "sha256": "a38b87ca0503aa86352bebcc8c8170b5dda7bd0775200ec06f445e9cd1049a8d"
+    },
+    {
+      "path": "runtime/m5-r4/suite.log",
+      "bytes": 14593,
+      "sha256": "ca9171ff3ac2a185198f282c178698de39a9acbce59c5e53994c7b0228d3b2d1"
+    },
+    {
+      "path": "runtime/m5-r4/verify-01.json",
+      "bytes": 174,
+      "sha256": "7b5ce3916c5a24a05f9ff5add0d528838a005bfe128bc012e733e562a1198c97"
+    },
+    {
+      "path": "runtime/m5-r4/verify-01.log",
+      "bytes": 8836,
+      "sha256": "ce6a22f4e775e1a80539d2a31305517901167fc92ed23232d2a5e11bd7535b72"
+    },
+    {
+      "path": "runtime/m5-r4/verify-final.json",
+      "bytes": 181,
+      "sha256": "d758a8072725a7652459f7a6c74c232861b93d1bce4d8870722a91141cec2207"
+    },
+    {
+      "path": "runtime/m5-r4/verify-final.log",
+      "bytes": 10179,
+      "sha256": "157532919b3b2f22bc616264d6d206c4c11b45e25cd91ddc118c9b8026af37aa"
+    },
+    {
+      "path": "runtime/m5-r4/verify-seal.json",
+      "bytes": 180,
+      "sha256": "a1a2292f08cab6622babfbef610a893a75ff537fceae0ead5a270ac69b82cf38"
+    },
+    {
+      "path": "runtime/m5-r4/verify-seal.log",
+      "bytes": 10178,
+      "sha256": "ef7501640e27c5e3dcb9918135f958c56c25ebec0c893650a92249541a006ad9"
+    },
+    {
+      "path": "runtime/m5-r4/verify.py",
+      "bytes": 4938,
+      "sha256": "3783a3941d8f75ee6d2e56f399fa2d679341285fdca1a8ad5d4243b9957cea96"
+    }
+  ]
+}

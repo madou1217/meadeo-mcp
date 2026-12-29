@@ -1,0 +1,85 @@
+{
+  "requirement": "req_7cefd134e230a72c",
+  "revision": 29,
+  "stage": "do",
+  "attempt": 6,
+  "status": "blocked",
+  "fixedInput": {
+    "commit": "130f5dc9eb9e5c29946633055bf131fe4515bbde",
+    "tree": "86309b76705ea3069a035073b64e35e27b8897e2",
+    "parent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+    "verifiedPaths": 215,
+    "unexpectedNonIgnoredPathsBeforeReport": [],
+    "deltaVsDo05Input": "A\treports/m6-acceptance-r29-do05.json"
+  },
+  "actualReadOnlyChecks": {
+    "do04OriginalIndex": {
+      "sha256": "c453d56ba5b0adad305b6b6fb2cc6f9cd15b7f711dbbf2df8723b0d421088b27",
+      "membersVerified": 42
+    },
+    "do05Report": {
+      "sha256": "7d0e212e5e5bafefd83ae991a1123137af2ac51a6fcad1b5043296afd8cd38f1",
+      "additionalArtifactsVerified": 8
+    },
+    "m13Impact": "Search, channel, registration and drain paths remain in the accepted base. No product change or regression run here.",
+    "authorizedOpsCopy": {
+      "path": "runtime/m6-r29-do06",
+      "lstatErrno": 2,
+      "created": false
+    },
+    "processFlowSha256": "deb188a24cd89c4fed32ba79a4376df40aaa0fdecfefd766a0b94af4476ea870",
+    "processFlowGap": "The seven-group flow advances valid offsets to EOF and rereads page zero. No out-of-range read followed after more than 12 seconds by a valid operation on the same SID.",
+    "loginReceiptGap": "The existing guest and summary require browser identity and sandbox=true. They are not evidence for a memory-only user agent."
+  },
+  "previousAttempt": {
+    "source": "reports/m6-acceptance-r29-do05.json",
+    "controllerExit": 1,
+    "originalCleanupErrors": [
+      "role_cleanup_unconfirmed",
+      "storage_cleanup_unconfirmed"
+    ],
+    "additionalObservationSource": "management handoff for Do06; not independently repeated by this executor",
+    "reportedFirstCause": "admin adapter sandbox launch; no interaction responses; client authorization not entered",
+    "reportedSeparateCleanup": "23 groups and controller gone, no worker, two ports rebindable, zero open files; temporary domain subsequently retired. Not a successful automatic cleanup or a product group observation."
+  },
+  "thisAttempt": {
+    "adapterImplemented": false,
+    "freezeExecuted": false,
+    "preflightExecuted": false,
+    "emptyDirectoryAdmissionExecuted": false,
+    "businessExecuted": false,
+    "ticketIssued": false,
+    "linuxStarted": false,
+    "productCallSidPid": null,
+    "fixtureExecuted": false,
+    "nativeIdentityReceipt": null
+  },
+  "steps": [
+    {
+      "stepIndex": 0,
+      "status": "blocked",
+      "gap": "Named existing operations copy absent; no new product start mapping."
+    },
+    {
+      "stepIndex": 1,
+      "status": "blocked",
+      "gap": "No output pages, terminal codes, or independent invalid cursor follow-up."
+    },
+    {
+      "stepIndex": 2,
+      "status": "blocked",
+      "gap": "No stdin, session lists, short wait tracking or SSE."
+    },
+    {
+      "stepIndex": 3,
+      "status": "blocked",
+      "gap": "No device cancellation, signals or verified disappearance of business groups."
+    },
+    {
+      "stepIndex": 4,
+      "status": "blocked",
+      "gap": "No new seal, directory receipt or seven-group evidence."
+    }
+  ],
+  "recovery": "Restore the intended Do06 operations copy and identify its approved manifest, or explicitly authorize initialization from a named verified operations manifest. Do not reuse an old ticket. Business requires separate admission."
+}

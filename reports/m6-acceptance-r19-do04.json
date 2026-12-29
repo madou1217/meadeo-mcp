@@ -1,0 +1,590 @@
+{
+  "requirement": "req_7cefd134e230a72c",
+  "revision": 19,
+  "attempt": 4,
+  "stage": "do",
+  "state": "do_business_verified_pending_independent_review",
+  "recordedAt": "2026-12-14T06:53:12.876658+00:00",
+  "input": "7c3d03e6d666a2e9bd38d85adc5d76376d468bf5",
+  "parent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+  "native": {
+    "thread": "01a27309-9851-7352-b846-58adb4b0ab08",
+    "turn": "01a27344-6404-77c0-baf9-917c9a45fc1c",
+    "model": "gpt-6.2-astra",
+    "effort": "xhigh",
+    "requestedTier": "fast",
+    "observedTier": null,
+    "projection": 41
+  },
+  "localPrerequisites": {
+    "req_f018e644ced0a114": {
+      "source": "389a158d58d1253e4449954dfbafac2e703c37bd",
+      "receiptRef": "refs/aih/publications/edc75d252d7ca7d4e872c7e3a16eb6ce3f23e2a467ea4796f8a91fb9b01fb6f0/db94c2284792c25f72325f21f3095c403b64903d436a59e9b8c6c9cf62a41d60"
+    },
+    "req_bf640542916aebea": {
+      "source": "b2bce694005e40043eb09b066ba6dc3af48e1edd",
+      "receiptRef": "refs/aih/publications/edc75d252d7ca7d4e872c7e3a16eb6ce3f23e2a467ea4796f8a91fb9b01fb6f0/a808a2f987fe2276f575e6bec27e7ed6dc36b819aed89b8df445f878f3ec6ff7"
+    },
+    "req_54113806f4fc66dc": {
+      "source": "5e34dceb83f4a92d4db47526d22989a02e500cec",
+      "receiptRef": "refs/aih/publications/edc75d252d7ca7d4e872c7e3a16eb6ce3f23e2a467ea4796f8a91fb9b01fb6f0/b24954f25086cccf25e24c41cb3bbe7d7d27c00c8179289e28cb197c05511da4"
+    }
+  },
+  "scope": "确认方案中五步双端常规业务实测；不是人工验收，未把历史竞态算作通过。",
+  "sourceChange": {
+    "file": "scripts/m3-browser.mjs",
+    "adapterSha256": "722bdfdd16d8b2727aa769ef131166d130bdfb45f79003efc1431f1d69fa7500",
+    "effect": "同一 Linux 私有浏览器仅让固定内置状态页在隔离离线上下文执行内置脚本；核对最终 URL、唯一主框架和原四项字段，在 finally 关闭后才授权。保留正式浏览器沙箱、Mac renderer 检查、正式授权页面禁 JS/SW/下载与逐跳/回调校验。"
+  },
+  "build": {
+    "python": {
+      "service": "meadeo-server",
+      "version": "0.1.0",
+      "buildSha": "0e664877cf4722ce5017d6c174a9464dfae6327f3f3944ae50b7989ed42b405e",
+      "buildShaType": "python-source-sha256"
+    },
+    "mac": {
+      "at": 1797230524.7799869,
+      "action": "dual-lock admission",
+      "python": "3.13.18",
+      "node": "v26.14.0",
+      "distributionCount": 29,
+      "websockets": "17.4",
+      "mcp": "2.3.0",
+      "lockSha256": {
+        "locks/m0/sdk.txt": "4124f01d2135004efb647fa7e488731f5baf05a7cc6b7598fea0c086719ea0ab",
+        "locks/m4/websockets.txt": "7121c777d4260672f95a481a48c43211bd6fa6f5a76c9e4155b987ee73b08f7c"
+      },
+      "build": {
+        "service": "meadeo-server",
+        "version": "0.1.0",
+        "buildSha": "0e664877cf4722ce5017d6c174a9464dfae6327f3f3944ae50b7989ed42b405e",
+        "buildShaType": "python-source-sha256"
+      },
+      "transports": [
+        "WebSocketProtocol",
+        "websockets.asyncio.client.connect"
+      ],
+      "rc": 0
+    },
+    "linux": {
+      "at": 1797230665.5279226,
+      "action": "guest admission",
+      "buildSha": "0e664877cf4722ce5017d6c174a9464dfae6327f3f3944ae50b7989ed42b405e",
+      "adapterSha": "722bdfdd16d8b2727aa769ef131166d130bdfb45f79003efc1431f1d69fa7500",
+      "python": "3.13.5",
+      "mcp": "2.3.0",
+      "websockets": "17.4",
+      "uids": [
+        1000,
+        1001,
+        1002
+      ],
+      "interfaces": [
+        "lo"
+      ]
+    }
+  },
+  "commands": {
+    "mac": "/private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -Bu runtime/m6-r19-do04/ops/mac.py",
+    "linux": "/private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -Bu runtime/m6-r19-do04/ops/linux-run.py",
+    "business": "ops/process_flow.py: python -m meadeo_mcp --home <private role> rpc --url <isolated loopback> --method tools/call --params-json <serialized input>. Raw action rows retain arguments / command digest; program literals in hashed operations."
+  },
+  "actual": {
+    "mac": {
+      "summary": "runtime/m6-r19-do04/evidence/mac-observed.json",
+      "raw": "runtime/m6-r19-do04/evidence/mac-complete-attempt.jsonl",
+      "registration": {
+        "deviceId": "e60fe5d9-d6a1-45bd-a1d1-619a5d55f618",
+        "workspaceId": "a3d8bbd3-fb1a-4d7f-933a-f2b3d1ac76be",
+        "epoch": 1,
+        "revision": 1
+      },
+      "ids": [
+        {
+          "requestId": "f38f6b8f88c849fb9a583fdd9127931e",
+          "messageId": "5e9a4602ddac479eb3f262134e352018",
+          "call": "0c3fba10baaa43fda54aea22d4c21881",
+          "initialEpoch": 1,
+          "lookupEpoch": null,
+          "session_id": "658f5697-71be-4277-af16-12ee272c98b9",
+          "pid": 8741,
+          "pgid": 8741,
+          "uid": 501
+        },
+        {
+          "requestId": "4821d4b5d00c4855aca4fefcca1508fc",
+          "messageId": "bf488ef869f4422da730fdd3d6e22afa",
+          "call": "f43a99b5a3f541a5b4999fbcbc57cf05",
+          "initialEpoch": 1,
+          "lookupEpoch": null,
+          "session_id": "747de772-c149-4a9b-a32f-9fbe39fb40b3",
+          "pid": 8744,
+          "pgid": 8744,
+          "uid": 501
+        },
+        {
+          "requestId": "bca80caaa3614384ac7bb1812a98065b",
+          "messageId": "7746b6f5ad494489a6ff884e30942af8",
+          "call": "65fa3ea7711a486d8ef261129e183935",
+          "initialEpoch": 1,
+          "lookupEpoch": null,
+          "session_id": "64bfd38d-caf7-43ff-9f85-eed48afd0cfd",
+          "pid": 8751,
+          "pgid": 8751,
+          "uid": 501
+        },
+        {
+          "requestId": "3d220b89e3d1429085c777bbf30f9159",
+          "messageId": "fb51821a3e094612a87527377b004013",
+          "call": "907b291c030242df86fd7178c7de72eb",
+          "initialEpoch": 1,
+          "lookupEpoch": 1,
+          "session_id": "b226fcb2-7e1f-41dc-80d1-255257ac9613",
+          "pid": 8899,
+          "pgid": 8899,
+          "uid": 501
+        },
+        {
+          "requestId": "54179ea47f834d4ab52758a4ccc5f358",
+          "messageId": "90a55189f9a9470383e4f4a087d9aabd",
+          "call": "e2d3ab9238aa4094b25aecd2355eb71e",
+          "initialEpoch": 1,
+          "lookupEpoch": null,
+          "session_id": "3c719b4e-9380-441b-bd10-a44c618c695e",
+          "pid": 8902,
+          "pgid": 8902,
+          "uid": 501
+        },
+        {
+          "requestId": "ca384d3081a448ed8aea631793857ac2",
+          "messageId": null,
+          "call": "ecf5c6ebf6a64d60abc9e1f31eab59ed",
+          "initialEpoch": null,
+          "lookupEpoch": 1,
+          "session_id": "b26ab146-f901-49ef-a308-9273e0803ae5",
+          "pid": 8926,
+          "pgid": 8926,
+          "uid": 501
+        },
+        {
+          "requestId": "3b5ac3d0506e4a9cb12d38495e7d61a2",
+          "messageId": "1aa00a40cee64e6ebd265fee9992bf83",
+          "call": "e71f3dc4753549d9b39e3ad4e4312f54",
+          "initialEpoch": 1,
+          "lookupEpoch": 1,
+          "session_id": "a9a37cfb-51e9-46a7-af3f-309270115f01",
+          "pid": 8951,
+          "pgid": 8951,
+          "uid": 501
+        }
+      ],
+      "recordCount": 145,
+      "processAndResultRPCs": 93,
+      "cancel": [
+        {
+          "cli": 1,
+          "isError": true,
+          "call_id": "05788dfd808c40e5b9096661fc58ce4e",
+          "session_id": "a9a37cfb-51e9-46a7-af3f-309270115f01",
+          "signal": 15,
+          "code": "process_cancelled",
+          "process_state": "cancelled",
+          "group_gone": true
+        }
+      ],
+      "observedGroup": [
+        {
+          "pgid": 8951,
+          "errno": "ESRCH"
+        }
+      ],
+      "scopes": [
+        {
+          "at": 1797230529.943594,
+          "action": "formal admin login",
+          "rc": 0,
+          "phase": null,
+          "sandboxStage": null,
+          "category": "none",
+          "sandbox": true,
+          "version": "158.0.8127.108"
+        },
+        {
+          "at": 1797230529.9438899,
+          "action": "issued roles",
+          "role": "admin",
+          "scopes": "admin:manage",
+          "expired": false
+        },
+        {
+          "at": 1797230532.107782,
+          "action": "formal client login",
+          "rc": 0,
+          "phase": null,
+          "sandboxStage": null,
+          "category": "none",
+          "sandbox": true,
+          "version": "158.0.8127.108"
+        },
+        {
+          "at": 1797230532.107965,
+          "action": "issued roles",
+          "role": "client",
+          "scopes": "devices:read calls:read process:exec",
+          "expired": false
+        }
+      ],
+      "startLedgerLast": {
+        "0c3fba10baaa43fda54aea22d4c21881": [
+          6,
+          "process_final"
+        ],
+        "f43a99b5a3f541a5b4999fbcbc57cf05": [
+          6,
+          "process_final"
+        ],
+        "65fa3ea7711a486d8ef261129e183935": [
+          6,
+          "process_final"
+        ],
+        "907b291c030242df86fd7178c7de72eb": [
+          6,
+          "process_final"
+        ],
+        "e2d3ab9238aa4094b25aecd2355eb71e": [
+          6,
+          "process_final"
+        ],
+        "ecf5c6ebf6a64d60abc9e1f31eab59ed": [
+          6,
+          "process_final"
+        ],
+        "e71f3dc4753549d9b39e3ad4e4312f54": [
+          6,
+          "process_final"
+        ]
+      },
+      "teardown": [
+        {
+          "at": 1797230547.040731,
+          "action": "agent stopped",
+          "rc": 0,
+          "pid": 8734
+        },
+        {
+          "at": 1797230547.288078,
+          "action": "server stopped",
+          "rc": 0,
+          "pid": 8665
+        },
+        {
+          "at": 1797230547.2921002,
+          "action": "issuer stopped",
+          "rc": 0,
+          "pid": 8660
+        },
+        {
+          "at": 1797230547.294307,
+          "action": "removed run private tree"
+        },
+        {
+          "at": 1797230547.435754,
+          "action": "regular detach",
+          "rc": 0,
+          "device": "/dev/disk7"
+        }
+      ]
+    },
+    "linux": {
+      "summary": "runtime/m6-r19-do04/evidence/linux-observed.json",
+      "raw": "runtime/m6-r19-do04/evidence/linux-business.jsonl",
+      "registration": {
+        "deviceId": "c35240f9-bfc5-4204-9ed9-8df7a61dc1f5",
+        "workspaceId": "1bf4e82c-6fe3-4496-90d9-96f38f38c3cf",
+        "epoch": 1,
+        "revision": 1
+      },
+      "ids": [
+        {
+          "requestId": "0d8cebbfad454043aed80f2d4a57d18f",
+          "messageId": "f1fbe1484a2643b086a1198f7a58db59",
+          "call": "e8074e4b17364751b5858bf5c20dbe10",
+          "initialEpoch": 1,
+          "lookupEpoch": null,
+          "session_id": "97d79d1c-e852-4517-b07a-93ce77f5697f",
+          "pid": 4362,
+          "pgid": 4362,
+          "uid": 1002
+        },
+        {
+          "requestId": "308bafb1e3e04a2f968a2fab43542dbd",
+          "messageId": "a8aeee852b50415baa32bfd006a890f3",
+          "call": "583b224e2e2d4b7f823f4d92902c5185",
+          "initialEpoch": 1,
+          "lookupEpoch": null,
+          "session_id": "c5fedd3f-8cca-4e89-89b5-e0696a5c852c",
+          "pid": 4379,
+          "pgid": 4379,
+          "uid": 1002
+        },
+        {
+          "requestId": "2533aa3586c140f8b86ba6e450eabce6",
+          "messageId": "43536351ef384c49b8483588002b3422",
+          "call": "0e13ac214caf429394a1dd62f41ad429",
+          "initialEpoch": 1,
+          "lookupEpoch": null,
+          "session_id": "bdcf246c-426d-4564-afc5-df52f30141b4",
+          "pid": 4396,
+          "pgid": 4396,
+          "uid": 1002
+        },
+        {
+          "requestId": "1bf8cccfaf524d1b81ccca4dc47cfc9c",
+          "messageId": "0d9f0dee32c241578ddaddc7ba2fb529",
+          "call": "2edbdcd951bb44199c6e6b4923c377e5",
+          "initialEpoch": 1,
+          "lookupEpoch": 1,
+          "session_id": "32c33807-a232-458c-b152-652e7d2559af",
+          "pid": 4875,
+          "pgid": 4875,
+          "uid": 1002
+        },
+        {
+          "requestId": "1d51d6b640ce489eb0568d092f3fb488",
+          "messageId": "e300b3e209ea47f796298d0a39466565",
+          "call": "4e2f5d611d4e483cac077fe1667f7c13",
+          "initialEpoch": 1,
+          "lookupEpoch": null,
+          "session_id": "0333e840-d8cf-4f0e-b086-5a2885d3cde4",
+          "pid": 4892,
+          "pgid": 4892,
+          "uid": 1002
+        },
+        {
+          "requestId": "bb999c4150ea4c42b06793b64406ad3a",
+          "messageId": null,
+          "call": "3c89aa6c930d444f894de99f2f977b89",
+          "initialEpoch": null,
+          "lookupEpoch": 1,
+          "session_id": "fd6e44be-fe5c-480e-b3d5-9fb5d2241335",
+          "pid": 4911,
+          "pgid": 4911,
+          "uid": 1002
+        },
+        {
+          "requestId": "0373b4553cea45f78f87671357a73e59",
+          "messageId": null,
+          "call": "3cf2b6a5788c4f0e9f84d53b1a1fc10c",
+          "initialEpoch": null,
+          "lookupEpoch": 1,
+          "session_id": "ae0cb576-82e5-4f1a-a223-6a9028013bf4",
+          "pid": 4957,
+          "pgid": 4957,
+          "uid": 1002
+        }
+      ],
+      "recordCount": 153,
+      "processAndResultRPCs": 93,
+      "cancel": [
+        {
+          "cli": 1,
+          "isError": true,
+          "call_id": "41c5f3f73c2f4507bb451d5c369cd816",
+          "session_id": "ae0cb576-82e5-4f1a-a223-6a9028013bf4",
+          "signal": 15,
+          "code": "process_cancelled",
+          "process_state": "cancelled",
+          "group_gone": true
+        }
+      ],
+      "observedGroup": [
+        {
+          "pgid": 4957,
+          "errno": "ESRCH"
+        }
+      ],
+      "scopes": [
+        {
+          "at": 1797230668.290234,
+          "action": "formal admin login",
+          "rc": 0,
+          "category": "none",
+          "phase": null,
+          "sandboxStage": null,
+          "version": "156.0.8078.149",
+          "sandbox": true
+        },
+        {
+          "at": 1797230668.2903378,
+          "action": "issued roles",
+          "role": "admin",
+          "scopes": "admin:manage",
+          "expired": false
+        },
+        {
+          "at": 1797230669.8042402,
+          "action": "formal client login",
+          "rc": 0,
+          "category": "none",
+          "phase": null,
+          "sandboxStage": null,
+          "version": "156.0.8078.149",
+          "sandbox": true
+        },
+        {
+          "at": 1797230669.8042994,
+          "action": "issued roles",
+          "role": "client",
+          "scopes": "devices:read calls:read process:exec",
+          "expired": false
+        }
+      ],
+      "startLedgerLast": {
+        "e8074e4b17364751b5858bf5c20dbe10": [
+          6,
+          "process_final"
+        ],
+        "583b224e2e2d4b7f823f4d92902c5185": [
+          6,
+          "process_final"
+        ],
+        "0e13ac214caf429394a1dd62f41ad429": [
+          6,
+          "process_final"
+        ],
+        "2edbdcd951bb44199c6e6b4923c377e5": [
+          6,
+          "process_final"
+        ],
+        "4e2f5d611d4e483cac077fe1667f7c13": [
+          6,
+          "process_final"
+        ],
+        "3c89aa6c930d444f894de99f2f977b89": [
+          5,
+          "succeeded"
+        ],
+        "3cf2b6a5788c4f0e9f84d53b1a1fc10c": [
+          6,
+          "process_final"
+        ]
+      },
+      "teardown": [
+        {
+          "at": 1797230685.75166,
+          "action": "service stop",
+          "role": "agent",
+          "pid": 4332,
+          "rc": 0
+        },
+        {
+          "at": 1797230686.114172,
+          "action": "service stop",
+          "role": "server",
+          "pid": 3898,
+          "rc": 0
+        },
+        {
+          "at": 1797230686.1219027,
+          "action": "service stop",
+          "role": "issuer",
+          "pid": 3888,
+          "rc": 0
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "stepIndex": 0,
+      "status": "done",
+      "inputEvidence": "runtime/m6-r19-do04/evidence/input.json",
+      "actualAction": "核对固定输入、依赖，修复并实测正式授权；双端配对和 exec 登记，以自有 MCP 在子目录及根启动。",
+      "observed": "各 7 个实际启动，设备/工作区、epoch、登记代次及 call/SID/PID/PGID/UID 可关联；子目录回显 cwd:sub，交互回显 ready。",
+      "next": "核对分页"
+    },
+    {
+      "stepIndex": 1,
+      "status": "done",
+      "inputEvidence": [
+        "runtime/m6-r19-do04/evidence/mac-complete-attempt.jsonl",
+        "runtime/m6-r19-do04/evidence/linux-business.jsonl"
+      ],
+      "actualAction": "按真实 nextOffset、nextLineOffset 翻页，核对 marker、EOF 与首段重读；读取非零和超时终态。",
+      "observed": "每端每流 32 页，至多 8192 字节；每流为 270000/262144/7856（总/留/弃）。退出 7、CLI 1；独立执行超时 running→timed_out、signal 15、CLI 1。",
+      "next": "核对 stdin"
+    },
+    {
+      "stepIndex": 2,
+      "status": "done",
+      "inputEvidence": [
+        "runtime/m6-r19-do04/evidence/mac-complete-attempt.jsonl",
+        "runtime/m6-r19-do04/evidence/linux-business.jsonl"
+      ],
+      "actualAction": "每端向原 SID 写一次 hello 加换行、使用 offset=0 length=100 读回，并对照列表和原 call 续查。",
+      "observed": "写 6 字节，stdout ready、echo:hello，stderr err，退出 0；各两次短等待只得 call，续查找回 SID，无重发。活跃 2 项，保留列表 6 项。",
+      "next": "核对取消"
+    },
+    {
+      "stepIndex": 3,
+      "status": "done",
+      "inputEvidence": [
+        "runtime/m6-r19-do04/evidence/mac-complete-attempt.jsonl",
+        "runtime/m6-r19-do04/evidence/linux-business.jsonl"
+      ],
+      "actualAction": "在陪跑存在时按 SID 取消，将产品回执与 agent 事件和 kernel 只读观察比对。",
+      "observed": "Mac PGID 8951 发送 TERM；Linux 4957 发送 TERM 后约 504ms 发送 KILL。两端退出信号均为 15，cancelled/CLI 1；独立观察 ESRCH。陪跑之后仍可输入。",
+      "next": "核对稳定性与证据"
+    },
+    {
+      "stepIndex": 4,
+      "status": "done",
+      "inputEvidence": [
+        "runtime/m6-r19-do04/evidence/mac-complete-attempt.jsonl",
+        "runtime/m6-r19-do04/evidence/linux-business.jsonl"
+      ],
+      "actualAction": "按同一构建逐项关联双端原始回执、账本、独立观察和清理。",
+      "observed": "各 93 笔进程/结果 RPC，终态回读稳定，标记不串流，最终活跃列表为空。Linux 陪跑 seq5 快照不代表其 process_final 已持久化。宿主正常卸载、客体关机并销毁。",
+      "next": "移交管理端固定候选与独立只读 Review"
+    }
+  ],
+  "independentReadOnly": "killpg(pgid,0) 查询只针对各自本轮产品给出的组；无本地 shell 代跑。各 7 笔 start 的 seq/type 从服务端 SQLite 只读查询。Linux 陪跑在 MCP 返回 exited/0，账本取样止于 seq5，没有观察到后来持久化的 seq6。",
+  "historical": "do01–03 及旧修订仅作交接核查；四件无登录独立环境诊断非本轮授权回执，也不回填旧轮故障。",
+  "sourceOnly": [
+    "timeout_ms 是观察等待（0..3000），run_timeout_ms 是设备期限（1..120000）。PTY 不支持，仅管道。",
+    "cwd 与根身份在启动前复核；有意授权的 command 是单独 /bin/sh -c 参数；stdin 不拼入命令。cwd 不是 OS sandbox，命令保有 agent OS 用户可用的文件、网络与同 UID 进程/私有状态访问。",
+    "OAuth 的 Host/path/state/iss、PKCE、nonce 与单次消费检查保留；未制造错误或重复回调。"
+  ],
+  "inheritedUnobserved": [
+    {
+      "scenario": "交付/放弃、仅派生前目录变化",
+      "status": "not_observed",
+      "blockedReason": "本轮均实际派生，未发生最后一次复检才换根、握手放弃或迟到清理。",
+      "minimumNextCondition": "若独立审查需要此项实证，须在授权、同构建正常业务中自然出现可关联回执，不能注入或重跑被拒动作。"
+    },
+    {
+      "scenario": "同代并发重证、16 个无派生名额精确回收",
+      "status": "not_observed",
+      "blockedReason": "常规双会话与各 7 个实际启动不是上述压力或竞态。",
+      "minimumNextCondition": "若独立审查需要此项实证，须在授权、同构建正常业务中自然出现可关联回执，不能注入或重跑被拒动作。"
+    },
+    {
+      "scenario": "写负面回执争锁、跨重启拒读；晚到、乱序、撤权/断线清理；搜索或文件故障",
+      "status": "not_observed",
+      "blockedReason": "本轮正常权限和有序停机，不注入锁、故障或控制时序，不用历史回执顶替。",
+      "minimumNextCondition": "若独立审查需要此项实证，须在授权、同构建正常业务中自然出现可关联回执，不能注入或重跑被拒动作。"
+    },
+    {
+      "scenario": "TERM 抵抗与主动脱组",
+      "status": "not_observed",
+      "blockedReason": "Linux 确实发送 KILL，但进程实际退出信号 15；不证明是 KILL 杀死，也不承诺清理主动脱组者。",
+      "minimumNextCondition": "若独立审查需要此项实证，须在授权、同构建正常业务中自然出现可关联回执，不能注入或重跑被拒动作。"
+    }
+  ],
+  "fixtureNegatives": [],
+  "evidenceIndex": "runtime/m6-r19-do04/evidence-index.json",
+  "indexSha256": "46ea3b1ec5c989847776e62f9e99f2ab52b5647f79cc267ccd4faafcaf52f86b",
+  "indexedObjects": 8,
+  "review": "待固定候选独立只读审查；无提交、推送、验收、发布、生产、M16 或 20 路隔离声明。"
+}

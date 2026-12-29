@@ -1,0 +1,3532 @@
+{
+  "requirement": "req_7cefd134e230a72c",
+  "revision": 3,
+  "stage": "do",
+  "fixedInput": "9fd75138d4df29430d07168bf9add4067dc07b91",
+  "sourceBaselineTree": "99ea6ad41dba1d06a2af76b61e6f6349a1709f9d",
+  "runtime": {
+    "account": 41,
+    "accountRef": "acct_c016fd7eee0f64163068",
+    "session": "01a26d8f-396b-7bd1-a1e7-79c218f40d3b",
+    "turn": "01a26d8f-39ba-7eb2-b2fe-dedf7289a9d2",
+    "cli": "0.177.3",
+    "nativeModel": "gpt-6.2-astra",
+    "effort": "xhigh",
+    "requestedTier": "fast",
+    "observedTier": null
+  },
+  "sourceFiles": [
+    {
+      "path": "deploy/m3-issuer/provision.py",
+      "bytes": 9223,
+      "sha256": "e5fef30cd46f621247eaf068d2620f65907dc95e057ff695f03db8061a6441fa",
+      "gitMode": "100644"
+    },
+    {
+      "path": "meadeo_mcp/agent.py",
+      "bytes": 27413,
+      "sha256": "e485d5d8cc964b6d1287746d3e96318b3450cc611fd520c5164a8c8af87080cb",
+      "gitMode": "100644"
+    },
+    {
+      "path": "meadeo_mcp/agent_drain.py",
+      "bytes": 17811,
+      "sha256": "90f1111692a4aeeeb24869b6daaf062510b890cf2e262735cc48a9bd5a8aa186",
+      "gitMode": "100644"
+    },
+    {
+      "path": "meadeo_mcp/oauth.py",
+      "bytes": 4494,
+      "sha256": "dd2f2a7b53995750e8df714b3965090b5884d300863de155937d1a6c7cb516dc",
+      "gitMode": "100644"
+    },
+    {
+      "path": "meadeo_mcp/oauth_client.py",
+      "bytes": 13391,
+      "sha256": "ee7b08b28d85204f5e7fd1095fb577d7ae9438e6802f64220805638b0a472966",
+      "gitMode": "100644"
+    },
+    {
+      "path": "meadeo_mcp/server/calls.py",
+      "bytes": 24604,
+      "sha256": "b2317ea1e125f5d7d2ea263b280b1365e0b943a6a494e7b57953581a692ce9cf",
+      "gitMode": "100644"
+    },
+    {
+      "path": "meadeo_mcp/server/channels.py",
+      "bytes": 37116,
+      "sha256": "4f2ab8b00fbe490e7294f9a896fe6c7cb93553e20653d5ec3834f0fb675947f2",
+      "gitMode": "100644"
+    },
+    {
+      "path": "meadeo_mcp/server/commands.py",
+      "bytes": 10032,
+      "sha256": "1a1c685c7dab1371251ebf12cab71439f05476b3133c772af5e60f080c009393",
+      "gitMode": "100644"
+    },
+    {
+      "path": "meadeo_mcp/server/httpd.py",
+      "bytes": 19556,
+      "sha256": "34dc41f9b0a3dfe55b86285168f995aacb2e4981ea570bb85ad1f2e8ba9e809f",
+      "gitMode": "100644"
+    },
+    {
+      "path": "meadeo_mcp/server/mac_acl.py",
+      "bytes": 2936,
+      "sha256": "d784737720894a15c714783f9cc4d6ac1b8206ecb66a0038a7c68582c2d3b526",
+      "gitMode": "100644"
+    },
+    {
+      "path": "meadeo_mcp/server/oauth.py",
+      "bytes": 4871,
+      "sha256": "2ad852a33c008388c32873b864fd75b5587ef700446ade355e0fde8e8cc106c2",
+      "gitMode": "100644"
+    },
+    {
+      "path": "meadeo_mcp/server/protocol.py",
+      "bytes": 14823,
+      "sha256": "1747710a41b9b78172de3260da36fcb0c63333b14ee22f1515e300851350dcc1",
+      "gitMode": "100644"
+    },
+    {
+      "path": "meadeo_mcp/server/resources.py",
+      "bytes": 9007,
+      "sha256": "1c7102600ef53d1f59f2369bce4662730cdc5bbfbd88826b4ae10368667808fd",
+      "gitMode": "100644"
+    },
+    {
+      "path": "meadeo_mcp/server/store.py",
+      "bytes": 16504,
+      "sha256": "2918022d27e75cb80be63196562b6359572027cc2c21d33f469e307b166a93e1",
+      "gitMode": "100644"
+    },
+    {
+      "path": "meadeo_mcp/workspace_tools.py",
+      "bytes": 850,
+      "sha256": "31d90cba3b5787ff35607af140917358368178daa2da36a3a1fcbfe964c779ae",
+      "gitMode": "100644"
+    },
+    {
+      "path": "meadeo_mcp/process_protocol.py",
+      "bytes": 6069,
+      "sha256": "4d3c0290aeb6d24bf1ad51e2e990ad7d1ecf298e9f9c54ccb431a6fdc24b45bc",
+      "gitMode": "100644"
+    },
+    {
+      "path": "meadeo_mcp/process_output.py",
+      "bytes": 2557,
+      "sha256": "1f9c2266f2e7d45bee68fe62fe3f4a8e72bd80fe2894c0b747c3e13dfac63fd8",
+      "gitMode": "100644"
+    },
+    {
+      "path": "meadeo_mcp/process_sessions.py",
+      "bytes": 11728,
+      "sha256": "1f786754cad330428faa0278228d23360b5a63b1a81f9945d6e44ade6c34aed2",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/M6-processes.md",
+      "bytes": 4388,
+      "sha256": "5f2d3b7b04416cbecf14fff0d63d931f1feb920108d6ba29b572f09ed1affc8f",
+      "gitMode": "100644"
+    }
+  ],
+  "proofIndex": [
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-02hpsz2y/service.events.jsonl.gz",
+      "bytes": 21,
+      "sha256": "74420f89d2d2a4256b5b578f1c2a01dd2b605f9aca4905db839d008cfd29cac0"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-02hpsz2y/ledger.json.gz",
+      "bytes": 43,
+      "sha256": "c0eef65b0bad652f29dad816e8ea83e7fd052eef528f65ecb962ecbf7315bf0e"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-27wcznvb/rpc.jsonl.gz",
+      "bytes": 6165,
+      "sha256": "4b26a163bebaf2abbfd0fa3a3010ead3cddd8d9aa876facd02ca79d46f8ada89"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-27wcznvb/service.events.jsonl.gz",
+      "bytes": 5810,
+      "sha256": "ac4b5b693534b9ee9a33c6ba9899ac0a4b6e79dd572018bbc0fc2eda759b6bcc"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-27wcznvb/agent.events.jsonl.gz",
+      "bytes": 4899,
+      "sha256": "05c74c50ac0c50065dad52806dbed6a850e49a214eb704032f2f0bacccc5f1b5"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-27wcznvb/disconnect.json",
+      "bytes": 595,
+      "sha256": "fb03063eec220deade7c6ea9c17855c4c86788a79f4d4003e669afd4f149bc1e"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-27wcznvb/business-observation.json",
+      "bytes": 751,
+      "sha256": "70ee91560cf83f590ecf12078cc54a84047fb6ce5f8f275b5e96d03e069ad3cc"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-27wcznvb/revoke-observation.json",
+      "bytes": 256,
+      "sha256": "d8f5d4108b4b647018cafa1fa1bc3ffb2c177db426d27d72060ce14f752b31a0"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-27wcznvb/ledger.json.gz",
+      "bytes": 6658,
+      "sha256": "d5bcd7f36d39ad03fad755b6af5ca9fe8fe3d5696b7fc9a98d34432aeae7dfd8"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-2e516h__/rpc.jsonl.gz",
+      "bytes": 525,
+      "sha256": "68a23db2577b2fc191dd597171c5271e3902ab7a331d14f73cd293b9de19a9c0"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-2e516h__/service.events.jsonl.gz",
+      "bytes": 1062,
+      "sha256": "0c343f4984a769585ec899dd6853592c18cecf85b9054320d2b8508cf4bb5725"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-2e516h__/agent.events.jsonl.gz",
+      "bytes": 673,
+      "sha256": "286fa93b50aeb87f313980168a11e2f0344f7c0cfe407da111b07a36eb08c822"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-2e516h__/ledger.json.gz",
+      "bytes": 408,
+      "sha256": "212e1d65ff6d246d7bf0a40a66d80c83c12fd79754e17a4ddec10f8a136673f8"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-57efwywf/rpc.jsonl.gz",
+      "bytes": 4538,
+      "sha256": "50c859176cdabbc3ed6a90b67a7db2939c61e86e7ff9f9fecd9c995d5acc70fb"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-57efwywf/service.events.jsonl.gz",
+      "bytes": 4789,
+      "sha256": "7a6288adf8d2dc311f2578112d623e1eb1326b94fabe6faae7d2acf0096e8be7"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-57efwywf/agent.events.jsonl.gz",
+      "bytes": 3411,
+      "sha256": "d2594963b5bfc59fa7a1ab4781adaf24074216a1cb7a07f6b89ea2255112f857"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-57efwywf/disconnect.json",
+      "bytes": 216,
+      "sha256": "e667a32ad45c4cc7b06fda169b96f9af9e49a9578ae94620bc95425fecac7394"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-57efwywf/revoke-observation.json",
+      "bytes": 231,
+      "sha256": "b78e13eb31f8ff5c59016dc4889da3a8f6c7fcc30f7005dccb72cce0c82bee5b"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-57efwywf/cancel-ps.json",
+      "bytes": 295,
+      "sha256": "1aa7d124d15fa87b82f130714f99241998381cc2c342163940f2781362874c9b"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-57efwywf/ledger.json.gz",
+      "bytes": 4348,
+      "sha256": "895714188c114b5f4cebba72c07463a5f31053f9209ebb2c13f18fd432d3fdbf"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-9mz2qevz/rpc.jsonl.gz",
+      "bytes": 1026,
+      "sha256": "d106a24b823ff92836d884a59cc5266afe41eaa2387942ca7d96bc63e4180df8"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-9mz2qevz/service.events.jsonl.gz",
+      "bytes": 1591,
+      "sha256": "cfda709b7fb411fa5480bb632cd10c9ea0ab274be193eac76aa13ddfd216cea0"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-9mz2qevz/agent.events.jsonl.gz",
+      "bytes": 937,
+      "sha256": "0f984c415014d968d6e1f3a1ed352c12719e4ea4f55dbd3cf12d171095e07728"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-9mz2qevz/ledger.json.gz",
+      "bytes": 926,
+      "sha256": "3b4c01213d955dfa843399c1eca3141753a82ce82af591a8bac2dfeb4a0023b2"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-9yu68nc6/rpc.jsonl.gz",
+      "bytes": 1014,
+      "sha256": "76711d11ea7edfb4aed77b18254be28c4e5ba0df0893ed90e088c8a679b68b4e"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-9yu68nc6/service.events.jsonl.gz",
+      "bytes": 1860,
+      "sha256": "de1cdf060ff120e56cf740361aff81db5d602205581b6df700847914e3f88c19"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-9yu68nc6/agent.events.jsonl.gz",
+      "bytes": 1124,
+      "sha256": "a2ee4c5ae6fb389afa3a0ca81e67c6cd098c35ca7b8f6ed6e6ea3e54af426bbc"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-9yu68nc6/controlled-refusals.json",
+      "bytes": 727,
+      "sha256": "967d489f76921f9b02346b053d8e1ce09b122d751e77215dd1ee7ad2ec2696b8"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-9yu68nc6/ledger.json.gz",
+      "bytes": 1054,
+      "sha256": "a629eb1e6b50b3db34fd050426939cccc9dc433bb2aacc6450963e5c6b42f226"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-_xtvgjww/rpc.jsonl.gz",
+      "bytes": 7043,
+      "sha256": "71f42494ce315e90accf9d56f98e5ffb63bb236e39ee79d68b1f33f13c3c9f98"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-_xtvgjww/service.events.jsonl.gz",
+      "bytes": 6310,
+      "sha256": "49d9bad3f3e2113f98b81e3259bfc74024c47297ee2382636cf2aaf1315da27c"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-_xtvgjww/agent.events.jsonl.gz",
+      "bytes": 5264,
+      "sha256": "cb965ce07e3558decc787a6f22a86e11db365e108fd59ad8b5c4a7ed3e329f34"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-_xtvgjww/disconnect.json",
+      "bytes": 597,
+      "sha256": "eb8ac79e70b475490e1304c218a31eec64de0ccb567a54f72fe588aa6b5fc069"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-_xtvgjww/business-observation.json",
+      "bytes": 759,
+      "sha256": "ab129072ac025c9055d8744aee7aa1c393681eb45be86de1f56cc4b56d633ff9"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-_xtvgjww/revoke-observation.json",
+      "bytes": 257,
+      "sha256": "14f95367da9a89696e381656f26ced947df047f94f2ffc58ad28b44d1baefee0"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-_xtvgjww/ledger.json.gz",
+      "bytes": 7360,
+      "sha256": "114bdf60cb64eaa20df6debda5b64441df29b3222f34f98578d270ceb5b01944"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-g2z90yki/service.events.jsonl.gz",
+      "bytes": 1233,
+      "sha256": "30955d0033c9a780052aaa38d07d8e1f00779d6d6e6ffa60b7e58e6989290876"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-g2z90yki/agent.events.jsonl.gz",
+      "bytes": 354,
+      "sha256": "ce902c58ebcaee1c6fc22594c9081a09d46001f07cd13fad9abf3f47aab32158"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-g2z90yki/controlled-refusals.json",
+      "bytes": 596,
+      "sha256": "c5b724f577d15825ecc87de5383cf119325fa50959f3c05239f63db2a7ef35f9"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-g2z90yki/ledger.json.gz",
+      "bytes": 43,
+      "sha256": "c0eef65b0bad652f29dad816e8ea83e7fd052eef528f65ecb962ecbf7315bf0e"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-otdc0dhp/rpc.jsonl.gz",
+      "bytes": 1823,
+      "sha256": "2c770a42ed9ae51cb52824dfd50a94e21f300625381818b5e730518151e13ac1"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-otdc0dhp/service.events.jsonl.gz",
+      "bytes": 2435,
+      "sha256": "1c7e19deb69b397ce6bb2bae0327fcc77391728fbffa80deb0693795e572381e"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-otdc0dhp/agent.events.jsonl.gz",
+      "bytes": 1505,
+      "sha256": "fe3bfeb8df363dce55fec349d1c2139abb807a3a2651bffac1fc4c2a91c2396e"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-otdc0dhp/short-observation.json",
+      "bytes": 887,
+      "sha256": "7f6f597c1053b409d4d17a5c1f0bdb1cecb3c24cd9bbbdd00bcc0990e3bde052"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-otdc0dhp/ledger.json.gz",
+      "bytes": 2127,
+      "sha256": "dcf589b5c0e5b1711bf7708aafa9b5707000bb3bd61e4ab1487c17e68a1c0afc"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-pzw77qbq/rpc.jsonl.gz",
+      "bytes": 757,
+      "sha256": "ca201bb3feb9c228fb03d927a3ae37b706886828aac3f44a69440b9710a2b22a"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-pzw77qbq/service.events.jsonl.gz",
+      "bytes": 1526,
+      "sha256": "7912c0fc39e8745ebce65d4b0bdf66779fc577b602078402b2e5446ec573aff0"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-pzw77qbq/agent.events.jsonl.gz",
+      "bytes": 810,
+      "sha256": "8fe42dafd2fbe9e77011bf15072d8ed01f99004d60090a897fdc6b5ea7767f09"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-pzw77qbq/ledger.json.gz",
+      "bytes": 776,
+      "sha256": "921e0d7da3b05af97fbce0c32402bf996b69efe52f92e084ef808b29116685cd"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-qf16x408/rpc.jsonl.gz",
+      "bytes": 544,
+      "sha256": "36369eee624741af5dca2fb46f313958f48752cfe8297990b17eb0c1295cb2ee"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-qf16x408/service.events.jsonl.gz",
+      "bytes": 1214,
+      "sha256": "9a6808f12c8ca880d017d93b022f46b85d3cda572c73b767ebb063aa4b9a86c9"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-qf16x408/agent.events.jsonl.gz",
+      "bytes": 686,
+      "sha256": "c7a06d7020acb633ba7c061c0f9d63104bc9d31d43581ac8cda86f5a2446423d"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-qf16x408/migration-observed.json",
+      "bytes": 1850,
+      "sha256": "e681c0720b6537e1d8611ca0a17aee43d4f0da5803c06f2c88df50f424b2cb67"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-s3xx25b6/rpc.jsonl.gz",
+      "bytes": 2272,
+      "sha256": "13a037a69020f746cbac192bd7ec33a82e24966d7754aed03965421ab29031e8"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-s3xx25b6/service.events.jsonl.gz",
+      "bytes": 2489,
+      "sha256": "9d73f76bb4dcb25e23a76f5b243ce9e9ba3788c38f90ca557c42ecc44004c1dc"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-s3xx25b6/agent.events.jsonl.gz",
+      "bytes": 1776,
+      "sha256": "33d12611b5c4174f8a950a41a46b8ef796766b98c30ab106f9c94a0b1acbee8e"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-s3xx25b6/ledger.json.gz",
+      "bytes": 2210,
+      "sha256": "7cedc1b7d03d0a796fb5e49db9673d1fa00ca8e3c389dda471abd670e0a4f496"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-0xbozu2c/rpc.jsonl.gz",
+      "bytes": 6032,
+      "sha256": "f0746c0769976b9b900b192427c1f9a2c7dcd0215742e769b24553ff80cc3264"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-0xbozu2c/service.events.jsonl.gz",
+      "bytes": 5945,
+      "sha256": "df5cc88858f055901afc02662364283702ae8c714b9eb7df4a9e437537cb2092"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-0xbozu2c/agent.events.jsonl.gz",
+      "bytes": 4866,
+      "sha256": "fb774a1a1fb0eaeabf48a0c209f71971bedc1b7a5e853427e833f55a1fa64998"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-0xbozu2c/business-observation.json",
+      "bytes": 798,
+      "sha256": "40335bf2c91e45bcf2b98f7e7e2da0295a3280d887c87d856be4505b6b8865a1"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-0xbozu2c/ledger.json.gz",
+      "bytes": 6340,
+      "sha256": "27898027c8ac05fb861fee29e37dcc33f7ebf136a36c81f95b0c8ff6f1ce5881"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-a2_suq2j/rpc.jsonl.gz",
+      "bytes": 5797,
+      "sha256": "156a85869feb299d160db98d250d0f008a8d9c23009686799fa710ba2f6a2683"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-a2_suq2j/service.events.jsonl.gz",
+      "bytes": 5462,
+      "sha256": "ca6777a19b766a291ea4db3ece1567ef57f1e0ff2fe06c3ba5eaf5184ae3eb56"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-a2_suq2j/agent.events.jsonl.gz",
+      "bytes": 4778,
+      "sha256": "1ea1e6b0209d67770a5fb74104d544e703dc67839131af94f13bc4ae5e175f6c"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-a2_suq2j/business-observation.json",
+      "bytes": 798,
+      "sha256": "aef025a7a89b6a632140f2b11c06efc23621c73fa92c198692282e74963160c3"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-a2_suq2j/ledger.json.gz",
+      "bytes": 6217,
+      "sha256": "26f09385f3ebe0b4a418ef8de8ab2db3258c8233d7331b02d390a3fabafe56e0"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-j0ylp491/rpc.jsonl.gz",
+      "bytes": 2533,
+      "sha256": "8554b852255d7274de52c1c8120fabdd8b06d440e05bbd1cedc976f2efce2b40"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-j0ylp491/service.events.jsonl.gz",
+      "bytes": 2790,
+      "sha256": "03b09a2b1ab18ab03f86333be1fa05312dc6b8afbc54d681f2b30be032573efb"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-j0ylp491/agent.events.jsonl.gz",
+      "bytes": 2407,
+      "sha256": "de9a0f6e08375769524015581eb49a3c15963373a838899cfcba355e24c13b03"
+    },
+    {
+      "path": "runtime/m6-r3-co269h8o/evidence/instance-j0ylp491/ledger.json.gz",
+      "bytes": 2790,
+      "sha256": "f4bf7b2783b6bbe1a6d3d6c3c0a98f6a460b60780aab9f4a6dcb8ad2bc257b4d"
+    }
+  ],
+  "runs": {
+    "instance-02hpsz2y": {
+      "platform": "mac",
+      "schema": 10,
+      "routeCount": 0,
+      "rawStreamSnapshots": 0
+    },
+    "instance-27wcznvb": {
+      "platform": "mac",
+      "route": {
+        "base": "http://127.0.0.1:51227",
+        "deviceId": "36a19768-65eb-4cb5-b53c-0472bb72bf26",
+        "workspaceId": "e25319d4-6d3a-4780-bf30-299f2184fbb0",
+        "build": {
+          "service": "meadeo-server",
+          "version": "0.1.0",
+          "buildSha": "dd37ae5bb2607a60ebc8f5a03c346bc4f7605840a8e5edb9686517f0ade460b5",
+          "buildShaType": "python-source-sha256"
+        },
+        "instanceId": "ad871c9e-42cd-4ebd-8d95-c3e26cd0b38b",
+        "server": 2312
+      },
+      "agentLaunchPid": 2383,
+      "agentLaunchPidNamespace": "Mac agent",
+      "rpcRecords": 35,
+      "agentObservedPid": 2383,
+      "disconnect": {
+        "exit": 1,
+        "error": "ERROR: MCP request deadline exceeded",
+        "call_id": "e567bb23bd63460cadda872ef69e5eca",
+        "session_id": "ba53c642-ed56-4484-9581-cec852e1a6ee",
+        "first": "running",
+        "final": {
+          "agentTime": "2026-12-13T04:36:30.494208+00:00",
+          "epoch": 1,
+          "exit_code": 0,
+          "group_gone": true,
+          "pgid": 4533,
+          "pid": 4533,
+          "process_state": "exited",
+          "session_id": "ba53c642-ed56-4484-9581-cec852e1a6ee",
+          "signal": null,
+          "start_call_id": "e567bb23bd63460cadda872ef69e5eca",
+          "started_at": "2026-12-13T04:36:27.767592+00:00",
+          "uid": 501
+        }
+      },
+      "business-observation": {
+        "before": {
+          "at": 1797136528.1850922,
+          "exit": 0,
+          "rows": "2899  2383  2899   501 Ss  \n 2900  2899  2899   501 S",
+          "pids": [
+            "2899",
+            "2900"
+          ]
+        },
+        "after": {
+          "at": 1797136529.9214,
+          "exit": 1,
+          "rows": "",
+          "pids": [
+            "2899",
+            "2900"
+          ]
+        },
+        "processFinal": {
+          "agentTime": "2026-12-13T04:35:30.465430+00:00",
+          "code": "process_cancelled",
+          "epoch": 1,
+          "exit_code": null,
+          "group_gone": true,
+          "pgid": 2899,
+          "pid": 2899,
+          "process_state": "cancelled",
+          "session_id": "6418ac9a-155f-4e07-947b-32a9df953351",
+          "signal": 9,
+          "start_call_id": "5d04911f82b2494c8b9de32bff6a6df9",
+          "started_at": "2026-12-13T04:35:27.387787+00:00",
+          "uid": 501
+        }
+      },
+      "revoke-observation": {
+        "session_id": "9c54651c-9ee8-429a-8ace-23149cccb1c0",
+        "pid": 6490,
+        "revokeExit": 0,
+        "status": "revoked",
+        "psExit": 1,
+        "psRows": "",
+        "readAfter": {
+          "code": "workspace_forbidden",
+          "requestId": "e50b80453e614104a02511b18196bed1"
+        }
+      },
+      "schema": 10,
+      "routeCount": 11,
+      "rawStreamSnapshots": 0
+    },
+    "instance-2e516h__": {
+      "platform": "mac",
+      "route": {
+        "base": "http://127.0.0.1:62802",
+        "deviceId": "85c601cb-bd45-4617-9e15-72ee9ba0fa32",
+        "workspaceId": "0efefb07-56fd-408d-ba43-d1e0a008748a",
+        "build": {
+          "service": "meadeo-server",
+          "version": "0.1.0",
+          "buildSha": "0926c8d2d30676b9af7fbad3ce3c685f588c9a67ab0de6f0f9f9acfa2b761829",
+          "buildShaType": "python-source-sha256"
+        },
+        "instanceId": "bdceaaec-ec7e-48b6-8bf9-8440fa0aeea6",
+        "server": 69836
+      },
+      "agentLaunchPid": 70109,
+      "agentLaunchPidNamespace": "Mac agent",
+      "rpcRecords": 1,
+      "agentObservedPid": 70109,
+      "schema": 10,
+      "routeCount": 0,
+      "rawStreamSnapshots": 0
+    },
+    "instance-57efwywf": {
+      "platform": "mac",
+      "route": {
+        "base": "http://127.0.0.1:65022",
+        "deviceId": "a0548f3e-b2fc-4abc-8471-53b536ce5416",
+        "workspaceId": "64c08563-9d27-4daf-afaf-0b0a9170889f",
+        "build": {
+          "service": "meadeo-server",
+          "version": "0.1.0",
+          "buildSha": "4258e54fd257d77deb6bde6b3ee9b8aad165b1de409f03bb095c76d23d02493c",
+          "buildShaType": "python-source-sha256"
+        },
+        "instanceId": "6f3edb29-c59b-4ebb-8401-f839764b2376",
+        "server": 84203
+      },
+      "agentLaunchPid": 84660,
+      "agentLaunchPidNamespace": "Mac agent",
+      "rpcRecords": 27,
+      "agentObservedPid": 84660,
+      "disconnect": {
+        "cliExit": 1,
+        "error": "ERROR: MCP request deadline exceeded",
+        "callId": "144924f071d44c2d968924d3f2f1050c",
+        "sessionId": "0fad6a8e-4c0b-4025-b7c8-67ecc948ef95",
+        "first": "running",
+        "later": "exited"
+      },
+      "revoke-observation": {
+        "session_id": "04a9898f-aac0-4d71-b8e4-15eea3f85ed6",
+        "pid": 89141,
+        "cliExit": 0,
+        "psExit": 1,
+        "psRows": "",
+        "readAfter": {
+          "code": "workspace_forbidden",
+          "requestId": "328dfcb12ab54fac925490d199f286bc"
+        }
+      },
+      "cancel-ps": [
+        {
+          "at": 1797135855.143392,
+          "pids": [
+            "86671",
+            "86672"
+          ],
+          "rc": 0,
+          "rows": "86671 84660 86671   501 Ss  \n86672 86671 86671   501 S   \n"
+        },
+        {
+          "at": 1797135856.701049,
+          "pids": [
+            "86671",
+            "86672"
+          ],
+          "rc": 1,
+          "rows": ""
+        }
+      ],
+      "schema": 10,
+      "routeCount": 7,
+      "rawStreamSnapshots": 0
+    },
+    "instance-9mz2qevz": {
+      "platform": "mac",
+      "route": {
+        "base": "http://127.0.0.1:63027",
+        "deviceId": "54422f84-2a9a-4bb8-952e-cee38f8382aa",
+        "workspaceId": "a5fdc4cc-4afa-4ba4-a02b-dba3f030a0c5",
+        "build": {
+          "service": "meadeo-server",
+          "version": "0.1.0",
+          "buildSha": "39d23459b5b48372116255b32702265f13d0beda9fb6ffd7fb699b9d63e90eef",
+          "buildShaType": "python-source-sha256"
+        },
+        "instanceId": "d46a7e8c-588b-4751-b894-fa3e72b746fd",
+        "server": 71543
+      },
+      "agentLaunchPid": 71619,
+      "agentLaunchPidNamespace": "Mac agent",
+      "rpcRecords": 6,
+      "agentObservedPid": 71619,
+      "schema": 10,
+      "routeCount": 0,
+      "rawStreamSnapshots": 0
+    },
+    "instance-9yu68nc6": {
+      "platform": "mac",
+      "route": {
+        "base": "http://127.0.0.1:52351",
+        "deviceId": "efd1930d-8c19-4648-9ae6-04aac1910899",
+        "workspaceId": "b1bda97f-3ab2-4143-85f8-7abe6d551ab8",
+        "build": {
+          "service": "meadeo-server",
+          "version": "0.1.0",
+          "buildSha": "dd37ae5bb2607a60ebc8f5a03c346bc4f7605840a8e5edb9686517f0ade460b5",
+          "buildShaType": "python-source-sha256"
+        },
+        "instanceId": "f9da3fd6-eda9-498e-b368-7d088848822d",
+        "server": 7803
+      },
+      "agentLaunchPid": 8089,
+      "agentLaunchPidNamespace": "Mac agent",
+      "rpcRecords": 3,
+      "agentObservedPid": 8089,
+      "controlled-refusals": [
+        {
+          "role": "reader",
+          "workspace": "b1bda97f-3ab2-4143-85f8-7abe6d551ab8",
+          "cliExit": 1,
+          "result": {
+            "code": "resource_forbidden",
+            "requestId": "0679c1ccac2b47b1b7a423047c3800a7"
+          },
+          "agentReceives": 0
+        },
+        {
+          "role": "other",
+          "workspace": "b1bda97f-3ab2-4143-85f8-7abe6d551ab8",
+          "cliExit": 1,
+          "result": {
+            "code": "device_not_found",
+            "requestId": "f656456c47d84abcb021306f01f91c09"
+          },
+          "agentReceives": 0
+        },
+        {
+          "role": "client",
+          "workspace": "0b311e9c-8029-401a-aefb-1887a7427916",
+          "cliExit": 1,
+          "result": {
+            "code": "workspace_forbidden",
+            "requestId": "ebedc9cb43b644aaac7bf0ef02a8ddbe"
+          },
+          "agentReceives": 0
+        }
+      ],
+      "schema": 10,
+      "routeCount": 2,
+      "rawStreamSnapshots": 0
+    },
+    "instance-_xtvgjww": {
+      "platform": "mac",
+      "route": {
+        "base": "http://127.0.0.1:53061",
+        "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+        "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+        "build": {
+          "service": "meadeo-server",
+          "version": "0.1.0",
+          "buildSha": "62cbffe6ffba0d83af385d8166b1719acf16ec1f0f282f5734ffbf53fe3bda1b",
+          "buildShaType": "python-source-sha256"
+        },
+        "instanceId": "0e1e5778-fc04-4deb-abfe-27e5be43bbdb",
+        "server": 13549
+      },
+      "agentLaunchPid": 13966,
+      "agentLaunchPidNamespace": "Mac agent",
+      "rpcRecords": 43,
+      "agentObservedPid": 13966,
+      "disconnect": {
+        "exit": 1,
+        "error": "ERROR: MCP request deadline exceeded",
+        "call_id": "94bce4ea3f484b54bba6ab0240a7483c",
+        "session_id": "e2310613-4aab-4339-bc2f-6cf7e9e7bce1",
+        "first": "running",
+        "final": {
+          "agentTime": "2026-12-13T04:45:28.088189+00:00",
+          "epoch": 1,
+          "exit_code": 0,
+          "group_gone": true,
+          "pgid": 18898,
+          "pid": 18898,
+          "process_state": "exited",
+          "session_id": "e2310613-4aab-4339-bc2f-6cf7e9e7bce1",
+          "signal": null,
+          "start_call_id": "94bce4ea3f484b54bba6ab0240a7483c",
+          "started_at": "2026-12-13T04:45:25.873388+00:00",
+          "uid": 501
+        }
+      },
+      "business-observation": {
+        "before": {
+          "at": 1797136995.57231,
+          "exit": 0,
+          "rows": "15142 13966 15142   501 Ss  \n15144 15142 15142   501 S",
+          "pids": [
+            "15142",
+            "15144"
+          ]
+        },
+        "after": {
+          "at": 1797136997.3377862,
+          "exit": 1,
+          "rows": "",
+          "pids": [
+            "15142",
+            "15144"
+          ]
+        },
+        "processFinal": {
+          "agentTime": "2026-12-13T04:43:18.007448+00:00",
+          "code": "process_cancelled",
+          "epoch": 1,
+          "exit_code": null,
+          "group_gone": true,
+          "pgid": 15142,
+          "pid": 15142,
+          "process_state": "cancelled",
+          "session_id": "61b7e063-79b2-4a15-a1de-f49df2e6f08b",
+          "signal": 9,
+          "start_call_id": "d577a7ac2b264f6d9959604d40c32436",
+          "started_at": "2026-12-13T04:43:14.642033+00:00",
+          "uid": 501
+        }
+      },
+      "revoke-observation": {
+        "session_id": "1c3cacd9-f2ea-45de-92a9-058fcf1a1966",
+        "pid": 19120,
+        "revokeExit": 0,
+        "status": "revoked",
+        "psExit": 1,
+        "psRows": "",
+        "readAfter": {
+          "code": "workspace_forbidden",
+          "requestId": "24f3320858ca450e8297b3b931903fe6"
+        }
+      },
+      "schema": 10,
+      "routeCount": 12,
+      "rawStreamSnapshots": 0
+    },
+    "instance-g2z90yki": {
+      "platform": "mac",
+      "route": {
+        "base": "http://127.0.0.1:51790",
+        "deviceId": "0ac04ce2-7103-4530-9748-313b4ac5b626",
+        "workspaceId": "cfa9fe38-3bc1-4b50-a7b5-bdbc2746b53f",
+        "build": {
+          "service": "meadeo-server",
+          "version": "0.1.0",
+          "buildSha": "dd37ae5bb2607a60ebc8f5a03c346bc4f7605840a8e5edb9686517f0ade460b5",
+          "buildShaType": "python-source-sha256"
+        },
+        "instanceId": "f2ced8b6-3b0b-4e0c-b1cb-c7164271171f",
+        "server": 4002
+      },
+      "agentLaunchPid": 4436,
+      "agentLaunchPidNamespace": "Mac agent",
+      "agentObservedPid": 4436,
+      "controlled-refusals": [
+        {
+          "role": "client",
+          "hasTool": true,
+          "exit": 1,
+          "result": {
+            "code": "process_unsupported",
+            "requestId": "2a13475e75724a3cbaf67ca9e402cf5a"
+          },
+          "received": 0
+        },
+        {
+          "role": "reader",
+          "hasTool": false,
+          "exit": 1,
+          "result": {
+            "code": "resource_forbidden",
+            "requestId": "47739fab35bc4a13b10f3f434f40866b"
+          },
+          "received": 0
+        },
+        {
+          "role": "other",
+          "hasTool": true,
+          "exit": 1,
+          "result": {
+            "code": "device_not_found",
+            "requestId": "5942863fc6ac40f08cd86f72ca466106"
+          },
+          "received": 0
+        }
+      ],
+      "schema": 10,
+      "routeCount": 0,
+      "rawStreamSnapshots": 0
+    },
+    "instance-otdc0dhp": {
+      "platform": "mac",
+      "route": {
+        "base": "http://127.0.0.1:64370",
+        "deviceId": "8bb612c8-5a0e-4933-bcf9-5ffd418c692e",
+        "workspaceId": "299a81ab-1bfd-4c5c-b0b3-a4eef999d3b7",
+        "build": {
+          "service": "meadeo-server",
+          "version": "0.1.0",
+          "buildSha": "8394f91ce089be294c485105e86f3ede864190f3c63ef30a1598f65aa5e23856",
+          "buildShaType": "python-source-sha256"
+        },
+        "instanceId": "74387107-9194-4d66-b13a-d3bf08e1ecb4",
+        "server": 78776
+      },
+      "agentLaunchPid": 78972,
+      "agentLaunchPidNamespace": "Mac agent",
+      "rpcRecords": 9,
+      "agentObservedPid": 78972,
+      "short-observation": {
+        "workspaceId": "299a81ab-1bfd-4c5c-b0b3-a4eef999d3b7",
+        "permission": "exec",
+        "workspaceRevision": 1,
+        "call_id": "0264e955e20247bc8dbb733b612c6d16",
+        "tool": "start_process",
+        "deviceId": "8bb612c8-5a0e-4933-bcf9-5ffd418c692e",
+        "requestId": "7cbc58690dc4484e93e2223880f68105",
+        "rpcId": "d5d2686bae0e491096708d9cbc864ed1",
+        "state": "succeeded",
+        "revision": 1,
+        "messageId": "e25a6a0013da4f369e3a9b9d4cd1e6c2",
+        "epoch": 1,
+        "result": {
+          "exit_code": null,
+          "group_gone": false,
+          "pgid": 79457,
+          "pid": 79457,
+          "process_state": "running",
+          "session_id": "198aaae6-abda-48b2-9642-aa9568babb45",
+          "signal": null,
+          "start_call_id": "0264e955e20247bc8dbb733b612c6d16",
+          "started_at": "2026-12-13T04:19:21.424050+00:00",
+          "uid": 501
+        },
+        "resultSha256": "47f193bef84e00fa393a921d7793bbc852e1fd9c68ee59cccd0de7c8b9ee7e41",
+        "error": null
+      },
+      "schema": 10,
+      "routeCount": 4,
+      "rawStreamSnapshots": 0
+    },
+    "instance-pzw77qbq": {
+      "platform": "mac",
+      "route": {
+        "base": "http://127.0.0.1:62424",
+        "deviceId": "5f352389-c773-40ae-8eae-408624e3e0a3",
+        "workspaceId": "8d7cf4fe-1431-4b39-9482-97431d55225b",
+        "build": {
+          "service": "meadeo-server",
+          "version": "0.1.0",
+          "buildSha": "0367b1d6ccf98cceabcb33d49b20cf99711e054a19b4dfb6dc2f5b16e67ef602",
+          "buildShaType": "python-source-sha256"
+        },
+        "instanceId": "0e8379f0-3ccd-473a-b194-2bb309109a95",
+        "server": 67347
+      },
+      "agentLaunchPid": 67660,
+      "agentLaunchPidNamespace": "Mac agent",
+      "rpcRecords": 5,
+      "agentObservedPid": 67660,
+      "schema": 10,
+      "routeCount": 0,
+      "rawStreamSnapshots": 0
+    },
+    "instance-qf16x408": {
+      "platform": "mac",
+      "route": {
+        "base": "http://127.0.0.1:49737",
+        "deviceId": "8ae757cf-2df0-441e-8486-7e0c18724e04",
+        "workspaceId": "a82c2cf4-551b-4c86-aa35-cc458fa672fc",
+        "build": {
+          "service": "meadeo-server",
+          "version": "0.1.0",
+          "buildSha": "6d104ad4575b79178940316fd1a9220d3df19689b136d1297bbb39d47a0c04b3",
+          "buildShaType": "python-source-sha256"
+        },
+        "instanceId": "e08b395b-3b31-482a-a3e8-ff0971f3d3eb",
+        "server": 92989
+      },
+      "agentLaunchPid": 93258,
+      "agentLaunchPidNamespace": "Mac agent",
+      "rpcRecords": 1,
+      "agentObservedPid": 93258,
+      "migration-observed": {
+        "before": {
+          "calls": {
+            "count": 1,
+            "sha256": "9b9894d0795bcb3378660b5b2a1996eef971102272b80f44d77149b10c89bdda"
+          },
+          "events": {
+            "count": 5,
+            "sha256": "babf9e1447dc495af48ee9a51bf70b313ba91b7c155ada0de6f82010dde078fe"
+          },
+          "call_event_details": {
+            "count": 5,
+            "sha256": "400688df28d492c36fea49cfd13645fea0b4f31119792cc27152ea46703f79b6"
+          },
+          "call_details": {
+            "count": 1,
+            "sha256": "235481c09e5e2644d3a8387f15f6f4005a73a2415fd47ff51fa469ef6dd0702d"
+          },
+          "search_routes": {
+            "count": 1,
+            "sha256": "d2e2123ba7c7964b56b4b03363916d46aec2e1efdb27218284478e070947c7ed"
+          }
+        },
+        "after": {
+          "calls": {
+            "count": 1,
+            "sha256": "9b9894d0795bcb3378660b5b2a1996eef971102272b80f44d77149b10c89bdda"
+          },
+          "events": {
+            "count": 5,
+            "sha256": "babf9e1447dc495af48ee9a51bf70b313ba91b7c155ada0de6f82010dde078fe"
+          },
+          "call_event_details": {
+            "count": 5,
+            "sha256": "400688df28d492c36fea49cfd13645fea0b4f31119792cc27152ea46703f79b6"
+          },
+          "call_details": {
+            "count": 1,
+            "sha256": "235481c09e5e2644d3a8387f15f6f4005a73a2415fd47ff51fa469ef6dd0702d"
+          },
+          "search_routes": {
+            "count": 1,
+            "sha256": "d2e2123ba7c7964b56b4b03363916d46aec2e1efdb27218284478e070947c7ed"
+          }
+        },
+        "runs": [
+          {
+            "exit": 0,
+            "response": {
+              "schemaVersion": 10,
+              "instanceId": "e08b395b-3b31-482a-a3e8-ff0971f3d3eb",
+              "origin": "http://127.0.0.1:49737",
+              "migration": "upgraded"
+            },
+            "rowsUnchanged": true
+          },
+          {
+            "exit": 0,
+            "response": {
+              "schemaVersion": 10,
+              "instanceId": "e08b395b-3b31-482a-a3e8-ff0971f3d3eb",
+              "origin": "http://127.0.0.1:49737",
+              "migration": "verified"
+            },
+            "rowsUnchanged": true
+          }
+        ]
+      },
+      "schema": 9
+    },
+    "instance-s3xx25b6": {
+      "platform": "mac",
+      "route": {
+        "base": "http://127.0.0.1:63576",
+        "deviceId": "6cf33ff6-b68b-445e-a64f-3d135cd8ac52",
+        "workspaceId": "7bcb20f1-cdea-4444-9c8f-73ac727c0cd2",
+        "build": {
+          "service": "meadeo-server",
+          "version": "0.1.0",
+          "buildSha": "6f3ed1c2e28794ace7abf411da1ecb60abb858d515c8edb4c5ba3df3548fe7e3",
+          "buildShaType": "python-source-sha256"
+        },
+        "instanceId": "054ef20e-36c7-4678-a717-02e0d94cb23b",
+        "server": 75955
+      },
+      "agentLaunchPid": 76135,
+      "agentLaunchPidNamespace": "Mac agent",
+      "rpcRecords": 11,
+      "agentObservedPid": 76135,
+      "schema": 10,
+      "routeCount": 4,
+      "rawStreamSnapshots": 0
+    },
+    "instance-0xbozu2c": {
+      "platform": "linux",
+      "route": {
+        "base": "https://127.0.0.1:50925",
+        "deviceId": "889f35d3-bec0-49ec-bb0d-f9b72b15055a",
+        "workspaceId": "b168a360-c698-41a0-a2fa-4418049f9a3a",
+        "build": {
+          "service": "meadeo-server",
+          "version": "0.1.0",
+          "buildSha": "dd37ae5bb2607a60ebc8f5a03c346bc4f7605840a8e5edb9686517f0ade460b5",
+          "buildShaType": "python-source-sha256"
+        },
+        "instanceId": "27c339e2-5b8f-4735-85f2-b21eb58536ad",
+        "server": 1438
+      },
+      "agentLaunchPid": 1511,
+      "agentLaunchPidNamespace": "Mac docker exec client",
+      "rpcRecords": 36,
+      "agentObservedPid": 43,
+      "business-observation": {
+        "before": {
+          "at": 1797136502.294604,
+          "exit": 0,
+          "rows": "{\"71\": [\"S\", \"43\", \"71\", \"71\"], \"74\": [\"S\", \"71\", \"71\", \"71\"]}",
+          "pids": [
+            "71",
+            "74"
+          ]
+        },
+        "after": {
+          "at": 1797136504.2142699,
+          "exit": 0,
+          "rows": "{\"71\": null, \"74\": null}",
+          "pids": [
+            "71",
+            "74"
+          ]
+        },
+        "processFinal": {
+          "agentTime": "2026-12-13T04:35:04.714571+00:00",
+          "code": "process_cancelled",
+          "epoch": 1,
+          "exit_code": null,
+          "group_gone": true,
+          "pgid": 71,
+          "pid": 71,
+          "process_state": "cancelled",
+          "session_id": "c262d50e-02f2-40a2-ad7f-000abcb9bf27",
+          "signal": 9,
+          "start_call_id": "da6e526d4166423fa76e93f19a0df1a1",
+          "started_at": "2026-12-13T04:35:01.440904+00:00",
+          "uid": 1000
+        }
+      },
+      "schema": 10,
+      "routeCount": 9,
+      "rawStreamSnapshots": 0
+    },
+    "instance-a2_suq2j": {
+      "platform": "linux",
+      "route": {
+        "base": "https://127.0.0.1:53108",
+        "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+        "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+        "build": {
+          "service": "meadeo-server",
+          "version": "0.1.0",
+          "buildSha": "62cbffe6ffba0d83af385d8166b1719acf16ec1f0f282f5734ffbf53fe3bda1b",
+          "buildShaType": "python-source-sha256"
+        },
+        "instanceId": "9df386b1-49e1-4b9e-b328-bd80cd280f60",
+        "server": 13762
+      },
+      "agentLaunchPid": 13957,
+      "agentLaunchPidNamespace": "Mac docker exec client",
+      "rpcRecords": 32,
+      "agentObservedPid": 42,
+      "business-observation": {
+        "before": {
+          "at": 1797136997.9329212,
+          "exit": 0,
+          "rows": "{\"70\": [\"S\", \"42\", \"70\", \"70\"], \"73\": [\"S\", \"70\", \"70\", \"70\"]}",
+          "pids": [
+            "70",
+            "73"
+          ]
+        },
+        "after": {
+          "at": 1797137000.227527,
+          "exit": 0,
+          "rows": "{\"70\": null, \"73\": null}",
+          "pids": [
+            "70",
+            "73"
+          ]
+        },
+        "processFinal": {
+          "agentTime": "2026-12-13T04:43:19.497421+00:00",
+          "code": "process_cancelled",
+          "epoch": 1,
+          "exit_code": null,
+          "group_gone": true,
+          "pgid": 70,
+          "pid": 70,
+          "process_state": "cancelled",
+          "session_id": "d18cdee9-659f-42b0-b977-98d030f96c45",
+          "signal": 9,
+          "start_call_id": "0532760d6fa74dc7ad1477f381fae3d9",
+          "started_at": "2026-12-13T04:43:17.069514+00:00",
+          "uid": 1000
+        }
+      },
+      "schema": 10,
+      "routeCount": 9,
+      "rawStreamSnapshots": 0
+    },
+    "instance-j0ylp491": {
+      "platform": "linux",
+      "route": {
+        "base": "https://127.0.0.1:50408",
+        "deviceId": "dff6e101-bfb6-456f-b7a5-e44e48ed066c",
+        "workspaceId": "7b755af5-f8e5-4fe2-9da3-985e65d97f13",
+        "build": {
+          "service": "meadeo-server",
+          "version": "0.1.0",
+          "buildSha": "dd37ae5bb2607a60ebc8f5a03c346bc4f7605840a8e5edb9686517f0ade460b5",
+          "buildShaType": "python-source-sha256"
+        },
+        "instanceId": "d117ba2f-2739-4a25-a36a-c798ea42cbb3",
+        "server": 99031
+      },
+      "agentLaunchPid": 99115,
+      "agentLaunchPidNamespace": "Mac docker exec client",
+      "rpcRecords": 13,
+      "agentObservedPid": 42,
+      "schema": 10,
+      "routeCount": 5,
+      "rawStreamSnapshots": 0
+    }
+  },
+  "finalBuildObservations": {
+    "Mac": {
+      "instanceKey": "instance-_xtvgjww",
+      "build": {
+        "service": "meadeo-server",
+        "version": "0.1.0",
+        "buildSha": "62cbffe6ffba0d83af385d8166b1719acf16ec1f0f282f5734ffbf53fe3bda1b",
+        "buildShaType": "python-source-sha256"
+      },
+      "device": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+      "workspace": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+      "contracts": [
+        {
+          "at": 1797136988.385283,
+          "elapsed": 0.9895360469818115,
+          "name": "start_process",
+          "args": {
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "command": "python3 -u -c 'import sys; print(\"ready\",flush=True); s=input(); print(\"echo:\"+s,flush=True); print(\"err\",file=sys.stderr,flush=True)' ",
+            "timeout_ms": 1000
+          },
+          "cliExit": 0,
+          "isError": false,
+          "result": {
+            "exit_code": null,
+            "group_gone": false,
+            "pgid": 14919,
+            "pid": 14919,
+            "process_state": "running",
+            "session_id": "ebec0621-ea05-41d7-9136-e2cb7dd00ba9",
+            "signal": null,
+            "start_call_id": "883c00bb3dab434ab56e3345040de92f",
+            "started_at": "2026-12-13T04:43:08.582110+00:00",
+            "uid": 501,
+            "stdout": {
+              "data": "ready\n",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 6,
+              "nextOffset": 6,
+              "nextLineOffset": 0,
+              "totalBytes": 6,
+              "retainedBytes": 6,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": false
+            },
+            "stderr": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 0,
+              "nextOffset": 0,
+              "nextLineOffset": 0,
+              "totalBytes": 0,
+              "retainedBytes": 0,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": false
+            },
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "883c00bb3dab434ab56e3345040de92f",
+            "requestId": "19a77849dcbb44e19370e9145096a561",
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "messageId": "7a0485b9f22d46399e331f3ddefd0f4f",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        },
+        {
+          "at": 1797136989.375345,
+          "elapsed": 0.21888494491577148,
+          "name": "interact_with_process",
+          "args": {
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "session_id": "ebec0621-ea05-41d7-9136-e2cb7dd00ba9",
+            "input": "hello\n",
+            "timeout_ms": 1000
+          },
+          "cliExit": 0,
+          "isError": false,
+          "result": {
+            "exit_code": 0,
+            "group_gone": true,
+            "pgid": 14919,
+            "pid": 14919,
+            "process_state": "exited",
+            "session_id": "ebec0621-ea05-41d7-9136-e2cb7dd00ba9",
+            "signal": null,
+            "start_call_id": "883c00bb3dab434ab56e3345040de92f",
+            "started_at": "2026-12-13T04:43:08.582110+00:00",
+            "uid": 501,
+            "writtenBytes": 6,
+            "stdout": {
+              "data": "ready\necho:hello\n",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 17,
+              "nextOffset": 17,
+              "nextLineOffset": 0,
+              "totalBytes": 17,
+              "retainedBytes": 17,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "stderr": {
+              "data": "err\n",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 4,
+              "nextOffset": 4,
+              "nextLineOffset": 0,
+              "totalBytes": 4,
+              "retainedBytes": 4,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "16f1c1c375404ac8a3af6e96b69a71c1",
+            "requestId": "664da9ceecc14b2090f6e6e03de78712",
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "messageId": "7f927f3d1a0045afb4e90247854af3b0",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        },
+        {
+          "at": 1797136989.594605,
+          "elapsed": 0.20684194564819336,
+          "name": "read_process_output",
+          "args": {
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "session_id": "ebec0621-ea05-41d7-9136-e2cb7dd00ba9",
+            "offset": 0,
+            "length": 100
+          },
+          "cliExit": 0,
+          "isError": false,
+          "result": {
+            "exit_code": 0,
+            "group_gone": true,
+            "pgid": 14919,
+            "pid": 14919,
+            "process_state": "exited",
+            "session_id": "ebec0621-ea05-41d7-9136-e2cb7dd00ba9",
+            "signal": null,
+            "start_call_id": "883c00bb3dab434ab56e3345040de92f",
+            "started_at": "2026-12-13T04:43:08.582110+00:00",
+            "uid": 501,
+            "stdout": {
+              "data": "ready\necho:hello\n",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 17,
+              "nextOffset": 17,
+              "nextLineOffset": 0,
+              "totalBytes": 17,
+              "retainedBytes": 17,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "stderr": {
+              "data": "err\n",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 4,
+              "nextOffset": 4,
+              "nextLineOffset": 0,
+              "totalBytes": 4,
+              "retainedBytes": 4,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "d91dcd647b3b4b6498c1d35ec3eb10e1",
+            "requestId": "3f3d80b740054883baf25861f659c92a",
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "messageId": "4304b550dbcd40948323a18ca44e7dda",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        },
+        {
+          "at": 1797136989.801879,
+          "elapsed": 0.26995015144348145,
+          "name": "start_process",
+          "args": {
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "command": "python3 -c 'raise SystemExit(7)'",
+            "timeout_ms": 3000
+          },
+          "cliExit": 1,
+          "isError": true,
+          "result": {
+            "code": "process_nonzero_exit",
+            "exit_code": 7,
+            "group_gone": true,
+            "pgid": 14931,
+            "pid": 14931,
+            "process_state": "failed",
+            "session_id": "71098d31-a5ad-4634-bd34-7c58bde59977",
+            "signal": null,
+            "start_call_id": "a9162ccac31f42ebbd86df200f0ec473",
+            "started_at": "2026-12-13T04:43:09.937837+00:00",
+            "uid": 501,
+            "stdout": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 0,
+              "nextOffset": 0,
+              "nextLineOffset": 0,
+              "totalBytes": 0,
+              "retainedBytes": 0,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "stderr": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 0,
+              "nextOffset": 0,
+              "nextLineOffset": 0,
+              "totalBytes": 0,
+              "retainedBytes": 0,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "a9162ccac31f42ebbd86df200f0ec473",
+            "requestId": "bc9e903e54bd4eed9b8057fe635abefc",
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "messageId": "46b6f06c889e4ad18d5d6d1e52066e52",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "failed"
+          }
+        }
+      ],
+      "independent": {
+        "before": {
+          "at": 1797136995.57231,
+          "exit": 0,
+          "rows": "15142 13966 15142   501 Ss  \n15144 15142 15142   501 S",
+          "pids": [
+            "15142",
+            "15144"
+          ]
+        },
+        "after": {
+          "at": 1797136997.3377862,
+          "exit": 1,
+          "rows": "",
+          "pids": [
+            "15142",
+            "15144"
+          ]
+        },
+        "processFinal": {
+          "agentTime": "2026-12-13T04:43:18.007448+00:00",
+          "code": "process_cancelled",
+          "epoch": 1,
+          "exit_code": null,
+          "group_gone": true,
+          "pgid": 15142,
+          "pid": 15142,
+          "process_state": "cancelled",
+          "session_id": "61b7e063-79b2-4a15-a1de-f49df2e6f08b",
+          "signal": 9,
+          "start_call_id": "d577a7ac2b264f6d9959604d40c32436",
+          "started_at": "2026-12-13T04:43:14.642033+00:00",
+          "uid": 501
+        }
+      },
+      "failures": [
+        {
+          "at": 1797136989.801879,
+          "elapsed": 0.26995015144348145,
+          "name": "start_process",
+          "args": {
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "command": "python3 -c 'raise SystemExit(7)'",
+            "timeout_ms": 3000
+          },
+          "cliExit": 1,
+          "isError": true,
+          "result": {
+            "code": "process_nonzero_exit",
+            "exit_code": 7,
+            "group_gone": true,
+            "pgid": 14931,
+            "pid": 14931,
+            "process_state": "failed",
+            "session_id": "71098d31-a5ad-4634-bd34-7c58bde59977",
+            "signal": null,
+            "start_call_id": "a9162ccac31f42ebbd86df200f0ec473",
+            "started_at": "2026-12-13T04:43:09.937837+00:00",
+            "uid": 501,
+            "stdout": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 0,
+              "nextOffset": 0,
+              "nextLineOffset": 0,
+              "totalBytes": 0,
+              "retainedBytes": 0,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "stderr": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 0,
+              "nextOffset": 0,
+              "nextLineOffset": 0,
+              "totalBytes": 0,
+              "retainedBytes": 0,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "a9162ccac31f42ebbd86df200f0ec473",
+            "requestId": "bc9e903e54bd4eed9b8057fe635abefc",
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "messageId": "46b6f06c889e4ad18d5d6d1e52066e52",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "failed"
+          }
+        },
+        {
+          "at": 1797136993.433184,
+          "elapsed": 0.8458812236785889,
+          "name": "start_process",
+          "args": {
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "command": "exec sleep 5",
+            "run_timeout_ms": 40,
+            "timeout_ms": 1000
+          },
+          "cliExit": 1,
+          "isError": true,
+          "result": {
+            "code": "process_timed_out",
+            "exit_code": null,
+            "group_gone": true,
+            "pgid": 15127,
+            "pid": 15127,
+            "process_state": "timed_out",
+            "session_id": "1f78b135-6eee-4471-a8ce-783c8ae64d65",
+            "signal": 15,
+            "start_call_id": "ede54dd394c9415b9bc5984f64fb2ef8",
+            "started_at": "2026-12-13T04:43:13.642806+00:00",
+            "uid": 501,
+            "stdout": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 0,
+              "nextOffset": 0,
+              "nextLineOffset": 0,
+              "totalBytes": 0,
+              "retainedBytes": 0,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "stderr": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 0,
+              "nextOffset": 0,
+              "nextLineOffset": 0,
+              "totalBytes": 0,
+              "retainedBytes": 0,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "ede54dd394c9415b9bc5984f64fb2ef8",
+            "requestId": "eb2ec2bc12c14e6c830fb38ab499f6f8",
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "messageId": "e3fdcb59521a4a19a52804d3a4d5f0a0",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "failed"
+          }
+        },
+        {
+          "at": 1797136994.279367,
+          "elapsed": 0.22193002700805664,
+          "name": "start_process",
+          "args": {
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "command": "kill -TERM $$",
+            "timeout_ms": 1000
+          },
+          "cliExit": 1,
+          "isError": true,
+          "result": {
+            "code": "process_signalled",
+            "exit_code": null,
+            "group_gone": true,
+            "pgid": 15140,
+            "pid": 15140,
+            "process_state": "failed",
+            "session_id": "d095e84e-a579-4788-a51b-a657069a3d5a",
+            "signal": 15,
+            "start_call_id": "640633b02a4a4aadaa8547a77b60d2f0",
+            "started_at": "2026-12-13T04:43:14.427511+00:00",
+            "uid": 501,
+            "stdout": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 0,
+              "nextOffset": 0,
+              "nextLineOffset": 0,
+              "totalBytes": 0,
+              "retainedBytes": 0,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "stderr": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 0,
+              "nextOffset": 0,
+              "nextLineOffset": 0,
+              "totalBytes": 0,
+              "retainedBytes": 0,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "640633b02a4a4aadaa8547a77b60d2f0",
+            "requestId": "1e9d1c9e15a4458db26b01d8ebe8b744",
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "messageId": "0ab98cad0b7b42d0bd7f1e12bbb3d690",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "failed"
+          }
+        }
+      ],
+      "pages": [
+        {
+          "at": 1797136990.9848452,
+          "elapsed": 0.16814088821411133,
+          "name": "read_process_output",
+          "args": {
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "session_id": "fe597525-7017-4708-b681-786f72eb70b6",
+            "mode": "lines",
+            "stream": "stdout",
+            "length": 1
+          },
+          "cliExit": 0,
+          "isError": false,
+          "result": {
+            "exit_code": null,
+            "group_gone": false,
+            "pgid": 14936,
+            "pid": 14936,
+            "process_state": "running",
+            "session_id": "fe597525-7017-4708-b681-786f72eb70b6",
+            "signal": null,
+            "start_call_id": "1f421081941741d58377af97aa71c21b",
+            "started_at": "2026-12-13T04:43:10.269584+00:00",
+            "uid": 501,
+            "stdout": {
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 8192,
+              "nextOffset": 0,
+              "nextLineOffset": 8192,
+              "totalBytes": 9001,
+              "retainedBytes": 9001,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": false,
+              "observedTextBytes": 8192,
+              "observedTextSha256": "f8ca02c69621dd84cd1212ebfd7d6cdc9ba6ad658854f29567723531912d1a35",
+              "head": "AAAAAAAAAAAA",
+              "tail": "AAAAAAAAAAAA"
+            },
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "046d902c27d7421f80c016e3bb827e15",
+            "requestId": "067945484a834c66aed0c87e6b0a38a6",
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "messageId": "c5cef4d91bbe481fb79ec2c6b818c97c",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        },
+        {
+          "at": 1797136991.1533592,
+          "elapsed": 0.20631766319274902,
+          "name": "read_process_output",
+          "args": {
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "session_id": "4ada9de6-1915-43be-8878-204d1372c554",
+            "mode": "lines",
+            "stream": "stdout",
+            "length": 1
+          },
+          "cliExit": 0,
+          "isError": false,
+          "result": {
+            "exit_code": null,
+            "group_gone": false,
+            "pgid": 14934,
+            "pid": 14934,
+            "process_state": "running",
+            "session_id": "4ada9de6-1915-43be-8878-204d1372c554",
+            "signal": null,
+            "start_call_id": "d43d223d93d54a7d8a008ac03c072cfd",
+            "started_at": "2026-12-13T04:43:10.235001+00:00",
+            "uid": 501,
+            "stdout": {
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 8192,
+              "nextOffset": 0,
+              "nextLineOffset": 8192,
+              "totalBytes": 9001,
+              "retainedBytes": 9001,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": false,
+              "observedTextBytes": 8192,
+              "observedTextSha256": "766c00ba277e84ef9550596c7eda86bad4d66a3fee2255924e6388ee9c272792",
+              "head": "BBBBBBBBBBBB",
+              "tail": "BBBBBBBBBBBB"
+            },
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "11f4c5811ba9417d8d80d84e6f9e3cfc",
+            "requestId": "146977b43f4642dc9b9592780c79bf4c",
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "messageId": "a227af8bb8e6414cbde7852093aa4ef1",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        },
+        {
+          "at": 1797136991.3601038,
+          "elapsed": 0.23398518562316895,
+          "name": "read_process_output",
+          "args": {
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "session_id": "fe597525-7017-4708-b681-786f72eb70b6",
+            "mode": "lines",
+            "stream": "stdout",
+            "length": 1,
+            "line_offset": 8192
+          },
+          "cliExit": 0,
+          "isError": false,
+          "result": {
+            "exit_code": null,
+            "group_gone": false,
+            "pgid": 14936,
+            "pid": 14936,
+            "process_state": "running",
+            "session_id": "fe597525-7017-4708-b681-786f72eb70b6",
+            "signal": null,
+            "start_call_id": "1f421081941741d58377af97aa71c21b",
+            "started_at": "2026-12-13T04:43:10.269584+00:00",
+            "uid": 501,
+            "stdout": {
+              "encoding": "utf-8",
+              "byteOffset": 8192,
+              "nextByte": 9001,
+              "nextOffset": 1,
+              "nextLineOffset": 0,
+              "totalBytes": 9001,
+              "retainedBytes": 9001,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": false,
+              "observedTextBytes": 809,
+              "observedTextSha256": "c9a2d508ac942b4e1f6ec93460b663e17eef4042d198df1cc5cb959f4aff4837",
+              "head": "AAAAAAAAAAAA",
+              "tail": "AAAAAAAAAAA\n"
+            },
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "6a8f107524c347bd95e3cc143a398596",
+            "requestId": "bd7a75dc5ffe4680a80422cbddada3ec",
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "messageId": "c2756f35978043b1b4df2ace85feb5ff",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        },
+        {
+          "at": 1797136991.594517,
+          "elapsed": 0.2133328914642334,
+          "name": "read_process_output",
+          "args": {
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "session_id": "4ada9de6-1915-43be-8878-204d1372c554",
+            "mode": "lines",
+            "stream": "stdout",
+            "length": 1,
+            "line_offset": 8192
+          },
+          "cliExit": 0,
+          "isError": false,
+          "result": {
+            "exit_code": null,
+            "group_gone": false,
+            "pgid": 14934,
+            "pid": 14934,
+            "process_state": "running",
+            "session_id": "4ada9de6-1915-43be-8878-204d1372c554",
+            "signal": null,
+            "start_call_id": "d43d223d93d54a7d8a008ac03c072cfd",
+            "started_at": "2026-12-13T04:43:10.235001+00:00",
+            "uid": 501,
+            "stdout": {
+              "encoding": "utf-8",
+              "byteOffset": 8192,
+              "nextByte": 9001,
+              "nextOffset": 1,
+              "nextLineOffset": 0,
+              "totalBytes": 9001,
+              "retainedBytes": 9001,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": false,
+              "observedTextBytes": 809,
+              "observedTextSha256": "5757cb172555481b38e0c693985ec58b8361de9628827b16674d2d1998c37295",
+              "head": "BBBBBBBBBBBB",
+              "tail": "BBBBBBBBBBB\n"
+            },
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "825168115cfa43dc87f7c768af95e4f9",
+            "requestId": "f2e9858e307e48be88ee467ecb945e66",
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "messageId": "192aca7f43dc4b0985695941038b25e8",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        },
+        {
+          "at": 1797136991.8082209,
+          "elapsed": 0.13348913192749023,
+          "name": "read_process_output",
+          "args": {
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "session_id": "fe597525-7017-4708-b681-786f72eb70b6",
+            "stream": "stderr",
+            "offset": 262141,
+            "length": 3
+          },
+          "cliExit": 0,
+          "isError": false,
+          "result": {
+            "exit_code": null,
+            "group_gone": false,
+            "pgid": 14936,
+            "pid": 14936,
+            "process_state": "running",
+            "session_id": "fe597525-7017-4708-b681-786f72eb70b6",
+            "signal": null,
+            "start_call_id": "1f421081941741d58377af97aa71c21b",
+            "started_at": "2026-12-13T04:43:10.269584+00:00",
+            "uid": 501,
+            "stderr": {
+              "data": "AeA",
+              "encoding": "utf-8",
+              "byteOffset": 262141,
+              "nextByte": 262144,
+              "nextOffset": 262144,
+              "nextLineOffset": 0,
+              "totalBytes": 270001,
+              "retainedBytes": 262144,
+              "droppedBytes": 7857,
+              "truncated": true,
+              "eof": false
+            },
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "66bf7934200e47a68ad0933a6f392ef9",
+            "requestId": "b87b1de3cb644a69b41985f08719ae1a",
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "messageId": "8a9ef54cee1c45e896c9571fa8fcce2c",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        },
+        {
+          "at": 1797136991.942285,
+          "elapsed": 0.21205997467041016,
+          "name": "read_process_output",
+          "args": {
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "session_id": "4ada9de6-1915-43be-8878-204d1372c554",
+            "stream": "stderr",
+            "offset": 262141,
+            "length": 3
+          },
+          "cliExit": 0,
+          "isError": false,
+          "result": {
+            "exit_code": null,
+            "group_gone": false,
+            "pgid": 14934,
+            "pid": 14934,
+            "process_state": "running",
+            "session_id": "4ada9de6-1915-43be-8878-204d1372c554",
+            "signal": null,
+            "start_call_id": "d43d223d93d54a7d8a008ac03c072cfd",
+            "started_at": "2026-12-13T04:43:10.235001+00:00",
+            "uid": 501,
+            "stderr": {
+              "data": "BeB",
+              "encoding": "utf-8",
+              "byteOffset": 262141,
+              "nextByte": 262144,
+              "nextOffset": 262144,
+              "nextLineOffset": 0,
+              "totalBytes": 270001,
+              "retainedBytes": 262144,
+              "droppedBytes": 7857,
+              "truncated": true,
+              "eof": false
+            },
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "96a25c2bd0eb4cccb108006ebd511696",
+            "requestId": "c25ff9ec2239423eb7ef98c601c82c4d",
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "messageId": "2b9262c0e24e4156835c1e710a306868",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        },
+        {
+          "at": 1797136992.1546822,
+          "elapsed": 0.17978763580322266,
+          "name": "read_process_output",
+          "args": {
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "session_id": "fe597525-7017-4708-b681-786f72eb70b6",
+            "stream": "stderr",
+            "offset": 262144,
+            "length": 3
+          },
+          "cliExit": 0,
+          "isError": false,
+          "result": {
+            "exit_code": null,
+            "group_gone": false,
+            "pgid": 14936,
+            "pid": 14936,
+            "process_state": "running",
+            "session_id": "fe597525-7017-4708-b681-786f72eb70b6",
+            "signal": null,
+            "start_call_id": "1f421081941741d58377af97aa71c21b",
+            "started_at": "2026-12-13T04:43:10.269584+00:00",
+            "uid": 501,
+            "stderr": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 262144,
+              "nextByte": 262144,
+              "nextOffset": 262144,
+              "nextLineOffset": 0,
+              "totalBytes": 270001,
+              "retainedBytes": 262144,
+              "droppedBytes": 7857,
+              "truncated": true,
+              "eof": false
+            },
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "144a07bd7eee4391b7669afafa83ae35",
+            "requestId": "073b839768014b5eb9aeb4110f4ce5a6",
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "messageId": "f74d9091600e48feac59da2ea2b98fa0",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        },
+        {
+          "at": 1797136992.334931,
+          "elapsed": 0.19985008239746094,
+          "name": "read_process_output",
+          "args": {
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "session_id": "4ada9de6-1915-43be-8878-204d1372c554",
+            "stream": "stderr",
+            "offset": 262144,
+            "length": 3
+          },
+          "cliExit": 0,
+          "isError": false,
+          "result": {
+            "exit_code": null,
+            "group_gone": false,
+            "pgid": 14934,
+            "pid": 14934,
+            "process_state": "running",
+            "session_id": "4ada9de6-1915-43be-8878-204d1372c554",
+            "signal": null,
+            "start_call_id": "d43d223d93d54a7d8a008ac03c072cfd",
+            "started_at": "2026-12-13T04:43:10.235001+00:00",
+            "uid": 501,
+            "stderr": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 262144,
+              "nextByte": 262144,
+              "nextOffset": 262144,
+              "nextLineOffset": 0,
+              "totalBytes": 270001,
+              "retainedBytes": 262144,
+              "droppedBytes": 7857,
+              "truncated": true,
+              "eof": false
+            },
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "9cc3844db5a44088afe53bc2c7f0c66d",
+            "requestId": "d151f30125be401d8e9120b6c7923d12",
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "messageId": "f1a5a3c03267406db2ba2fa94ef8015b",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        },
+        {
+          "at": 1797136992.5351958,
+          "elapsed": 0.2119002342224121,
+          "name": "read_process_output",
+          "args": {
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "session_id": "fe597525-7017-4708-b681-786f72eb70b6",
+            "stream": "stderr",
+            "offset": 262141,
+            "length": 3
+          },
+          "cliExit": 0,
+          "isError": false,
+          "result": {
+            "exit_code": null,
+            "group_gone": false,
+            "pgid": 14936,
+            "pid": 14936,
+            "process_state": "running",
+            "session_id": "fe597525-7017-4708-b681-786f72eb70b6",
+            "signal": null,
+            "start_call_id": "1f421081941741d58377af97aa71c21b",
+            "started_at": "2026-12-13T04:43:10.269584+00:00",
+            "uid": 501,
+            "stderr": {
+              "data": "AeA",
+              "encoding": "utf-8",
+              "byteOffset": 262141,
+              "nextByte": 262144,
+              "nextOffset": 262144,
+              "nextLineOffset": 0,
+              "totalBytes": 270001,
+              "retainedBytes": 262144,
+              "droppedBytes": 7857,
+              "truncated": true,
+              "eof": false
+            },
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "9907e3b896534ad2b0cdbdc345626693",
+            "requestId": "b7b9cc8275b7442282b365bf3018fbf9",
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "messageId": "69646ed45a46412296c8360e5d3d9916",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        },
+        {
+          "at": 1797136992.7477481,
+          "elapsed": 0.18460893630981445,
+          "name": "read_process_output",
+          "args": {
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "session_id": "4ada9de6-1915-43be-8878-204d1372c554",
+            "stream": "stderr",
+            "offset": 262141,
+            "length": 3
+          },
+          "cliExit": 0,
+          "isError": false,
+          "result": {
+            "exit_code": null,
+            "group_gone": false,
+            "pgid": 14934,
+            "pid": 14934,
+            "process_state": "running",
+            "session_id": "4ada9de6-1915-43be-8878-204d1372c554",
+            "signal": null,
+            "start_call_id": "d43d223d93d54a7d8a008ac03c072cfd",
+            "started_at": "2026-12-13T04:43:10.235001+00:00",
+            "uid": 501,
+            "stderr": {
+              "data": "BeB",
+              "encoding": "utf-8",
+              "byteOffset": 262141,
+              "nextByte": 262144,
+              "nextOffset": 262144,
+              "nextLineOffset": 0,
+              "totalBytes": 270001,
+              "retainedBytes": 262144,
+              "droppedBytes": 7857,
+              "truncated": true,
+              "eof": false
+            },
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "1f1f13fbafe74d2d8c1b625cfdf4284d",
+            "requestId": "6c4699d5149444c3bebd5c3322119251",
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "messageId": "ec325ae0739745519158731d48e6a869",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        }
+      ],
+      "finalStateReads": [
+        {
+          "at": 1797136997.3379,
+          "elapsed": 0.13033103942871094,
+          "name": "read_process_output",
+          "args": {
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "session_id": "61b7e063-79b2-4a15-a1de-f49df2e6f08b"
+          },
+          "cliExit": 1,
+          "isError": true,
+          "result": {
+            "code": "process_cancelled",
+            "exit_code": null,
+            "group_gone": true,
+            "pgid": 15142,
+            "pid": 15142,
+            "process_state": "cancelled",
+            "session_id": "61b7e063-79b2-4a15-a1de-f49df2e6f08b",
+            "signal": 9,
+            "start_call_id": "d577a7ac2b264f6d9959604d40c32436",
+            "started_at": "2026-12-13T04:43:14.642033+00:00",
+            "uid": 501,
+            "stdout": {
+              "data": "15142 15142\n15144 15142\n",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 24,
+              "nextOffset": 24,
+              "nextLineOffset": 0,
+              "totalBytes": 24,
+              "retainedBytes": 24,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "stderr": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 0,
+              "nextOffset": 0,
+              "nextLineOffset": 0,
+              "totalBytes": 0,
+              "retainedBytes": 0,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "994e9e73bfd848648f09d71484548daa",
+            "requestId": "ea0e9d2aa78e4631a180cf29eb821c5d",
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "messageId": "65a2924c3f0b42b4b60062beb57c8703",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "failed"
+          }
+        },
+        {
+          "at": 1797136997.468669,
+          "elapsed": 0.13448810577392578,
+          "name": "read_process_output",
+          "args": {
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "session_id": "61b7e063-79b2-4a15-a1de-f49df2e6f08b"
+          },
+          "cliExit": 1,
+          "isError": true,
+          "result": {
+            "code": "process_cancelled",
+            "exit_code": null,
+            "group_gone": true,
+            "pgid": 15142,
+            "pid": 15142,
+            "process_state": "cancelled",
+            "session_id": "61b7e063-79b2-4a15-a1de-f49df2e6f08b",
+            "signal": 9,
+            "start_call_id": "d577a7ac2b264f6d9959604d40c32436",
+            "started_at": "2026-12-13T04:43:14.642033+00:00",
+            "uid": 501,
+            "stdout": {
+              "data": "15142 15142\n15144 15142\n",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 24,
+              "nextOffset": 24,
+              "nextLineOffset": 0,
+              "totalBytes": 24,
+              "retainedBytes": 24,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "stderr": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 0,
+              "nextOffset": 0,
+              "nextLineOffset": 0,
+              "totalBytes": 0,
+              "retainedBytes": 0,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "workspaceId": "3f8180b6-02d0-45a4-b9b9-5727be65200d",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "779a0fdd189344d48dbfbbd7b7766e2a",
+            "requestId": "0a00c93d66484a1e84f9bc845b2822fa",
+            "deviceId": "d02ae47c-4e95-4826-821c-1fe0c1ecab34",
+            "messageId": "8762f017b7b24fbeb31e760f02dfc44c",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "failed"
+          }
+        }
+      ]
+    },
+    "Linux": {
+      "instanceKey": "instance-a2_suq2j",
+      "build": {
+        "service": "meadeo-server",
+        "version": "0.1.0",
+        "buildSha": "62cbffe6ffba0d83af385d8166b1719acf16ec1f0f282f5734ffbf53fe3bda1b",
+        "buildShaType": "python-source-sha256"
+      },
+      "device": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+      "workspace": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+      "contracts": [
+        {
+          "at": 1797136988.694717,
+          "elapsed": 0.8521430492401123,
+          "name": "start_process",
+          "args": {
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "command": "python3 -u -c 'import sys; print(\"ready\",flush=True); s=input(); print(\"echo:\"+s,flush=True); print(\"err\",file=sys.stderr,flush=True)' ",
+            "timeout_ms": 1000
+          },
+          "cliExit": 0,
+          "isError": false,
+          "result": {
+            "exit_code": null,
+            "group_gone": false,
+            "pgid": 49,
+            "pid": 49,
+            "process_state": "running",
+            "session_id": "b77e8190-82d6-48ce-be58-6e6c43f17ba1",
+            "signal": null,
+            "start_call_id": "cffbc8e4dbf34a10b15a293195374329",
+            "started_at": "2026-12-13T04:43:08.814799+00:00",
+            "uid": 1000,
+            "stdout": {
+              "data": "ready\n",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 6,
+              "nextOffset": 6,
+              "nextLineOffset": 0,
+              "totalBytes": 6,
+              "retainedBytes": 6,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": false
+            },
+            "stderr": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 0,
+              "nextOffset": 0,
+              "nextLineOffset": 0,
+              "totalBytes": 0,
+              "retainedBytes": 0,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": false
+            },
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "cffbc8e4dbf34a10b15a293195374329",
+            "requestId": "7295a5cddbea497a850368637a885932",
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "messageId": "4af74f2de6bf4563bc16dea2c120f6fb",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        },
+        {
+          "at": 1797136989.5476239,
+          "elapsed": 0.7363321781158447,
+          "name": "interact_with_process",
+          "args": {
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "session_id": "b77e8190-82d6-48ce-be58-6e6c43f17ba1",
+            "input": "hello\n",
+            "timeout_ms": 1000
+          },
+          "cliExit": 0,
+          "isError": false,
+          "result": {
+            "exit_code": 0,
+            "group_gone": true,
+            "pgid": 49,
+            "pid": 49,
+            "process_state": "exited",
+            "session_id": "b77e8190-82d6-48ce-be58-6e6c43f17ba1",
+            "signal": null,
+            "start_call_id": "cffbc8e4dbf34a10b15a293195374329",
+            "started_at": "2026-12-13T04:43:08.814799+00:00",
+            "uid": 1000,
+            "writtenBytes": 6,
+            "stdout": {
+              "data": "ready\necho:hello\n",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 17,
+              "nextOffset": 17,
+              "nextLineOffset": 0,
+              "totalBytes": 17,
+              "retainedBytes": 17,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "stderr": {
+              "data": "err\n",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 4,
+              "nextOffset": 4,
+              "nextLineOffset": 0,
+              "totalBytes": 4,
+              "retainedBytes": 4,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "a3791058b9fc48a0a746d3afdc697a3f",
+            "requestId": "d652b29f40084aefbef6d82a3ba6d7a0",
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "messageId": "66627cef8b614745b1c891e50d77fc0d",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        },
+        {
+          "at": 1797136990.284299,
+          "elapsed": 0.18550419807434082,
+          "name": "read_process_output",
+          "args": {
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "session_id": "b77e8190-82d6-48ce-be58-6e6c43f17ba1",
+            "offset": 0,
+            "length": 100
+          },
+          "cliExit": 0,
+          "isError": false,
+          "result": {
+            "exit_code": 0,
+            "group_gone": true,
+            "pgid": 49,
+            "pid": 49,
+            "process_state": "exited",
+            "session_id": "b77e8190-82d6-48ce-be58-6e6c43f17ba1",
+            "signal": null,
+            "start_call_id": "cffbc8e4dbf34a10b15a293195374329",
+            "started_at": "2026-12-13T04:43:08.814799+00:00",
+            "uid": 1000,
+            "stdout": {
+              "data": "ready\necho:hello\n",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 17,
+              "nextOffset": 17,
+              "nextLineOffset": 0,
+              "totalBytes": 17,
+              "retainedBytes": 17,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "stderr": {
+              "data": "err\n",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 4,
+              "nextOffset": 4,
+              "nextLineOffset": 0,
+              "totalBytes": 4,
+              "retainedBytes": 4,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "f9aef9da38594d54959e678e2852cf0d",
+            "requestId": "e7f02bc1c225464a98d99094289cfa7d",
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "messageId": "cbef113c75e14e2e8e3f63a8a67bf06a",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        },
+        {
+          "at": 1797136990.470222,
+          "elapsed": 0.6969029903411865,
+          "name": "start_process",
+          "args": {
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "command": "python3 -c 'raise SystemExit(7)'",
+            "timeout_ms": 3000
+          },
+          "cliExit": 1,
+          "isError": true,
+          "result": {
+            "code": "process_nonzero_exit",
+            "exit_code": 7,
+            "group_gone": true,
+            "pgid": 53,
+            "pid": 53,
+            "process_state": "failed",
+            "session_id": "d73bc1ea-5b8f-4ea4-af76-7013e9a27f09",
+            "signal": null,
+            "start_call_id": "6e25cd70626f4ba784215d23fcc3255f",
+            "started_at": "2026-12-13T04:43:10.568329+00:00",
+            "uid": 1000,
+            "stdout": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 0,
+              "nextOffset": 0,
+              "nextLineOffset": 0,
+              "totalBytes": 0,
+              "retainedBytes": 0,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "stderr": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 0,
+              "nextOffset": 0,
+              "nextLineOffset": 0,
+              "totalBytes": 0,
+              "retainedBytes": 0,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "6e25cd70626f4ba784215d23fcc3255f",
+            "requestId": "4bb6c786af0d439a930a670dc27db369",
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "messageId": "882dd904adc14947b081a110139e5480",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "failed"
+          }
+        }
+      ],
+      "independent": {
+        "before": {
+          "at": 1797136997.9329212,
+          "exit": 0,
+          "rows": "{\"70\": [\"S\", \"42\", \"70\", \"70\"], \"73\": [\"S\", \"70\", \"70\", \"70\"]}",
+          "pids": [
+            "70",
+            "73"
+          ]
+        },
+        "after": {
+          "at": 1797137000.227527,
+          "exit": 0,
+          "rows": "{\"70\": null, \"73\": null}",
+          "pids": [
+            "70",
+            "73"
+          ]
+        },
+        "processFinal": {
+          "agentTime": "2026-12-13T04:43:19.497421+00:00",
+          "code": "process_cancelled",
+          "epoch": 1,
+          "exit_code": null,
+          "group_gone": true,
+          "pgid": 70,
+          "pid": 70,
+          "process_state": "cancelled",
+          "session_id": "d18cdee9-659f-42b0-b977-98d030f96c45",
+          "signal": 9,
+          "start_call_id": "0532760d6fa74dc7ad1477f381fae3d9",
+          "started_at": "2026-12-13T04:43:17.069514+00:00",
+          "uid": 1000
+        }
+      },
+      "failures": [
+        {
+          "at": 1797136990.470222,
+          "elapsed": 0.6969029903411865,
+          "name": "start_process",
+          "args": {
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "command": "python3 -c 'raise SystemExit(7)'",
+            "timeout_ms": 3000
+          },
+          "cliExit": 1,
+          "isError": true,
+          "result": {
+            "code": "process_nonzero_exit",
+            "exit_code": 7,
+            "group_gone": true,
+            "pgid": 53,
+            "pid": 53,
+            "process_state": "failed",
+            "session_id": "d73bc1ea-5b8f-4ea4-af76-7013e9a27f09",
+            "signal": null,
+            "start_call_id": "6e25cd70626f4ba784215d23fcc3255f",
+            "started_at": "2026-12-13T04:43:10.568329+00:00",
+            "uid": 1000,
+            "stdout": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 0,
+              "nextOffset": 0,
+              "nextLineOffset": 0,
+              "totalBytes": 0,
+              "retainedBytes": 0,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "stderr": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 0,
+              "nextOffset": 0,
+              "nextLineOffset": 0,
+              "totalBytes": 0,
+              "retainedBytes": 0,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "6e25cd70626f4ba784215d23fcc3255f",
+            "requestId": "4bb6c786af0d439a930a670dc27db369",
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "messageId": "882dd904adc14947b081a110139e5480",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "failed"
+          }
+        },
+        {
+          "at": 1797136995.554742,
+          "elapsed": 0.740487813949585,
+          "name": "start_process",
+          "args": {
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "command": "exec sleep 5",
+            "run_timeout_ms": 40,
+            "timeout_ms": 1000
+          },
+          "cliExit": 1,
+          "isError": true,
+          "result": {
+            "code": "process_timed_out",
+            "exit_code": null,
+            "group_gone": true,
+            "pgid": 64,
+            "pid": 64,
+            "process_state": "timed_out",
+            "session_id": "32016752-2d57-4066-8cc4-0ccc2859e872",
+            "signal": 15,
+            "start_call_id": "e8b5dd7142f54770b48d8cab1344c4ec",
+            "started_at": "2026-12-13T04:43:15.678669+00:00",
+            "uid": 1000,
+            "stdout": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 0,
+              "nextOffset": 0,
+              "nextLineOffset": 0,
+              "totalBytes": 0,
+              "retainedBytes": 0,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "stderr": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 0,
+              "nextOffset": 0,
+              "nextLineOffset": 0,
+              "totalBytes": 0,
+              "retainedBytes": 0,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "e8b5dd7142f54770b48d8cab1344c4ec",
+            "requestId": "c3a3f38d8acb4369b0c766cfb863c5b6",
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "messageId": "c8f5b4b8bbd44d8e9a94cb9ea8eca118",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "failed"
+          }
+        },
+        {
+          "at": 1797136996.2955468,
+          "elapsed": 0.6595513820648193,
+          "name": "start_process",
+          "args": {
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "command": "kill -TERM $$",
+            "timeout_ms": 1000
+          },
+          "cliExit": 1,
+          "isError": true,
+          "result": {
+            "code": "process_signalled",
+            "exit_code": null,
+            "group_gone": true,
+            "pgid": 67,
+            "pid": 67,
+            "process_state": "failed",
+            "session_id": "c0776161-32c4-41a0-8f07-1c4c1f32dfcd",
+            "signal": 15,
+            "start_call_id": "e89df908457f4836bebc018219647a39",
+            "started_at": "2026-12-13T04:43:16.368083+00:00",
+            "uid": 1000,
+            "stdout": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 0,
+              "nextOffset": 0,
+              "nextLineOffset": 0,
+              "totalBytes": 0,
+              "retainedBytes": 0,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "stderr": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 0,
+              "nextOffset": 0,
+              "nextLineOffset": 0,
+              "totalBytes": 0,
+              "retainedBytes": 0,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "e89df908457f4836bebc018219647a39",
+            "requestId": "624f26d4e6b34e96bbd4ef2af5e835cf",
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "messageId": "cd94e4d8fe5f49a2b42799a6109277ff",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "failed"
+          }
+        }
+      ],
+      "pages": [
+        {
+          "at": 1797136992.066529,
+          "elapsed": 0.17108511924743652,
+          "name": "read_process_output",
+          "args": {
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "session_id": "1b9d5239-9247-4f2d-a18c-55b1b1f59f23",
+            "mode": "lines",
+            "stream": "stdout",
+            "length": 1
+          },
+          "cliExit": 0,
+          "isError": false,
+          "result": {
+            "exit_code": null,
+            "group_gone": false,
+            "pgid": 57,
+            "pid": 57,
+            "process_state": "running",
+            "session_id": "1b9d5239-9247-4f2d-a18c-55b1b1f59f23",
+            "signal": null,
+            "start_call_id": "fc7d1e1e59f4460ab6a3a12094f5596c",
+            "started_at": "2026-12-13T04:43:11.294449+00:00",
+            "uid": 1000,
+            "stdout": {
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 8192,
+              "nextOffset": 0,
+              "nextLineOffset": 8192,
+              "totalBytes": 9001,
+              "retainedBytes": 9001,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": false,
+              "observedTextBytes": 8192,
+              "observedTextSha256": "f8ca02c69621dd84cd1212ebfd7d6cdc9ba6ad658854f29567723531912d1a35",
+              "head": "AAAAAAAAAAAA",
+              "tail": "AAAAAAAAAAAA"
+            },
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "1066bd523ba348f09b211e706a36ae47",
+            "requestId": "54b504c69caf4ea499efcac7c5a1c604",
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "messageId": "9c7978ed2e5c4933bde84feb198ed169",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        },
+        {
+          "at": 1797136992.237977,
+          "elapsed": 0.21389508247375488,
+          "name": "read_process_output",
+          "args": {
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "session_id": "f5ad0115-b403-4cef-a072-5cd6bcf98005",
+            "mode": "lines",
+            "stream": "stdout",
+            "length": 1
+          },
+          "cliExit": 0,
+          "isError": false,
+          "result": {
+            "exit_code": null,
+            "group_gone": false,
+            "pgid": 61,
+            "pid": 61,
+            "process_state": "running",
+            "session_id": "f5ad0115-b403-4cef-a072-5cd6bcf98005",
+            "signal": null,
+            "start_call_id": "5a57770a03d9454eb330ad086e9c99e9",
+            "started_at": "2026-12-13T04:43:11.309275+00:00",
+            "uid": 1000,
+            "stdout": {
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 8192,
+              "nextOffset": 0,
+              "nextLineOffset": 8192,
+              "totalBytes": 9001,
+              "retainedBytes": 9001,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": false,
+              "observedTextBytes": 8192,
+              "observedTextSha256": "766c00ba277e84ef9550596c7eda86bad4d66a3fee2255924e6388ee9c272792",
+              "head": "BBBBBBBBBBBB",
+              "tail": "BBBBBBBBBBBB"
+            },
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "1d78f7941bc9458bb269c8c374029ee1",
+            "requestId": "95482d67e2974582b9dd76359e72fe2b",
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "messageId": "9ffc35467bc44b9e9da3de687b61e0fb",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        },
+        {
+          "at": 1797136992.4523761,
+          "elapsed": 0.226914644241333,
+          "name": "read_process_output",
+          "args": {
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "session_id": "1b9d5239-9247-4f2d-a18c-55b1b1f59f23",
+            "mode": "lines",
+            "stream": "stdout",
+            "length": 1,
+            "line_offset": 8192
+          },
+          "cliExit": 0,
+          "isError": false,
+          "result": {
+            "exit_code": null,
+            "group_gone": false,
+            "pgid": 57,
+            "pid": 57,
+            "process_state": "running",
+            "session_id": "1b9d5239-9247-4f2d-a18c-55b1b1f59f23",
+            "signal": null,
+            "start_call_id": "fc7d1e1e59f4460ab6a3a12094f5596c",
+            "started_at": "2026-12-13T04:43:11.294449+00:00",
+            "uid": 1000,
+            "stdout": {
+              "encoding": "utf-8",
+              "byteOffset": 8192,
+              "nextByte": 9001,
+              "nextOffset": 1,
+              "nextLineOffset": 0,
+              "totalBytes": 9001,
+              "retainedBytes": 9001,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": false,
+              "observedTextBytes": 809,
+              "observedTextSha256": "c9a2d508ac942b4e1f6ec93460b663e17eef4042d198df1cc5cb959f4aff4837",
+              "head": "AAAAAAAAAAAA",
+              "tail": "AAAAAAAAAAA\n"
+            },
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "86ca7fb01a674f61b379b3a4756d322b",
+            "requestId": "0dcc01b9982a4a0989ba26470d145f57",
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "messageId": "f49132c9dedf45ebb641ee73b287da1c",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        },
+        {
+          "at": 1797136992.679636,
+          "elapsed": 0.18292593955993652,
+          "name": "read_process_output",
+          "args": {
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "session_id": "f5ad0115-b403-4cef-a072-5cd6bcf98005",
+            "mode": "lines",
+            "stream": "stdout",
+            "length": 1,
+            "line_offset": 8192
+          },
+          "cliExit": 0,
+          "isError": false,
+          "result": {
+            "exit_code": null,
+            "group_gone": false,
+            "pgid": 61,
+            "pid": 61,
+            "process_state": "running",
+            "session_id": "f5ad0115-b403-4cef-a072-5cd6bcf98005",
+            "signal": null,
+            "start_call_id": "5a57770a03d9454eb330ad086e9c99e9",
+            "started_at": "2026-12-13T04:43:11.309275+00:00",
+            "uid": 1000,
+            "stdout": {
+              "encoding": "utf-8",
+              "byteOffset": 8192,
+              "nextByte": 9001,
+              "nextOffset": 1,
+              "nextLineOffset": 0,
+              "totalBytes": 9001,
+              "retainedBytes": 9001,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": false,
+              "observedTextBytes": 809,
+              "observedTextSha256": "5757cb172555481b38e0c693985ec58b8361de9628827b16674d2d1998c37295",
+              "head": "BBBBBBBBBBBB",
+              "tail": "BBBBBBBBBBB\n"
+            },
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "eebe64565580466c87821183c2960c91",
+            "requestId": "154bed6eddee48dc919982c0e6c6b0f1",
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "messageId": "3fd0569fcc2647e886ea4c68295b1bf2",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        },
+        {
+          "at": 1797136992.862914,
+          "elapsed": 0.19054174423217773,
+          "name": "read_process_output",
+          "args": {
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "session_id": "1b9d5239-9247-4f2d-a18c-55b1b1f59f23",
+            "stream": "stderr",
+            "offset": 262141,
+            "length": 3
+          },
+          "cliExit": 0,
+          "isError": false,
+          "result": {
+            "exit_code": null,
+            "group_gone": false,
+            "pgid": 57,
+            "pid": 57,
+            "process_state": "running",
+            "session_id": "1b9d5239-9247-4f2d-a18c-55b1b1f59f23",
+            "signal": null,
+            "start_call_id": "fc7d1e1e59f4460ab6a3a12094f5596c",
+            "started_at": "2026-12-13T04:43:11.294449+00:00",
+            "uid": 1000,
+            "stderr": {
+              "data": "AeA",
+              "encoding": "utf-8",
+              "byteOffset": 262141,
+              "nextByte": 262144,
+              "nextOffset": 262144,
+              "nextLineOffset": 0,
+              "totalBytes": 270001,
+              "retainedBytes": 262144,
+              "droppedBytes": 7857,
+              "truncated": true,
+              "eof": false
+            },
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "7940766301604fda86cfbaa60e419dd2",
+            "requestId": "8d94721e0bd94f0390e1c268aff9aa4f",
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "messageId": "a19a14af267a4411b7d7eb7e2cde13c0",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        },
+        {
+          "at": 1797136993.053748,
+          "elapsed": 0.2133619785308838,
+          "name": "read_process_output",
+          "args": {
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "session_id": "f5ad0115-b403-4cef-a072-5cd6bcf98005",
+            "stream": "stderr",
+            "offset": 262141,
+            "length": 3
+          },
+          "cliExit": 0,
+          "isError": false,
+          "result": {
+            "exit_code": null,
+            "group_gone": false,
+            "pgid": 61,
+            "pid": 61,
+            "process_state": "running",
+            "session_id": "f5ad0115-b403-4cef-a072-5cd6bcf98005",
+            "signal": null,
+            "start_call_id": "5a57770a03d9454eb330ad086e9c99e9",
+            "started_at": "2026-12-13T04:43:11.309275+00:00",
+            "uid": 1000,
+            "stderr": {
+              "data": "BeB",
+              "encoding": "utf-8",
+              "byteOffset": 262141,
+              "nextByte": 262144,
+              "nextOffset": 262144,
+              "nextLineOffset": 0,
+              "totalBytes": 270001,
+              "retainedBytes": 262144,
+              "droppedBytes": 7857,
+              "truncated": true,
+              "eof": false
+            },
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "fb84b201b25045cf92e62c4e038f2525",
+            "requestId": "f3132f4c68f3470eae63fc70ffc430ae",
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "messageId": "8c9e0e9d7f9e44eb838979dce253d99a",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        },
+        {
+          "at": 1797136993.267476,
+          "elapsed": 0.25092196464538574,
+          "name": "read_process_output",
+          "args": {
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "session_id": "1b9d5239-9247-4f2d-a18c-55b1b1f59f23",
+            "stream": "stderr",
+            "offset": 262144,
+            "length": 3
+          },
+          "cliExit": 0,
+          "isError": false,
+          "result": {
+            "exit_code": null,
+            "group_gone": false,
+            "pgid": 57,
+            "pid": 57,
+            "process_state": "running",
+            "session_id": "1b9d5239-9247-4f2d-a18c-55b1b1f59f23",
+            "signal": null,
+            "start_call_id": "fc7d1e1e59f4460ab6a3a12094f5596c",
+            "started_at": "2026-12-13T04:43:11.294449+00:00",
+            "uid": 1000,
+            "stderr": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 262144,
+              "nextByte": 262144,
+              "nextOffset": 262144,
+              "nextLineOffset": 0,
+              "totalBytes": 270001,
+              "retainedBytes": 262144,
+              "droppedBytes": 7857,
+              "truncated": true,
+              "eof": false
+            },
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "77af3eba44cd4236a8903c8530059cae",
+            "requestId": "38ab1b6063cc4b38a6f4460de138d052",
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "messageId": "476893ae62254ac8925413cfcdf478de",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        },
+        {
+          "at": 1797136993.518759,
+          "elapsed": 0.26995182037353516,
+          "name": "read_process_output",
+          "args": {
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "session_id": "f5ad0115-b403-4cef-a072-5cd6bcf98005",
+            "stream": "stderr",
+            "offset": 262144,
+            "length": 3
+          },
+          "cliExit": 0,
+          "isError": false,
+          "result": {
+            "exit_code": null,
+            "group_gone": false,
+            "pgid": 61,
+            "pid": 61,
+            "process_state": "running",
+            "session_id": "f5ad0115-b403-4cef-a072-5cd6bcf98005",
+            "signal": null,
+            "start_call_id": "5a57770a03d9454eb330ad086e9c99e9",
+            "started_at": "2026-12-13T04:43:11.309275+00:00",
+            "uid": 1000,
+            "stderr": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 262144,
+              "nextByte": 262144,
+              "nextOffset": 262144,
+              "nextLineOffset": 0,
+              "totalBytes": 270001,
+              "retainedBytes": 262144,
+              "droppedBytes": 7857,
+              "truncated": true,
+              "eof": false
+            },
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "92fee4c8fd5345e1877fe5717ecaa0ab",
+            "requestId": "b6475512ee1442a99ab4f583c45be34b",
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "messageId": "97dc2974cacf4ef7b93633d20d4f1c40",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        },
+        {
+          "at": 1797136993.7895691,
+          "elapsed": 0.2031269073486328,
+          "name": "read_process_output",
+          "args": {
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "session_id": "1b9d5239-9247-4f2d-a18c-55b1b1f59f23",
+            "stream": "stderr",
+            "offset": 262141,
+            "length": 3
+          },
+          "cliExit": 0,
+          "isError": false,
+          "result": {
+            "exit_code": null,
+            "group_gone": false,
+            "pgid": 57,
+            "pid": 57,
+            "process_state": "running",
+            "session_id": "1b9d5239-9247-4f2d-a18c-55b1b1f59f23",
+            "signal": null,
+            "start_call_id": "fc7d1e1e59f4460ab6a3a12094f5596c",
+            "started_at": "2026-12-13T04:43:11.294449+00:00",
+            "uid": 1000,
+            "stderr": {
+              "data": "AeA",
+              "encoding": "utf-8",
+              "byteOffset": 262141,
+              "nextByte": 262144,
+              "nextOffset": 262144,
+              "nextLineOffset": 0,
+              "totalBytes": 270001,
+              "retainedBytes": 262144,
+              "droppedBytes": 7857,
+              "truncated": true,
+              "eof": false
+            },
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "364953dee2594aceba7611ea824ff6d8",
+            "requestId": "6dbe4e98dc9141ba89ffd2e51a941284",
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "messageId": "e1d44b1d81d74eb79d86883256dc3b56",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        },
+        {
+          "at": 1797136993.993216,
+          "elapsed": 0.1689300537109375,
+          "name": "read_process_output",
+          "args": {
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "session_id": "f5ad0115-b403-4cef-a072-5cd6bcf98005",
+            "stream": "stderr",
+            "offset": 262141,
+            "length": 3
+          },
+          "cliExit": 0,
+          "isError": false,
+          "result": {
+            "exit_code": null,
+            "group_gone": false,
+            "pgid": 61,
+            "pid": 61,
+            "process_state": "running",
+            "session_id": "f5ad0115-b403-4cef-a072-5cd6bcf98005",
+            "signal": null,
+            "start_call_id": "5a57770a03d9454eb330ad086e9c99e9",
+            "started_at": "2026-12-13T04:43:11.309275+00:00",
+            "uid": 1000,
+            "stderr": {
+              "data": "BeB",
+              "encoding": "utf-8",
+              "byteOffset": 262141,
+              "nextByte": 262144,
+              "nextOffset": 262144,
+              "nextLineOffset": 0,
+              "totalBytes": 270001,
+              "retainedBytes": 262144,
+              "droppedBytes": 7857,
+              "truncated": true,
+              "eof": false
+            },
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "2e4627cc41354fd2806afccd49f8f27e",
+            "requestId": "20af537600df4dadaf41f2eb64256598",
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "messageId": "a82e9b9dfd6f4ac1939b22c6f5ffdb28",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        }
+      ],
+      "finalStateReads": [
+        {
+          "at": 1797137000.227745,
+          "elapsed": 0.22614097595214844,
+          "name": "read_process_output",
+          "args": {
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "session_id": "d18cdee9-659f-42b0-b977-98d030f96c45"
+          },
+          "cliExit": 1,
+          "isError": true,
+          "result": {
+            "code": "process_cancelled",
+            "exit_code": null,
+            "group_gone": true,
+            "pgid": 70,
+            "pid": 70,
+            "process_state": "cancelled",
+            "session_id": "d18cdee9-659f-42b0-b977-98d030f96c45",
+            "signal": 9,
+            "start_call_id": "0532760d6fa74dc7ad1477f381fae3d9",
+            "started_at": "2026-12-13T04:43:17.069514+00:00",
+            "uid": 1000,
+            "stdout": {
+              "data": "70 70\n73 70\n",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 12,
+              "nextOffset": 12,
+              "nextLineOffset": 0,
+              "totalBytes": 12,
+              "retainedBytes": 12,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "stderr": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 0,
+              "nextOffset": 0,
+              "nextLineOffset": 0,
+              "totalBytes": 0,
+              "retainedBytes": 0,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "a4c1210ca3ef4e719789c62f65c262d9",
+            "requestId": "26e12580c10a4f44891fe264e4629152",
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "messageId": "e1da1cd00c7047f48b33a273ac28f2cc",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "failed"
+          }
+        },
+        {
+          "at": 1797137000.4544709,
+          "elapsed": 0.2644920349121094,
+          "name": "read_process_output",
+          "args": {
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "session_id": "d18cdee9-659f-42b0-b977-98d030f96c45"
+          },
+          "cliExit": 1,
+          "isError": true,
+          "result": {
+            "code": "process_cancelled",
+            "exit_code": null,
+            "group_gone": true,
+            "pgid": 70,
+            "pid": 70,
+            "process_state": "cancelled",
+            "session_id": "d18cdee9-659f-42b0-b977-98d030f96c45",
+            "signal": 9,
+            "start_call_id": "0532760d6fa74dc7ad1477f381fae3d9",
+            "started_at": "2026-12-13T04:43:17.069514+00:00",
+            "uid": 1000,
+            "stdout": {
+              "data": "70 70\n73 70\n",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 12,
+              "nextOffset": 12,
+              "nextLineOffset": 0,
+              "totalBytes": 12,
+              "retainedBytes": 12,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "stderr": {
+              "data": "",
+              "encoding": "utf-8",
+              "byteOffset": 0,
+              "nextByte": 0,
+              "nextOffset": 0,
+              "nextLineOffset": 0,
+              "totalBytes": 0,
+              "retainedBytes": 0,
+              "droppedBytes": 0,
+              "truncated": false,
+              "eof": true
+            },
+            "workspaceId": "af0e22c3-b106-4a1e-8c80-2cad69c2f2b8",
+            "workspaceRevision": 1,
+            "permission": "exec",
+            "call_id": "28a06cbe88bb48d1b3bc750a6490dfaa",
+            "requestId": "b49d708777504632acf62fd8628cec55",
+            "deviceId": "1ebd890e-9e8e-4aca-b1ad-2b053532daae",
+            "messageId": "5663973a6b3b4143b19ff0715740540a",
+            "epoch": 1,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "failed"
+          }
+        }
+      ]
+    }
+  },
+  "boundary": {
+    "tools": "Only product RPC launched commands, read output, controlled stdin, listed sessions, and cancelled jobs. Read-only ps/proc checks used only reported IDs. No test cases, production, source commit/push or release.",
+    "linux": "Colima aarch64 container, read-only package mount, uid 1000, disposable role home, isolated CA verified on WSS and HTTPS through loopback forwarder. No system trust edits. Mac docker exec PID is not Linux agent PID.",
+    "linuxImage": "sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+    "noInitObservation": {
+      "instance": "instance-j0ylp491",
+      "independent": "After cancellation: /proc/63 absent, /proc/66/stat state Z, ppid=1 pgid=63. sleep was PID1. Separate --init runs recorded group gone.",
+      "killCall": "599282e9cc304808bc79c16930412557"
+    },
+    "previousFailures": [
+      "First service start failed rc=1: Install the device channel dependency from locks/m4/websockets.txt; a separate venv probe lacked mcp. Used locked websockets 17.4/mcp 2.3.0 environment for runs.",
+      "Initial Mac groups 68211/70767 returned cleanup_unconfirmed; zombie observation and EPERM retained. A later timeout run 76858 returned cleanup_unconfirmed before rechecking the unreaped leader on EPERM.",
+      "An operator lookup selected an incorrect *disposable* Mac instance (start call 204d60d4f59e41f7894a22099099d939); not counted as old-agent refusal. Repeated against explicit instance-g2z90yki.",
+      "A management workspace registration used a relative path and returned no JSON; repeated with an absolute path."
+    ],
+    "migration": "Only product package from fixed V9 blobs (not a worktree copy) in an isolated role setup; real MCP start_search followed by offline migration on a separate database copy.",
+    "output": "The report truncates long samples with SHA-256 of observed text. Gzip artifacts contain full controlled process RPC responses. No role credentials or login material in evidence.",
+    "review": "Do observations only; no reviewed candidate SHA, publication, deployment or human acceptance claimed."
+  }
+}

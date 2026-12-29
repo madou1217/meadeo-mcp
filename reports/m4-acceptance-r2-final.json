@@ -1,0 +1,1938 @@
+{
+  "requirement": "req_b807705719a45c11",
+  "revision": 2,
+  "startedAt": "2026-12-03T12:56:23.609878+00:00",
+  "accountRef": "acct_a02b6010ad8185f9b2d8",
+  "modelReceipt": "\u5f85\u9a8c\u8bc1",
+  "reasoningReceipt": "\u5f85\u9a8c\u8bc1",
+  "serviceTierReceipt": "\u5f85\u9a8c\u8bc1",
+  "build": {
+    "service": "meadeo-server",
+    "version": "0.1.0",
+    "buildSha": "30a23ba9b8662730bccb24cc9a57b76be3dc33b34afa3e9e657f7d74cb0e8c34",
+    "buildShaType": "python-source-sha256"
+  },
+  "processes": [
+    {
+      "phase": "formal M4 with isolated negative-test subject",
+      "startedAt": "2026-12-03T12:56:23.943847+00:00",
+      "finishedAt": "2026-12-03T12:56:55.660897+00:00",
+      "configSha256": "e4273449fcc4e6f1347bfdb361f855a71bb3bfab3e4bf5c47bd78d22763e5624",
+      "issuerPid": 75756,
+      "serverPid": 75773,
+      "issuerExit": 0,
+      "serverExit": 0,
+      "discoveryHttp": 200,
+      "jwksSha256": "13588720e911e4299111ec0e9cd1b555e87b6d2f99f2589de75b05c6003e148b",
+      "database": {
+        "kind": "-",
+        "mode": "0600",
+        "inode": "1212106836",
+        "device": "16777233",
+        "links": 1,
+        "ownerUid": 501,
+        "sha256": "7ac36ffba39c1c23c0771b6765f95d984626a7f8165c872f1e875962f40857d2"
+      },
+      "storedKeyHashes": {
+        "signing": "e9aa6336c6ac44e3c99e952c44a4b35b22bf91ddf517b3eb7be0e76f633c1047",
+        "cookies": "ca36e08f881df89f82c9abab6e6a913c482c1611eb37b55f07830d4c8518f135"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "at": "2026-12-03T12:56:23.899597+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/server",
+        "server",
+        "migrate"
+      ],
+      "pid": 75751,
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T12:56:28.885986+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/admin",
+        "auth",
+        "login",
+        "--url",
+        "http://127.0.0.1:54480",
+        "--admin"
+      ],
+      "pid": 75785,
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T12:56:28.996208+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/admin",
+        "auth",
+        "status",
+        "--url",
+        "http://127.0.0.1:54480",
+        "--admin"
+      ],
+      "pid": 75846,
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T12:56:31.483758+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/client",
+        "auth",
+        "login",
+        "--url",
+        "http://127.0.0.1:54480"
+      ],
+      "pid": 75849,
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T12:56:31.612305+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/client",
+        "auth",
+        "status",
+        "--url",
+        "http://127.0.0.1:54480"
+      ],
+      "pid": 75898,
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T12:56:34.346160+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/fixture-control",
+        "auth",
+        "login",
+        "--url",
+        "http://127.0.0.1:54480",
+        "--client-id",
+        "meadeo-fixture"
+      ],
+      "pid": 75904,
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T12:56:34.447335+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/fixture-control",
+        "auth",
+        "status",
+        "--url",
+        "http://127.0.0.1:54480"
+      ],
+      "pid": 75964,
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T12:56:34.568139+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/admin",
+        "ctl",
+        "--url",
+        "http://127.0.0.1:54480",
+        "devices",
+        "create-pairing",
+        "--name",
+        "mac-acceptance",
+        "--output",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/handoff/mac-acceptance.json"
+      ],
+      "pid": 75967,
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T12:56:34.734798+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/agent",
+        "agent",
+        "pair",
+        "--url",
+        "http://127.0.0.1:54480",
+        "--pairing-file",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/handoff/mac-acceptance.json"
+      ],
+      "pid": 75971,
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T12:56:34.901529+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/agent",
+        "agent",
+        "status"
+      ],
+      "pid": 75980,
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T12:56:35.085727+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/replay",
+        "agent",
+        "pair",
+        "--url",
+        "http://127.0.0.1:54480",
+        "--pairing-file",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/handoff/mac-acceptance.json"
+      ],
+      "pid": 76005,
+      "exit": 1
+    },
+    {
+      "at": "2026-12-03T12:56:35.272291+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/admin",
+        "ctl",
+        "--url",
+        "http://127.0.0.1:54480",
+        "devices",
+        "create-pairing",
+        "--name",
+        "expired",
+        "--output",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/handoff/expired.json",
+        "--ttl-seconds",
+        "2"
+      ],
+      "pid": 76028,
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T12:56:37.282076+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/expired",
+        "agent",
+        "pair",
+        "--url",
+        "http://127.0.0.1:54480",
+        "--pairing-file",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/handoff/expired.json"
+      ],
+      "pid": 76090,
+      "exit": 1
+    },
+    {
+      "at": "2026-12-03T12:56:37.418073+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/admin",
+        "ctl",
+        "--url",
+        "http://127.0.0.1:54480",
+        "devices",
+        "create-pairing",
+        "--name",
+        "revoked-grant",
+        "--output",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/handoff/revoked-grant.json",
+        "--ttl-seconds",
+        "300"
+      ],
+      "pid": 76094,
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T12:56:37.554112+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/admin",
+        "ctl",
+        "--url",
+        "http://127.0.0.1:54480",
+        "devices",
+        "revoke-pairing",
+        "--id",
+        "76f28b37-34ac-43f4-8e5d-8547e6a010a7"
+      ],
+      "pid": 76096,
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T12:56:37.698900+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/revoked-grant",
+        "agent",
+        "pair",
+        "--url",
+        "http://127.0.0.1:54480",
+        "--pairing-file",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/handoff/revoked-grant.json"
+      ],
+      "pid": 76097,
+      "exit": 1
+    },
+    {
+      "at": "2026-12-03T12:56:37.841970+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/admin",
+        "ctl",
+        "--url",
+        "http://127.0.0.1:54480",
+        "devices",
+        "create-pairing",
+        "--name",
+        "race",
+        "--output",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/handoff/race.json"
+      ],
+      "pid": 76100,
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T12:56:38.074540+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/race-b",
+        "agent",
+        "pair",
+        "--url",
+        "http://127.0.0.1:54480",
+        "--pairing-file",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/handoff/race.json"
+      ],
+      "pid": 76107,
+      "exit": 1
+    },
+    {
+      "at": "2026-12-03T12:56:38.074814+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/race-a",
+        "agent",
+        "pair",
+        "--url",
+        "http://127.0.0.1:54480",
+        "--pairing-file",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/handoff/race.json"
+      ],
+      "pid": 76106,
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T12:56:38.076018+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/agent",
+        "agent",
+        "run"
+      ],
+      "pid": 76112,
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T12:56:38.276267+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/client",
+        "rpc",
+        "--url",
+        "http://127.0.0.1:54480",
+        "--method",
+        "tools/list"
+      ],
+      "pid": 76113,
+      "exit": 0,
+      "rpcId": "42e0ef9517ba43a7ba0d4cd21fc9ef33"
+    },
+    {
+      "at": "2026-12-03T12:56:38.394955+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/client",
+        "rpc",
+        "--url",
+        "http://127.0.0.1:54480",
+        "--method",
+        "tools/call",
+        "--params-json",
+        "{\"name\":\"list_devices\",\"arguments\":{}}"
+      ],
+      "pid": 76119,
+      "exit": 0,
+      "rpcId": "c95c80a5a30d4222bec8d4b2168831e0",
+      "requestId": "29e3dc8e55ba453ea66b84b3db574d87"
+    },
+    {
+      "at": "2026-12-03T12:56:40.514813+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/agent",
+        "agent",
+        "run"
+      ],
+      "pid": 76151,
+      "exit": 1
+    },
+    {
+      "at": "2026-12-03T12:56:40.753913+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/client",
+        "rpc",
+        "--url",
+        "http://127.0.0.1:54480",
+        "--method",
+        "tools/call",
+        "--params-json",
+        "{\"name\":\"get_device_info\",\"arguments\":{\"deviceId\":\"17209a36-4c34-4fa6-b662-4688bc9a5ade\"}}"
+      ],
+      "pid": 76166,
+      "exit": 0,
+      "rpcId": "7aadeff30b4043c58ece0f48d16f6edb",
+      "requestId": "bc8f5c4c863f4d4a9fd61384ad6b5c5e"
+    },
+    {
+      "at": "2026-12-03T12:56:40.876969+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/fixture-control",
+        "rpc",
+        "--url",
+        "http://127.0.0.1:54480",
+        "--method",
+        "tools/call",
+        "--params-json",
+        "{\"name\":\"list_devices\",\"arguments\":{}}"
+      ],
+      "pid": 76167,
+      "exit": 0,
+      "rpcId": "c91ba11bc544480aac6c60d5fd926299",
+      "requestId": "239d9916564e460a9299e5263ca9f3d9"
+    },
+    {
+      "at": "2026-12-03T12:56:41.026953+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/fixture-control",
+        "rpc",
+        "--url",
+        "http://127.0.0.1:54480",
+        "--method",
+        "tools/call",
+        "--params-json",
+        "{\"name\":\"get_device_info\",\"arguments\":{\"deviceId\":\"17209a36-4c34-4fa6-b662-4688bc9a5ade\"}}"
+      ],
+      "pid": 76168,
+      "exit": 1,
+      "rpcId": "84d77b38016048fca2eadf8ed22958ec",
+      "requestId": "8adc12a68ea147fbadf15af9cd326c7a"
+    },
+    {
+      "at": "2026-12-03T12:56:41.137909+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/fixture-control",
+        "rpc",
+        "--url",
+        "http://127.0.0.1:54480",
+        "--method",
+        "tools/call",
+        "--params-json",
+        "{\"name\":\"get_device_info\",\"arguments\":{\"deviceId\":\"22f734ff-6394-41b3-8d35-6eccea12ee7b\"}}"
+      ],
+      "pid": 76170,
+      "exit": 1,
+      "rpcId": "47fca063f02b4cf4946bd46af639c7ec",
+      "requestId": "50110a16a3b841edba7efa2f863bd9ba"
+    },
+    {
+      "at": "2026-12-03T12:56:43.496072+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/client",
+        "rpc",
+        "--url",
+        "http://127.0.0.1:54480",
+        "--method",
+        "tools/call",
+        "--params-json",
+        "{\"name\":\"list_devices\",\"arguments\":{}}"
+      ],
+      "pid": 76224,
+      "exit": 0,
+      "rpcId": "3113987ac1ca4ea1bfc2eb842eb8a5e9",
+      "requestId": "62ff737d06834a84887ade2d8e9da334"
+    },
+    {
+      "at": "2026-12-03T12:56:43.612336+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/client",
+        "rpc",
+        "--url",
+        "http://127.0.0.1:54480",
+        "--method",
+        "tools/call",
+        "--params-json",
+        "{\"name\":\"get_device_info\",\"arguments\":{\"deviceId\":\"17209a36-4c34-4fa6-b662-4688bc9a5ade\"}}"
+      ],
+      "pid": 76226,
+      "exit": 1,
+      "rpcId": "0cccf99f64a7441abf2c17d07d8d1976",
+      "requestId": "5247a589ad8b4193bf9b0db37b7d9df2"
+    },
+    {
+      "at": "2026-12-03T12:56:43.612694+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/agent",
+        "agent",
+        "run"
+      ],
+      "pid": 76234,
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T12:56:43.745210+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/client",
+        "rpc",
+        "--url",
+        "http://127.0.0.1:54480",
+        "--method",
+        "tools/call",
+        "--params-json",
+        "{\"name\":\"list_devices\",\"arguments\":{}}"
+      ],
+      "pid": 76235,
+      "exit": 0,
+      "rpcId": "76d27ade26b747beb5abff058a4c8463",
+      "requestId": "d2c73e6760fb464c893bf526399d8885"
+    },
+    {
+      "at": "2026-12-03T12:56:43.985706+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/client",
+        "rpc",
+        "--url",
+        "http://127.0.0.1:54480",
+        "--method",
+        "tools/call",
+        "--params-json",
+        "{\"name\":\"list_devices\",\"arguments\":{}}"
+      ],
+      "pid": 76242,
+      "exit": 0,
+      "rpcId": "9f45b4663477448eb5a1038aee10e380",
+      "requestId": "2be47d14511d44b485feeada4397c9ea"
+    },
+    {
+      "at": "2026-12-03T12:56:44.224046+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/client",
+        "rpc",
+        "--url",
+        "http://127.0.0.1:54480",
+        "--method",
+        "tools/call",
+        "--params-json",
+        "{\"name\":\"get_device_info\",\"arguments\":{\"deviceId\":\"17209a36-4c34-4fa6-b662-4688bc9a5ade\"}}"
+      ],
+      "pid": 76259,
+      "exit": 0,
+      "rpcId": "0575ca23fcdf46e1ad98a290f4348be9",
+      "requestId": "121cbd3a7ee743afaed5772dd82e2b11"
+    },
+    {
+      "at": "2026-12-03T12:56:48.360419+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/fixture-control",
+        "rpc",
+        "--url",
+        "http://127.0.0.1:54480",
+        "--method",
+        "tools/call",
+        "--params-json",
+        "{\"name\":\"get_device_info\",\"arguments\":{\"deviceId\":\"93050196-b5f1-4a2c-94c4-06178dbec401\"}}"
+      ],
+      "pid": 76261,
+      "exit": 1,
+      "rpcId": "9febc0ad4ab1406ab1519a59872e35e6",
+      "requestId": "a0236bf372574206819beecbc23e6de1"
+    },
+    {
+      "at": "2026-12-03T12:56:48.495037+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/fixture-control",
+        "rpc",
+        "--url",
+        "http://127.0.0.1:54480",
+        "--method",
+        "tools/call",
+        "--params-json",
+        "{\"name\":\"get_device_info\",\"arguments\":{\"deviceId\":\"93050196-b5f1-4a2c-94c4-06178dbec401\"}}"
+      ],
+      "pid": 76332,
+      "exit": 1,
+      "rpcId": "a751bfe41a1c48e2882fd17ed4dae8ef",
+      "requestId": "4f1707733d6a43d5bf6fc4299ae92be4"
+    },
+    {
+      "at": "2026-12-03T12:56:48.603147+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/fixture-control",
+        "rpc",
+        "--url",
+        "http://127.0.0.1:54480",
+        "--method",
+        "tools/call",
+        "--params-json",
+        "{\"name\":\"get_device_info\",\"arguments\":{\"deviceId\":\"93050196-b5f1-4a2c-94c4-06178dbec401\"}}"
+      ],
+      "pid": 76333,
+      "exit": 1,
+      "rpcId": "140210f6477444faad0a3f98d55ec7b5",
+      "requestId": "039a76334ad4447bb75b5e6bcd1eab3a"
+    },
+    {
+      "at": "2026-12-03T12:56:48.707671+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/fixture-control",
+        "rpc",
+        "--url",
+        "http://127.0.0.1:54480",
+        "--method",
+        "tools/call",
+        "--params-json",
+        "{\"name\":\"list_devices\",\"arguments\":{}}"
+      ],
+      "pid": 76334,
+      "exit": 0,
+      "rpcId": "7fa1e143d92541dd9791b2553a9e37b5",
+      "requestId": "8aaa68b8199d4ba88062fb18674d1bee"
+    },
+    {
+      "at": "2026-12-03T12:56:54.801821+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/fixture-control",
+        "rpc",
+        "--url",
+        "http://127.0.0.1:54480",
+        "--method",
+        "tools/call",
+        "--params-json",
+        "{\"name\":\"list_devices\",\"arguments\":{}}"
+      ],
+      "pid": 76379,
+      "exit": 0,
+      "rpcId": "d4b05ef712de43eebbf5808d0a3a7456",
+      "requestId": "0248a5e5a5f64347a5a497df7fb8be54"
+    },
+    {
+      "at": "2026-12-03T12:56:55.080740+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/fixture-control",
+        "rpc",
+        "--url",
+        "http://127.0.0.1:54480",
+        "--method",
+        "tools/call",
+        "--params-json",
+        "{\"name\":\"get_device_info\",\"arguments\":{\"deviceId\":\"93050196-b5f1-4a2c-94c4-06178dbec401\"}}"
+      ],
+      "pid": 76384,
+      "exit": 1,
+      "rpcId": "aa4cb8832fb4468ab303b281c1544668",
+      "requestId": "a4f5478dea6b49a4a58a5a7884815b6c"
+    },
+    {
+      "at": "2026-12-03T12:56:55.085225+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/admin",
+        "ctl",
+        "--url",
+        "http://127.0.0.1:54480",
+        "devices",
+        "revoke-device",
+        "--id",
+        "93050196-b5f1-4a2c-94c4-06178dbec401"
+      ],
+      "pid": 76386,
+      "exit": 0
+    },
+    {
+      "at": "2026-12-03T12:56:55.175620+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/fixture-control",
+        "rpc",
+        "--url",
+        "http://127.0.0.1:54480",
+        "--method",
+        "tools/call",
+        "--params-json",
+        "{\"name\":\"get_device_info\",\"arguments\":{\"deviceId\":\"93050196-b5f1-4a2c-94c4-06178dbec401\"}}"
+      ],
+      "pid": 76389,
+      "exit": 1,
+      "rpcId": "ae9d57c847934c51b8c9d4ff94478ca9",
+      "requestId": "4a3856b371214f7aa11ce7101860caf6"
+    },
+    {
+      "at": "2026-12-03T12:56:55.259061+00:00",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/fixture-control",
+        "rpc",
+        "--url",
+        "http://127.0.0.1:54480",
+        "--method",
+        "tools/call",
+        "--params-json",
+        "{\"name\":\"list_devices\",\"arguments\":{}}"
+      ],
+      "pid": 76391,
+      "exit": 0,
+      "rpcId": "2879372687f4488db2891cb68741012c",
+      "requestId": "cbe9fc2154d94ccba294f680ea9169d0"
+    }
+  ],
+  "checks": [
+    {
+      "check": "provision",
+      "at": "2026-12-03T12:56:23.783610+00:00",
+      "argv": [
+        "python3",
+        "/Users/model/projects/meadeo-mcp/deploy/m3-issuer/provision.py",
+        "--issuer-home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/issuer",
+        "--server-home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/server"
+      ],
+      "exit": 0
+    },
+    {
+      "check": "browser login and CLI status",
+      "home": "admin",
+      "browser": {
+        "at": "2026-12-03T12:56:28.673Z",
+        "client": "meadeo-ctl",
+        "scope": "openid offline_access admin:manage",
+        "resource": "http://127.0.0.1:54480/api/v1",
+        "responseType": "code",
+        "pkce": "S256",
+        "callback": "http://127.0.0.1:54550/callback",
+        "browser": "158.0.8127.37"
+      },
+      "status": {
+        "issuer": "http://127.0.0.1:54481",
+        "resource": "http://127.0.0.1:54480/api/v1",
+        "role": "admin",
+        "subjectHash": "1132bde0ce9c4576",
+        "scope": "admin:manage",
+        "updatedAt": "2026-12-03T12:56:28.763223+00:00",
+        "expiresAt": 1796302888,
+        "expired": false,
+        "revokedLocally": false
+      },
+      "modes": {
+        ".": "0o700",
+        "admin-v1.json": "0o600",
+        "private": "0o700",
+        "private/oauth.json": "0o600"
+      }
+    },
+    {
+      "check": "browser login and CLI status",
+      "home": "client",
+      "browser": {
+        "at": "2026-12-03T12:56:31.276Z",
+        "client": "meadeo-rpc",
+        "scope": "openid offline_access devices:read",
+        "resource": "http://127.0.0.1:54480/mcp",
+        "responseType": "code",
+        "pkce": "S256",
+        "callback": "http://127.0.0.1:54672/callback",
+        "browser": "158.0.8127.37"
+      },
+      "status": {
+        "issuer": "http://127.0.0.1:54481",
+        "resource": "http://127.0.0.1:54480/mcp",
+        "role": "client",
+        "subjectHash": "b79ec3b63b8dc976",
+        "scope": "devices:read",
+        "updatedAt": "2026-12-03T12:56:31.352086+00:00",
+        "expiresAt": 1796302891,
+        "expired": false,
+        "revokedLocally": false
+      },
+      "modes": {
+        ".": "0o700",
+        "client-v1.json": "0o600",
+        "private": "0o700",
+        "private/oauth.json": "0o600"
+      }
+    },
+    {
+      "check": "browser login and CLI status",
+      "home": "fixture-control",
+      "browser": {
+        "at": "2026-12-03T12:56:34.150Z",
+        "client": "meadeo-fixture",
+        "scope": "openid offline_access devices:read",
+        "resource": "http://127.0.0.1:54480/mcp",
+        "responseType": "code",
+        "pkce": "S256",
+        "callback": "http://127.0.0.1:54750/callback",
+        "browser": "158.0.8127.37"
+      },
+      "status": {
+        "issuer": "http://127.0.0.1:54481",
+        "resource": "http://127.0.0.1:54480/mcp",
+        "role": "client",
+        "subjectHash": "019c475398ee8053",
+        "scope": "devices:read",
+        "updatedAt": "2026-12-03T12:56:34.220012+00:00",
+        "expiresAt": 1796302894,
+        "expired": false,
+        "revokedLocally": false
+      },
+      "modes": {
+        ".": "0o700",
+        "client-v1.json": "0o600",
+        "private": "0o700",
+        "private/oauth.json": "0o600"
+      }
+    },
+    {
+      "check": "server pairing and persisted identity",
+      "at": "2026-12-03T12:56:34.902917+00:00",
+      "deviceId": "17209a36-4c34-4fa6-b662-4688bc9a5ade",
+      "grantId": "4d53336c-a9e0-4596-9762-f68196c6cef9",
+      "instanceId": "9352b1d4-25bf-4b95-9b45-1fd56925f6d3",
+      "modes": {
+        ".": "0o700",
+        "private": "0o700",
+        "agent-v1.json": "0o600",
+        "private/device-credential.json": "0o600"
+      },
+      "origin": "http://127.0.0.1:54480",
+      "expiresAt": 1796302894,
+      "credentialDigestMatched": true
+    },
+    {
+      "check": "replay",
+      "at": "2026-12-03T12:56:35.086762+00:00",
+      "refusal": "ERROR: OAuth endpoint refused request (HTTP 401)",
+      "grantId": "4d53336c-a9e0-4596-9762-f68196c6cef9",
+      "before": 1,
+      "after": 1
+    },
+    {
+      "check": "expired",
+      "at": "2026-12-03T12:56:37.282723+00:00",
+      "refusal": "ERROR: OAuth endpoint refused request (HTTP 401)",
+      "grantId": "be213e0d-0dcf-4ac8-86c6-89d14048e3fb",
+      "before": 1,
+      "after": 1
+    },
+    {
+      "check": "revoked-grant",
+      "at": "2026-12-03T12:56:37.699545+00:00",
+      "refusal": "ERROR: OAuth endpoint refused request (HTTP 401)",
+      "grantId": "76f28b37-34ac-43f4-8e5d-8547e6a010a7",
+      "before": 1,
+      "after": 1
+    },
+    {
+      "check": "wrong pairing origin",
+      "at": "2026-12-03T12:56:37.845400+00:00",
+      "http": 401,
+      "requestId": "24fdf89958124e54b67362a30431964c",
+      "before": 1,
+      "after": 1
+    },
+    {
+      "check": "wrong pairing instanceId",
+      "at": "2026-12-03T12:56:37.847512+00:00",
+      "http": 401,
+      "requestId": "3075358f901942b992b97c4a2ac5316d",
+      "before": 1,
+      "after": 1
+    },
+    {
+      "check": "concurrent redemption",
+      "at": "2026-12-03T12:56:38.075666+00:00",
+      "exits": [
+        0,
+        1
+      ],
+      "before": 1,
+      "after": 2,
+      "fixtureDeviceId": "93050196-b5f1-4a2c-94c4-06178dbec401",
+      "owner": "fixture-control"
+    },
+    {
+      "check": "server pairing audit",
+      "at": "2026-12-03T12:56:38.075812+00:00",
+      "events": [
+        {
+          "event": "device.paired",
+          "pid": 75773,
+          "at": 1796302594.7170932,
+          "grantId": "4d53336c-a9e0-4596-9762-f68196c6cef9",
+          "deviceId": "17209a36-4c34-4fa6-b662-4688bc9a5ade"
+        },
+        {
+          "event": "device.paired",
+          "pid": 75773,
+          "at": 1796302598.052385,
+          "grantId": "40259ad8-85cf-4364-8150-b416c854b59f",
+          "deviceId": "93050196-b5f1-4a2c-94c4-06178dbec401"
+        }
+      ]
+    },
+    {
+      "check": "formal tools/list",
+      "at": "2026-12-03T12:56:38.276380+00:00",
+      "names": [
+        "server_info",
+        "list_devices",
+        "get_device_info"
+      ]
+    },
+    {
+      "check": "MCP list online",
+      "at": "2026-12-03T12:56:38.395109+00:00",
+      "deviceId": "17209a36-4c34-4fa6-b662-4688bc9a5ade",
+      "name": "mac-acceptance",
+      "epoch": 1,
+      "status": "online"
+    },
+    {
+      "check": "authenticated outbound and heartbeats",
+      "at": "2026-12-03T12:56:40.377838+00:00",
+      "producer": "real agent",
+      "agentPid": 76112,
+      "server": [
+        {
+          "event": "device.paired",
+          "pid": 75773,
+          "at": 1796302594.7170932,
+          "grantId": "4d53336c-a9e0-4596-9762-f68196c6cef9",
+          "deviceId": "17209a36-4c34-4fa6-b662-4688bc9a5ade"
+        },
+        {
+          "event": "device.connected",
+          "pid": 75773,
+          "at": 1796302598.310143,
+          "requestId": "614b26bcc60449c08691efee9e7459c0",
+          "schemaVersion": 1,
+          "deviceId": "17209a36-4c34-4fa6-b662-4688bc9a5ade",
+          "epoch": 1
+        },
+        {
+          "event": "device.heartbeat",
+          "pid": 75773,
+          "at": 1796302598.3112938,
+          "schemaVersion": 1,
+          "deviceId": "17209a36-4c34-4fa6-b662-4688bc9a5ade",
+          "epoch": 1
+        },
+        {
+          "event": "device.heartbeat",
+          "pid": 75773,
+          "at": 1796302600.314838,
+          "schemaVersion": 1,
+          "deviceId": "17209a36-4c34-4fa6-b662-4688bc9a5ade",
+          "epoch": 1
+        }
+      ],
+      "agent": [
+        {
+          "event": "agent.connected",
+          "pid": 76112,
+          "at": 1796302598.310421,
+          "epoch": 1,
+          "deviceId": "17209a36-4c34-4fa6-b662-4688bc9a5ade",
+          "schemaVersion": 1
+        }
+      ]
+    },
+    {
+      "check": "duplicate real agent",
+      "at": "2026-12-03T12:56:40.514858+00:00",
+      "refusal": "ERROR: Role home is locked by another operation or running server"
+    },
+    {
+      "check": "MCP on channel",
+      "at": "2026-12-03T12:56:40.549742+00:00",
+      "http": 401,
+      "requestId": "2486f00f51054ed29d5c60577765f361",
+      "deviceId": "17209a36-4c34-4fa6-b662-4688bc9a5ade",
+      "epochBefore": 1,
+      "epochAfter": 1,
+      "dispatches": 0
+    },
+    {
+      "check": "admin on channel",
+      "at": "2026-12-03T12:56:40.551028+00:00",
+      "http": 401,
+      "requestId": "cc9b19ea7d444a60a3407bde3885ca1c",
+      "deviceId": "17209a36-4c34-4fa6-b662-4688bc9a5ade",
+      "epochBefore": 1,
+      "epochAfter": 1,
+      "dispatches": 0
+    },
+    {
+      "check": "pairing grant on channel",
+      "at": "2026-12-03T12:56:40.552407+00:00",
+      "http": 401,
+      "requestId": "447e5511d44443d5ac707d3c5a2c3b56",
+      "deviceId": "17209a36-4c34-4fa6-b662-4688bc9a5ade",
+      "epochBefore": 1,
+      "epochAfter": 1,
+      "dispatches": 0
+    },
+    {
+      "check": "device identity mismatch",
+      "at": "2026-12-03T12:56:40.553996+00:00",
+      "http": 401,
+      "requestId": "1a378339c5064e0c9af5d89d9b947edb",
+      "deviceId": "17209a36-4c34-4fa6-b662-4688bc9a5ade",
+      "epochBefore": 1,
+      "epochAfter": 1,
+      "dispatches": 0
+    },
+    {
+      "check": "channel Origin",
+      "at": "2026-12-03T12:56:40.555465+00:00",
+      "http": 403,
+      "requestId": "30526a8ffc27442cb3a7b186c76eba38",
+      "deviceId": "17209a36-4c34-4fa6-b662-4688bc9a5ade",
+      "epochBefore": 1,
+      "epochAfter": 1,
+      "dispatches": 0
+    },
+    {
+      "check": "channel forwarded header",
+      "at": "2026-12-03T12:56:40.556666+00:00",
+      "http": 403,
+      "requestId": "b501081d8c5f418c855d292752fffc9b",
+      "deviceId": "17209a36-4c34-4fa6-b662-4688bc9a5ade",
+      "epochBefore": 1,
+      "epochAfter": 1,
+      "dispatches": 0
+    },
+    {
+      "check": "channel route",
+      "at": "2026-12-03T12:56:40.557820+00:00",
+      "http": 404,
+      "requestId": "d850e87580034ab599301b27cfe14fa2",
+      "deviceId": "17209a36-4c34-4fa6-b662-4688bc9a5ade",
+      "epochBefore": 1,
+      "epochAfter": 1,
+      "dispatches": 0
+    },
+    {
+      "check": "device credential on MCP",
+      "at": "2026-12-03T12:56:40.559754+00:00",
+      "tool": "get_device_info",
+      "requestId": "36f3f33f632f469ca9433b7587c7df0e",
+      "http": 401,
+      "protocolError": "Invalid access token",
+      "dispatches": 0
+    },
+    {
+      "check": "device on create-pairing",
+      "at": "2026-12-03T12:56:40.561510+00:00",
+      "http": 401,
+      "protocolError": "Invalid access token",
+      "requestId": "21ea234d43754c8baf8ab8ceeaf028de",
+      "grantsBefore": 4,
+      "grantsAfter": 4,
+      "dispatches": 0
+    },
+    {
+      "check": "MCP on create-pairing",
+      "at": "2026-12-03T12:56:40.563155+00:00",
+      "http": 401,
+      "protocolError": "Invalid access token",
+      "requestId": "9a7b06e8ad854a7db1ff1ba832be0e26",
+      "grantsBefore": 4,
+      "grantsAfter": 4,
+      "dispatches": 0
+    },
+    {
+      "check": "independent process and TCP observation",
+      "at": "2026-12-03T12:56:40.641108+00:00",
+      "observations": {
+        "agent": {
+          "pid": 76112,
+          "argv": "/opt/homebrew/Cellar/python@3.13/3.13.17/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -m meadeo_mcp --home /Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/agent agent run",
+          "tcp": [
+            "127.0.0.1:54873->127.0.0.1:54480"
+          ],
+          "listeners": 0
+        },
+        "server": {
+          "pid": 75773,
+          "argv": "/opt/homebrew/Cellar/python@3.13/3.13.17/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -m meadeo_mcp --home /Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/server server serve",
+          "tcp": [
+            "127.0.0.1:54480",
+            "127.0.0.1:54480->127.0.0.1:54873"
+          ],
+          "listeners": 1
+        },
+        "issuer": {
+          "pid": 75756,
+          "argv": "node issuer.mjs /Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/issuer/test-policy.json",
+          "tcp": [
+            "127.0.0.1:54481"
+          ],
+          "listeners": 1
+        }
+      }
+    },
+    {
+      "check": "real agent information",
+      "at": "2026-12-03T12:56:40.754240+00:00",
+      "returned": {
+        "os": "Darwin",
+        "architecture": "arm64",
+        "agentVersion": "0.1.0",
+        "capabilities": [
+          "get_device_info"
+        ],
+        "schemaVersion": 1,
+        "deviceId": "17209a36-4c34-4fa6-b662-4688bc9a5ade",
+        "epoch": 1,
+        "call_id": "238522c6e4444ac89923280178cfde1e",
+        "requestId": "bc8f5c4c863f4d4a9fd61384ad6b5c5e",
+        "revision": 1,
+        "messageId": "3e19a9d9bde545bcb35f8c106ec166d5",
+        "hostnameSha256": "11aa8544ad5229d95fa04050cbe1a3f61d6dfe730e6f7b8a60d676a6f358cf32"
+      },
+      "independent": {
+        "os": "Darwin",
+        "architecture": "arm64",
+        "agentVersion": "0.1.0",
+        "hostnameSha256": "11aa8544ad5229d95fa04050cbe1a3f61d6dfe730e6f7b8a60d676a6f358cf32"
+      },
+      "events": {
+        "server": [
+          {
+            "event": "call.dispatch",
+            "pid": 75773,
+            "at": 1796302600.7430851,
+            "schemaVersion": 1,
+            "deviceId": "17209a36-4c34-4fa6-b662-4688bc9a5ade",
+            "epoch": 1,
+            "call_id": "238522c6e4444ac89923280178cfde1e",
+            "requestId": "bc8f5c4c863f4d4a9fd61384ad6b5c5e",
+            "revision": 1,
+            "messageId": "3e19a9d9bde545bcb35f8c106ec166d5"
+          },
+          {
+            "event": "call.result",
+            "pid": 75773,
+            "at": 1796302600.744085,
+            "schemaVersion": 1,
+            "deviceId": "17209a36-4c34-4fa6-b662-4688bc9a5ade",
+            "epoch": 1,
+            "requestId": "bc8f5c4c863f4d4a9fd61384ad6b5c5e",
+            "revision": 1,
+            "messageId": "3e19a9d9bde545bcb35f8c106ec166d5",
+            "call_id": "238522c6e4444ac89923280178cfde1e"
+          }
+        ],
+        "agent": [
+          {
+            "event": "agent.receive",
+            "pid": 76112,
+            "at": 1796302600.7432761,
+            "epoch": 1,
+            "deviceId": "17209a36-4c34-4fa6-b662-4688bc9a5ade",
+            "schemaVersion": 1,
+            "messageId": "3e19a9d9bde545bcb35f8c106ec166d5",
+            "call_id": "238522c6e4444ac89923280178cfde1e",
+            "revision": 1,
+            "requestId": "bc8f5c4c863f4d4a9fd61384ad6b5c5e"
+          },
+          {
+            "event": "agent.result",
+            "pid": 76112,
+            "at": 1796302600.743453,
+            "epoch": 1,
+            "deviceId": "17209a36-4c34-4fa6-b662-4688bc9a5ade",
+            "schemaVersion": 1,
+            "messageId": "3e19a9d9bde545bcb35f8c106ec166d5",
+            "call_id": "238522c6e4444ac89923280178cfde1e",
+            "revision": 1,
+            "requestId": "bc8f5c4c863f4d4a9fd61384ad6b5c5e"
+          }
+        ]
+      }
+    },
+    {
+      "check": "scope without owner",
+      "at": "2026-12-03T12:56:41.138206+00:00",
+      "visible": [
+        {
+          "deviceId": "93050196-b5f1-4a2c-94c4-06178dbec401",
+          "name": "race",
+          "epoch": 0,
+          "status": "offline"
+        }
+      ],
+      "listRequestId": "239d9916564e460a9299e5263ca9f3d9",
+      "hidden": {
+        "code": "device_not_found",
+        "requestId": "8adc12a68ea147fbadf15af9cd326c7a"
+      },
+      "nonexistent": {
+        "code": "device_not_found",
+        "requestId": "50110a16a3b841edba7efa2f863bd9ba"
+      },
+      "dispatches": 0
+    },
+    {
+      "check": "owner-without-scope introspection",
+      "active": true,
+      "iss": "http://127.0.0.1:54481",
+      "aud": "http://127.0.0.1:54480/mcp",
+      "scope": "files:read",
+      "exp": 1796302903,
+      "client_id": "meadeo-fixture",
+      "sameClientSubject": true
+    },
+    {
+      "check": "owner without scope binding",
+      "at": "2026-12-03T12:56:43.308956+00:00",
+      "deviceId": "93050196-b5f1-4a2c-94c4-06178dbec401",
+      "scope": "files:read",
+      "subjectHash": "019c475398ee8053"
+    },
+    {
+      "check": "owner without scope",
+      "at": "2026-12-03T12:56:43.312777+00:00",
+      "tool": "list_devices",
+      "requestId": "c852137027f54637989fb393addbe62d",
+      "http": 403,
+      "protocolError": "Insufficient scope",
+      "dispatches": 0
+    },
+    {
+      "check": "owner without scope",
+      "at": "2026-12-03T12:56:43.316950+00:00",
+      "tool": "get_device_info",
+      "requestId": "5226b0b4a8cc45baa6f7a9f07540e8ca",
+      "http": 403,
+      "protocolError": "Insufficient scope",
+      "dispatches": 0
+    },
+    {
+      "check": "real agent stopped",
+      "at": "2026-12-03T12:56:43.350825+00:00",
+      "pid": 76112,
+      "exit": 0
+    },
+    {
+      "check": "MCP list offline",
+      "at": "2026-12-03T12:56:43.496204+00:00",
+      "deviceId": "17209a36-4c34-4fa6-b662-4688bc9a5ade",
+      "name": "mac-acceptance",
+      "epoch": 1,
+      "status": "offline"
+    },
+    {
+      "check": "offline real-time read",
+      "at": "2026-12-03T12:56:43.612614+00:00",
+      "error": {
+        "code": "device_offline",
+        "requestId": "5247a589ad8b4193bf9b0db37b7d9df2"
+      },
+      "dispatches": 0,
+      "rpcExit": 1,
+      "serverEvent": {
+        "event": "device.disconnected",
+        "pid": 75773,
+        "at": 1796302603.317852,
+        "reason": "disconnect",
+        "schemaVersion": 1,
+        "deviceId": "17209a36-4c34-4fa6-b662-4688bc9a5ade",
+        "epoch": 1
+      }
+    },
+    {
+      "check": "MCP list online",
+      "at": "2026-12-03T12:56:43.985813+00:00",
+      "deviceId": "17209a36-4c34-4fa6-b662-4688bc9a5ade",
+      "name": "mac-acceptance",
+      "epoch": 2,
+      "status": "online"
+    },
+    {
+      "check": "independent process and TCP observation",
+      "at": "2026-12-03T12:56:44.070345+00:00",
+      "observations": {
+        "agent": {
+          "pid": 76234,
+          "argv": "/opt/homebrew/Cellar/python@3.13/3.13.17/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -m meadeo_mcp --home /Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/agent agent run",
+          "tcp": [
+            "127.0.0.1:54972->127.0.0.1:54480"
+          ],
+          "listeners": 0
+        },
+        "server": {
+          "pid": 75773,
+          "argv": "/opt/homebrew/Cellar/python@3.13/3.13.17/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python -m meadeo_mcp --home /Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/server server serve",
+          "tcp": [
+            "127.0.0.1:54480",
+            "127.0.0.1:54480->127.0.0.1:54972"
+          ],
+          "listeners": 1
+        },
+        "issuer": {
+          "pid": 75756,
+          "argv": "node issuer.mjs /Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/issuer/test-policy.json",
+          "tcp": [
+            "127.0.0.1:54481"
+          ],
+          "listeners": 1
+        }
+      }
+    },
+    {
+      "check": "real agent information",
+      "at": "2026-12-03T12:56:44.224565+00:00",
+      "returned": {
+        "os": "Darwin",
+        "architecture": "arm64",
+        "agentVersion": "0.1.0",
+        "capabilities": [
+          "get_device_info"
+        ],
+        "schemaVersion": 1,
+        "deviceId": "17209a36-4c34-4fa6-b662-4688bc9a5ade",
+        "epoch": 2,
+        "call_id": "743b29fa845a47c5bba1d8f5639e1860",
+        "requestId": "121cbd3a7ee743afaed5772dd82e2b11",
+        "revision": 1,
+        "messageId": "63669ccf098f41e4a35c6a6d3bee8230",
+        "hostnameSha256": "11aa8544ad5229d95fa04050cbe1a3f61d6dfe730e6f7b8a60d676a6f358cf32"
+      },
+      "independent": {
+        "os": "Darwin",
+        "architecture": "arm64",
+        "agentVersion": "0.1.0",
+        "hostnameSha256": "11aa8544ad5229d95fa04050cbe1a3f61d6dfe730e6f7b8a60d676a6f358cf32"
+      },
+      "events": {
+        "server": [
+          {
+            "event": "call.dispatch",
+            "pid": 75773,
+            "at": 1796302604.206038,
+            "schemaVersion": 1,
+            "deviceId": "17209a36-4c34-4fa6-b662-4688bc9a5ade",
+            "epoch": 2,
+            "call_id": "743b29fa845a47c5bba1d8f5639e1860",
+            "requestId": "121cbd3a7ee743afaed5772dd82e2b11",
+            "revision": 1,
+            "messageId": "63669ccf098f41e4a35c6a6d3bee8230"
+          },
+          {
+            "event": "call.result",
+            "pid": 75773,
+            "at": 1796302604.2082582,
+            "schemaVersion": 1,
+            "deviceId": "17209a36-4c34-4fa6-b662-4688bc9a5ade",
+            "epoch": 2,
+            "requestId": "121cbd3a7ee743afaed5772dd82e2b11",
+            "revision": 1,
+            "messageId": "63669ccf098f41e4a35c6a6d3bee8230",
+            "call_id": "743b29fa845a47c5bba1d8f5639e1860"
+          }
+        ],
+        "agent": [
+          {
+            "event": "agent.receive",
+            "pid": 76234,
+            "at": 1796302604.206458,
+            "schemaVersion": 1,
+            "deviceId": "17209a36-4c34-4fa6-b662-4688bc9a5ade",
+            "epoch": 2,
+            "messageId": "63669ccf098f41e4a35c6a6d3bee8230",
+            "call_id": "743b29fa845a47c5bba1d8f5639e1860",
+            "revision": 1,
+            "requestId": "121cbd3a7ee743afaed5772dd82e2b11"
+          },
+          {
+            "event": "agent.result",
+            "pid": 76234,
+            "at": 1796302604.206791,
+            "schemaVersion": 1,
+            "deviceId": "17209a36-4c34-4fa6-b662-4688bc9a5ade",
+            "epoch": 2,
+            "messageId": "63669ccf098f41e4a35c6a6d3bee8230",
+            "call_id": "743b29fa845a47c5bba1d8f5639e1860",
+            "revision": 1,
+            "requestId": "121cbd3a7ee743afaed5772dd82e2b11"
+          }
+        ]
+      }
+    },
+    {
+      "check": "identity preserved",
+      "at": "2026-12-03T12:56:44.225111+00:00",
+      "deviceId": "17209a36-4c34-4fa6-b662-4688bc9a5ade",
+      "firstPid": 76112,
+      "secondPid": 76234,
+      "firstEpoch": 1,
+      "secondEpoch": 2,
+      "devicesBefore": 2,
+      "devicesAfter": 2,
+      "serverConnected": [
+        {
+          "event": "device.connected",
+          "pid": 75773,
+          "at": 1796302603.775708,
+          "requestId": "678698bc4faa4d1e8b5232831c618e7c",
+          "schemaVersion": 1,
+          "deviceId": "17209a36-4c34-4fa6-b662-4688bc9a5ade",
+          "epoch": 2
+        }
+      ],
+      "agentConnected": [
+        {
+          "event": "agent.connected",
+          "pid": 76234,
+          "at": 1796302603.7760599,
+          "schemaVersion": 1,
+          "deviceId": "17209a36-4c34-4fa6-b662-4688bc9a5ade",
+          "epoch": 2
+        }
+      ]
+    },
+    {
+      "check": "negative protocol fixture",
+      "at": "2026-12-03T12:56:44.225311+00:00",
+      "deviceId": "93050196-b5f1-4a2c-94c4-06178dbec401",
+      "fixturePid": 75742,
+      "serverPid": 75773,
+      "peer": "coordinator WebSocket client"
+    },
+    {
+      "check": "call timeout and late result",
+      "at": "2026-12-03T12:56:48.362073+00:00",
+      "producer": "negative protocol fixture",
+      "error": {
+        "code": "device_timeout",
+        "requestId": "a0236bf372574206819beecbc23e6de1"
+      },
+      "rpcExit": 1,
+      "dispatches": 1,
+      "acceptedResults": 0,
+      "serverEvents": [
+        {
+          "event": "call.dispatch",
+          "pid": 75773,
+          "at": 1796302604.348512,
+          "schemaVersion": 1,
+          "deviceId": "93050196-b5f1-4a2c-94c4-06178dbec401",
+          "epoch": 1,
+          "call_id": "501fc9afe219406597b4505d568b9169",
+          "requestId": "a0236bf372574206819beecbc23e6de1",
+          "revision": 1,
+          "messageId": "d407d3a750964da4ad9b77289fabb852"
+        },
+        {
+          "event": "call.released",
+          "pid": 75773,
+          "at": 1796302608.348856,
+          "schemaVersion": 1,
+          "deviceId": "93050196-b5f1-4a2c-94c4-06178dbec401",
+          "epoch": 1,
+          "call_id": "501fc9afe219406597b4505d568b9169",
+          "requestId": "a0236bf372574206819beecbc23e6de1",
+          "revision": 1,
+          "messageId": "d407d3a750964da4ad9b77289fabb852",
+          "pending": 0
+        },
+        {
+          "event": "tool.refused",
+          "pid": 75773,
+          "at": 1796302608.348904,
+          "tool": "get_device_info",
+          "requestId": "a0236bf372574206819beecbc23e6de1",
+          "code": "device_timeout"
+        },
+        {
+          "event": "call.discarded",
+          "pid": 75773,
+          "at": 1796302608.3613608,
+          "schemaVersion": 1,
+          "deviceId": "93050196-b5f1-4a2c-94c4-06178dbec401",
+          "epoch": 1,
+          "requestId": "a0236bf372574206819beecbc23e6de1",
+          "revision": 1,
+          "messageId": "d407d3a750964da4ad9b77289fabb852",
+          "call_id": "501fc9afe219406597b4505d568b9169"
+        }
+      ]
+    },
+    {
+      "check": "in-flight disconnect",
+      "at": "2026-12-03T12:56:48.495375+00:00",
+      "producer": "negative protocol fixture",
+      "error": {
+        "code": "device_disconnected",
+        "requestId": "4f1707733d6a43d5bf6fc4299ae92be4"
+      },
+      "rpcExit": 1,
+      "dispatches": 1,
+      "acceptedResults": 0,
+      "serverEvents": [
+        {
+          "event": "call.dispatch",
+          "pid": 75773,
+          "at": 1796302608.4784331,
+          "schemaVersion": 1,
+          "deviceId": "93050196-b5f1-4a2c-94c4-06178dbec401",
+          "epoch": 1,
+          "call_id": "1898448a6c9c405381d7898f945bc5db",
+          "requestId": "4f1707733d6a43d5bf6fc4299ae92be4",
+          "revision": 1,
+          "messageId": "7ea5a164bc1a41a1a45fc80de0d0b673"
+        },
+        {
+          "event": "call.invalidated",
+          "pid": 75773,
+          "at": 1796302608.4795709,
+          "reason": "disconnect",
+          "schemaVersion": 1,
+          "deviceId": "93050196-b5f1-4a2c-94c4-06178dbec401",
+          "epoch": 1,
+          "call_id": "1898448a6c9c405381d7898f945bc5db",
+          "requestId": "4f1707733d6a43d5bf6fc4299ae92be4",
+          "revision": 1,
+          "messageId": "7ea5a164bc1a41a1a45fc80de0d0b673"
+        },
+        {
+          "event": "call.released",
+          "pid": 75773,
+          "at": 1796302608.479789,
+          "schemaVersion": 1,
+          "deviceId": "93050196-b5f1-4a2c-94c4-06178dbec401",
+          "epoch": 1,
+          "call_id": "1898448a6c9c405381d7898f945bc5db",
+          "requestId": "4f1707733d6a43d5bf6fc4299ae92be4",
+          "revision": 1,
+          "messageId": "7ea5a164bc1a41a1a45fc80de0d0b673",
+          "pending": 0
+        },
+        {
+          "event": "tool.refused",
+          "pid": 75773,
+          "at": 1796302608.479828,
+          "tool": "get_device_info",
+          "requestId": "4f1707733d6a43d5bf6fc4299ae92be4",
+          "code": "device_disconnected"
+        }
+      ]
+    },
+    {
+      "check": "in-flight replacement",
+      "at": "2026-12-03T12:56:48.603434+00:00",
+      "producer": "negative protocol fixture",
+      "error": {
+        "code": "device_disconnected",
+        "requestId": "039a76334ad4447bb75b5e6bcd1eab3a"
+      },
+      "rpcExit": 1,
+      "dispatches": 1,
+      "acceptedResults": 0,
+      "serverEvents": [
+        {
+          "event": "call.dispatch",
+          "pid": 75773,
+          "at": 1796302608.590546,
+          "schemaVersion": 1,
+          "deviceId": "93050196-b5f1-4a2c-94c4-06178dbec401",
+          "epoch": 2,
+          "call_id": "c6f527561b2c48ca8cedaa087cb8b7ab",
+          "requestId": "039a76334ad4447bb75b5e6bcd1eab3a",
+          "revision": 1,
+          "messageId": "eb4e0e918a994c99a040d5e62d02d1ed"
+        },
+        {
+          "event": "call.invalidated",
+          "pid": 75773,
+          "at": 1796302608.59241,
+          "reason": "replaced",
+          "schemaVersion": 1,
+          "deviceId": "93050196-b5f1-4a2c-94c4-06178dbec401",
+          "epoch": 2,
+          "call_id": "c6f527561b2c48ca8cedaa087cb8b7ab",
+          "requestId": "039a76334ad4447bb75b5e6bcd1eab3a",
+          "revision": 1,
+          "messageId": "eb4e0e918a994c99a040d5e62d02d1ed"
+        },
+        {
+          "event": "call.released",
+          "pid": 75773,
+          "at": 1796302608.59258,
+          "schemaVersion": 1,
+          "deviceId": "93050196-b5f1-4a2c-94c4-06178dbec401",
+          "epoch": 2,
+          "call_id": "c6f527561b2c48ca8cedaa087cb8b7ab",
+          "requestId": "039a76334ad4447bb75b5e6bcd1eab3a",
+          "revision": 1,
+          "messageId": "eb4e0e918a994c99a040d5e62d02d1ed",
+          "pending": 0
+        },
+        {
+          "event": "tool.refused",
+          "pid": 75773,
+          "at": 1796302608.592622,
+          "tool": "get_device_info",
+          "requestId": "039a76334ad4447bb75b5e6bcd1eab3a",
+          "code": "device_disconnected"
+        }
+      ]
+    },
+    {
+      "check": "previous epoch sent on replacement",
+      "at": "2026-12-03T12:56:48.709062+00:00",
+      "oldEpoch": 2,
+      "newEpoch": 3,
+      "deviceId": "93050196-b5f1-4a2c-94c4-06178dbec401",
+      "closeCode": 1008
+    },
+    {
+      "check": "heartbeat expiry",
+      "at": "2026-12-03T12:56:54.713063+00:00",
+      "duration": 6.002030083036516,
+      "event": {
+        "event": "device.disconnected",
+        "pid": 75773,
+        "at": 1796302614.712424,
+        "reason": "timeout",
+        "schemaVersion": 1,
+        "deviceId": "93050196-b5f1-4a2c-94c4-06178dbec401",
+        "epoch": 4
+      },
+      "closeCode": 1008
+    },
+    {
+      "check": "MCP transport cancellation",
+      "at": "2026-12-03T12:56:54.890644+00:00",
+      "requestId": "a0f1f7511a8b491cb0b69376a1e36bc2",
+      "epoch": 5,
+      "deviceId": "93050196-b5f1-4a2c-94c4-06178dbec401",
+      "argv": [
+        "python3",
+        "-m",
+        "meadeo_mcp",
+        "--home",
+        "/Users/model/projects/meadeo-mcp/runtime/m4-evidence-8kjbmpv4/private-ftv_ncxt/fixture-control",
+        "rpc",
+        "--url",
+        "http://127.0.0.1:54480",
+        "--method",
+        "tools/call",
+        "--params-json",
+        "{\"name\":\"get_device_info\",\"arguments\":{\"deviceId\":\"93050196-b5f1-4a2c-94c4-06178dbec401\"}}"
+      ],
+      "rpcPid": 76381,
+      "exit": -15,
+      "serverEvents": [
+        {
+          "event": "call.dispatch",
+          "pid": 75773,
+          "at": 1796302614.8807511,
+          "schemaVersion": 1,
+          "deviceId": "93050196-b5f1-4a2c-94c4-06178dbec401",
+          "epoch": 5,
+          "call_id": "0497f750dd7541eeafc1cc7559c2e7cf",
+          "requestId": "a0f1f7511a8b491cb0b69376a1e36bc2",
+          "revision": 1,
+          "messageId": "0323fbf0cfcf43b58a4c791386873cf7"
+        },
+        {
+          "event": "call.released",
+          "pid": 75773,
+          "at": 1796302614.881941,
+          "schemaVersion": 1,
+          "deviceId": "93050196-b5f1-4a2c-94c4-06178dbec401",
+          "epoch": 5,
+          "call_id": "0497f750dd7541eeafc1cc7559c2e7cf",
+          "requestId": "a0f1f7511a8b491cb0b69376a1e36bc2",
+          "revision": 1,
+          "messageId": "0323fbf0cfcf43b58a4c791386873cf7",
+          "pending": 0
+        }
+      ]
+    },
+    {
+      "check": "post-revocation result refused on existing channel",
+      "at": "2026-12-03T12:56:55.085336+00:00",
+      "deviceId": "93050196-b5f1-4a2c-94c4-06178dbec401",
+      "epoch": 5,
+      "requestId": "a4f5478dea6b49a4a58a5a7884815b6c",
+      "call_id": "1fd94f50f2114174b68d14e94fc1ce32",
+      "messageId": "ba6fe7c9a3b141eb8586775e4c528de5",
+      "closeCode": 1008,
+      "observedException": "ConnectionClosedError"
+    },
+    {
+      "check": "revocation after dispatch",
+      "at": "2026-12-03T12:56:55.085551+00:00",
+      "producer": "negative protocol fixture",
+      "error": {
+        "code": "device_disconnected",
+        "requestId": "a4f5478dea6b49a4a58a5a7884815b6c"
+      },
+      "rpcExit": 1,
+      "dispatches": 1,
+      "acceptedResults": 0,
+      "serverEvents": [
+        {
+          "event": "call.dispatch",
+          "pid": 75773,
+          "at": 1796302614.967154,
+          "schemaVersion": 1,
+          "deviceId": "93050196-b5f1-4a2c-94c4-06178dbec401",
+          "epoch": 5,
+          "call_id": "1fd94f50f2114174b68d14e94fc1ce32",
+          "requestId": "a4f5478dea6b49a4a58a5a7884815b6c",
+          "revision": 1,
+          "messageId": "ba6fe7c9a3b141eb8586775e4c528de5"
+        },
+        {
+          "event": "call.invalidated",
+          "pid": 75773,
+          "at": 1796302615.0695949,
+          "reason": "revoked",
+          "schemaVersion": 1,
+          "deviceId": "93050196-b5f1-4a2c-94c4-06178dbec401",
+          "epoch": 5,
+          "call_id": "1fd94f50f2114174b68d14e94fc1ce32",
+          "requestId": "a4f5478dea6b49a4a58a5a7884815b6c",
+          "revision": 1,
+          "messageId": "ba6fe7c9a3b141eb8586775e4c528de5"
+        },
+        {
+          "event": "call.released",
+          "pid": 75773,
+          "at": 1796302615.0697222,
+          "schemaVersion": 1,
+          "deviceId": "93050196-b5f1-4a2c-94c4-06178dbec401",
+          "epoch": 5,
+          "call_id": "1fd94f50f2114174b68d14e94fc1ce32",
+          "requestId": "a4f5478dea6b49a4a58a5a7884815b6c",
+          "revision": 1,
+          "messageId": "ba6fe7c9a3b141eb8586775e4c528de5",
+          "pending": 0
+        },
+        {
+          "event": "tool.refused",
+          "pid": 75773,
+          "at": 1796302615.069785,
+          "tool": "get_device_info",
+          "requestId": "a4f5478dea6b49a4a58a5a7884815b6c",
+          "code": "device_disconnected"
+        }
+      ]
+    },
+    {
+      "check": "revoked device credential reconnect",
+      "at": "2026-12-03T12:56:55.088077+00:00",
+      "http": 401,
+      "requestId": "9f30f11e45244c35aae51c2a728ad9f6",
+      "deviceId": "93050196-b5f1-4a2c-94c4-06178dbec401",
+      "epochBefore": 5,
+      "epochAfter": 5,
+      "dispatches": 0
+    },
+    {
+      "check": "post-revocation direct access",
+      "at": "2026-12-03T12:56:55.259160+00:00",
+      "error": {
+        "code": "device_not_found",
+        "requestId": "4a3856b371214f7aa11ce7101860caf6"
+      },
+      "dispatches": 0
+    },
+    {
+      "check": "restarted agent stopped",
+      "at": "2026-12-03T12:56:55.275259+00:00",
+      "pid": 76234,
+      "exit": 0
+    }
+  ],
+  "discovery": {
+    "issuer": "http://127.0.0.1:54481",
+    "authorization_endpoint": "http://127.0.0.1:54481/auth",
+    "token_endpoint": "http://127.0.0.1:54481/token",
+    "introspection_endpoint": "http://127.0.0.1:54481/token/introspection",
+    "revocation_endpoint": "http://127.0.0.1:54481/token/revocation",
+    "code_challenge_methods_supported": [
+      "S256"
+    ]
+  },
+  "serverPid": 75773,
+  "issuerPid": 75756,
+  "serverExit": 0,
+  "issuerExit": 0,
+  "finishedAt": "2026-12-03T12:56:55.661609+00:00",
+  "redaction": {
+    "valuesChecked": 46,
+    "matches": 0
+  }
+}

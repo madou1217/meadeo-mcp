@@ -1,0 +1,293 @@
+{
+  "requirement": "req_7cefd134e230a72c",
+  "revision": 21,
+  "attempt": 4,
+  "stage": "do",
+  "state": "blocked",
+  "checkedAt": "2026-12-14T09:48:42.239274+00:00",
+  "input": "4500c8249a7ff2eee2f5769f9df26e5b57b34238",
+  "tree": "d21f55abb636c1f92fc5597ea513e219a65fbc81",
+  "acceptedParent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+  "build": "9f1ced43d905b481fa8fc3392e6dc07527ec915579cb88358ee849a5515b41d7",
+  "sourceChanges": false,
+  "native": {
+    "thread": "01a273a0-f427-7550-95bb-bceeffad8430",
+    "turn": "01a273e4-c428-7b60-9d95-9d86b5c366c4",
+    "matchedAccountProjection": 41,
+    "observedModel": "gpt-6.2-astra",
+    "observedEffort": "xhigh",
+    "requestedTier": "fast",
+    "observedTier": null
+  },
+  "evidenceIndex": "runtime/m6-r21-do04/evidence-index.json",
+  "indexSha256": "9df5db04550900129f84f14365b3f86ee32a82e92a54fbdae991509d15c1455c",
+  "commands": [
+    {
+      "entry": "summarize.py mac",
+      "exit": 0,
+      "type": "independent read of Do01 Mac receipts"
+    },
+    {
+      "entry": "linux-run.py",
+      "exit": 1,
+      "error": "lookup_transport_correlation_unavailable",
+      "reached": "source admission only",
+      "qemuStarted": false
+    },
+    {
+      "entry": "bash -n guest-setup.sh / Python AST parse",
+      "exit": 0,
+      "type": "static only"
+    }
+  ],
+  "mac": {
+    "source": "runtime/m6-r21-do01/evidence/mac-complete-attempt.jsonl",
+    "firstAt": 1797237200.060265,
+    "lastAt": 1797237242.960566,
+    "newDeviceExecution": false
+  },
+  "linux": {
+    "businessExit": null,
+    "exportExit": null,
+    "qemuPid": null,
+    "qemuExit": null,
+    "deviceCalls": 0,
+    "logins": 0,
+    "firstFailure": "pre-business lookup transport correlation not available on explicitly authorized surfaces"
+  },
+  "steps": [
+    {
+      "stepIndex": 0,
+      "status": "blocked",
+      "historicalMac": {
+        "startMappings": 7,
+        "example": {
+          "startCall": "ef6a9da3e93244abaa8116cd2540df7f",
+          "request": "48ea8526fda543f1b44d151623a8e111",
+          "commandSha256": "e698753ecbf664d314147d0d80d00235417648035551494f06c6cdf5a89ed2bf",
+          "apiWaitMs": 1000,
+          "runtimeLimitMs": null,
+          "cwd": "sub",
+          "initialState": "succeeded",
+          "initialToolError": false,
+          "initialCliExit": 0,
+          "initialSid": "3f8cb5ac-14a4-4d42-ab5b-c30df8c20347",
+          "sid": "3f8cb5ac-14a4-4d42-ab5b-c30df8c20347",
+          "pid": 48141,
+          "pgid": 48141,
+          "uid": 501,
+          "leaseExpiresAt": 1797237518,
+          "ledger": [
+            [
+              1,
+              "queued"
+            ],
+            [
+              2,
+              "dispatching"
+            ],
+            [
+              3,
+              "dispatched"
+            ],
+            [
+              4,
+              "acknowledged"
+            ],
+            [
+              5,
+              "succeeded"
+            ],
+            [
+              6,
+              "process_final"
+            ]
+          ],
+          "terminal": {
+            "process_state": "exited",
+            "exit_code": 0,
+            "signal": null,
+            "code": null,
+            "group_gone": true
+          }
+        }
+      },
+      "linuxVerified": null,
+      "blockedReason": "No new Linux process mapping"
+    },
+    {
+      "stepIndex": 1,
+      "status": "blocked",
+      "historicalMac": {
+        "pages": [
+          [
+            "stdout",
+            32,
+            262144,
+            7856
+          ],
+          [
+            "stderr",
+            32,
+            262144,
+            7856
+          ]
+        ],
+        "terminal": [
+          {
+            "process_state": "failed",
+            "exit_code": 7,
+            "signal": null,
+            "code": "process_nonzero_exit",
+            "group_gone": true
+          },
+          {
+            "process_state": "timed_out",
+            "exit_code": null,
+            "signal": 15,
+            "code": "process_timed_out",
+            "group_gone": true
+          },
+          {
+            "process_state": "cancelled",
+            "exit_code": null,
+            "signal": 15,
+            "code": "process_cancelled",
+            "group_gone": true
+          }
+        ]
+      },
+      "linuxVerified": null,
+      "blockedReason": "No new Linux output pages and exit statuses"
+    },
+    {
+      "stepIndex": 2,
+      "status": "blocked",
+      "historicalMac": {
+        "writes": [
+          6,
+          6
+        ],
+        "sse": [
+          {
+            "at": 1797237237.037067,
+            "action": "SSE disconnect",
+            "call_id": "faeca63e233e442b91704c3994c4eaba",
+            "requestId": "1e3ec472a4fb46ff8ee516b9d3cbb11b",
+            "after": 0,
+            "events": [
+              [
+                1,
+                "queued"
+              ]
+            ],
+            "nextAfter": null
+          },
+          {
+            "at": 1797237238.158228,
+            "action": "SSE resumed",
+            "call_id": "faeca63e233e442b91704c3994c4eaba",
+            "requestId": "1500ab99b6cd41159ddad341214942ff",
+            "after": 1,
+            "events": [
+              [
+                2,
+                "dispatching"
+              ],
+              [
+                3,
+                "dispatched"
+              ],
+              [
+                4,
+                "acknowledged"
+              ],
+              [
+                5,
+                "succeeded"
+              ],
+              [
+                6,
+                "process_final"
+              ]
+            ],
+            "nextAfter": 6
+          }
+        ]
+      },
+      "linuxVerified": null,
+      "blockedReason": "No new Linux stdin, short wait and lists"
+    },
+    {
+      "stepIndex": 3,
+      "status": "blocked",
+      "historicalMac": {
+        "signals": [
+          {
+            "at": 1797237238.625841,
+            "action": "process.group_signal",
+            "role": "agent",
+            "pid": 48133,
+            "session_id": "33b56a05-e641-4d23-8dc3-7d894aee6c8d",
+            "start_call_id": "b31bb1b29fee4942bad6e4c09919e4e0",
+            "worker": 48375,
+            "pgid": 48375,
+            "signal": "SIGTERM"
+          }
+        ],
+        "groups": [
+          {
+            "at": 1797237239.329466,
+            "action": "independent group observation",
+            "pgid": 48375,
+            "errno": "ESRCH"
+          }
+        ]
+      },
+      "linuxVerified": null,
+      "blockedReason": "No new Linux owned group cancellation and cleanup"
+    },
+    {
+      "stepIndex": 4,
+      "status": "blocked",
+      "historicalMac": {
+        "terminalLedger": [
+          [
+            6,
+            "process_final"
+          ],
+          [
+            6,
+            "process_final"
+          ],
+          [
+            6,
+            "process_final"
+          ],
+          [
+            6,
+            "process_final"
+          ],
+          [
+            6,
+            "process_final"
+          ],
+          [
+            6,
+            "process_final"
+          ],
+          [
+            6,
+            "process_final"
+          ]
+        ]
+      },
+      "linuxVerified": null,
+      "blockedReason": "No new Linux stable ledger and session isolation"
+    }
+  ],
+  "minimumNext": "Approve a narrowly specified one-use observer of the response-only X-Request-Id of the original authenticated get_tool_result RPC (no authorization header, token, new probe or retry), or provide an existing exact join. Require a separate fresh isolated run after admission review; do not match by timing. No old login or request replay.",
+  "noFixtures": true,
+  "noGitSubmission": true,
+  "limits": "cwd is not an OS sandbox; process:exec is bounded by the OS rights of the agent user, not the workspace. No Linux pass, downstream delivery, Review, human acceptance, deployment or release claimed."
+}

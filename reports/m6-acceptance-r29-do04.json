@@ -1,0 +1,303 @@
+{
+  "actual": [
+    {
+      "at": "2026-12-17T01:20:51.811815+00:00",
+      "command": "env -i PATH=/usr/bin:/bin LANG=C /private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -B runtime/m6-r29-do04/ops/inspect_candidate.py --freeze",
+      "rc": 0
+    },
+    {
+      "command": "env -i PATH=/usr/bin:/bin LANG=C /private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -B runtime/m6-r29-do04/ops/mac.py --directory-only 51bdaf63e3ab41a01c153be5b9cfaa1a52dfaf97d020ba07c93c090d87f86893",
+      "once": true,
+      "rc": 0
+    },
+    {
+      "command": "env -i PATH=/usr/bin:/bin LANG=C /private/tmp/meadeo-mac-duallock.ovbLXfPo/venv/bin/python3 -B runtime/m6-r29-do04/ops/inspect_candidate.py",
+      "rc": 0,
+      "readOnly": true
+    }
+  ],
+  "actualBusinessExit": null,
+  "archiveMemberCounts": {
+    "host": 31,
+    "ops": 19,
+    "product": 59
+  },
+  "archives": {
+    "host": "201df3c0f6da8f3e2549ee9de61d6a9b855c1f0828536248892eed8e413a2921",
+    "ops": "8e08dddd3c41ff38db09ae9952a3efc9ba89eb9a1f43247174b8157a8d37228b",
+    "product": "855ba5b0e726143a09cbc1f3a8d126ca402386a9d9ba04277ebce3988f4734e3"
+  },
+  "attempt": 4,
+  "business": "not_run",
+  "callId": null,
+  "changes": {
+    "guest.py": {
+      "new": "0fa9bdafb9e5eb309410e6bd3667f4d96c2d5196f796da77120eac8460aac97e",
+      "old": "4a62b62930aa895390e531f7ba14763338baf84a09dd24205c782dd304dbc4a4"
+    },
+    "inspect_candidate.py": {
+      "new": "d245594a890e2e9869b06fbb6e90fa7eb6851feef69c94cd3b4fc64093847ede",
+      "old": "73f918d028a2190ad8d1fbbc6af783d110ecbd685af0632175de1450dd7ff0b2"
+    },
+    "lifecycle.py": {
+      "new": "180ca9bddef45eb526d0bc349811d8c35c55ebff44bd3a4ee4e4f33258083e67",
+      "old": "0aaa0971cdd3869e4d05e983eb7b20f4fad9ea5604688a48b91aaaba4472b70d"
+    },
+    "mac.py": {
+      "new": "f9251a3a325fdfc01c96793bb70dec72d900b0688bd9f3e1574b142dcdb4cfca",
+      "old": "7fb70a7aa4c6a4fea5fd56393109283b1143074f086a339ff56eeb1683e93041"
+    },
+    "platform_roles.py": {
+      "new": "00cb0b3699f4d0a1b084fc75ecb1397b38d88cd42a2c95c7647adf9fcd5874f8",
+      "old": "e3953c6a29036298cd2c1c7f6f2a12512ecb4d04eae23238341aff8c776348f9"
+    },
+    "private_parent.py": {
+      "new": "3e81b48dcb1b42b57450da11af6467d8e1453ef03861ab5966ceaf5aaefa4f2f",
+      "old": "6a67f21e796abac2083176b003172478b937a5fe6a43ea8116c766ddf91bffb6"
+    },
+    "seal.py": {
+      "new": "b7d2264f46e28847b87306e1c587d0c32ec84c4ec1a8a0c3d3ca5b10fb4fc521",
+      "old": "2c07cfd3fec3c67c48e5e464b469df8537a0cac4fd0776559c7d155cf34382c4"
+    },
+    "summarize.py": {
+      "new": "3932ea901db783efa9174cd1d2f60a8f2e8a33f18652da858e027aba61638b81",
+      "old": "0f8a9cc25710825336ee6eac99dd2c8038b9963ec823dab0deb889c1bdfd9181"
+    },
+    "workspace_check.py": {
+      "new": "b11820891d75ff6fc5b4e7e351d81cc6e5e7df216d33eb212a838bcc9d1a361e",
+      "old": "69fd24286e124041e74396605f533b8bb50dc7e09e2d82d08198cb2321beab0a"
+    }
+  },
+  "currentScope": "New operations only; sealed offline prerequisites and one empty-directory lifecycle; no fixtures, terminals, controller, services, OAuth, live device actions, VM or business ticket.",
+  "date": "2026-12-17",
+  "deviceActions": [],
+  "devicePgid": null,
+  "devicePid": null,
+  "directory": {
+    "beforeSha256": "e064b7fd53afe74d61f73e3eda1c6351df7a305def5310c4914c4f34093d2290",
+    "cleanup": "original_inode_unlinked",
+    "coreLimit": 0,
+    "kind": "directory-only",
+    "preflight": "c9eee822fb5993fd97515f27c24281f19b5b7efe65325365cd65b71159e194c1",
+    "proof": {
+      "absoluteLstat": 2,
+      "child": [
+        16777233,
+        1243438606,
+        16832,
+        501,
+        20
+      ],
+      "childAfter": [
+        16777233,
+        1243438606,
+        16832,
+        501,
+        20
+      ],
+      "empty": true,
+      "nlinkAfter": 2,
+      "nlinkBefore": 2,
+      "parent": [
+        16777233,
+        265310,
+        16872,
+        501,
+        20
+      ],
+      "parentAfter": [
+        16777233,
+        265310,
+        16872,
+        501,
+        20
+      ],
+      "parentFdStat": 2,
+      "rmdirRc": 0
+    },
+    "rc": 0,
+    "roles": 0,
+    "seal": "51bdaf63e3ab41a01c153be5b9cfaa1a52dfaf97d020ba07c93c090d87f86893",
+    "storage": "private-directory"
+  },
+  "fixture": null,
+  "flowSha256": "deb188a24cd89c4fed32ba79a4376df40aaa0fdecfefd766a0b94af4476ea870",
+  "history": {
+    "delta": "Only reports/m6-acceptance-r29-do03.json added to previous checkpoint.",
+    "dependencies": {
+      "M2": {
+        "receiptObject": "5aaa06913328b60620f719fa371c8d0fca99a127",
+        "source": "389a158d58d1253e4449954dfbafac2e703c37bd"
+      },
+      "M7": {
+        "receiptObject": "329b0853c45cb72b267175839a21daf01a4d8ad3",
+        "source": "b2bce694005e40043eb09b066ba6dc3af48e1edd"
+      },
+      "M8": {
+        "receiptObject": "b33eb50f8ad82bb22476090668733aff1e2c91c8",
+        "source": "5e34dceb83f4a92d4db47526d22989a02e500cec"
+      }
+    },
+    "do03": "Consumed once; manager/controller exit 1 (control/rejected_or_unconfirmed, diagnostic null); roles and storage unconfirmed. Management session 68426 and controller 22457 are not product handles.",
+    "do03Added": {
+      "evidence/mac-control.json": "f0b7e9952b25c6762fdf2dfb230c5397af2a413aacbe73ae4e3c9a7e0c9e4eae",
+      "evidence/mac-controller-owner.json": "f4e780eb21fb311e35ffdc9d2a401d82d5562ecb9054ca0794de92361912c9ab",
+      "mac-launch-once": "fe0528eb381f21b6932606c2c0609fe837cea1c2fe74acfb2a4bd66a3f7e6e19"
+    },
+    "do03Report": "ff6beb47ea52ecd67cb06fa797bd05e2ccb552406aa2a025cbbb056db33a7e9a",
+    "firstAudit": "Clean env without HOME: rc 1; three .DS_Store extra. git check-ignore with original passwd HOME confirmed configured global ignore; canonical 213-path check rc 0.",
+    "ignored": "Ignored runtime, caches, three .DS_Store and reports/local-final-public.json separate from checkpoint; not cleaned.",
+    "m13Impact": "M13 search, shared device channel, workspace and drains retained, not an M6 acceptance.",
+    "precedingInput": "9497663b4a0c52473531904397064e531679f5cf",
+    "priorArchives": {
+      "m6-r28-do03": {
+        "archiveFiles": {
+          "host": 31,
+          "ops": 19,
+          "product": 59
+        },
+        "index": "ec59caaae6a7eb784b5aab597fa7a6c23b05828877052bc9d80ef3df0b25bcb1",
+        "report": "6217ac3a12ac29582be8522d272254bf55322155d48c6ed72bd92ae5b70e6b79",
+        "verifiedMembers": 39
+      },
+      "m6-r29-do01": {
+        "archiveFiles": {
+          "host": 31,
+          "ops": 19,
+          "product": 59
+        },
+        "index": "463c4cd86d7c797444ee27c6b6627725ee7aaef5c246e17cfd1a4f14668db60a",
+        "report": "8258615870b14d785f03a8e950a428406f2ff443c6a287928af0933dece968ba",
+        "verifiedMembers": 42
+      },
+      "m6-r29-do02": {
+        "archiveFiles": {
+          "host": 31,
+          "ops": 19,
+          "product": 59
+        },
+        "index": "4791c01c6ab6b9464a45b1a5024afb5edc3f814aa3470af7f29c3628c1011a4f",
+        "report": "c43ea737caf8eaf3a56ed6c7659ef0561883035b4b5b2b9ecba2f2bebf5ac6c7",
+        "verifiedMembers": 42
+      }
+    }
+  },
+  "independentManagementObservations": [
+    "Management (not Do04) observed disappearance of controller/group 22457, one candidate with zero-size owners, no observed role layout/open files. Old business directory identity missing; no retrospective cleanup claim or investigation.",
+    "Management-only Darwin peer probe: after shutdown(SHUT_WR) peer PID valid; full close produced errno 57. Not a Do03 child errno. Sandbox openpty failed in separate management observation; inherited directory FD / locked Node probes succeeded there."
+  ],
+  "index": "runtime/m6-r29-do04/evidence-index.json",
+  "input": {
+    "additionalSource": [],
+    "checkpointPaths": 213,
+    "input": "efc81627f73d6cf1f56d62b13aa64ea1a2a3bd8f",
+    "modifiedAndAdded": {},
+    "parent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+    "sharedHead": "75d60feaa047e3c5bd90d552a229f6a042340d00",
+    "tree": "6b6dcbfe3de71be6870f4c48ef20ed155a4ce54c"
+  },
+  "linux": "not started; requires separate authorization after independently closed Mac business audit",
+  "next": "Independently verify index, exact worktree/diffs, seal, directory-only closure and bootstrap/PTY/ownership design before any separately approved once-only Mac business. No publication or approval here.",
+  "preflight": {
+    "closureSha256": "bbed6a2a6180d2a0c9b297ac3eb1fbc5bf6072f57b4298485414c17e5549f383",
+    "details": "runtime/m6-r29-do04/evidence/static-check.json",
+    "macNode": {
+      "binSha256": "d43ee9b814f9cfa96b87fb42325cedeecd7f16d4e3883f823dcf3f4073241cc9",
+      "execPath": "/opt/homebrew/Cellar/node/26.15.0/bin/node",
+      "libSha256": "7f00017e783da288ca1830c064c7beebc5ed3e7ddf6bf7bf81101baa54364d78",
+      "loadedLib": "/opt/homebrew/Cellar/node/26.15.0/lib/libnode.147.dylib",
+      "version": "v26.15.0"
+    },
+    "media": {
+      "debianMembers": 155,
+      "local": 7,
+      "manifest": "bce065c6117f334b89ba0c82eceb664bee64a882c86d3b6bde0be6f1ee67bb10",
+      "provenance": "Supplied offline index and locks; no online signature or environment execution.",
+      "published": 8,
+      "uvicornSources": {
+        "config": "e408eb850d02b6501816adbc80c6f1c8aa0fb34a19ab9e041d162c15ba8e1285",
+        "websockets": "6694705fa9d290cae88c268082a0198de028331640a095bd6df52fbf238bb141"
+      },
+      "warningLine": 41,
+      "wheelMembers": 29
+    },
+    "networkProfile": "2d39384c441ba268c4fe1ac2d5ac37e0b29a752c4183b6c28b9d9ef7ac97eb4a",
+    "pythonLock": {
+      "action": "dual-lock admission",
+      "build": {
+        "buildSha": "5d9bc137b994266ac7f5ac7eb3ea5121b7339f33ffdbf0eeb3078f4af8754ed5",
+        "buildShaType": "python-source-sha256",
+        "service": "meadeo-server",
+        "version": "0.1.0"
+      },
+      "distributionCount": 29,
+      "lockSha256": {
+        "locks/m0/sdk.txt": "4124f01d2135004efb647fa7e488731f5baf05a7cc6b7598fea0c086719ea0ab",
+        "locks/m4/websockets.txt": "7121c777d4260672f95a481a48c43211bd6fa6f5a76c9e4155b987ee73b08f7c"
+      },
+      "mcp": "2.3.0",
+      "node": "v26.15.0",
+      "python": "3.13.18",
+      "rc": 0,
+      "transports": [
+        "WebSocketProtocol",
+        "websockets.asyncio.client.connect"
+      ],
+      "websockets": "17.4"
+    },
+    "seal": "51bdaf63e3ab41a01c153be5b9cfaa1a52dfaf97d020ba07c93c090d87f86893",
+    "staticSha256": "c9eee822fb5993fd97515f27c24281f19b5b7efe65325365cd65b71159e194c1"
+  },
+  "processSessionId": null,
+  "productBuild": "5d9bc137b994266ac7f5ac7eb3ea5121b7339f33ffdbf0eeb3078f4af8754ed5",
+  "requirement": "req_7cefd134e230a72c",
+  "reviewerHandoff": "runtime/m6-r29-do04/evidence/reviewer-handoff.md",
+  "revision": 29,
+  "rolesStarted": false,
+  "scopeBoundary": "No proof for process start/cursors/exit codes, stdin, SSE, cleanup or invalid_cursor+12s; no claim of OS containment or physical erasure.",
+  "serviceListenersObserved": null,
+  "stage": "do",
+  "stageRequest": {
+    "account": "#41",
+    "actualNativeReceipt": null,
+    "effort": "xhigh",
+    "identitySource": "dispatch request only; no native receipt observed or fallback requested",
+    "model": "gpt-6.2-astra",
+    "tier": "fast"
+  },
+  "staticChanges": [
+    "Half-close and retain parent peer through normal/exceptional reap; verify child peer PID and per-attempt digest; diagnostic and PTY close-on-exec in controller; provision child inherits only dedicated stdio.",
+    "One parent-opened exclusive anonymous pair for both user prompts; exact prompt and ECHO-off required per write. No plaintext fallback, role or browser policy change, Linux still opens its own PTY.",
+    "Pre-subprocess fsynced identity records: locked empty root, parent, intended ticket bytes/hash+inode, and owners; publish same inode under final name only after gates. Bounded diagnostic pipe; boot refusal vs role entry vs unknown distinguished. Require independently mapped PGID absence and journal identity before pre-entry retirement.",
+    "Successful Mac audit gate additionally checks entry, matching identities, ticket, directory retirement and both ENOENT observations. Original process flow, seven-group conditions and browser/network restrictions not relaxed."
+  ],
+  "status": "blocked",
+  "steps": [
+    {
+      "missing": "No authorized Mac start or device mappings",
+      "status": "blocked",
+      "stepIndex": 0
+    },
+    {
+      "missing": "No two-stream pages, cursor errors, nonzero, signal or timeout observations",
+      "status": "blocked",
+      "stepIndex": 1
+    },
+    {
+      "missing": "No stdin round trip, product session list or short wait/SSE observation",
+      "status": "blocked",
+      "stepIndex": 2
+    },
+    {
+      "missing": "No authorized process group or independent disappearance",
+      "status": "blocked",
+      "stepIndex": 3
+    },
+    {
+      "missing": "No seven-group and cross-session audit, Mac not closed; Linux not authorized",
+      "status": "blocked",
+      "stepIndex": 4
+    }
+  ],
+  "ticketIssued": false
+}

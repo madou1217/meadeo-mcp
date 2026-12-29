@@ -1,0 +1,4679 @@
+{
+  "requirement": "req_e4e643392799dd49",
+  "revision": 8,
+  "stage": "do",
+  "at": "2026-12-03T19:33:19.133810+00:00",
+  "source": {
+    "gitObjectType": "tree",
+    "tree": "086a566966b20c46c0fc41b90f794e4844e70006",
+    "files": 134,
+    "parentCandidate": "0c7d07a319631e8cf0af2e533a2470f6179451de",
+    "diffCheckExit": 0,
+    "changes": [
+      "M\tdocs/M4-agent.md",
+      "M\tmeadeo_mcp/agent_drain.py",
+      "M\tmeadeo_mcp/server/commands.py",
+      "M\tmeadeo_mcp/server/httpd.py",
+      "A\tmeadeo_mcp/server/legacy_cleanup.py",
+      "M\tmeadeo_mcp/server/oauth.py",
+      "M\tscripts/accept_m5.py",
+      "A\tscripts/accept_m5_legacy_cleanup.py",
+      "M\ttests/test_m4.py"
+    ],
+    "build": {
+      "service": "meadeo-server",
+      "version": "0.1.0",
+      "buildSha": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+      "buildShaType": "python-source-sha256"
+    }
+  },
+  "sourceArchive": {
+    "path": "runtime/m5-r8/source-for-review.tar.gz",
+    "bytes": 572924,
+    "sha256": "66a37eb592b8dc137de8cc4ae2eb642802123d7fdce3a764c049d847f32e976e"
+  },
+  "evidenceArchive": {
+    "path": "runtime/m5-r8/acceptance-evidence.tar.gz",
+    "bytes": 372909,
+    "sha256": "4deb48be8c821052f5277ab765681725cfe8444d5b26742d960d82afaa015190"
+  },
+  "native": {
+    "account": {
+      "id": 43,
+      "provider": "codex",
+      "email": "madou1217@live.com"
+    },
+    "plan": {
+      "run": "stage_6bcea1e9ea3c1549",
+      "thread": "01a23d55-ee34-77e3-877a-52771bd02c1d",
+      "requested": {
+        "model": "gpt-6.2-sol",
+        "accountRef": "acct_a02b6010ad8185f9b2d8",
+        "reasoningEffort": "xhigh",
+        "serviceTier": "fast"
+      },
+      "turnContext": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh",
+        "cwd": "/Users/model/projects/meadeo-mcp",
+        "turn_id": "01a23d55-ee59-7881-a1c1-f49ed0f975a5",
+        "service_tier": null
+      },
+      "observed": {
+        "provider": "codex",
+        "accountRef": "acct_a02b6010ad8185f9b2d8",
+        "model": "gpt-6.2-sol",
+        "reasoningEffort": "xhigh",
+        "serviceTier": "priority",
+        "evidenceSource": "codex.thread + verified account + rollout.turn_context"
+      },
+      "turnRecordSha256": "1a77061ad4c8f6659e0b989134dbece004cfaaaf9df748245eaa4a8895756211"
+    },
+    "do": {
+      "run": "stage_9f95cd451b3f5e74",
+      "thread": "01a23d57-a1ce-7343-b291-15bf517a238f",
+      "requested": {
+        "model": "gpt-6.2-astra",
+        "accountRef": "acct_a02b6010ad8185f9b2d8",
+        "reasoningEffort": "xhigh",
+        "serviceTier": "fast"
+      },
+      "turnContext": {
+        "model": "gpt-6.2-astra",
+        "effort": "xhigh",
+        "cwd": "/Users/model/projects/meadeo-mcp",
+        "turn_id": "01a23d57-a201-7d20-8173-72e36bf33fd0",
+        "service_tier": null
+      },
+      "observed": {
+        "provider": "codex",
+        "accountRef": "acct_a02b6010ad8185f9b2d8",
+        "model": "gpt-6.2-astra",
+        "reasoningEffort": "xhigh",
+        "serviceTier": "priority",
+        "evidenceSource": "codex.thread + verified account + rollout.turn_context"
+      },
+      "turnRecordSha256": "31a1a8e6c8751c7d2f71ff7aa0282724b92b53139d861a1d37fc1870ceff5a53"
+    }
+  },
+  "independentReview": "pending",
+  "prerequisites": [
+    "389a158d58d1253e4449954dfbafac2e703c37bd",
+    "b2bce694005e40043eb09b066ba6dc3af48e1edd",
+    "5e34dceb83f4a92d4db47526d22989a02e500cec"
+  ],
+  "steps": [
+    {
+      "stepIndex": 0,
+      "origin": "保留已确认 a1，本轮经 MCP 复验",
+      "input": "0c7d07a319631e8cf0af2e533a2470f6179451de",
+      "commands": [
+        {
+          "attempt": "a1-unit",
+          "receipt": "runtime/m5-r7/a1-unit.json",
+          "command": [
+            "python3",
+            "-m",
+            "unittest",
+            "test_m5.ReadContract",
+            "-v"
+          ],
+          "started": 1796323803.775103,
+          "elapsedSeconds": 0.28,
+          "exit": 0
+        },
+        {
+          "label": "eight-tools-final",
+          "receipt": "runtime/m5-r8/eight-tools-final.json",
+          "log": "runtime/m5-r8/eight-tools-final.log",
+          "command": [
+            "python3",
+            "scripts/accept_m5.py",
+            "--report",
+            "runtime/m5-r8/eight-tools-final-data.json"
+          ],
+          "started": 1796326130.594576,
+          "elapsedSeconds": 45.443,
+          "exit": 0
+        }
+      ],
+      "output": {
+        "readWindow": [
+          {
+            "rpcId": "720cd706452647f98390368bae736c95",
+            "requestId": "a7243050e94a45d5bee192f6adbd9848",
+            "callId": "f94e76564b8f44b9a033c299cd83cacf",
+            "agentPid": 16882,
+            "epoch": 4,
+            "messageId": "0da1f87583414092bf8e0d9de18bad13",
+            "exit": 0,
+            "response": {
+              "content": "alpha\ngamm",
+              "contentType": "text",
+              "encoding": "utf-8",
+              "hasMore": true,
+              "mode": 384,
+              "nextOffset": 10,
+              "offset": 0,
+              "path": "acceptance.txt",
+              "returnedBytes": 10,
+              "sha256": "17cbbec0b19b84e7729ef8bba7e45944bfa331f56fa873b4e796d1730b8f953f",
+              "size": 12,
+              "type": "file",
+              "workspaceId": "c1f6c99e-1e6b-4c90-a494-dd7090948f26",
+              "workspaceRevision": 1,
+              "permission": "read",
+              "call_id": "f94e76564b8f44b9a033c299cd83cacf",
+              "requestId": "a7243050e94a45d5bee192f6adbd9848",
+              "deviceId": "0eb70242-33e6-4b48-b134-18d03a9d55bb",
+              "messageId": "0da1f87583414092bf8e0d9de18bad13",
+              "epoch": 4,
+              "schemaVersion": 1,
+              "revision": 1,
+              "state": "succeeded"
+            }
+          },
+          {
+            "rpcId": "bcaa0685e4e74e34954c8fd779f90e21",
+            "requestId": "a950528b438f46ddbdcb652b619e1c50",
+            "callId": "72c8c53fd44c44e0b7daa48f3dd8cb5d",
+            "agentPid": 16882,
+            "epoch": 4,
+            "messageId": "edbf566971ca4e75a3ebec884e41d688",
+            "exit": 0,
+            "response": {
+              "content": "a\n",
+              "contentType": "text",
+              "encoding": "utf-8",
+              "hasMore": false,
+              "mode": 384,
+              "nextOffset": 12,
+              "offset": 10,
+              "path": "acceptance.txt",
+              "returnedBytes": 2,
+              "sha256": "17cbbec0b19b84e7729ef8bba7e45944bfa331f56fa873b4e796d1730b8f953f",
+              "size": 12,
+              "type": "file",
+              "workspaceId": "c1f6c99e-1e6b-4c90-a494-dd7090948f26",
+              "workspaceRevision": 1,
+              "permission": "read",
+              "call_id": "72c8c53fd44c44e0b7daa48f3dd8cb5d",
+              "requestId": "a950528b438f46ddbdcb652b619e1c50",
+              "deviceId": "0eb70242-33e6-4b48-b134-18d03a9d55bb",
+              "messageId": "edbf566971ca4e75a3ebec884e41d688",
+              "epoch": 4,
+              "schemaVersion": 1,
+              "revision": 1,
+              "state": "succeeded"
+            }
+          }
+        ],
+        "batch": {
+          "tool": "read_multiple_files",
+          "rpcId": "d73cec9ee04e42f2be5c2180b0692ac1",
+          "requestIds": [
+            "545a9eed68b2417782934a3630fc3b48"
+          ],
+          "role": "client",
+          "exit": 0,
+          "isError": false,
+          "arguments": {
+            "deviceId": "0eb70242-33e6-4b48-b134-18d03a9d55bb",
+            "workspaceId": "c1f6c99e-1e6b-4c90-a494-dd7090948f26",
+            "paths": [
+              "first",
+              "cjk",
+              "one",
+              "cjk",
+              "empty",
+              "sub",
+              "missing",
+              "binary"
+            ]
+          },
+          "response": {
+            "files": [
+              {
+                "content": {
+                  "utf8Bytes": 8191,
+                  "sha256": "d691798dcd3bab9099e84b4cbc484caef67262d1ef5dca83330d07f5ce4740dd"
+                },
+                "contentType": "text",
+                "encoding": "utf-8",
+                "hasMore": false,
+                "mode": 384,
+                "nextOffset": 8191,
+                "offset": 0,
+                "path": "first",
+                "returnedBytes": 8191,
+                "sha256": "d691798dcd3bab9099e84b4cbc484caef67262d1ef5dca83330d07f5ce4740dd",
+                "size": 8191,
+                "type": "file"
+              },
+              {
+                "content": "",
+                "contentType": "text",
+                "encoding": "utf-8",
+                "hasMore": true,
+                "mode": 384,
+                "nextOffset": 0,
+                "offset": 0,
+                "path": "cjk",
+                "returnedBytes": 0,
+                "sha256": "24020535da021e7ff093482e873aba57e3b55dd01e52bfd001029d05ad6b9d10",
+                "size": 12,
+                "type": "file"
+              },
+              {
+                "content": "x",
+                "contentType": "text",
+                "encoding": "utf-8",
+                "hasMore": false,
+                "mode": 384,
+                "nextOffset": 1,
+                "offset": 0,
+                "path": "one",
+                "returnedBytes": 1,
+                "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+                "size": 1,
+                "type": "file"
+              },
+              {
+                "content": "",
+                "contentType": "text",
+                "encoding": "utf-8",
+                "hasMore": true,
+                "mode": 384,
+                "nextOffset": 0,
+                "offset": 0,
+                "path": "cjk",
+                "returnedBytes": 0,
+                "sha256": "24020535da021e7ff093482e873aba57e3b55dd01e52bfd001029d05ad6b9d10",
+                "size": 12,
+                "type": "file"
+              },
+              {
+                "content": "",
+                "contentType": "text",
+                "encoding": "utf-8",
+                "hasMore": false,
+                "mode": 384,
+                "nextOffset": 0,
+                "offset": 0,
+                "path": "empty",
+                "returnedBytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "size": 0,
+                "type": "file"
+              },
+              {
+                "code": "unsafe_file",
+                "path": "sub"
+              },
+              {
+                "code": "not_found",
+                "path": "missing"
+              },
+              {
+                "content": "",
+                "contentType": "binary",
+                "encoding": "base64",
+                "hasMore": true,
+                "mode": 384,
+                "nextOffset": 0,
+                "offset": 0,
+                "path": "binary",
+                "returnedBytes": 0,
+                "sha256": "c00b4d3c929cb5cc316691ed4636f634576f2c9b2954767234c5274e9dde185d",
+                "size": 2,
+                "type": "file"
+              }
+            ],
+            "hasMore": false,
+            "nextOffset": 8,
+            "offset": 0,
+            "workspaceId": "c1f6c99e-1e6b-4c90-a494-dd7090948f26",
+            "workspaceRevision": 1,
+            "permission": "read",
+            "call_id": "6bc399b87c214be4921ac51ed2753aa9",
+            "requestId": "545a9eed68b2417782934a3630fc3b48",
+            "deviceId": "0eb70242-33e6-4b48-b134-18d03a9d55bb",
+            "messageId": "9aee27fd499d4b42994099aa3d21f64f",
+            "epoch": 4,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        },
+        "budget": 8192
+      },
+      "next": "a2"
+    },
+    {
+      "stepIndex": 1,
+      "origin": "保留已确认 a2，本轮经 MCP 复验",
+      "input": "a2-final 与冻结源码",
+      "commands": [
+        {
+          "attempt": "a2-final",
+          "receipt": "runtime/m5-r7/a2-final.json",
+          "command": [
+            "python3",
+            "-m",
+            "unittest",
+            "test_m5.MutationOrdering",
+            "test_m5.PublicationFault",
+            "-v"
+          ],
+          "started": 1796323866.058681,
+          "elapsedSeconds": 0.346,
+          "exit": 0
+        },
+        {
+          "label": "eight-tools-final",
+          "receipt": "runtime/m5-r8/eight-tools-final.json",
+          "log": "runtime/m5-r8/eight-tools-final.log",
+          "command": [
+            "python3",
+            "scripts/accept_m5.py",
+            "--report",
+            "runtime/m5-r8/eight-tools-final-data.json"
+          ],
+          "started": 1796326130.594576,
+          "elapsedSeconds": 45.443,
+          "exit": 0
+        },
+        {
+          "label": "cas-frozen",
+          "receipt": "runtime/m5-r8/cas-frozen.json",
+          "log": "runtime/m5-r8/cas-frozen.log",
+          "command": [
+            "python3",
+            "runtime/m5-r8/cas.py"
+          ],
+          "started": 1796326223.075401,
+          "elapsedSeconds": 7.588,
+          "exit": 0
+        }
+      ],
+      "output": {
+        "write": {
+          "rpcId": "b53240610051432d9bdf71add512e702",
+          "requestId": "c4a31f813a6e4af79029e27972fddf1e",
+          "callId": "3e7da1d8b9124e44a5229069a73338ae",
+          "agentPid": 16882,
+          "epoch": 4,
+          "messageId": "d17a439fd53746f1a3c1a802d363ca8b",
+          "exit": 0,
+          "response": {
+            "afterBytes": 11,
+            "afterSha256": "e49c81e2d2f84e259d40e2fb8192f3bcd198b355184845d76d8f58807d0d78ee",
+            "beforeBytes": null,
+            "beforeSha256": null,
+            "operation": "rewrite",
+            "path": "acceptance.txt",
+            "workspaceId": "c1f6c99e-1e6b-4c90-a494-dd7090948f26",
+            "workspaceRevision": 1,
+            "permission": "write",
+            "call_id": "3e7da1d8b9124e44a5229069a73338ae",
+            "requestId": "c4a31f813a6e4af79029e27972fddf1e",
+            "deviceId": "0eb70242-33e6-4b48-b134-18d03a9d55bb",
+            "messageId": "d17a439fd53746f1a3c1a802d363ca8b",
+            "epoch": 4,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        },
+        "move": {
+          "rpcId": "506f306f07c94e2db06d0b1d555ee9dd",
+          "requestId": "e24aed8008c54148ae3951f786d43fd5",
+          "callId": "4cf925c4004044c9ac1ca48b0566d045",
+          "agentPid": 16882,
+          "epoch": 4,
+          "messageId": "a53cfcf9a4d0421f8b596c97e7ce7cce",
+          "exit": 0,
+          "response": {
+            "afterBytes": 12,
+            "afterSha256": "17cbbec0b19b84e7729ef8bba7e45944bfa331f56fa873b4e796d1730b8f953f",
+            "beforeBytes": 12,
+            "beforeSha256": "17cbbec0b19b84e7729ef8bba7e45944bfa331f56fa873b4e796d1730b8f953f",
+            "operation": "move_file",
+            "path": "sub/final",
+            "source": "acceptance.txt",
+            "workspaceId": "c1f6c99e-1e6b-4c90-a494-dd7090948f26",
+            "workspaceRevision": 1,
+            "permission": "write",
+            "call_id": "4cf925c4004044c9ac1ca48b0566d045",
+            "requestId": "e24aed8008c54148ae3951f786d43fd5",
+            "deviceId": "0eb70242-33e6-4b48-b134-18d03a9d55bb",
+            "messageId": "a53cfcf9a4d0421f8b596c97e7ce7cce",
+            "epoch": 4,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        },
+        "modeBefore": 384,
+        "modeAfter": 384,
+        "conflictEvidence": "runtime/m5-r8/cas-data.json"
+      },
+      "next": "a3"
+    },
+    {
+      "stepIndex": 2,
+      "origin": "保留已确认 a3，本轮经 MCP 复验",
+      "input": "a3-unit 与冻结源码",
+      "commands": [
+        {
+          "attempt": "a3-unit",
+          "receipt": "runtime/m5-r7/a3-unit.json",
+          "command": [
+            "python3",
+            "-m",
+            "unittest",
+            "test_m5.ExactEdit",
+            "test_m5.ResultVisibility",
+            "-v"
+          ],
+          "started": 1796323871.3410811,
+          "elapsedSeconds": 0.21,
+          "exit": 0
+        },
+        {
+          "label": "eight-tools-final",
+          "receipt": "runtime/m5-r8/eight-tools-final.json",
+          "log": "runtime/m5-r8/eight-tools-final.log",
+          "command": [
+            "python3",
+            "scripts/accept_m5.py",
+            "--report",
+            "runtime/m5-r8/eight-tools-final-data.json"
+          ],
+          "started": 1796326130.594576,
+          "elapsedSeconds": 45.443,
+          "exit": 0
+        }
+      ],
+      "output": {
+        "edited": {
+          "rpcId": "c4eea5cc1c4144d5a3eb2ac4d984f3c5",
+          "requestId": "8e0274f199874133bfc299dcd1c26415",
+          "callId": "25f14f3a26824782a6357509578bdc65",
+          "agentPid": 16882,
+          "epoch": 4,
+          "messageId": "57da650798a9403ea1025b306b08abaa",
+          "exit": 0,
+          "response": {
+            "afterBytes": 12,
+            "afterSha256": "17cbbec0b19b84e7729ef8bba7e45944bfa331f56fa873b4e796d1730b8f953f",
+            "beforeBytes": 11,
+            "beforeSha256": "e49c81e2d2f84e259d40e2fb8192f3bcd198b355184845d76d8f58807d0d78ee",
+            "diff": "--- a/acceptance.txt\n+++ b/acceptance.txt\n@@ -2,1 +2,1 @@\n-beta\n+gamma\n",
+            "matchCount": 1,
+            "operation": "edit_block",
+            "path": "acceptance.txt",
+            "workspaceId": "c1f6c99e-1e6b-4c90-a494-dd7090948f26",
+            "workspaceRevision": 1,
+            "permission": "write",
+            "call_id": "25f14f3a26824782a6357509578bdc65",
+            "requestId": "8e0274f199874133bfc299dcd1c26415",
+            "deviceId": "0eb70242-33e6-4b48-b134-18d03a9d55bb",
+            "messageId": "57da650798a9403ea1025b306b08abaa",
+            "epoch": 4,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "succeeded"
+          }
+        },
+        "repeat": {
+          "rpcId": "ba685aa465074a3faa496a6ef495c28c",
+          "requestId": "3a620f60ac45406e8e360c5de5e10518",
+          "callId": "a4456e98f3c942f6bb5302693136e2ad",
+          "agentPid": 16882,
+          "epoch": 4,
+          "messageId": "e89746e4ead84e00b3772252cbd3e4c2",
+          "exit": 1,
+          "response": {
+            "beforeBytes": 12,
+            "beforeSha256": "17cbbec0b19b84e7729ef8bba7e45944bfa331f56fa873b4e796d1730b8f953f",
+            "code": "match_count_mismatch",
+            "matchCount": 0,
+            "workspaceId": "c1f6c99e-1e6b-4c90-a494-dd7090948f26",
+            "workspaceRevision": 1,
+            "permission": "write",
+            "call_id": "a4456e98f3c942f6bb5302693136e2ad",
+            "requestId": "3a620f60ac45406e8e360c5de5e10518",
+            "deviceId": "0eb70242-33e6-4b48-b134-18d03a9d55bb",
+            "messageId": "e89746e4ead84e00b3772252cbd3e4c2",
+            "epoch": 4,
+            "schemaVersion": 1,
+            "revision": 1,
+            "state": "failed"
+          }
+        },
+        "writeOnlyHistory": {
+          "legacyCall": "f5a28aa6931b4c1fad96fb56427e4d38",
+          "writerCall": "811464d57b0747968c448c5edbbfe096",
+          "restrictedCall": "d5c9d5c3b34143bbb1a9f3647acb4c5e",
+          "updated": {
+            "rootStatus": "confirmed",
+            "workspaceId": "17f1589b-b16d-4e7c-9793-0644d8a99f06",
+            "owner": "a87591ac-5879-4bc5-a23f-79223c039963",
+            "subject": "a87591ac-5879-4bc5-a23f-79223c039963",
+            "requestedPath": "/Users/model/projects/meadeo-mcp/runtime/m5-private-9ww3ws_9/workspace",
+            "permissions": [
+              "read"
+            ],
+            "deviceId": "0eb70242-33e6-4b48-b134-18d03a9d55bb",
+            "instanceId": "2372a5bc-a664-47d2-ac00-fd8ad5abf610",
+            "issuer": "http://127.0.0.1:54542",
+            "approvedBy": "1503fdaa-05b8-4a4a-84b8-233cb8b9a0e7",
+            "label": "access lifecycle",
+            "canonicalRoot": "/Users/model/projects/meadeo-mcp/runtime/m5-private-9ww3ws_9/workspace",
+            "status": "active",
+            "revision": 2,
+            "registeredAt": "2026-12-03T19:29:26.346065+00:00",
+            "updatedAt": "2026-12-03T19:29:26.770329+00:00"
+          },
+          "renamed": {
+            "rootStatus": "confirmed",
+            "workspaceId": "c1f6c99e-1e6b-4c90-a494-dd7090948f26",
+            "owner": "a87591ac-5879-4bc5-a23f-79223c039963",
+            "subject": "a87591ac-5879-4bc5-a23f-79223c039963",
+            "requestedPath": "/Users/model/projects/meadeo-mcp/runtime/m5-private-9ww3ws_9/workspace",
+            "permissions": [
+              "read",
+              "write"
+            ],
+            "deviceId": "0eb70242-33e6-4b48-b134-18d03a9d55bb",
+            "instanceId": "2372a5bc-a664-47d2-ac00-fd8ad5abf610",
+            "issuer": "http://127.0.0.1:54542",
+            "approvedBy": "1503fdaa-05b8-4a4a-84b8-233cb8b9a0e7",
+            "label": "display name changed",
+            "canonicalRoot": "/Users/model/projects/meadeo-mcp/runtime/m5-private-9ww3ws_9/workspace",
+            "status": "active",
+            "revision": 2,
+            "registeredAt": "2026-12-03T19:29:14.868574+00:00",
+            "updatedAt": "2026-12-03T19:29:27.591823+00:00"
+          },
+          "eventsAfterLabel": {
+            "call_id": "811464d57b0747968c448c5edbbfe096",
+            "after": 0,
+            "events": [
+              {
+                "call_id": "811464d57b0747968c448c5edbbfe096",
+                "seq": 1,
+                "revision": 1,
+                "type": "queued",
+                "state": "queued",
+                "serverTime": "2026-12-03T19:29:25.371649+00:00",
+                "detail": {
+                  "requestId": "35c00138b85e4a06b89a88709debb212"
+                },
+                "source": "server"
+              },
+              {
+                "call_id": "811464d57b0747968c448c5edbbfe096",
+                "seq": 2,
+                "revision": 1,
+                "type": "dispatching",
+                "state": "dispatching",
+                "serverTime": "2026-12-03T19:29:25.375869+00:00",
+                "detail": {
+                  "epoch": 4,
+                  "messageId": "045029a7b6494782866acbadb0a71414"
+                },
+                "source": "server"
+              },
+              {
+                "call_id": "811464d57b0747968c448c5edbbfe096",
+                "seq": 3,
+                "revision": 1,
+                "type": "dispatched",
+                "state": "dispatched",
+                "serverTime": "2026-12-03T19:29:25.376842+00:00",
+                "detail": {
+                  "epoch": 4,
+                  "messageId": "045029a7b6494782866acbadb0a71414"
+                },
+                "source": "server"
+              },
+              {
+                "call_id": "811464d57b0747968c448c5edbbfe096",
+                "seq": 4,
+                "revision": 1,
+                "type": "acknowledged",
+                "state": "acknowledged",
+                "serverTime": "2026-12-03T19:29:25.379021+00:00",
+                "detail": {
+                  "agentTime": "2026-12-03T19:29:25.376508+00:00",
+                  "epoch": 4,
+                  "messageId": "045029a7b6494782866acbadb0a71414"
+                },
+                "source": "agent"
+              },
+              {
+                "call_id": "811464d57b0747968c448c5edbbfe096",
+                "seq": 5,
+                "revision": 1,
+                "type": "succeeded",
+                "state": "succeeded",
+                "serverTime": "2026-12-03T19:29:25.382007+00:00",
+                "detail": {
+                  "afterBytes": 13,
+                  "afterSha256": "e1c655ffaac967ec22e654431ed3bcf3bd9206dcee1130e7491bb9c4c302a609",
+                  "agentTime": "2026-12-03T19:29:25.378068+00:00",
+                  "beforeBytes": 14,
+                  "beforeSha256": "811ec34c7770efc5f1082f1d8eade20027a88702d164f4eb6ed386b371a1a9a0",
+                  "epoch": 4,
+                  "matchCount": 1,
+                  "messageId": "045029a7b6494782866acbadb0a71414",
+                  "operation": "edit_block",
+                  "receiptSha256": "b9dd9a9de52b12616a78c98fdac1f458a70e8e7bd67301a1d264ce37c12ef4e1"
+                },
+                "source": "agent"
+              }
+            ],
+            "nextAfter": 5,
+            "earliestSeq": 1,
+            "latestSeq": 5,
+            "hasMore": false,
+            "truncated": false,
+            "reason": null
+          }
+        }
+      },
+      "next": "a4"
+    },
+    {
+      "stepIndex": 3,
+      "origin": "R8 修复与真实旧版本升级、分流计数 fixture",
+      "input": "R7 候选、真实 V7 139f199a、最终冻结源码",
+      "commands": [
+        {
+          "label": "unit-a4-frozen",
+          "receipt": "runtime/m5-r8/unit-a4-frozen.json",
+          "log": "runtime/m5-r8/unit-a4-frozen.log",
+          "command": [
+            "python3",
+            "-m",
+            "unittest",
+            "test_m4.BearerIsolationTests",
+            "test_m5",
+            "test_m7",
+            "test_m8",
+            "-v"
+          ],
+          "started": 1796326108.842814,
+          "elapsedSeconds": 1.257,
+          "exit": 0
+        },
+        {
+          "label": "auth-frozen-retry",
+          "receipt": "runtime/m5-r8/auth-frozen-retry.json",
+          "log": "runtime/m5-r8/auth-frozen-retry.log",
+          "command": [
+            "python3",
+            "runtime/m5-r8/credential-routing.py"
+          ],
+          "started": 1796326117.736743,
+          "elapsedSeconds": 0.104,
+          "exit": 0
+        },
+        {
+          "label": "boot-boundary",
+          "receipt": "runtime/m5-r8/boot-boundary.json",
+          "log": "runtime/m5-r8/boot-boundary.log",
+          "command": [
+            "python3",
+            "runtime/m5-r8/boot-boundary.py"
+          ],
+          "started": 1796326378.885726,
+          "elapsedSeconds": 0.138,
+          "exit": 0
+        },
+        {
+          "label": "legacy-confirm-direct",
+          "receipt": "runtime/m5-r8/legacy-confirm-direct.json",
+          "log": "runtime/m5-r8/legacy-confirm-direct.log",
+          "command": [
+            "python3",
+            "scripts/accept_m5_legacy_cleanup.py",
+            "direct",
+            "--report",
+            "runtime/m5-r8/legacy-confirm-direct-data.json"
+          ],
+          "started": 1796326058.535522,
+          "elapsedSeconds": 12.639,
+          "exit": 0
+        },
+        {
+          "label": "legacy-confirm-downgrade",
+          "receipt": "runtime/m5-r8/legacy-confirm-downgrade.json",
+          "log": "runtime/m5-r8/legacy-confirm-downgrade.log",
+          "command": [
+            "python3",
+            "scripts/accept_m5_legacy_cleanup.py",
+            "downgrade",
+            "--report",
+            "runtime/m5-r8/legacy-confirm-downgrade-data.json"
+          ],
+          "started": 1796326071.210262,
+          "elapsedSeconds": 11.807,
+          "exit": 0
+        },
+        {
+          "label": "legacy-confirm-device",
+          "receipt": "runtime/m5-r8/legacy-confirm-device.json",
+          "log": "runtime/m5-r8/legacy-confirm-device.log",
+          "command": [
+            "python3",
+            "scripts/accept_m5_legacy_cleanup.py",
+            "device",
+            "--report",
+            "runtime/m5-r8/legacy-confirm-device-data.json"
+          ],
+          "started": 1796326039.4366238,
+          "elapsedSeconds": 19.062,
+          "exit": 0
+        },
+        {
+          "label": "legacy-confirm-staging",
+          "receipt": "runtime/m5-r8/legacy-confirm-staging.json",
+          "log": "runtime/m5-r8/legacy-confirm-staging.log",
+          "command": [
+            "python3",
+            "scripts/accept_m5_legacy_cleanup.py",
+            "staging",
+            "--report",
+            "runtime/m5-r8/legacy-confirm-staging-data.json"
+          ],
+          "started": 1796326083.053587,
+          "elapsedSeconds": 10.239,
+          "exit": 0
+        }
+      ],
+      "output": {
+        "legacyRecovery": {
+          "direct": {
+            "run": {
+              "label": "legacy-confirm-direct",
+              "receipt": "runtime/m5-r8/legacy-confirm-direct.json",
+              "log": "runtime/m5-r8/legacy-confirm-direct.log",
+              "command": [
+                "python3",
+                "scripts/accept_m5_legacy_cleanup.py",
+                "direct",
+                "--report",
+                "runtime/m5-r8/legacy-confirm-direct-data.json"
+              ],
+              "started": 1796326058.535522,
+              "elapsedSeconds": 12.639,
+              "exit": 0
+            },
+            "data": "runtime/m5-r8/legacy-confirm-direct-data.json",
+            "wire": "runtime/m5-r8/legacy-confirm-direct-data.rpc.jsonl.gz",
+            "v7Version": {
+              "service": "meadeo-server",
+              "version": "0.1.0",
+              "buildSha": "aea3bcaa42c33f38a0fabe3345c45d202feaaf1127baee9b3a0f8e8a5d7f37f2",
+              "buildShaType": "python-source-sha256",
+              "schemaVersion": 7,
+              "instanceId": "c61a5555-5507-4bf3-9852-0779acb30f1f",
+              "live": true,
+              "ready": true
+            },
+            "v7Dispatch": {
+              "event": "call.dispatch",
+              "pid": 15662,
+              "at": 1796326067.5601401,
+              "operation": "file_call",
+              "schemaVersion": 1,
+              "deviceId": "dd291377-9fbf-458f-9368-d57d20b66daa",
+              "epoch": 1,
+              "call_id": "343af75a5fff4eb49725dc571dcbc70f",
+              "requestId": "fb1bc5d6b9ec455bbb952f56b77da504",
+              "revision": 1,
+              "messageId": "4b33bb39d11e45918da6e89f62d5e9f3"
+            },
+            "oldAgent": {
+              "pid": 15794,
+              "exit": -9
+            },
+            "migrated": [
+              {
+                "workspace_id": "ba060052-927a-498c-9b8a-d4e5ce33ad26",
+                "generation": 1,
+                "epoch": 1,
+                "message_id": "4ec5ec83a4f3c9142e8952ce64fd060d",
+                "proof": null
+              }
+            ],
+            "http": [
+              {
+                "method": "DELETE",
+                "path": "/api/v1/workspaces/ba060052-927a-498c-9b8a-d4e5ce33ad26",
+                "requestId": "8d16a57c3f2448b4983118d2793620d8",
+                "status": 503
+              },
+              {
+                "method": "DELETE",
+                "path": "/api/v1/workspaces/ba060052-927a-498c-9b8a-d4e5ce33ad26",
+                "requestId": "485b37f10ff842bbb8e2bc4ae41d9655",
+                "status": 503
+              },
+              {
+                "method": "DELETE",
+                "path": "/api/v1/workspaces/ba060052-927a-498c-9b8a-d4e5ce33ad26",
+                "requestId": "2218eab32e594fc0aeec529dedff4eea",
+                "status": 503
+              },
+              {
+                "method": "DELETE",
+                "path": "/api/v1/workspaces/ba060052-927a-498c-9b8a-d4e5ce33ad26",
+                "requestId": "3cfa7a8d968f47cd8a30592fcf91dbf2",
+                "status": 200
+              },
+              {
+                "method": "DELETE",
+                "path": "/api/v1/workspaces/ba060052-927a-498c-9b8a-d4e5ce33ad26",
+                "requestId": "7c4bff42017148ab8ed236b2cea80d02",
+                "status": 200
+              }
+            ],
+            "recoveryCLI": [
+              {
+                "command": [
+                  "/Users/model/projects/meadeo-mcp/runtime/m7-r1/venv/bin/python3",
+                  "-m",
+                  "meadeo_mcp",
+                  "--home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-o_xv8uxp/server",
+                  "server",
+                  "recover-legacy-cleanup",
+                  "--workspace-id",
+                  "ba060052-927a-498c-9b8a-d4e5ce33ad26",
+                  "--admin-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-o_xv8uxp/admin",
+                  "--original-agent-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-o_xv8uxp/agent",
+                  "--original-agent-log",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-o_xv8uxp/agent.log"
+                ],
+                "exit": 1,
+                "error": "ERROR: Role home is locked by another operation or running server"
+              },
+              {
+                "command": [
+                  "/Users/model/projects/meadeo-mcp/runtime/m7-r1/venv/bin/python3",
+                  "-m",
+                  "meadeo_mcp",
+                  "--home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-o_xv8uxp/server",
+                  "server",
+                  "recover-legacy-cleanup",
+                  "--workspace-id",
+                  "ba060052-927a-498c-9b8a-d4e5ce33ad26",
+                  "--admin-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-o_xv8uxp/other-admin",
+                  "--original-agent-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-o_xv8uxp/agent",
+                  "--original-agent-log",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-o_xv8uxp/agent.log"
+                ],
+                "exit": 1,
+                "error": "ERROR: Legacy cleanup refused (HTTP 404): workspace_not_found"
+              },
+              {
+                "command": [
+                  "/Users/model/projects/meadeo-mcp/runtime/m7-r1/venv/bin/python3",
+                  "-m",
+                  "meadeo_mcp",
+                  "--home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-o_xv8uxp/server",
+                  "server",
+                  "recover-legacy-cleanup",
+                  "--workspace-id",
+                  "ba060052-927a-498c-9b8a-d4e5ce33ad26",
+                  "--admin-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-o_xv8uxp/admin",
+                  "--original-agent-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-o_xv8uxp/agent"
+                ],
+                "exit": 1,
+                "error": "ERROR: Original agent exit unconfirmed; provide its private log or verify after host restart"
+              },
+              {
+                "command": [
+                  "/Users/model/projects/meadeo-mcp/runtime/m7-r1/venv/bin/python3",
+                  "-m",
+                  "meadeo_mcp",
+                  "--home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-o_xv8uxp/server",
+                  "server",
+                  "recover-legacy-cleanup",
+                  "--workspace-id",
+                  "ba060052-927a-498c-9b8a-d4e5ce33ad26",
+                  "--admin-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-o_xv8uxp/admin",
+                  "--original-agent-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-o_xv8uxp/agent",
+                  "--original-agent-log",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-o_xv8uxp/agent.log"
+                ],
+                "exit": 0,
+                "result": {
+                  "workspaceId": "ba060052-927a-498c-9b8a-d4e5ce33ad26",
+                  "deviceId": "dd291377-9fbf-458f-9368-d57d20b66daa",
+                  "instanceId": "c61a5555-5507-4bf3-9852-0779acb30f1f",
+                  "confirmedLegacyWrites": [
+                    {
+                      "epoch": 1,
+                      "generation": 1,
+                      "messageId": "4ec5ec83a4f3c9142e8952ce64fd060d"
+                    }
+                  ],
+                  "epochExitEvidence": {
+                    "1": {
+                      "proof": "original_pid_exited",
+                      "pid": 15794,
+                      "corroboratingCall": "9f3a7d63d6d9485da04ab2dc185263e8"
+                    }
+                  },
+                  "status": "revoked"
+                }
+              },
+              {
+                "command": [
+                  "/Users/model/projects/meadeo-mcp/runtime/m7-r1/venv/bin/python3",
+                  "-m",
+                  "meadeo_mcp",
+                  "--home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-o_xv8uxp/server",
+                  "server",
+                  "recover-legacy-cleanup",
+                  "--workspace-id",
+                  "ba060052-927a-498c-9b8a-d4e5ce33ad26",
+                  "--admin-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-o_xv8uxp/admin",
+                  "--original-agent-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-o_xv8uxp/agent",
+                  "--original-agent-log",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-o_xv8uxp/agent.log"
+                ],
+                "exit": 0,
+                "result": {
+                  "workspaceId": "ba060052-927a-498c-9b8a-d4e5ce33ad26",
+                  "deviceId": "dd291377-9fbf-458f-9368-d57d20b66daa",
+                  "instanceId": "c61a5555-5507-4bf3-9852-0779acb30f1f",
+                  "confirmedLegacyWrites": [],
+                  "epochExitEvidence": {},
+                  "status": "revoked"
+                }
+              }
+            ],
+            "finalProofs": [
+              {
+                "workspace_id": "ba060052-927a-498c-9b8a-d4e5ce33ad26",
+                "generation": 1,
+                "epoch": 1,
+                "message_id": "4ec5ec83a4f3c9142e8952ce64fd060d",
+                "proof": "workspace"
+              }
+            ],
+            "before": {
+              "path": "receipt.txt",
+              "inode": 1215549034,
+              "device": 16777233,
+              "uid": 501,
+              "gid": 20,
+              "mode": 384,
+              "bytes": 6,
+              "sha256": "6db7d803e74f1ffa7d8f5adc0bf95b3e15bf4c8373fffadf546227cc6c6742cb"
+            },
+            "after": {
+              "path": "receipt.txt",
+              "inode": 1215549034,
+              "device": 16777233,
+              "uid": 501,
+              "gid": 20,
+              "mode": 384,
+              "bytes": 6,
+              "sha256": "6db7d803e74f1ffa7d8f5adc0bf95b3e15bf4c8373fffadf546227cc6c6742cb"
+            }
+          },
+          "downgrade": {
+            "run": {
+              "label": "legacy-confirm-downgrade",
+              "receipt": "runtime/m5-r8/legacy-confirm-downgrade.json",
+              "log": "runtime/m5-r8/legacy-confirm-downgrade.log",
+              "command": [
+                "python3",
+                "scripts/accept_m5_legacy_cleanup.py",
+                "downgrade",
+                "--report",
+                "runtime/m5-r8/legacy-confirm-downgrade-data.json"
+              ],
+              "started": 1796326071.210262,
+              "elapsedSeconds": 11.807,
+              "exit": 0
+            },
+            "data": "runtime/m5-r8/legacy-confirm-downgrade-data.json",
+            "wire": "runtime/m5-r8/legacy-confirm-downgrade-data.rpc.jsonl.gz",
+            "v7Version": {
+              "service": "meadeo-server",
+              "version": "0.1.0",
+              "buildSha": "aea3bcaa42c33f38a0fabe3345c45d202feaaf1127baee9b3a0f8e8a5d7f37f2",
+              "buildShaType": "python-source-sha256",
+              "schemaVersion": 7,
+              "instanceId": "5f8eaea0-f8c9-420f-96c8-1a69d37218e8",
+              "live": true,
+              "ready": true
+            },
+            "v7Dispatch": {
+              "event": "call.dispatch",
+              "pid": 15876,
+              "at": 1796326078.6449301,
+              "operation": "file_call",
+              "schemaVersion": 1,
+              "deviceId": "6e6b9e24-32d7-4468-aafc-0a28e9d3e1a2",
+              "epoch": 1,
+              "call_id": "1fb6f7d5f4044cc18f79e390fb0770cf",
+              "requestId": "c335053e44a94b8390f30fb10aeb50a6",
+              "revision": 1,
+              "messageId": "3b0a69cf9581461ea22c17cf1fe14b4a"
+            },
+            "oldAgent": {
+              "pid": 15971,
+              "exit": -9
+            },
+            "migrated": [
+              {
+                "workspace_id": "b6163f3a-cede-4612-820e-ca497d491c8e",
+                "generation": 1,
+                "epoch": 1,
+                "message_id": "b4b7c3f7bdf2ab8417b21fcd10703ccd",
+                "proof": null
+              }
+            ],
+            "http": [
+              {
+                "method": "PATCH",
+                "path": "/api/v1/workspaces/b6163f3a-cede-4612-820e-ca497d491c8e",
+                "requestId": "56d06ebe12b44130809c85fbc656dfdc",
+                "status": 200
+              },
+              {
+                "method": "PATCH",
+                "path": "/api/v1/workspaces/b6163f3a-cede-4612-820e-ca497d491c8e",
+                "requestId": "6015e92f32a54b389e4083b31284d485",
+                "status": 503
+              },
+              {
+                "method": "PATCH",
+                "path": "/api/v1/workspaces/b6163f3a-cede-4612-820e-ca497d491c8e",
+                "requestId": "3464886060294788be931e8112000c7f",
+                "status": 503
+              },
+              {
+                "method": "PATCH",
+                "path": "/api/v1/workspaces/b6163f3a-cede-4612-820e-ca497d491c8e",
+                "requestId": "c1e6d66caccd46c088f934c3e8bff42d",
+                "status": 200
+              },
+              {
+                "method": "PATCH",
+                "path": "/api/v1/workspaces/b6163f3a-cede-4612-820e-ca497d491c8e",
+                "requestId": "dca670b8008c49b5af5bcec22d3ca216",
+                "status": 200
+              }
+            ],
+            "recoveryCLI": [
+              {
+                "command": [
+                  "/Users/model/projects/meadeo-mcp/runtime/m7-r1/venv/bin/python3",
+                  "-m",
+                  "meadeo_mcp",
+                  "--home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-datet9wo/server",
+                  "server",
+                  "recover-legacy-cleanup",
+                  "--workspace-id",
+                  "b6163f3a-cede-4612-820e-ca497d491c8e",
+                  "--admin-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-datet9wo/other-admin",
+                  "--original-agent-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-datet9wo/agent",
+                  "--original-agent-log",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-datet9wo/agent.log"
+                ],
+                "exit": 1,
+                "error": "ERROR: Legacy cleanup refused (HTTP 404): workspace_not_found"
+              },
+              {
+                "command": [
+                  "/Users/model/projects/meadeo-mcp/runtime/m7-r1/venv/bin/python3",
+                  "-m",
+                  "meadeo_mcp",
+                  "--home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-datet9wo/server",
+                  "server",
+                  "recover-legacy-cleanup",
+                  "--workspace-id",
+                  "b6163f3a-cede-4612-820e-ca497d491c8e",
+                  "--admin-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-datet9wo/admin",
+                  "--original-agent-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-datet9wo/agent"
+                ],
+                "exit": 1,
+                "error": "ERROR: Original agent exit unconfirmed; provide its private log or verify after host restart"
+              },
+              {
+                "command": [
+                  "/Users/model/projects/meadeo-mcp/runtime/m7-r1/venv/bin/python3",
+                  "-m",
+                  "meadeo_mcp",
+                  "--home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-datet9wo/server",
+                  "server",
+                  "recover-legacy-cleanup",
+                  "--workspace-id",
+                  "b6163f3a-cede-4612-820e-ca497d491c8e",
+                  "--admin-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-datet9wo/admin",
+                  "--original-agent-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-datet9wo/agent",
+                  "--original-agent-log",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-datet9wo/agent.log"
+                ],
+                "exit": 0,
+                "result": {
+                  "workspaceId": "b6163f3a-cede-4612-820e-ca497d491c8e",
+                  "deviceId": "6e6b9e24-32d7-4468-aafc-0a28e9d3e1a2",
+                  "instanceId": "5f8eaea0-f8c9-420f-96c8-1a69d37218e8",
+                  "confirmedLegacyWrites": [
+                    {
+                      "epoch": 1,
+                      "generation": 1,
+                      "messageId": "b4b7c3f7bdf2ab8417b21fcd10703ccd"
+                    }
+                  ],
+                  "epochExitEvidence": {
+                    "1": {
+                      "proof": "original_pid_exited",
+                      "pid": 15971,
+                      "corroboratingCall": "8109e10944d64620b19c99769215070c"
+                    }
+                  },
+                  "status": "active"
+                }
+              },
+              {
+                "command": [
+                  "/Users/model/projects/meadeo-mcp/runtime/m7-r1/venv/bin/python3",
+                  "-m",
+                  "meadeo_mcp",
+                  "--home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-datet9wo/server",
+                  "server",
+                  "recover-legacy-cleanup",
+                  "--workspace-id",
+                  "b6163f3a-cede-4612-820e-ca497d491c8e",
+                  "--admin-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-datet9wo/admin",
+                  "--original-agent-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-datet9wo/agent",
+                  "--original-agent-log",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-datet9wo/agent.log"
+                ],
+                "exit": 0,
+                "result": {
+                  "workspaceId": "b6163f3a-cede-4612-820e-ca497d491c8e",
+                  "deviceId": "6e6b9e24-32d7-4468-aafc-0a28e9d3e1a2",
+                  "instanceId": "5f8eaea0-f8c9-420f-96c8-1a69d37218e8",
+                  "confirmedLegacyWrites": [],
+                  "epochExitEvidence": {},
+                  "status": "active"
+                }
+              }
+            ],
+            "finalProofs": [
+              {
+                "workspace_id": "b6163f3a-cede-4612-820e-ca497d491c8e",
+                "generation": 1,
+                "epoch": 1,
+                "message_id": "b4b7c3f7bdf2ab8417b21fcd10703ccd",
+                "proof": "workspace"
+              }
+            ],
+            "before": {
+              "path": "receipt.txt",
+              "inode": 1215553949,
+              "device": 16777233,
+              "uid": 501,
+              "gid": 20,
+              "mode": 384,
+              "bytes": 6,
+              "sha256": "6db7d803e74f1ffa7d8f5adc0bf95b3e15bf4c8373fffadf546227cc6c6742cb"
+            },
+            "after": {
+              "path": "receipt.txt",
+              "inode": 1215553949,
+              "device": 16777233,
+              "uid": 501,
+              "gid": 20,
+              "mode": 384,
+              "bytes": 6,
+              "sha256": "6db7d803e74f1ffa7d8f5adc0bf95b3e15bf4c8373fffadf546227cc6c6742cb"
+            }
+          },
+          "device": {
+            "run": {
+              "label": "legacy-confirm-device",
+              "receipt": "runtime/m5-r8/legacy-confirm-device.json",
+              "log": "runtime/m5-r8/legacy-confirm-device.log",
+              "command": [
+                "python3",
+                "scripts/accept_m5_legacy_cleanup.py",
+                "device",
+                "--report",
+                "runtime/m5-r8/legacy-confirm-device-data.json"
+              ],
+              "started": 1796326039.4366238,
+              "elapsedSeconds": 19.062,
+              "exit": 0
+            },
+            "data": "runtime/m5-r8/legacy-confirm-device-data.json",
+            "wire": "runtime/m5-r8/legacy-confirm-device-data.rpc.jsonl.gz",
+            "v7Version": {
+              "service": "meadeo-server",
+              "version": "0.1.0",
+              "buildSha": "aea3bcaa42c33f38a0fabe3345c45d202feaaf1127baee9b3a0f8e8a5d7f37f2",
+              "buildShaType": "python-source-sha256",
+              "schemaVersion": 7,
+              "instanceId": "fd36b304-3c4d-45f7-bbb9-0732c5a49be1",
+              "live": true,
+              "ready": true
+            },
+            "v7Dispatch": {
+              "event": "call.dispatch",
+              "pid": 15347,
+              "at": 1796326047.583658,
+              "operation": "file_call",
+              "schemaVersion": 1,
+              "deviceId": "725e88dd-f7c3-4fac-ac68-09fe9c9b9f19",
+              "epoch": 1,
+              "call_id": "0a2431bac8524e169232df7a759747df",
+              "requestId": "6de56c69daea4ae98b64a6767d5a0826",
+              "revision": 1,
+              "messageId": "dda760f1998f4f6c87b65399a655970a"
+            },
+            "oldAgent": {
+              "pid": 15477,
+              "exit": -9
+            },
+            "migrated": [
+              {
+                "workspace_id": "06ad54c7-b7b5-4e11-8b58-a9e9c0897e53",
+                "generation": 1,
+                "epoch": 1,
+                "message_id": "3fd45e69cf03795c06e60f30beeb9cb8",
+                "proof": null
+              },
+              {
+                "workspace_id": "8f29d0e3-3588-4a91-9955-f533eedb9de5",
+                "generation": 1,
+                "epoch": 1,
+                "message_id": "b055c787cf1dc7f8cad7afd8b95a1b67",
+                "proof": null
+              }
+            ],
+            "http": [
+              {
+                "method": "POST",
+                "path": "/api/v1/devices/revoke",
+                "requestId": "33cfd43f5f53486cbcf1c47f086efab3",
+                "status": 200
+              },
+              {
+                "method": "POST",
+                "path": "/api/v1/devices/revoke",
+                "requestId": "deac5406f4024574aedc4e967d029e9f",
+                "status": 503
+              },
+              {
+                "method": "POST",
+                "path": "/api/v1/devices/revoke",
+                "requestId": "d31ef3ae59994e3cb3b669e743015acf",
+                "status": 503
+              },
+              {
+                "method": "POST",
+                "path": "/api/v1/devices/revoke",
+                "requestId": "6158c23681a34c889024b52a0e535105",
+                "status": 503
+              },
+              {
+                "method": "POST",
+                "path": "/api/v1/devices/revoke",
+                "requestId": "7a1bb2e8887b4ce0910825e72bd44418",
+                "status": 200
+              },
+              {
+                "method": "POST",
+                "path": "/api/v1/devices/revoke",
+                "requestId": "535d2489e51c40e19e1eebd58533ad4e",
+                "status": 200
+              }
+            ],
+            "recoveryCLI": [
+              {
+                "command": [
+                  "/Users/model/projects/meadeo-mcp/runtime/m7-r1/venv/bin/python3",
+                  "-m",
+                  "meadeo_mcp",
+                  "--home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-3rdywkg1/server",
+                  "server",
+                  "recover-legacy-cleanup",
+                  "--workspace-id",
+                  "8f29d0e3-3588-4a91-9955-f533eedb9de5",
+                  "--admin-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-3rdywkg1/admin",
+                  "--original-agent-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-3rdywkg1/agent",
+                  "--original-agent-log",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-3rdywkg1/agent.log"
+                ],
+                "exit": 1,
+                "error": "ERROR: Role home is locked by another operation or running server"
+              },
+              {
+                "command": [
+                  "/Users/model/projects/meadeo-mcp/runtime/m7-r1/venv/bin/python3",
+                  "-m",
+                  "meadeo_mcp",
+                  "--home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-3rdywkg1/server",
+                  "server",
+                  "recover-legacy-cleanup",
+                  "--workspace-id",
+                  "8f29d0e3-3588-4a91-9955-f533eedb9de5",
+                  "--admin-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-3rdywkg1/other-admin",
+                  "--original-agent-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-3rdywkg1/agent",
+                  "--original-agent-log",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-3rdywkg1/agent.log"
+                ],
+                "exit": 1,
+                "error": "ERROR: Legacy cleanup refused (HTTP 404): workspace_not_found"
+              },
+              {
+                "command": [
+                  "/Users/model/projects/meadeo-mcp/runtime/m7-r1/venv/bin/python3",
+                  "-m",
+                  "meadeo_mcp",
+                  "--home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-3rdywkg1/server",
+                  "server",
+                  "recover-legacy-cleanup",
+                  "--workspace-id",
+                  "8f29d0e3-3588-4a91-9955-f533eedb9de5",
+                  "--admin-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-3rdywkg1/admin",
+                  "--original-agent-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-3rdywkg1/agent"
+                ],
+                "exit": 1,
+                "error": "ERROR: Original agent exit unconfirmed; provide its private log or verify after host restart"
+              },
+              {
+                "command": [
+                  "/Users/model/projects/meadeo-mcp/runtime/m7-r1/venv/bin/python3",
+                  "-m",
+                  "meadeo_mcp",
+                  "--home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-3rdywkg1/server",
+                  "server",
+                  "recover-legacy-cleanup",
+                  "--workspace-id",
+                  "8f29d0e3-3588-4a91-9955-f533eedb9de5",
+                  "--admin-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-3rdywkg1/admin",
+                  "--original-agent-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-3rdywkg1/agent",
+                  "--original-agent-log",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-3rdywkg1/agent.log"
+                ],
+                "exit": 0,
+                "result": {
+                  "workspaceId": "8f29d0e3-3588-4a91-9955-f533eedb9de5",
+                  "deviceId": "725e88dd-f7c3-4fac-ac68-09fe9c9b9f19",
+                  "instanceId": "fd36b304-3c4d-45f7-bbb9-0732c5a49be1",
+                  "confirmedLegacyWrites": [
+                    {
+                      "epoch": 1,
+                      "generation": 1,
+                      "messageId": "b055c787cf1dc7f8cad7afd8b95a1b67"
+                    }
+                  ],
+                  "epochExitEvidence": {
+                    "1": {
+                      "proof": "original_pid_exited",
+                      "pid": 15477,
+                      "corroboratingCall": "702f5439e8ee46d3bd93dee9d09e9a0b"
+                    }
+                  },
+                  "status": "revoked"
+                }
+              },
+              {
+                "command": [
+                  "/Users/model/projects/meadeo-mcp/runtime/m7-r1/venv/bin/python3",
+                  "-m",
+                  "meadeo_mcp",
+                  "--home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-3rdywkg1/server",
+                  "server",
+                  "recover-legacy-cleanup",
+                  "--workspace-id",
+                  "8f29d0e3-3588-4a91-9955-f533eedb9de5",
+                  "--admin-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-3rdywkg1/admin",
+                  "--original-agent-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-3rdywkg1/agent",
+                  "--original-agent-log",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-3rdywkg1/agent.log"
+                ],
+                "exit": 0,
+                "result": {
+                  "workspaceId": "8f29d0e3-3588-4a91-9955-f533eedb9de5",
+                  "deviceId": "725e88dd-f7c3-4fac-ac68-09fe9c9b9f19",
+                  "instanceId": "fd36b304-3c4d-45f7-bbb9-0732c5a49be1",
+                  "confirmedLegacyWrites": [],
+                  "epochExitEvidence": {},
+                  "status": "revoked"
+                }
+              },
+              {
+                "command": [
+                  "/Users/model/projects/meadeo-mcp/runtime/m7-r1/venv/bin/python3",
+                  "-m",
+                  "meadeo_mcp",
+                  "--home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-3rdywkg1/server",
+                  "server",
+                  "recover-legacy-cleanup",
+                  "--workspace-id",
+                  "06ad54c7-b7b5-4e11-8b58-a9e9c0897e53",
+                  "--admin-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-3rdywkg1/admin",
+                  "--original-agent-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-3rdywkg1/agent",
+                  "--original-agent-log",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-3rdywkg1/agent.log"
+                ],
+                "exit": 0,
+                "result": {
+                  "workspaceId": "06ad54c7-b7b5-4e11-8b58-a9e9c0897e53",
+                  "deviceId": "725e88dd-f7c3-4fac-ac68-09fe9c9b9f19",
+                  "instanceId": "fd36b304-3c4d-45f7-bbb9-0732c5a49be1",
+                  "confirmedLegacyWrites": [
+                    {
+                      "epoch": 1,
+                      "generation": 1,
+                      "messageId": "3fd45e69cf03795c06e60f30beeb9cb8"
+                    }
+                  ],
+                  "epochExitEvidence": {
+                    "1": {
+                      "proof": "original_pid_exited",
+                      "pid": 15477,
+                      "corroboratingCall": "702f5439e8ee46d3bd93dee9d09e9a0b"
+                    }
+                  },
+                  "status": "revoked"
+                }
+              }
+            ],
+            "finalProofs": [
+              {
+                "workspace_id": "06ad54c7-b7b5-4e11-8b58-a9e9c0897e53",
+                "generation": 1,
+                "epoch": 1,
+                "message_id": "3fd45e69cf03795c06e60f30beeb9cb8",
+                "proof": "workspace"
+              },
+              {
+                "workspace_id": "8f29d0e3-3588-4a91-9955-f533eedb9de5",
+                "generation": 1,
+                "epoch": 1,
+                "message_id": "b055c787cf1dc7f8cad7afd8b95a1b67",
+                "proof": "workspace"
+              }
+            ],
+            "before": {
+              "path": "receipt.txt",
+              "inode": 1215543924,
+              "device": 16777233,
+              "uid": 501,
+              "gid": 20,
+              "mode": 384,
+              "bytes": 6,
+              "sha256": "6db7d803e74f1ffa7d8f5adc0bf95b3e15bf4c8373fffadf546227cc6c6742cb"
+            },
+            "after": {
+              "path": "receipt.txt",
+              "inode": 1215543924,
+              "device": 16777233,
+              "uid": 501,
+              "gid": 20,
+              "mode": 384,
+              "bytes": 6,
+              "sha256": "6db7d803e74f1ffa7d8f5adc0bf95b3e15bf4c8373fffadf546227cc6c6742cb"
+            },
+            "secondDispatch": {
+              "event": "call.dispatch",
+              "pid": 15347,
+              "at": 1796326047.6623201,
+              "operation": "file_call",
+              "schemaVersion": 1,
+              "deviceId": "725e88dd-f7c3-4fac-ac68-09fe9c9b9f19",
+              "epoch": 1,
+              "call_id": "d8b93885b9f04e0e8ce13be010df5b49",
+              "requestId": "920323fb7edf49dab0d950426c1151e4",
+              "revision": 1,
+              "messageId": "a311d616f9034ad190b21540c20c2820"
+            },
+            "secondBefore": {
+              "path": "second.txt",
+              "inode": 1215543932,
+              "device": 16777233,
+              "uid": 501,
+              "gid": 20,
+              "mode": 384,
+              "bytes": 6,
+              "sha256": "16367aacb67a4a017c8da8ab95682ccb390863780f7114dda0a0e0c55644c7c4"
+            },
+            "secondAfter": {
+              "path": "second.txt",
+              "inode": 1215543932,
+              "device": 16777233,
+              "uid": 501,
+              "gid": 20,
+              "mode": 384,
+              "bytes": 6,
+              "sha256": "16367aacb67a4a017c8da8ab95682ccb390863780f7114dda0a0e0c55644c7c4"
+            }
+          },
+          "staging": {
+            "run": {
+              "label": "legacy-confirm-staging",
+              "receipt": "runtime/m5-r8/legacy-confirm-staging.json",
+              "log": "runtime/m5-r8/legacy-confirm-staging.log",
+              "command": [
+                "python3",
+                "scripts/accept_m5_legacy_cleanup.py",
+                "staging",
+                "--report",
+                "runtime/m5-r8/legacy-confirm-staging-data.json"
+              ],
+              "started": 1796326083.053587,
+              "elapsedSeconds": 10.239,
+              "exit": 0
+            },
+            "data": "runtime/m5-r8/legacy-confirm-staging-data.json",
+            "wire": "runtime/m5-r8/legacy-confirm-staging-data.rpc.jsonl.gz",
+            "v7Version": {
+              "service": "meadeo-server",
+              "version": "0.1.0",
+              "buildSha": "aea3bcaa42c33f38a0fabe3345c45d202feaaf1127baee9b3a0f8e8a5d7f37f2",
+              "buildShaType": "python-source-sha256",
+              "schemaVersion": 7,
+              "instanceId": "c1c91e9d-0d96-4d30-a9cb-04921df4b7c1",
+              "live": true,
+              "ready": true
+            },
+            "v7Dispatch": {
+              "event": "call.dispatch",
+              "pid": 16060,
+              "at": 1796326090.83999,
+              "operation": "file_call",
+              "schemaVersion": 1,
+              "deviceId": "e3a7af6e-058b-4d9a-a085-c61436e2277e",
+              "epoch": 1,
+              "call_id": "945ebc3147974c668e9c8c3f98634e6f",
+              "requestId": "5aad5a31f2774387b2bf62e5a763010f",
+              "revision": 1,
+              "messageId": "c99c7c6fef7d4bcc9ec9d98116bfab4f"
+            },
+            "oldAgent": {
+              "pid": 16176,
+              "exit": -9
+            },
+            "migrated": [
+              {
+                "workspace_id": "9bf3adf0-6225-476c-8734-88ede22da810",
+                "generation": 1,
+                "epoch": 1,
+                "message_id": "d1eed0880235170808d7ae7f9c1c27c7",
+                "proof": null
+              }
+            ],
+            "http": [
+              {
+                "method": "DELETE",
+                "path": "/api/v1/workspaces/9bf3adf0-6225-476c-8734-88ede22da810",
+                "requestId": "4e674901daf747fcbd88ed1e0b26e7e1",
+                "status": 503
+              },
+              {
+                "method": "DELETE",
+                "path": "/api/v1/workspaces/9bf3adf0-6225-476c-8734-88ede22da810",
+                "requestId": "841b914575fb4c96a1699e147590c68a",
+                "status": 503
+              },
+              {
+                "method": "DELETE",
+                "path": "/api/v1/workspaces/9bf3adf0-6225-476c-8734-88ede22da810",
+                "requestId": "bc23d5c3b5ce4002abeb8728142c192d",
+                "status": 503
+              }
+            ],
+            "recoveryCLI": [
+              {
+                "command": [
+                  "/Users/model/projects/meadeo-mcp/runtime/m7-r1/venv/bin/python3",
+                  "-m",
+                  "meadeo_mcp",
+                  "--home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-xozzqisf/server",
+                  "server",
+                  "recover-legacy-cleanup",
+                  "--workspace-id",
+                  "9bf3adf0-6225-476c-8734-88ede22da810",
+                  "--admin-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-xozzqisf/admin",
+                  "--original-agent-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-xozzqisf/agent",
+                  "--original-agent-log",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-xozzqisf/agent.log"
+                ],
+                "exit": 1,
+                "error": "ERROR: Role home is locked by another operation or running server"
+              },
+              {
+                "command": [
+                  "/Users/model/projects/meadeo-mcp/runtime/m7-r1/venv/bin/python3",
+                  "-m",
+                  "meadeo_mcp",
+                  "--home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-xozzqisf/server",
+                  "server",
+                  "recover-legacy-cleanup",
+                  "--workspace-id",
+                  "9bf3adf0-6225-476c-8734-88ede22da810",
+                  "--admin-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-xozzqisf/other-admin",
+                  "--original-agent-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-xozzqisf/agent",
+                  "--original-agent-log",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-xozzqisf/agent.log"
+                ],
+                "exit": 1,
+                "error": "ERROR: Legacy cleanup refused (HTTP 404): workspace_not_found"
+              },
+              {
+                "command": [
+                  "/Users/model/projects/meadeo-mcp/runtime/m7-r1/venv/bin/python3",
+                  "-m",
+                  "meadeo_mcp",
+                  "--home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-xozzqisf/server",
+                  "server",
+                  "recover-legacy-cleanup",
+                  "--workspace-id",
+                  "9bf3adf0-6225-476c-8734-88ede22da810",
+                  "--admin-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-xozzqisf/admin",
+                  "--original-agent-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-xozzqisf/agent"
+                ],
+                "exit": 1,
+                "error": "ERROR: Original agent exit unconfirmed; provide its private log or verify after host restart"
+              },
+              {
+                "command": [
+                  "/Users/model/projects/meadeo-mcp/runtime/m7-r1/venv/bin/python3",
+                  "-m",
+                  "meadeo_mcp",
+                  "--home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-xozzqisf/server",
+                  "server",
+                  "recover-legacy-cleanup",
+                  "--workspace-id",
+                  "9bf3adf0-6225-476c-8734-88ede22da810",
+                  "--admin-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-xozzqisf/admin",
+                  "--original-agent-home",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-xozzqisf/agent",
+                  "--original-agent-log",
+                  "/Users/model/projects/meadeo-mcp/runtime/m5-v7-xozzqisf/agent.log"
+                ],
+                "exit": 1,
+                "error": "ERROR: Unreconciled staging name; cleanup unconfirmed"
+              }
+            ],
+            "finalProofs": null,
+            "before": {
+              "path": "receipt.txt",
+              "inode": 1215558868,
+              "device": 16777233,
+              "uid": 501,
+              "gid": 20,
+              "mode": 384,
+              "bytes": 6,
+              "sha256": "6db7d803e74f1ffa7d8f5adc0bf95b3e15bf4c8373fffadf546227cc6c6742cb"
+            },
+            "after": null
+          }
+        },
+        "oauthRouting": {
+          "fixture": "unissued placeholders, mocked introspection transport",
+          "build": {
+            "service": "meadeo-server",
+            "version": "0.1.0",
+            "buildSha": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+            "buildShaType": "python-source-sha256"
+          },
+          "cases": [
+            {
+              "resource": "MCP",
+              "kind": "device",
+              "status": 401,
+              "issuerCalls": 0
+            },
+            {
+              "resource": "MCP",
+              "kind": "pairing",
+              "status": 401,
+              "issuerCalls": 0
+            },
+            {
+              "resource": "MCP",
+              "kind": "cleanup",
+              "status": 401,
+              "issuerCalls": 0
+            },
+            {
+              "resource": "MCP",
+              "kind": "M2 grant",
+              "status": 401,
+              "issuerCalls": 0
+            },
+            {
+              "resource": "MCP",
+              "kind": "legacy bootstrap",
+              "status": 401,
+              "issuerCalls": 0
+            },
+            {
+              "resource": "MCP",
+              "kind": "introspection secret",
+              "status": 401,
+              "issuerCalls": 0
+            },
+            {
+              "resource": "MCP",
+              "kind": "ordinary OAuth",
+              "authorized": true,
+              "issuerCalls": 1
+            },
+            {
+              "resource": "management",
+              "kind": "device",
+              "status": 401,
+              "issuerCalls": 0
+            },
+            {
+              "resource": "management",
+              "kind": "pairing",
+              "status": 401,
+              "issuerCalls": 0
+            },
+            {
+              "resource": "management",
+              "kind": "cleanup",
+              "status": 401,
+              "issuerCalls": 0
+            },
+            {
+              "resource": "management",
+              "kind": "M2 grant",
+              "status": 401,
+              "issuerCalls": 0
+            },
+            {
+              "resource": "management",
+              "kind": "legacy bootstrap",
+              "status": 401,
+              "issuerCalls": 0
+            },
+            {
+              "resource": "management",
+              "kind": "introspection secret",
+              "status": 401,
+              "issuerCalls": 0
+            },
+            {
+              "resource": "management",
+              "kind": "ordinary OAuth",
+              "authorized": true,
+              "issuerCalls": 1
+            }
+          ]
+        },
+        "controlledBootBoundary": {
+          "type": "synthetic SQLite dispatch dates, real kernel boot time",
+          "build": {
+            "service": "meadeo-server",
+            "version": "0.1.0",
+            "buildSha": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+            "buildShaType": "python-source-sha256"
+          },
+          "cases": [
+            {
+              "offsetSeconds": -2,
+              "evidence": {
+                "proof": "host_reboot",
+                "bootSeconds": 1796002362
+              }
+            },
+            {
+              "offsetSeconds": 0,
+              "denial": "Original agent exit unconfirmed; provide its private log or verify after host restart"
+            },
+            {
+              "offsetSeconds": 2,
+              "denial": "Original agent exit unconfirmed; provide its private log or verify after host restart"
+            }
+          ]
+        },
+        "modernCleanup": {
+          "run": {
+            "label": "recovery-frozen",
+            "receipt": "runtime/m5-r8/recovery-frozen.json",
+            "log": "runtime/m5-r8/recovery-frozen.log",
+            "command": [
+              "python3",
+              "scripts/accept_m5_cleanup.py",
+              "--report",
+              "runtime/m5-r8/recovery-frozen-data.json"
+            ],
+            "started": 1796326243.090785,
+            "elapsedSeconds": 29.469,
+            "exit": 0
+          },
+          "data": "runtime/m5-r8/recovery-frozen-data.json",
+          "build": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+          "processes": {
+            "servers": [
+              {
+                "pid": 18535,
+                "buildSha": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+                "instanceId": "0a98e8a2-57b6-4db6-8760-ab654946bf3a",
+                "controlledCrash": true,
+                "exit": -9
+              },
+              {
+                "pid": 18764,
+                "buildSha": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+                "instanceId": "0a98e8a2-57b6-4db6-8760-ab654946bf3a",
+                "exit": 0
+              }
+            ],
+            "agent": {
+              "pid": 18792,
+              "exit": 1
+            },
+            "issuer": {
+              "pid": 18528,
+              "exit": 0
+            }
+          }
+        }
+      },
+      "next": "a5"
+    },
+    {
+      "stepIndex": 4,
+      "origin": "R8 真实配对 Mac 的自有 MCP 与独立只读观察",
+      "input": "086a566966b20c46c0fc41b90f794e4844e70006",
+      "commands": [
+        {
+          "label": "eight-tools-final",
+          "receipt": "runtime/m5-r8/eight-tools-final.json",
+          "log": "runtime/m5-r8/eight-tools-final.log",
+          "command": [
+            "python3",
+            "scripts/accept_m5.py",
+            "--report",
+            "runtime/m5-r8/eight-tools-final-data.json"
+          ],
+          "started": 1796326130.594576,
+          "elapsedSeconds": 45.443,
+          "exit": 0
+        },
+        {
+          "label": "readback-frozen",
+          "receipt": "runtime/m5-r8/readback-frozen.json",
+          "log": "runtime/m5-r8/readback-frozen.log",
+          "command": [
+            "python3",
+            "runtime/m5-r8/verify.py",
+            "eight-tools-final",
+            "source-final.json"
+          ],
+          "started": 1796326200.3481522,
+          "elapsedSeconds": 0.058,
+          "exit": 0
+        },
+        {
+          "label": "r7-index",
+          "receipt": "runtime/m5-r8/r7-index.json",
+          "log": "runtime/m5-r8/r7-index.log",
+          "command": [
+            "python3",
+            "runtime/m5-r8/history-check.py"
+          ],
+          "started": 1796326182.571956,
+          "elapsedSeconds": 0.094,
+          "exit": 0
+        }
+      ],
+      "output": {
+        "productVersion": {
+          "service": "meadeo-server",
+          "version": "0.1.0",
+          "buildSha": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+          "buildShaType": "python-source-sha256"
+        },
+        "servers": [
+          {
+            "pid": 16875,
+            "buildSha": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+            "instanceId": "2372a5bc-a664-47d2-ac00-fd8ad5abf610",
+            "controlledCrash": true,
+            "exit": -9
+          },
+          {
+            "pid": 17336,
+            "buildSha": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+            "instanceId": "2372a5bc-a664-47d2-ac00-fd8ad5abf610",
+            "exit": 0
+          }
+        ],
+        "primaryAgent": {
+          "pid": 16882,
+          "exit": 0
+        },
+        "workspaceId": "c1f6c99e-1e6b-4c90-a494-dd7090948f26",
+        "deviceId": "0eb70242-33e6-4b48-b134-18d03a9d55bb",
+        "registry": {
+          "rpcId": "e7bef57110c4432084453b6c6127c395",
+          "requestId": "c257071490384f218be207d50ed60272",
+          "names": [
+            "server_info",
+            "list_devices",
+            "get_device_info",
+            "get_tool_result",
+            "list_remote_tool_calls",
+            "list_directory",
+            "get_file_info",
+            "read_file",
+            "read_multiple_files",
+            "create_directory",
+            "write_file",
+            "move_file",
+            "edit_block"
+          ]
+        },
+        "rpcCalls": 192,
+        "ledgers": 64,
+        "contract": {
+          "write": {
+            "rpcId": "b53240610051432d9bdf71add512e702",
+            "requestId": "c4a31f813a6e4af79029e27972fddf1e",
+            "callId": "3e7da1d8b9124e44a5229069a73338ae",
+            "agentPid": 16882,
+            "epoch": 4,
+            "messageId": "d17a439fd53746f1a3c1a802d363ca8b",
+            "exit": 0,
+            "response": {
+              "afterBytes": 11,
+              "afterSha256": "e49c81e2d2f84e259d40e2fb8192f3bcd198b355184845d76d8f58807d0d78ee",
+              "beforeBytes": null,
+              "beforeSha256": null,
+              "operation": "rewrite",
+              "path": "acceptance.txt",
+              "workspaceId": "c1f6c99e-1e6b-4c90-a494-dd7090948f26",
+              "workspaceRevision": 1,
+              "permission": "write",
+              "call_id": "3e7da1d8b9124e44a5229069a73338ae",
+              "requestId": "c4a31f813a6e4af79029e27972fddf1e",
+              "deviceId": "0eb70242-33e6-4b48-b134-18d03a9d55bb",
+              "messageId": "d17a439fd53746f1a3c1a802d363ca8b",
+              "epoch": 4,
+              "schemaVersion": 1,
+              "revision": 1,
+              "state": "succeeded"
+            }
+          },
+          "edit": {
+            "rpcId": "c4eea5cc1c4144d5a3eb2ac4d984f3c5",
+            "requestId": "8e0274f199874133bfc299dcd1c26415",
+            "callId": "25f14f3a26824782a6357509578bdc65",
+            "agentPid": 16882,
+            "epoch": 4,
+            "messageId": "57da650798a9403ea1025b306b08abaa",
+            "exit": 0,
+            "response": {
+              "afterBytes": 12,
+              "afterSha256": "17cbbec0b19b84e7729ef8bba7e45944bfa331f56fa873b4e796d1730b8f953f",
+              "beforeBytes": 11,
+              "beforeSha256": "e49c81e2d2f84e259d40e2fb8192f3bcd198b355184845d76d8f58807d0d78ee",
+              "diff": "--- a/acceptance.txt\n+++ b/acceptance.txt\n@@ -2,1 +2,1 @@\n-beta\n+gamma\n",
+              "matchCount": 1,
+              "operation": "edit_block",
+              "path": "acceptance.txt",
+              "workspaceId": "c1f6c99e-1e6b-4c90-a494-dd7090948f26",
+              "workspaceRevision": 1,
+              "permission": "write",
+              "call_id": "25f14f3a26824782a6357509578bdc65",
+              "requestId": "8e0274f199874133bfc299dcd1c26415",
+              "deviceId": "0eb70242-33e6-4b48-b134-18d03a9d55bb",
+              "messageId": "57da650798a9403ea1025b306b08abaa",
+              "epoch": 4,
+              "schemaVersion": 1,
+              "revision": 1,
+              "state": "succeeded"
+            }
+          },
+          "repeat": {
+            "rpcId": "ba685aa465074a3faa496a6ef495c28c",
+            "requestId": "3a620f60ac45406e8e360c5de5e10518",
+            "callId": "a4456e98f3c942f6bb5302693136e2ad",
+            "agentPid": 16882,
+            "epoch": 4,
+            "messageId": "e89746e4ead84e00b3772252cbd3e4c2",
+            "exit": 1,
+            "response": {
+              "beforeBytes": 12,
+              "beforeSha256": "17cbbec0b19b84e7729ef8bba7e45944bfa331f56fa873b4e796d1730b8f953f",
+              "code": "match_count_mismatch",
+              "matchCount": 0,
+              "workspaceId": "c1f6c99e-1e6b-4c90-a494-dd7090948f26",
+              "workspaceRevision": 1,
+              "permission": "write",
+              "call_id": "a4456e98f3c942f6bb5302693136e2ad",
+              "requestId": "3a620f60ac45406e8e360c5de5e10518",
+              "deviceId": "0eb70242-33e6-4b48-b134-18d03a9d55bb",
+              "messageId": "e89746e4ead84e00b3772252cbd3e4c2",
+              "epoch": 4,
+              "schemaVersion": 1,
+              "revision": 1,
+              "state": "failed"
+            }
+          },
+          "read10": {
+            "rpcId": "720cd706452647f98390368bae736c95",
+            "requestId": "a7243050e94a45d5bee192f6adbd9848",
+            "callId": "f94e76564b8f44b9a033c299cd83cacf",
+            "agentPid": 16882,
+            "epoch": 4,
+            "messageId": "0da1f87583414092bf8e0d9de18bad13",
+            "exit": 0,
+            "response": {
+              "content": "alpha\ngamm",
+              "contentType": "text",
+              "encoding": "utf-8",
+              "hasMore": true,
+              "mode": 384,
+              "nextOffset": 10,
+              "offset": 0,
+              "path": "acceptance.txt",
+              "returnedBytes": 10,
+              "sha256": "17cbbec0b19b84e7729ef8bba7e45944bfa331f56fa873b4e796d1730b8f953f",
+              "size": 12,
+              "type": "file",
+              "workspaceId": "c1f6c99e-1e6b-4c90-a494-dd7090948f26",
+              "workspaceRevision": 1,
+              "permission": "read",
+              "call_id": "f94e76564b8f44b9a033c299cd83cacf",
+              "requestId": "a7243050e94a45d5bee192f6adbd9848",
+              "deviceId": "0eb70242-33e6-4b48-b134-18d03a9d55bb",
+              "messageId": "0da1f87583414092bf8e0d9de18bad13",
+              "epoch": 4,
+              "schemaVersion": 1,
+              "revision": 1,
+              "state": "succeeded"
+            }
+          },
+          "read2": {
+            "rpcId": "bcaa0685e4e74e34954c8fd779f90e21",
+            "requestId": "a950528b438f46ddbdcb652b619e1c50",
+            "callId": "72c8c53fd44c44e0b7daa48f3dd8cb5d",
+            "agentPid": 16882,
+            "epoch": 4,
+            "messageId": "edbf566971ca4e75a3ebec884e41d688",
+            "exit": 0,
+            "response": {
+              "content": "a\n",
+              "contentType": "text",
+              "encoding": "utf-8",
+              "hasMore": false,
+              "mode": 384,
+              "nextOffset": 12,
+              "offset": 10,
+              "path": "acceptance.txt",
+              "returnedBytes": 2,
+              "sha256": "17cbbec0b19b84e7729ef8bba7e45944bfa331f56fa873b4e796d1730b8f953f",
+              "size": 12,
+              "type": "file",
+              "workspaceId": "c1f6c99e-1e6b-4c90-a494-dd7090948f26",
+              "workspaceRevision": 1,
+              "permission": "read",
+              "call_id": "72c8c53fd44c44e0b7daa48f3dd8cb5d",
+              "requestId": "a950528b438f46ddbdcb652b619e1c50",
+              "deviceId": "0eb70242-33e6-4b48-b134-18d03a9d55bb",
+              "messageId": "edbf566971ca4e75a3ebec884e41d688",
+              "epoch": 4,
+              "schemaVersion": 1,
+              "revision": 1,
+              "state": "succeeded"
+            }
+          },
+          "move": {
+            "rpcId": "506f306f07c94e2db06d0b1d555ee9dd",
+            "requestId": "e24aed8008c54148ae3951f786d43fd5",
+            "callId": "4cf925c4004044c9ac1ca48b0566d045",
+            "agentPid": 16882,
+            "epoch": 4,
+            "messageId": "a53cfcf9a4d0421f8b596c97e7ce7cce",
+            "exit": 0,
+            "response": {
+              "afterBytes": 12,
+              "afterSha256": "17cbbec0b19b84e7729ef8bba7e45944bfa331f56fa873b4e796d1730b8f953f",
+              "beforeBytes": 12,
+              "beforeSha256": "17cbbec0b19b84e7729ef8bba7e45944bfa331f56fa873b4e796d1730b8f953f",
+              "operation": "move_file",
+              "path": "sub/final",
+              "source": "acceptance.txt",
+              "workspaceId": "c1f6c99e-1e6b-4c90-a494-dd7090948f26",
+              "workspaceRevision": 1,
+              "permission": "write",
+              "call_id": "4cf925c4004044c9ac1ca48b0566d045",
+              "requestId": "e24aed8008c54148ae3951f786d43fd5",
+              "deviceId": "0eb70242-33e6-4b48-b134-18d03a9d55bb",
+              "messageId": "a53cfcf9a4d0421f8b596c97e7ce7cce",
+              "epoch": 4,
+              "schemaVersion": 1,
+              "revision": 1,
+              "state": "succeeded"
+            }
+          },
+          "movedRead": {
+            "rpcId": "9225e1a1cb874504a2dcc7977274c111",
+            "requestId": "d96fdb6aabad4c0b8700a7c23ecf7bb0",
+            "callId": "1568caece00147f294539e4d67f0df40",
+            "agentPid": 16882,
+            "epoch": 4,
+            "messageId": "ecf083150ecc4fdcac0effa50ed237b9",
+            "exit": 0,
+            "response": {
+              "content": "alpha\ngamma\n",
+              "contentType": "text",
+              "encoding": "utf-8",
+              "hasMore": false,
+              "mode": 384,
+              "nextOffset": 12,
+              "offset": 0,
+              "path": "sub/final",
+              "returnedBytes": 12,
+              "sha256": "17cbbec0b19b84e7729ef8bba7e45944bfa331f56fa873b4e796d1730b8f953f",
+              "size": 12,
+              "type": "file",
+              "workspaceId": "c1f6c99e-1e6b-4c90-a494-dd7090948f26",
+              "workspaceRevision": 1,
+              "permission": "read",
+              "call_id": "1568caece00147f294539e4d67f0df40",
+              "requestId": "d96fdb6aabad4c0b8700a7c23ecf7bb0",
+              "deviceId": "0eb70242-33e6-4b48-b134-18d03a9d55bb",
+              "messageId": "ecf083150ecc4fdcac0effa50ed237b9",
+              "epoch": 4,
+              "schemaVersion": 1,
+              "revision": 1,
+              "state": "succeeded"
+            }
+          }
+        },
+        "readBack": "17cbbec0b19b84e7729ef8bba7e45944bfa331f56fa873b4e796d1730b8f953f",
+        "asyncCursor": {
+          "call_id": "69d9219fcc454aa58782e3e4f6d648de",
+          "firstSeq": [
+            1,
+            2
+          ],
+          "resumedSeq": [
+            3,
+            4,
+            5
+          ]
+        },
+        "independentAssertion": {
+          "command": [
+            "/Users/model/projects/meadeo-mcp/runtime/m7-r1/venv/bin/python3",
+            "-c",
+            "import os,pathlib; p=pathlib.Path(os.environ[\"FIXTURE_ROOT\"])/\"acceptance.txt\"; assert p.read_text()==\"alpha\\ngamma\\n\"; print(p.stat().st_size)"
+          ],
+          "exit": 0,
+          "stdout": "12"
+        }
+      },
+      "next": "固定候选交独立 Review"
+    }
+  ],
+  "history": {
+    "verified": {
+      "path": "runtime/m5-r8/r7-verified.json",
+      "bytes": 15121,
+      "sha256": "890b9b61e9d90a8288883c2566354761f274fd044f2b3c2a942d3695c11a7c13"
+    },
+    "priorReport": {
+      "path": "reports/m5-acceptance-r7.json",
+      "bytes": 128633,
+      "sha256": "36d0ac0210f2ee73f36b2c59daa9a67cd4d468d7723e481956f5cdbd8b31e970"
+    },
+    "priorArchive": {
+      "path": "runtime/m5-r7/acceptance-evidence.tar.gz",
+      "bytes": 1397479,
+      "sha256": "3d3c34f0f49c6ea084adc7a313acb5bc3f94773562697b3b13490d8fe6a6813a"
+    },
+    "core": {
+      "attempt": "m5-final-retry2",
+      "receipt": "runtime/m5-r7/m5-final-retry2.json",
+      "command": [
+        "python3",
+        "scripts/accept_m5.py",
+        "--report",
+        "runtime/m5-r7/m5-final-retry2-data.json"
+      ],
+      "started": 1796324959.03483,
+      "elapsedSeconds": 53.315,
+      "exit": 0,
+      "data": "runtime/m5-r7/m5-final-retry2-data.json",
+      "processes": {
+        "agent": {
+          "pid": 1074,
+          "exit": 0
+        },
+        "issuer": {
+          "pid": 566,
+          "exit": 0
+        },
+        "servers": [
+          {
+            "pid": 1055,
+            "buildSha": "b1854c469a64155555be30871e73da3c8c9e64a566aa9607597df23b8c3f4988",
+            "instanceId": "d850d565-fe2d-4ca6-a66a-ad8be4b73528",
+            "controlledCrash": true,
+            "exit": -9
+          },
+          {
+            "pid": 2232,
+            "buildSha": "b1854c469a64155555be30871e73da3c8c9e64a566aa9607597df23b8c3f4988",
+            "instanceId": "d850d565-fe2d-4ca6-a66a-ad8be4b73528",
+            "exit": 0
+          }
+        ]
+      }
+    },
+    "cleanup": {
+      "attempt": "recovery-final-retry",
+      "receipt": "runtime/m5-r7/recovery-final-retry.json",
+      "command": [
+        "python3",
+        "scripts/accept_m5_cleanup.py",
+        "--report",
+        "runtime/m5-r7/recovery-final-retry-data.json"
+      ],
+      "started": 1796324813.244128,
+      "elapsedSeconds": 33.87,
+      "exit": 0,
+      "data": "runtime/m5-r7/recovery-final-retry-data.json",
+      "processes": {
+        "agent": {
+          "pid": 95744,
+          "exit": 1
+        },
+        "issuer": {
+          "pid": 94238,
+          "exit": 0
+        },
+        "servers": [
+          {
+            "pid": 94257,
+            "buildSha": "b1854c469a64155555be30871e73da3c8c9e64a566aa9607597df23b8c3f4988",
+            "instanceId": "f0dcb87f-ed43-43d3-8e2c-d46b59748153",
+            "controlledCrash": true,
+            "exit": -9
+          },
+          {
+            "pid": 95563,
+            "buildSha": "b1854c469a64155555be30871e73da3c8c9e64a566aa9607597df23b8c3f4988",
+            "instanceId": "f0dcb87f-ed43-43d3-8e2c-d46b59748153",
+            "exit": 0
+          }
+        ]
+      }
+    },
+    "verification": {
+      "attempt": "verify-final-retry2",
+      "receipt": "runtime/m5-r7/verify-final-retry2.json",
+      "command": [
+        "python3",
+        "runtime/m5-r7/verify.py",
+        "m5-final-retry2",
+        "source-for-review.json"
+      ],
+      "started": 1796325012.381873,
+      "elapsedSeconds": 0.046,
+      "exit": 0
+    }
+  },
+  "acceptance": {
+    "state": "executed",
+    "wire": {
+      "path": "runtime/m5-r8/eight-tools-final-data.rpc.jsonl.gz",
+      "bytes": 58099,
+      "sha256": "c4319ccc1009df3c6452972de8a4ec415e3fb59fc1c2027f31b92cdbb2c1292f"
+    },
+    "audit": {
+      "path": "runtime/m5-r8/eight-tools-final-data.audit.json.gz",
+      "bytes": 29012,
+      "sha256": "9da34d221a2b693b5a3282d109b98b7a3f0c6c61c0f1536d307789b6fb79afbb"
+    },
+    "observations": {
+      "path": "runtime/m5-r8/eight-tools-final-data.json",
+      "bytes": 619588,
+      "sha256": "39411307a0732a2e90bbce7ebcb66ee70b01bf20a4b9238b974e4fd0b9a83ed2"
+    },
+    "verification": {
+      "path": "runtime/m5-r8/readback-frozen.log",
+      "bytes": 10649,
+      "sha256": "b451b209fcf189a4483c0afa3af1baf9e965a4b7e8d63fd169d000eff9fd55b6"
+    },
+    "independentBefore": {
+      "path": "acceptance.txt",
+      "inode": 1215572373,
+      "device": 16777233,
+      "uid": 501,
+      "gid": 20,
+      "mode": 384,
+      "bytes": 11,
+      "sha256": "e49c81e2d2f84e259d40e2fb8192f3bcd198b355184845d76d8f58807d0d78ee"
+    },
+    "independentAfter": {
+      "path": "acceptance.txt",
+      "inode": 1215572388,
+      "device": 16777233,
+      "uid": 501,
+      "gid": 20,
+      "mode": 384,
+      "bytes": 12,
+      "sha256": "17cbbec0b19b84e7729ef8bba7e45944bfa331f56fa873b4e796d1730b8f953f"
+    },
+    "boundaryFixtureSetup": {
+      "setup": "file and directory symlinks pointing at MCP-created fixture targets",
+      "workspaceId": "dfd4e2d0-6bf4-4bb1-ac24-72f77bcf35ff"
+    },
+    "permissionFixtureSetup": [
+      {
+        "command": [
+          "/bin/chmod",
+          "0640",
+          "/Users/model/projects/meadeo-mcp/runtime/m5-private-9ww3ws_9/workspace/permission-fixture"
+        ],
+        "exit": 0
+      },
+      {
+        "command": [
+          "/bin/chmod",
+          "+a",
+          "everyone deny execute",
+          "/Users/model/projects/meadeo-mcp/runtime/m5-private-9ww3ws_9/workspace/permission-fixture"
+        ],
+        "exit": 0
+      },
+      {
+        "command": [
+          "/bin/chmod",
+          "-a",
+          "everyone deny execute",
+          "/Users/model/projects/meadeo-mcp/runtime/m5-private-9ww3ws_9/workspace/permission-fixture"
+        ],
+        "exit": 0
+      },
+      {
+        "command": [
+          "/bin/chmod",
+          "0400",
+          "/Users/model/projects/meadeo-mcp/runtime/m5-private-9ww3ws_9/workspace/permission-fixture"
+        ],
+        "exit": 0
+      },
+      {
+        "command": [
+          "/bin/chmod",
+          "0600",
+          "/Users/model/projects/meadeo-mcp/runtime/m5-private-9ww3ws_9/workspace/permission-fixture"
+        ],
+        "exit": 0
+      },
+      {
+        "command": [
+          "/bin/chmod",
+          "+a",
+          "everyone deny write",
+          "/Users/model/projects/meadeo-mcp/runtime/m5-private-9ww3ws_9/workspace/permission-fixture"
+        ],
+        "exit": 0
+      }
+    ]
+  },
+  "regressions": {
+    "suite": {
+      "label": "suite-frozen",
+      "receipt": "runtime/m5-r8/suite-frozen.json",
+      "log": "runtime/m5-r8/suite-frozen.log",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "started": 1796326182.4349241,
+      "elapsedSeconds": 27.203,
+      "exit": 0,
+      "summary": "Ran 88 tests in 27.014s"
+    },
+    "m2": {
+      "run": {
+        "label": "m2-frozen",
+        "receipt": "runtime/m5-r8/m2-frozen.json",
+        "log": "runtime/m5-r8/m2-frozen.log",
+        "command": [
+          "python3",
+          "scripts/accept_m2.py"
+        ],
+        "started": 1796326060.74172,
+        "elapsedSeconds": 302.148,
+        "exit": 0
+      },
+      "report": {
+        "path": "runtime/m5-r8/m2-frozen-data.json",
+        "bytes": 43080,
+        "sha256": "dc5187c46c444054364616b23fbdad5632c6dd766f63d2d6a2a9608a949b639f"
+      },
+      "startupPid": 15693,
+      "startupBuild": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+      "independentDigest": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+      "commands": 19
+    },
+    "current": {
+      "m3-legitimate-retry": {
+        "run": {
+          "label": "m3-legitimate-retry",
+          "receipt": "runtime/m5-r8/m3-legitimate-retry.json",
+          "log": "runtime/m5-r8/m3-legitimate-retry.log",
+          "command": [
+            "python3",
+            "runtime/m5-r8/m3-oauth.py",
+            "runtime/m5-r8/m3-legitimate-retry-data.json"
+          ],
+          "started": 1796326200.496607,
+          "elapsedSeconds": 22.536,
+          "exit": 0
+        },
+        "data": "runtime/m5-r8/m3-legitimate-retry-data.json",
+        "build": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+        "processes": {
+          "serverPid": 18055,
+          "issuerPid": 18052,
+          "serverExit": 0,
+          "issuerExit": 0
+        }
+      },
+      "m4-pairing": {
+        "run": {
+          "label": "m4-pairing",
+          "receipt": "runtime/m5-r8/m4-pairing.json",
+          "log": "runtime/m5-r8/m4-pairing.log",
+          "command": [
+            "python3",
+            "scripts/accept_m4.py",
+            "--through",
+            "1",
+            "--report",
+            "runtime/m5-r8/m4-pairing-data.json"
+          ],
+          "started": 1796326209.6692438,
+          "elapsedSeconds": 10.36,
+          "exit": 0
+        },
+        "data": "runtime/m5-r8/m4-pairing-data.json",
+        "build": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+        "processes": {
+          "serverPid": 17859,
+          "issuerPid": 17849,
+          "serverExit": 0,
+          "issuerExit": 0
+        }
+      },
+      "m7": {
+        "run": {
+          "label": "m7",
+          "receipt": "runtime/m5-r8/m7.json",
+          "log": "runtime/m5-r8/m7.log",
+          "command": [
+            "python3",
+            "scripts/accept_m7.py",
+            "--through",
+            "4",
+            "--upgrade-paired",
+            "--report",
+            "runtime/m5-r8/m7-data.json"
+          ],
+          "started": 1796326220.056894,
+          "elapsedSeconds": 64.338,
+          "exit": 0
+        },
+        "data": "runtime/m5-r8/m7-data.json",
+        "build": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+        "processes": {
+          "serverPid": 18477,
+          "issuerPid": 18475,
+          "serverExit": 0,
+          "issuerExit": 0
+        }
+      },
+      "m8": {
+        "run": {
+          "label": "m8",
+          "receipt": "runtime/m5-r8/m8.json",
+          "log": "runtime/m5-r8/m8.log",
+          "command": [
+            "python3",
+            "scripts/accept_m8.py",
+            "--through",
+            "5",
+            "--report",
+            "runtime/m5-r8/m8-data.json"
+          ],
+          "started": 1796326284.4195242,
+          "elapsedSeconds": 22.927,
+          "exit": 0
+        },
+        "data": "runtime/m5-r8/m8-data.json",
+        "build": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+        "processes": {
+          "servers": [
+            {
+              "pid": 19140,
+              "buildSha": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+              "instanceId": "26e0c9c1-3b7e-43fe-a398-f4d6b22240d0",
+              "controlledCrash": true,
+              "exit": -9
+            },
+            {
+              "pid": 19511,
+              "buildSha": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+              "instanceId": "26e0c9c1-3b7e-43fe-a398-f4d6b22240d0",
+              "exit": 0
+            }
+          ],
+          "agent": {
+            "pid": 19195,
+            "exit": 1
+          },
+          "issuer": {
+            "pid": 19137,
+            "exit": 0
+          }
+        }
+      },
+      "m8-legacy4": {
+        "run": {
+          "label": "m8-legacy4",
+          "receipt": "runtime/m5-r8/m8-legacy4.json",
+          "log": "runtime/m5-r8/m8-legacy4.log",
+          "command": [
+            "python3",
+            "scripts/accept_m8.py",
+            "--legacy-agent",
+            "M4",
+            "--report",
+            "runtime/m5-r8/m8-legacy4-data.json"
+          ],
+          "started": 1796326307.375543,
+          "elapsedSeconds": 8.997,
+          "exit": 0
+        },
+        "data": "runtime/m5-r8/m8-legacy4-data.json",
+        "build": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+        "processes": {
+          "servers": [
+            {
+              "pid": 19543,
+              "buildSha": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+              "instanceId": "00a43b07-95a0-4c64-9009-4639217af398",
+              "exit": 0
+            }
+          ],
+          "agent": {
+            "pid": 19613,
+            "exit": 0
+          },
+          "issuer": {
+            "pid": 19539,
+            "exit": 0
+          }
+        }
+      },
+      "m8-legacy7": {
+        "run": {
+          "label": "m8-legacy7",
+          "receipt": "runtime/m5-r8/m8-legacy7.json",
+          "log": "runtime/m5-r8/m8-legacy7.log",
+          "command": [
+            "python3",
+            "scripts/accept_m8.py",
+            "--legacy-agent",
+            "M7",
+            "--report",
+            "runtime/m5-r8/m8-legacy7-data.json"
+          ],
+          "started": 1796326316.397016,
+          "elapsedSeconds": 9.186,
+          "exit": 0
+        },
+        "data": "runtime/m5-r8/m8-legacy7-data.json",
+        "build": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+        "processes": {
+          "servers": [
+            {
+              "pid": 19696,
+              "buildSha": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+              "instanceId": "f9531c49-182a-4d18-a62e-64898f774a2f",
+              "exit": 0
+            }
+          ],
+          "agent": {
+            "pid": 19794,
+            "exit": 0
+          },
+          "issuer": {
+            "pid": 19694,
+            "exit": 0
+          }
+        }
+      },
+      "m8-policy4": {
+        "run": {
+          "label": "m8-policy4",
+          "receipt": "runtime/m5-r8/m8-policy4.json",
+          "log": "runtime/m5-r8/m8-policy4.log",
+          "command": [
+            "python3",
+            "scripts/accept_m8.py",
+            "--upgrade-policy",
+            "M4",
+            "--report",
+            "runtime/m5-r8/m8-policy4-data.json"
+          ],
+          "started": 1796326325.6145978,
+          "elapsedSeconds": 18.751,
+          "exit": 0
+        },
+        "data": "runtime/m5-r8/m8-policy4-data.json",
+        "build": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+        "processes": {
+          "servers": [
+            {
+              "pid": 20015,
+              "buildSha": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+              "instanceId": "7fab428f-3317-4d39-ac18-71ed17039578",
+              "exit": 0
+            },
+            {
+              "pid": 20068,
+              "buildSha": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+              "instanceId": "7fab428f-3317-4d39-ac18-71ed17039578",
+              "exit": 0
+            }
+          ]
+        }
+      },
+      "m8-policy7": {
+        "run": {
+          "label": "m8-policy7",
+          "receipt": "runtime/m5-r8/m8-policy7.json",
+          "log": "runtime/m5-r8/m8-policy7.log",
+          "command": [
+            "python3",
+            "scripts/accept_m8.py",
+            "--upgrade-policy",
+            "M7",
+            "--report",
+            "runtime/m5-r8/m8-policy7-data.json"
+          ],
+          "started": 1796326344.3943522,
+          "elapsedSeconds": 19.443,
+          "exit": 0
+        },
+        "data": "runtime/m5-r8/m8-policy7-data.json",
+        "build": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+        "processes": {
+          "servers": [
+            {
+              "pid": 20359,
+              "buildSha": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+              "instanceId": "19eb9439-063a-4b60-a710-6c35181e45c2",
+              "exit": 0
+            },
+            {
+              "pid": 20432,
+              "buildSha": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+              "instanceId": "19eb9439-063a-4b60-a710-6c35181e45c2",
+              "exit": 0
+            }
+          ]
+        }
+      },
+      "m8-queued": {
+        "run": {
+          "label": "m8-queued",
+          "receipt": "runtime/m5-r8/m8-queued.json",
+          "log": "runtime/m5-r8/m8-queued.log",
+          "command": [
+            "python3",
+            "scripts/accept_m8.py",
+            "--pre-dispatch-crash",
+            "--report",
+            "runtime/m5-r8/m8-queued-data.json"
+          ],
+          "started": 1796326363.8717408,
+          "elapsedSeconds": 9.246,
+          "exit": 0
+        },
+        "data": "runtime/m5-r8/m8-queued-data.json",
+        "build": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+        "processes": {
+          "servers": [
+            {
+              "pid": 20711,
+              "buildSha": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+              "instanceId": "d4bb1c6b-994b-4b2e-a60e-3aeda7fd1705",
+              "exit": 0
+            },
+            {
+              "pid": 20723,
+              "buildSha": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+              "instanceId": "d4bb1c6b-994b-4b2e-a60e-3aeda7fd1705",
+              "exit": 0
+            }
+          ]
+        }
+      },
+      "cas-frozen": {
+        "run": {
+          "label": "cas-frozen",
+          "receipt": "runtime/m5-r8/cas-frozen.json",
+          "log": "runtime/m5-r8/cas-frozen.log",
+          "command": [
+            "python3",
+            "runtime/m5-r8/cas.py"
+          ],
+          "started": 1796326223.075401,
+          "elapsedSeconds": 7.588,
+          "exit": 0
+        },
+        "data": "runtime/m5-r8/cas-data.json",
+        "build": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+        "processes": {
+          "servers": [
+            {
+              "pid": 18104,
+              "buildSha": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+              "instanceId": "7a752f5a-b156-4a76-9d57-ca441b4fdaff",
+              "exit": 0
+            }
+          ],
+          "agent": {
+            "pid": 18238,
+            "exit": 0
+          }
+        }
+      },
+      "parallel-frozen": {
+        "run": {
+          "label": "parallel-frozen",
+          "receipt": "runtime/m5-r8/parallel-frozen.json",
+          "log": "runtime/m5-r8/parallel-frozen.log",
+          "command": [
+            "python3",
+            "runtime/m5-r8/concurrent_management.py"
+          ],
+          "started": 1796326230.69603,
+          "elapsedSeconds": 12.353,
+          "exit": 0
+        },
+        "data": "runtime/m5-r8/parallel-data.json",
+        "build": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+        "processes": {
+          "servers": [
+            {
+              "pid": 18300,
+              "buildSha": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+              "instanceId": "fa18f762-76ef-45d3-b146-c1cf0e72f73b",
+              "exit": 0
+            }
+          ],
+          "agent": {
+            "pid": 18394,
+            "exit": 0
+          },
+          "issuer": {
+            "pid": 18294,
+            "exit": 0
+          }
+        }
+      },
+      "recovery-frozen": {
+        "run": {
+          "label": "recovery-frozen",
+          "receipt": "runtime/m5-r8/recovery-frozen.json",
+          "log": "runtime/m5-r8/recovery-frozen.log",
+          "command": [
+            "python3",
+            "scripts/accept_m5_cleanup.py",
+            "--report",
+            "runtime/m5-r8/recovery-frozen-data.json"
+          ],
+          "started": 1796326243.090785,
+          "elapsedSeconds": 29.469,
+          "exit": 0
+        },
+        "data": "runtime/m5-r8/recovery-frozen-data.json",
+        "build": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+        "processes": {
+          "servers": [
+            {
+              "pid": 18535,
+              "buildSha": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+              "instanceId": "0a98e8a2-57b6-4db6-8760-ab654946bf3a",
+              "controlledCrash": true,
+              "exit": -9
+            },
+            {
+              "pid": 18764,
+              "buildSha": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+              "instanceId": "0a98e8a2-57b6-4db6-8760-ab654946bf3a",
+              "exit": 0
+            }
+          ],
+          "agent": {
+            "pid": 18792,
+            "exit": 1
+          },
+          "issuer": {
+            "pid": 18528,
+            "exit": 0
+          }
+        }
+      }
+    },
+    "scope": {
+      "M3": "本轮复跑 PKCE、管理和 MCP 正向路径、刷新、撤销、重启与资源资格；交叉凭据的旧全套核对 R7 工件。本地类型分流用计数 mock。",
+      "M4": "本轮实跑配对、原 agent 回读及跨版本、重连、撤销；历史全套与凭据隔离查验 R7 原始命令和摘要。"
+    },
+    "priorFullSelection": {
+      "a1-unit": {
+        "attempt": "a1-unit",
+        "receipt": "runtime/m5-r7/a1-unit.json",
+        "command": [
+          "python3",
+          "-m",
+          "unittest",
+          "test_m5.ReadContract",
+          "-v"
+        ],
+        "started": 1796323803.775103,
+        "elapsedSeconds": 0.28,
+        "exit": 0
+      },
+      "a2-final": {
+        "attempt": "a2-final",
+        "receipt": "runtime/m5-r7/a2-final.json",
+        "command": [
+          "python3",
+          "-m",
+          "unittest",
+          "test_m5.MutationOrdering",
+          "test_m5.PublicationFault",
+          "-v"
+        ],
+        "started": 1796323866.058681,
+        "elapsedSeconds": 0.346,
+        "exit": 0
+      },
+      "a3-unit": {
+        "attempt": "a3-unit",
+        "receipt": "runtime/m5-r7/a3-unit.json",
+        "command": [
+          "python3",
+          "-m",
+          "unittest",
+          "test_m5.ExactEdit",
+          "test_m5.ResultVisibility",
+          "-v"
+        ],
+        "started": 1796323871.3410811,
+        "elapsedSeconds": 0.21,
+        "exit": 0
+      },
+      "a4-frozen": {
+        "attempt": "a4-frozen",
+        "receipt": "runtime/m5-r7/a4-frozen.json",
+        "command": [
+          "python3",
+          "-m",
+          "unittest",
+          "test_m5",
+          "test_m7",
+          "test_m8",
+          "-v"
+        ],
+        "started": 1796324348.67823,
+        "elapsedSeconds": 1.354,
+        "exit": 0
+      },
+      "recovery-final": {
+        "attempt": "recovery-final-retry",
+        "receipt": "runtime/m5-r7/recovery-final-retry.json",
+        "command": [
+          "python3",
+          "scripts/accept_m5_cleanup.py",
+          "--report",
+          "runtime/m5-r7/recovery-final-retry-data.json"
+        ],
+        "started": 1796324813.244128,
+        "elapsedSeconds": 33.87,
+        "exit": 0,
+        "data": "runtime/m5-r7/recovery-final-retry-data.json",
+        "processes": {
+          "agent": {
+            "pid": 95744,
+            "exit": 1
+          },
+          "issuer": {
+            "pid": 94238,
+            "exit": 0
+          },
+          "servers": [
+            {
+              "pid": 94257,
+              "buildSha": "b1854c469a64155555be30871e73da3c8c9e64a566aa9607597df23b8c3f4988",
+              "instanceId": "f0dcb87f-ed43-43d3-8e2c-d46b59748153",
+              "controlledCrash": true,
+              "exit": -9
+            },
+            {
+              "pid": 95563,
+              "buildSha": "b1854c469a64155555be30871e73da3c8c9e64a566aa9607597df23b8c3f4988",
+              "instanceId": "f0dcb87f-ed43-43d3-8e2c-d46b59748153",
+              "exit": 0
+            }
+          ]
+        }
+      },
+      "m5-final": {
+        "attempt": "m5-final-retry2",
+        "receipt": "runtime/m5-r7/m5-final-retry2.json",
+        "command": [
+          "python3",
+          "scripts/accept_m5.py",
+          "--report",
+          "runtime/m5-r7/m5-final-retry2-data.json"
+        ],
+        "started": 1796324959.03483,
+        "elapsedSeconds": 53.315,
+        "exit": 0,
+        "data": "runtime/m5-r7/m5-final-retry2-data.json",
+        "processes": {
+          "agent": {
+            "pid": 1074,
+            "exit": 0
+          },
+          "issuer": {
+            "pid": 566,
+            "exit": 0
+          },
+          "servers": [
+            {
+              "pid": 1055,
+              "buildSha": "b1854c469a64155555be30871e73da3c8c9e64a566aa9607597df23b8c3f4988",
+              "instanceId": "d850d565-fe2d-4ca6-a66a-ad8be4b73528",
+              "controlledCrash": true,
+              "exit": -9
+            },
+            {
+              "pid": 2232,
+              "buildSha": "b1854c469a64155555be30871e73da3c8c9e64a566aa9607597df23b8c3f4988",
+              "instanceId": "d850d565-fe2d-4ca6-a66a-ad8be4b73528",
+              "exit": 0
+            }
+          ]
+        }
+      },
+      "verify-final": {
+        "attempt": "verify-final-retry2",
+        "receipt": "runtime/m5-r7/verify-final-retry2.json",
+        "command": [
+          "python3",
+          "runtime/m5-r7/verify.py",
+          "m5-final-retry2",
+          "source-for-review.json"
+        ],
+        "started": 1796325012.381873,
+        "elapsedSeconds": 0.046,
+        "exit": 0
+      },
+      "upgrade": {
+        "attempt": "upgrade",
+        "receipt": "runtime/m5-r7/upgrade.json",
+        "command": [
+          "python3",
+          "runtime/m5-r7/upgrade.py"
+        ],
+        "started": 1796324442.200109,
+        "elapsedSeconds": 0.822,
+        "exit": 0,
+        "data": "runtime/m5-r7/upgrade-data.json",
+        "processes": {}
+      },
+      "cas": {
+        "attempt": "cas",
+        "receipt": "runtime/m5-r7/cas.json",
+        "command": [
+          "python3",
+          "runtime/m5-r7/cas.py"
+        ],
+        "started": 1796324446.689824,
+        "elapsedSeconds": 11.321,
+        "exit": 0,
+        "data": "runtime/m5-r7/cas-data.json",
+        "processes": {
+          "agent": {
+            "pid": 84728,
+            "exit": 0
+          },
+          "servers": [
+            {
+              "pid": 84093,
+              "buildSha": "b1854c469a64155555be30871e73da3c8c9e64a566aa9607597df23b8c3f4988",
+              "instanceId": "9febe86b-bdde-41be-9f08-1f83bbfa3925",
+              "exit": 0
+            }
+          ]
+        }
+      },
+      "parallel": {
+        "attempt": "parallel",
+        "receipt": "runtime/m5-r7/parallel.json",
+        "command": [
+          "python3",
+          "runtime/m5-r7/concurrent_management.py"
+        ],
+        "started": 1796324584.7297862,
+        "elapsedSeconds": 13.966,
+        "exit": 0,
+        "data": "runtime/m5-r7/parallel-data.json",
+        "processes": {
+          "agent": {
+            "pid": 87453,
+            "exit": 0
+          },
+          "issuer": {
+            "pid": 87324,
+            "exit": 0
+          },
+          "servers": [
+            {
+              "pid": 87327,
+              "buildSha": "b1854c469a64155555be30871e73da3c8c9e64a566aa9607597df23b8c3f4988",
+              "instanceId": "d85f8d53-707f-4070-a901-0ecfee8def34",
+              "exit": 0
+            }
+          ]
+        }
+      },
+      "suite": {
+        "attempt": "suite-retry",
+        "receipt": "runtime/m5-r7/suite-retry.json",
+        "command": [
+          "python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "started": 1796324717.736201,
+        "elapsedSeconds": 30.182,
+        "exit": 0
+      },
+      "m2": {
+        "attempt": "m2",
+        "receipt": "runtime/m5-r7/m2.json",
+        "command": [
+          "python3",
+          "scripts/accept_m2.py"
+        ],
+        "started": 1796324359.363616,
+        "elapsedSeconds": 301.436,
+        "exit": 0,
+        "data": "runtime/m5-r7/m2-data.json",
+        "processes": {
+          "serverExit": 0
+        }
+      },
+      "cleanup-m3": {
+        "attempt": "cleanup-m3",
+        "receipt": "runtime/m5-r7/cleanup-m3.json",
+        "command": [
+          "python3",
+          "runtime/m5-r7/cleanup.py",
+          "m3"
+        ],
+        "started": 1796324771.921237,
+        "elapsedSeconds": 0.053,
+        "exit": 0
+      },
+      "m3": {
+        "attempt": "m3",
+        "receipt": "runtime/m5-r7/m3.json",
+        "command": [
+          "python3",
+          "scripts/accept_m3.py",
+          "--stage",
+          "4",
+          "--report",
+          "runtime/m5-r7/m3-data.json"
+        ],
+        "started": 1796324691.114621,
+        "elapsedSeconds": 80.772,
+        "exit": 0,
+        "data": "runtime/m5-r7/m3-data.json",
+        "processes": {
+          "serverPid": 92361,
+          "issuerPid": 92354,
+          "serverExit": 0,
+          "issuerExit": 0
+        }
+      },
+      "m4": {
+        "attempt": "m4",
+        "receipt": "runtime/m5-r7/m4.json",
+        "command": [
+          "python3",
+          "scripts/accept_m4.py",
+          "--through",
+          "4",
+          "--report",
+          "runtime/m5-r7/m4-data.json"
+        ],
+        "started": 1796324772.006542,
+        "elapsedSeconds": 35.51,
+        "exit": 0,
+        "data": "runtime/m5-r7/m4-data.json",
+        "processes": {
+          "serverPid": 93047,
+          "issuerPid": 93040,
+          "serverExit": 0,
+          "issuerExit": 0
+        }
+      },
+      "m4-isolation": {
+        "attempt": "m4-isolation",
+        "receipt": "runtime/m5-r7/m4-isolation.json",
+        "command": [
+          "python3",
+          "scripts/accept_m4_isolation.py",
+          "--report",
+          "runtime/m5-r7/m4-isolation-data.json"
+        ],
+        "started": 1796324807.556433,
+        "elapsedSeconds": 10.538,
+        "exit": 0,
+        "data": "runtime/m5-r7/m4-isolation-data.json",
+        "processes": {
+          "serverPid": 94359,
+          "issuerPid": 94333,
+          "serverExit": 0,
+          "issuerExit": 0
+        }
+      },
+      "m7": {
+        "attempt": "m7-retry",
+        "receipt": "runtime/m5-r7/m7-retry.json",
+        "command": [
+          "python3",
+          "scripts/accept_m7.py",
+          "--through",
+          "4",
+          "--upgrade-paired",
+          "--report",
+          "runtime/m5-r7/m7-retry-data.json"
+        ],
+        "started": 1796324882.7143092,
+        "elapsedSeconds": 76.288,
+        "exit": 0,
+        "data": "runtime/m5-r7/m7-retry-data.json",
+        "processes": {
+          "serverPid": 98299,
+          "issuerPid": 98293,
+          "serverExit": 0,
+          "issuerExit": 0
+        }
+      },
+      "m8": {
+        "attempt": "m8",
+        "receipt": "runtime/m5-r7/m8.json",
+        "command": [
+          "python3",
+          "scripts/accept_m8.py",
+          "--through",
+          "5",
+          "--report",
+          "runtime/m5-r7/m8-data.json"
+        ],
+        "started": 1796324834.291659,
+        "elapsedSeconds": 29.636,
+        "exit": 0,
+        "data": "runtime/m5-r7/m8-data.json",
+        "processes": {
+          "agent": {
+            "pid": 96067,
+            "exit": 1
+          },
+          "issuer": {
+            "pid": 95833,
+            "exit": 0
+          },
+          "servers": [
+            {
+              "pid": 95858,
+              "buildSha": "b1854c469a64155555be30871e73da3c8c9e64a566aa9607597df23b8c3f4988",
+              "instanceId": "c8fc6e7b-6d30-458d-94a6-84e0e98025f1",
+              "controlledCrash": true,
+              "exit": -9
+            },
+            {
+              "pid": 97093,
+              "buildSha": "b1854c469a64155555be30871e73da3c8c9e64a566aa9607597df23b8c3f4988",
+              "instanceId": "c8fc6e7b-6d30-458d-94a6-84e0e98025f1",
+              "exit": 0
+            }
+          ]
+        }
+      },
+      "m8-legacy4": {
+        "attempt": "m8-legacy4",
+        "receipt": "runtime/m5-r7/m8-legacy4.json",
+        "command": [
+          "python3",
+          "scripts/accept_m8.py",
+          "--legacy-agent",
+          "M4",
+          "--report",
+          "runtime/m5-r7/m8-legacy4-data.json"
+        ],
+        "started": 1796324863.9638798,
+        "elapsedSeconds": 9.779,
+        "exit": 0,
+        "data": "runtime/m5-r7/m8-legacy4-data.json",
+        "processes": {
+          "agent": {
+            "pid": 97231,
+            "exit": 0
+          },
+          "issuer": {
+            "pid": 97143,
+            "exit": 0
+          },
+          "servers": [
+            {
+              "pid": 97150,
+              "buildSha": "b1854c469a64155555be30871e73da3c8c9e64a566aa9607597df23b8c3f4988",
+              "instanceId": "cc1d7c2a-46ed-4a56-8fc7-98d97d5ef724",
+              "exit": 0
+            }
+          ]
+        }
+      },
+      "m8-legacy7": {
+        "attempt": "m8-legacy7",
+        "receipt": "runtime/m5-r7/m8-legacy7.json",
+        "command": [
+          "python3",
+          "scripts/accept_m8.py",
+          "--legacy-agent",
+          "M7",
+          "--report",
+          "runtime/m5-r7/m8-legacy7-data.json"
+        ],
+        "started": 1796324873.773375,
+        "elapsedSeconds": 10.115,
+        "exit": 0,
+        "data": "runtime/m5-r7/m8-legacy7-data.json",
+        "processes": {
+          "agent": {
+            "pid": 97535,
+            "exit": 0
+          },
+          "issuer": {
+            "pid": 97366,
+            "exit": 0
+          },
+          "servers": [
+            {
+              "pid": 97368,
+              "buildSha": "b1854c469a64155555be30871e73da3c8c9e64a566aa9607597df23b8c3f4988",
+              "instanceId": "00ebcf47-ad82-44ad-9641-23799e094dd6",
+              "exit": 0
+            }
+          ]
+        }
+      },
+      "m8-policy4": {
+        "attempt": "m8-policy4",
+        "receipt": "runtime/m5-r7/m8-policy4.json",
+        "command": [
+          "python3",
+          "scripts/accept_m8.py",
+          "--upgrade-policy",
+          "M4",
+          "--report",
+          "runtime/m5-r7/m8-policy4-data.json"
+        ],
+        "started": 1796324883.928052,
+        "elapsedSeconds": 23.027,
+        "exit": 0,
+        "data": "runtime/m5-r7/m8-policy4-data.json",
+        "processes": {
+          "servers": [
+            {
+              "pid": 97948,
+              "buildSha": "b1854c469a64155555be30871e73da3c8c9e64a566aa9607597df23b8c3f4988",
+              "instanceId": "d0485c02-2dda-433e-8031-c8b2dd4603da",
+              "exit": 0
+            },
+            {
+              "pid": 98114,
+              "buildSha": "b1854c469a64155555be30871e73da3c8c9e64a566aa9607597df23b8c3f4988",
+              "instanceId": "d0485c02-2dda-433e-8031-c8b2dd4603da",
+              "exit": 0
+            }
+          ]
+        }
+      },
+      "m8-policy7": {
+        "attempt": "m8-policy7",
+        "receipt": "runtime/m5-r7/m8-policy7.json",
+        "command": [
+          "python3",
+          "scripts/accept_m8.py",
+          "--upgrade-policy",
+          "M7",
+          "--report",
+          "runtime/m5-r7/m8-policy7-data.json"
+        ],
+        "started": 1796324906.991776,
+        "elapsedSeconds": 24.177,
+        "exit": 0,
+        "data": "runtime/m5-r7/m8-policy7-data.json",
+        "processes": {
+          "servers": [
+            {
+              "pid": 98617,
+              "buildSha": "b1854c469a64155555be30871e73da3c8c9e64a566aa9607597df23b8c3f4988",
+              "instanceId": "c79c1fa4-1bbb-4a8f-a76c-95df92d71527",
+              "exit": 0
+            },
+            {
+              "pid": 98763,
+              "buildSha": "b1854c469a64155555be30871e73da3c8c9e64a566aa9607597df23b8c3f4988",
+              "instanceId": "c79c1fa4-1bbb-4a8f-a76c-95df92d71527",
+              "exit": 0
+            }
+          ]
+        }
+      },
+      "m8-queued": {
+        "attempt": "m8-queued",
+        "receipt": "runtime/m5-r7/m8-queued.json",
+        "command": [
+          "python3",
+          "scripts/accept_m8.py",
+          "--pre-dispatch-crash",
+          "--report",
+          "runtime/m5-r7/m8-queued-data.json"
+        ],
+        "started": 1796324931.208599,
+        "elapsedSeconds": 16.734,
+        "exit": 0,
+        "data": "runtime/m5-r7/m8-queued-data.json",
+        "processes": {
+          "servers": [
+            {
+              "pid": 99748,
+              "buildSha": "b1854c469a64155555be30871e73da3c8c9e64a566aa9607597df23b8c3f4988",
+              "instanceId": "0ec3e179-1e79-432e-bcbc-acba8cb4d1f0",
+              "exit": 0
+            },
+            {
+              "pid": 99955,
+              "buildSha": "b1854c469a64155555be30871e73da3c8c9e64a566aa9607597df23b8c3f4988",
+              "instanceId": "0ec3e179-1e79-432e-bcbc-acba8cb4d1f0",
+              "exit": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  "attempts": {
+    "a4-auth": {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "test_m4.BearerIsolationTests",
+        "-v"
+      ],
+      "started": 1796325722.9320478,
+      "elapsedSeconds": 0.175,
+      "exit": 0
+    },
+    "a4-final": {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "test_m4.BearerIsolationTests",
+        "test_m5",
+        "-v"
+      ],
+      "started": 1796325950.24944,
+      "elapsedSeconds": 0.137,
+      "exit": 0
+    },
+    "auth-frozen-retry": {
+      "command": [
+        "python3",
+        "runtime/m5-r8/credential-routing.py"
+      ],
+      "started": 1796326117.736743,
+      "elapsedSeconds": 0.104,
+      "exit": 0
+    },
+    "auth-frozen": {
+      "command": [
+        "python3",
+        "runtime/m5-r8/credential-routing.py"
+      ],
+      "started": 1796326108.7079208,
+      "elapsedSeconds": 0.106,
+      "exit": 1
+    },
+    "boot-boundary": {
+      "command": [
+        "python3",
+        "runtime/m5-r8/boot-boundary.py"
+      ],
+      "started": 1796326378.885726,
+      "elapsedSeconds": 0.138,
+      "exit": 0
+    },
+    "cas-frozen": {
+      "command": [
+        "python3",
+        "runtime/m5-r8/cas.py"
+      ],
+      "started": 1796326223.075401,
+      "elapsedSeconds": 7.588,
+      "exit": 0
+    },
+    "eight-tools-final": {
+      "command": [
+        "python3",
+        "scripts/accept_m5.py",
+        "--report",
+        "runtime/m5-r8/eight-tools-final-data.json"
+      ],
+      "started": 1796326130.594576,
+      "elapsedSeconds": 45.443,
+      "exit": 0
+    },
+    "legacy-confirm-device": {
+      "command": [
+        "python3",
+        "scripts/accept_m5_legacy_cleanup.py",
+        "device",
+        "--report",
+        "runtime/m5-r8/legacy-confirm-device-data.json"
+      ],
+      "started": 1796326039.4366238,
+      "elapsedSeconds": 19.062,
+      "exit": 0
+    },
+    "legacy-confirm-direct": {
+      "command": [
+        "python3",
+        "scripts/accept_m5_legacy_cleanup.py",
+        "direct",
+        "--report",
+        "runtime/m5-r8/legacy-confirm-direct-data.json"
+      ],
+      "started": 1796326058.535522,
+      "elapsedSeconds": 12.639,
+      "exit": 0
+    },
+    "legacy-confirm-downgrade": {
+      "command": [
+        "python3",
+        "scripts/accept_m5_legacy_cleanup.py",
+        "downgrade",
+        "--report",
+        "runtime/m5-r8/legacy-confirm-downgrade-data.json"
+      ],
+      "started": 1796326071.210262,
+      "elapsedSeconds": 11.807,
+      "exit": 0
+    },
+    "legacy-confirm-staging": {
+      "command": [
+        "python3",
+        "scripts/accept_m5_legacy_cleanup.py",
+        "staging",
+        "--report",
+        "runtime/m5-r8/legacy-confirm-staging-data.json"
+      ],
+      "started": 1796326083.053587,
+      "elapsedSeconds": 10.239,
+      "exit": 0
+    },
+    "m2-frozen": {
+      "command": [
+        "python3",
+        "scripts/accept_m2.py"
+      ],
+      "started": 1796326060.74172,
+      "elapsedSeconds": 302.148,
+      "exit": 0
+    },
+    "m2": {
+      "command": [
+        "python3",
+        "scripts/accept_m2.py"
+      ],
+      "started": 1796325903.4219341,
+      "elapsedSeconds": 301.386,
+      "exit": 0
+    },
+    "m3-legitimate-retry": {
+      "command": [
+        "python3",
+        "runtime/m5-r8/m3-oauth.py",
+        "runtime/m5-r8/m3-legitimate-retry-data.json"
+      ],
+      "started": 1796326200.496607,
+      "elapsedSeconds": 22.536,
+      "exit": 0
+    },
+    "m3-legitimate": {
+      "command": [
+        "python3",
+        "runtime/m5-r8/m3-oauth.py",
+        "runtime/m5-r8/m3-legitimate-data.json",
+        "--report",
+        "runtime/m5-r8/m3-legitimate-data.json"
+      ],
+      "started": 1796326160.7361221,
+      "elapsedSeconds": 21.673,
+      "exit": 1
+    },
+    "m4-pairing": {
+      "command": [
+        "python3",
+        "scripts/accept_m4.py",
+        "--through",
+        "1",
+        "--report",
+        "runtime/m5-r8/m4-pairing-data.json"
+      ],
+      "started": 1796326209.6692438,
+      "elapsedSeconds": 10.36,
+      "exit": 0
+    },
+    "m7": {
+      "command": [
+        "python3",
+        "scripts/accept_m7.py",
+        "--through",
+        "4",
+        "--upgrade-paired",
+        "--report",
+        "runtime/m5-r8/m7-data.json"
+      ],
+      "started": 1796326220.056894,
+      "elapsedSeconds": 64.338,
+      "exit": 0
+    },
+    "m8-legacy4": {
+      "command": [
+        "python3",
+        "scripts/accept_m8.py",
+        "--legacy-agent",
+        "M4",
+        "--report",
+        "runtime/m5-r8/m8-legacy4-data.json"
+      ],
+      "started": 1796326307.375543,
+      "elapsedSeconds": 8.997,
+      "exit": 0
+    },
+    "m8-legacy7": {
+      "command": [
+        "python3",
+        "scripts/accept_m8.py",
+        "--legacy-agent",
+        "M7",
+        "--report",
+        "runtime/m5-r8/m8-legacy7-data.json"
+      ],
+      "started": 1796326316.397016,
+      "elapsedSeconds": 9.186,
+      "exit": 0
+    },
+    "m8-policy4": {
+      "command": [
+        "python3",
+        "scripts/accept_m8.py",
+        "--upgrade-policy",
+        "M4",
+        "--report",
+        "runtime/m5-r8/m8-policy4-data.json"
+      ],
+      "started": 1796326325.6145978,
+      "elapsedSeconds": 18.751,
+      "exit": 0
+    },
+    "m8-policy7": {
+      "command": [
+        "python3",
+        "scripts/accept_m8.py",
+        "--upgrade-policy",
+        "M7",
+        "--report",
+        "runtime/m5-r8/m8-policy7-data.json"
+      ],
+      "started": 1796326344.3943522,
+      "elapsedSeconds": 19.443,
+      "exit": 0
+    },
+    "m8-queued": {
+      "command": [
+        "python3",
+        "scripts/accept_m8.py",
+        "--pre-dispatch-crash",
+        "--report",
+        "runtime/m5-r8/m8-queued-data.json"
+      ],
+      "started": 1796326363.8717408,
+      "elapsedSeconds": 9.246,
+      "exit": 0
+    },
+    "m8": {
+      "command": [
+        "python3",
+        "scripts/accept_m8.py",
+        "--through",
+        "5",
+        "--report",
+        "runtime/m5-r8/m8-data.json"
+      ],
+      "started": 1796326284.4195242,
+      "elapsedSeconds": 22.927,
+      "exit": 0
+    },
+    "parallel-frozen": {
+      "command": [
+        "python3",
+        "runtime/m5-r8/concurrent_management.py"
+      ],
+      "started": 1796326230.69603,
+      "elapsedSeconds": 12.353,
+      "exit": 0
+    },
+    "r7-index": {
+      "command": [
+        "python3",
+        "runtime/m5-r8/history-check.py"
+      ],
+      "started": 1796326182.571956,
+      "elapsedSeconds": 0.094,
+      "exit": 0
+    },
+    "readback-frozen": {
+      "command": [
+        "python3",
+        "runtime/m5-r8/verify.py",
+        "eight-tools-final",
+        "source-final.json"
+      ],
+      "started": 1796326200.3481522,
+      "elapsedSeconds": 0.058,
+      "exit": 0
+    },
+    "recovery-final": {
+      "command": [
+        "python3",
+        "scripts/accept_m5_cleanup.py",
+        "--report",
+        "runtime/m5-r8/recovery-final-data.json"
+      ],
+      "started": 1796325976.3468711,
+      "elapsedSeconds": 29.836,
+      "exit": 0
+    },
+    "recovery-frozen": {
+      "command": [
+        "python3",
+        "scripts/accept_m5_cleanup.py",
+        "--report",
+        "runtime/m5-r8/recovery-frozen-data.json"
+      ],
+      "started": 1796326243.090785,
+      "elapsedSeconds": 29.469,
+      "exit": 0
+    },
+    "suite-frozen": {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "started": 1796326182.4349241,
+      "elapsedSeconds": 27.203,
+      "exit": 0
+    },
+    "suite": {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "started": 1796325950.412717,
+      "elapsedSeconds": 25.896,
+      "exit": 0
+    },
+    "unit-a4-frozen": {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "test_m4.BearerIsolationTests",
+        "test_m5",
+        "test_m7",
+        "test_m8",
+        "-v"
+      ],
+      "started": 1796326108.842814,
+      "elapsedSeconds": 1.257,
+      "exit": 0
+    },
+    "upstream-frozen": {
+      "command": [
+        "python3",
+        "runtime/m5-r8/regress.py"
+      ],
+      "started": 1796326160.6928482,
+      "elapsedSeconds": 212.432,
+      "exit": 1
+    },
+    "v7-device-final": {
+      "command": [
+        "python3",
+        "scripts/accept_m5_legacy_cleanup.py",
+        "device",
+        "--report",
+        "runtime/m5-r8/v7-device-final-data.json"
+      ],
+      "started": 1796325925.8145769,
+      "elapsedSeconds": 14.616,
+      "exit": 0
+    },
+    "v7-direct-final": {
+      "command": [
+        "python3",
+        "scripts/accept_m5_legacy_cleanup.py",
+        "direct",
+        "--report",
+        "runtime/m5-r8/v7-direct-final-data.json"
+      ],
+      "started": 1796325914.1314719,
+      "elapsedSeconds": 11.65,
+      "exit": 0
+    },
+    "v7-direct": {
+      "command": [
+        "python3",
+        "scripts/accept_m5_legacy_cleanup.py",
+        "direct",
+        "--report",
+        "runtime/m5-r8/v7-direct-data.json"
+      ],
+      "started": 1796325808.784193,
+      "elapsedSeconds": 12.076,
+      "exit": 0
+    },
+    "v7-downgrade-final": {
+      "command": [
+        "python3",
+        "scripts/accept_m5_legacy_cleanup.py",
+        "downgrade",
+        "--report",
+        "runtime/m5-r8/v7-downgrade-final-data.json"
+      ],
+      "started": 1796325883.985055,
+      "elapsedSeconds": 12.101,
+      "exit": 0
+    },
+    "v7-exit-direct": {
+      "command": [
+        "python3",
+        "scripts/accept_m5_legacy_cleanup.py",
+        "direct",
+        "--report",
+        "runtime/m5-r8/v7-exit-direct-data.json"
+      ],
+      "started": 1796326000.52596,
+      "elapsedSeconds": 11.504,
+      "exit": 0
+    },
+    "v7-staging-final": {
+      "command": [
+        "python3",
+        "scripts/accept_m5_legacy_cleanup.py",
+        "staging",
+        "--report",
+        "runtime/m5-r8/v7-staging-final-data.json"
+      ],
+      "started": 1796325940.472487,
+      "elapsedSeconds": 9.75,
+      "exit": 0
+    }
+  },
+  "archivedFiles": [
+    {
+      "path": "runtime/m5-r8/a4-auth.json",
+      "bytes": 181,
+      "sha256": "66e844bf4a76c8962ce112c8e9eee0c58185a5e18ca52e3ebb8dc7893bdb6b52"
+    },
+    {
+      "path": "runtime/m5-r8/a4-auth.log",
+      "bytes": 225,
+      "sha256": "a9c956a5cb046aeb923f1c5fac6447d5a5c31016ec4752f8891aa66c56e66c7b"
+    },
+    {
+      "path": "runtime/m5-r8/a4-final.json",
+      "bytes": 194,
+      "sha256": "8f2630e8e063de69c137a0d089e8588b1656b636db0e093c73186be7a9a8dd63"
+    },
+    {
+      "path": "runtime/m5-r8/a4-final.log",
+      "bytes": 2641,
+      "sha256": "140f494d8dce5ee684847727018c9fb203c17a02c52b541f6d01486e5bdef96f"
+    },
+    {
+      "path": "runtime/m5-r8/auth-frozen-retry.json",
+      "bytes": 151,
+      "sha256": "03d0ec2056113200b6fd22050d3c5fdbf6b8e459594451be9a63a4f2d665d254"
+    },
+    {
+      "path": "runtime/m5-r8/auth-frozen-retry.log",
+      "bytes": 1398,
+      "sha256": "1783250e2834cfee81c4f14cd9fb6db9b62c57601402b9dd40bca3ab33ce92b7"
+    },
+    {
+      "path": "runtime/m5-r8/auth-frozen.json",
+      "bytes": 152,
+      "sha256": "f930f8e3a1efbd79bfad6734669762abe428fb2a6cfcab8f3a420b4a7f5f0b0b"
+    },
+    {
+      "path": "runtime/m5-r8/auth-frozen.log",
+      "bytes": 670,
+      "sha256": "938807b1cc4c5b5db8e5d495e5ab763eac7e61b4e421978d405505d9a7ed8ed7"
+    },
+    {
+      "path": "runtime/m5-r8/boot-boundary.json",
+      "bytes": 146,
+      "sha256": "504de9776215d39963cbc3db22cd5b5035e4371062d54acd43840f7df29f00af"
+    },
+    {
+      "path": "runtime/m5-r8/boot-boundary.log",
+      "bytes": 587,
+      "sha256": "4df63527e4fb4cec58e98506ebc512d7624503a512b34411c30524ff7171ec49"
+    },
+    {
+      "path": "runtime/m5-r8/boot-boundary.py",
+      "bytes": 1557,
+      "sha256": "466d62fbb211c649bf66ceed17ca9ab13f09c65977a4881e0bf4727bb94e2ad5"
+    },
+    {
+      "path": "runtime/m5-r8/cas-data.json",
+      "bytes": 30059,
+      "sha256": "9aaf56fd00e93e57476c255cbfce23e1f79cb5a789e74f445e405ef4afe64b1f"
+    },
+    {
+      "path": "runtime/m5-r8/cas-frozen.json",
+      "bytes": 136,
+      "sha256": "16c01ebac604e9e3ad569a148f720a49d08c8d98efc5bf8a20df2e3f6b6d043a"
+    },
+    {
+      "path": "runtime/m5-r8/cas-frozen.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r8/cas.py",
+      "bytes": 4090,
+      "sha256": "aff322d5210d00d8a5509a8c269c1d6e91424ff1623361cf138559b248c27ebd"
+    },
+    {
+      "path": "runtime/m5-r8/cas.rpc.jsonl.gz",
+      "bytes": 2507,
+      "sha256": "0ce7e98b52705bbdbb5aad7cbec777b276c01da1bbf0b2e1bd0535b684b7d801"
+    },
+    {
+      "path": "runtime/m5-r8/cleanup.py",
+      "bytes": 1279,
+      "sha256": "00d88fb4d95b6f280826b66f661afb33988608cc27254d4b7add848b4a5257ff"
+    },
+    {
+      "path": "runtime/m5-r8/concurrent_management.py",
+      "bytes": 5435,
+      "sha256": "1fad20cf298f0eb97471087e0a032262d5c03b424df0acfc3d62b09df55ab5e8"
+    },
+    {
+      "path": "runtime/m5-r8/credential-routing-first.py",
+      "bytes": 2534,
+      "sha256": "3cd59c82780c2f32606f3b783a0b360d54b8cd8fb77e855dd7de89adc5f56691"
+    },
+    {
+      "path": "runtime/m5-r8/credential-routing.py",
+      "bytes": 2550,
+      "sha256": "adb0333ad8ae8ef07916ad9ff61c96cc40e57d11597c063c75cecca572f77e91"
+    },
+    {
+      "path": "runtime/m5-r8/eight-tools-final-data.audit.json.gz",
+      "bytes": 29012,
+      "sha256": "9da34d221a2b693b5a3282d109b98b7a3f0c6c61c0f1536d307789b6fb79afbb"
+    },
+    {
+      "path": "runtime/m5-r8/eight-tools-final-data.json",
+      "bytes": 619588,
+      "sha256": "39411307a0732a2e90bbce7ebcb66ee70b01bf20a4b9238b974e4fd0b9a83ed2"
+    },
+    {
+      "path": "runtime/m5-r8/eight-tools-final-data.rpc.jsonl.gz",
+      "bytes": 58099,
+      "sha256": "c4319ccc1009df3c6452972de8a4ec415e3fb59fc1c2027f31b92cdbb2c1292f"
+    },
+    {
+      "path": "runtime/m5-r8/eight-tools-final.json",
+      "bytes": 202,
+      "sha256": "28c953e5fb2c35df693d297226c3af1038b76dd024d1999c22d6623d2c5af71f"
+    },
+    {
+      "path": "runtime/m5-r8/eight-tools-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r8/freeze.py",
+      "bytes": 1350,
+      "sha256": "48130f8329195499eb71a92dafab394292e8a0a093e86d827db199acd15ef000"
+    },
+    {
+      "path": "runtime/m5-r8/historical-review-native.json",
+      "bytes": 641,
+      "sha256": "5d748ad6835a98d5d1ccfb3841e98b21a8435c40be4fa8f9ce3876ae226a342e"
+    },
+    {
+      "path": "runtime/m5-r8/history-check.py",
+      "bytes": 2240,
+      "sha256": "7adaf8b716ca2cdc9e4586f405c2076fc6ddd44aeabbb0d2123d285232483790"
+    },
+    {
+      "path": "runtime/m5-r8/legacy-confirm-device-data.json",
+      "bytes": 43153,
+      "sha256": "f6cc75e1e9e35426b7dca666748e501b5b4349df122f92657364e0afa1e9c3d9"
+    },
+    {
+      "path": "runtime/m5-r8/legacy-confirm-device-data.rpc.jsonl.gz",
+      "bytes": 2115,
+      "sha256": "d4413cb65c63242b23693fd6922eae577ddffbf786c5c802ef10237e54f67026"
+    },
+    {
+      "path": "runtime/m5-r8/legacy-confirm-device.json",
+      "bytes": 236,
+      "sha256": "cf00c8555016d26f004cb8acd18ffa207d35b70b63f599b657b923cf7fdd3695"
+    },
+    {
+      "path": "runtime/m5-r8/legacy-confirm-device.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r8/legacy-confirm-direct-data.json",
+      "bytes": 30220,
+      "sha256": "c4cd4509d1fa1d08553ab73e09a35669d322c881de3221c5455e7eeb890536c3"
+    },
+    {
+      "path": "runtime/m5-r8/legacy-confirm-direct-data.rpc.jsonl.gz",
+      "bytes": 1741,
+      "sha256": "80a9116f55e1b6f15e3c41c620bde985860c6b12ea2ee87730b6dd8a6edcd2d9"
+    },
+    {
+      "path": "runtime/m5-r8/legacy-confirm-direct.json",
+      "bytes": 235,
+      "sha256": "3958eb8d469b229fd205dc79b54e1a5d3fd69e1413d960249def8f36cb51c451"
+    },
+    {
+      "path": "runtime/m5-r8/legacy-confirm-direct.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r8/legacy-confirm-downgrade-data.json",
+      "bytes": 43244,
+      "sha256": "ed6533309a8a254228bc8da64a2be54a9ff341a2ba6453c6fba15ddff1cd84a1"
+    },
+    {
+      "path": "runtime/m5-r8/legacy-confirm-downgrade-data.rpc.jsonl.gz",
+      "bytes": 2326,
+      "sha256": "9de7836b4a05137ba8830a91d784bcf6ebd9ccc32abd7104b40b21aaa2fcc2bf"
+    },
+    {
+      "path": "runtime/m5-r8/legacy-confirm-downgrade.json",
+      "bytes": 241,
+      "sha256": "113b71171f07e67656612edda16c1a27f0a15e5b82fa1caba672184219ee46d6"
+    },
+    {
+      "path": "runtime/m5-r8/legacy-confirm-downgrade.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r8/legacy-confirm-staging-data.json",
+      "bytes": 31062,
+      "sha256": "37445b496d30105bcd56af9dc44580d1b28870be73545893f21a4fbed87f4dd7"
+    },
+    {
+      "path": "runtime/m5-r8/legacy-confirm-staging-data.rpc.jsonl.gz",
+      "bytes": 1884,
+      "sha256": "b55de3bb0f4d4b73b0b5c4f033391a6b9b77efa45c0b0314b2816c16e0f29944"
+    },
+    {
+      "path": "runtime/m5-r8/legacy-confirm-staging.json",
+      "bytes": 237,
+      "sha256": "7b63be49074e3a1389410167d753eaac5c24ed9c2f6adaecc00c983060e67754"
+    },
+    {
+      "path": "runtime/m5-r8/legacy-confirm-staging.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r8/m2-data.json",
+      "bytes": 43074,
+      "sha256": "f26e0a046c87b1cdd00116bcf88661cedee50f14786da72ceb2cddf40d1d8799"
+    },
+    {
+      "path": "runtime/m5-r8/m2-frozen-data.json",
+      "bytes": 43080,
+      "sha256": "dc5187c46c444054364616b23fbdad5632c6dd766f63d2d6a2a9608a949b639f"
+    },
+    {
+      "path": "runtime/m5-r8/m2-frozen.json",
+      "bytes": 137,
+      "sha256": "11019b3f9787540d52484c283983e7e8b907a3e2b4eeafe54491925b412cc7de"
+    },
+    {
+      "path": "runtime/m5-r8/m2-frozen.log",
+      "bytes": 368,
+      "sha256": "50fca7b98cc26b72abd46d385e78c0f0e6b39aa72ab26f9b68de3487e18e7b70"
+    },
+    {
+      "path": "runtime/m5-r8/m2.json",
+      "bytes": 139,
+      "sha256": "d411bc223cc8c486064ebc37bf3f4587a31adcb32b91e79fa180101c263b98b1"
+    },
+    {
+      "path": "runtime/m5-r8/m2.log",
+      "bytes": 368,
+      "sha256": "25677fc20d260c88a430d69b71253a754d7d9680d88c42ba243a82237a174d06"
+    },
+    {
+      "path": "runtime/m5-r8/m3-legitimate-retry-data.json",
+      "bytes": 15523,
+      "sha256": "497faf004ef5ccc9c802294565ca1775416232bcbde1f6d39d389689e3c81534"
+    },
+    {
+      "path": "runtime/m5-r8/m3-legitimate-retry.json",
+      "bytes": 193,
+      "sha256": "5649eda2bbdfee1e3474170842841ce1db7ba0e2071e31cc7f21d09cdedc1394"
+    },
+    {
+      "path": "runtime/m5-r8/m3-legitimate-retry.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r8/m3-legitimate.json",
+      "bytes": 249,
+      "sha256": "057dfee3498be93d940a3cba24b594cfd9cbf1986d0fcf919424f9471b5c43d0"
+    },
+    {
+      "path": "runtime/m5-r8/m3-legitimate.log",
+      "bytes": 249,
+      "sha256": "870be646c0952fbb77e43efc47b16af0037607d6a2e165d2f7c9df0f36a09862"
+    },
+    {
+      "path": "runtime/m5-r8/m3-oauth-first.py",
+      "bytes": 1346,
+      "sha256": "434c632a16c0fbaf71df559648e804491ccd136604e096ba68ede39f74086631"
+    },
+    {
+      "path": "runtime/m5-r8/m3-oauth.py",
+      "bytes": 1595,
+      "sha256": "9372de171d467a734fa538b009fdc98a3da30ffad81041c34b1c2103d8fd2b6c"
+    },
+    {
+      "path": "runtime/m5-r8/m4-pairing-data.json",
+      "bytes": 22283,
+      "sha256": "7e43bd01ed0d11ec441f10c8dea15a2b94f1cbb26a230f27eb050f994b80fc1d"
+    },
+    {
+      "path": "runtime/m5-r8/m4-pairing.json",
+      "bytes": 221,
+      "sha256": "9c82ac6c50b177e0a41363fa6635069b1d0c9c1a19bb01cc2c6725973dbe8943"
+    },
+    {
+      "path": "runtime/m5-r8/m4-pairing.log",
+      "bytes": 156,
+      "sha256": "ad517d62bcb8783c6ce238a7c10e3c702f3343eccfd1e40e30ae14c710e40b78"
+    },
+    {
+      "path": "runtime/m5-r8/m7-data.json",
+      "bytes": 224842,
+      "sha256": "0affda9a2b53b41e2a5d089d73d76b5d8b0d6d529baeb42d8e0a434f7a2626e5"
+    },
+    {
+      "path": "runtime/m5-r8/m7.json",
+      "bytes": 237,
+      "sha256": "b09345e1be075b0700a2ba2d706ce0c69eb075357af0350f6b0fe62a7327f8f2"
+    },
+    {
+      "path": "runtime/m5-r8/m7.log",
+      "bytes": 157,
+      "sha256": "33ea5f32a8bb4d2a008699dda4977e49bd487f310b336b9b649d4092836383b8"
+    },
+    {
+      "path": "runtime/m5-r8/m8-data.json",
+      "bytes": 34441,
+      "sha256": "da2ca1d1a2c928a9f95e8baab457320cfa7ab7d7f7613d9a103169f3497cb438"
+    },
+    {
+      "path": "runtime/m5-r8/m8-legacy4-data.json",
+      "bytes": 10840,
+      "sha256": "923c9219a470b8d73a57b51e08ec45a9ca29753ffccc61a3a5cbb05ae8967352"
+    },
+    {
+      "path": "runtime/m5-r8/m8-legacy4.json",
+      "bytes": 226,
+      "sha256": "2555885a442323416cebfabafb9ed03bd1e0d6deecd0026ef2a6542a6fabddd9"
+    },
+    {
+      "path": "runtime/m5-r8/m8-legacy4.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r8/m8-legacy7-data.json",
+      "bytes": 10845,
+      "sha256": "1f734f034738c3999da9314a08c726e4b36bae712089b3055aed6efc07bb81c5"
+    },
+    {
+      "path": "runtime/m5-r8/m8-legacy7.json",
+      "bytes": 226,
+      "sha256": "f165640e10940daa9b2a3c8c27e08a9bc7b7c50cc80edf70e58f50716daad617"
+    },
+    {
+      "path": "runtime/m5-r8/m8-legacy7.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r8/m8-policy4-data.json",
+      "bytes": 15344,
+      "sha256": "1367e93f0d52f89c3427e1d0ca3df05e05dfe61959b6a79838fdb13b46292711"
+    },
+    {
+      "path": "runtime/m5-r8/m8-policy4.json",
+      "bytes": 230,
+      "sha256": "d81de9b018486df00476832c47bc47612e3a392f9dbad2440654960c1ba72f1d"
+    },
+    {
+      "path": "runtime/m5-r8/m8-policy4.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r8/m8-policy7-data.json",
+      "bytes": 15349,
+      "sha256": "0992838f25b2f30e8363ee5396afdf2229aaa112f4657d7c8ec91e2f2b9a18d3"
+    },
+    {
+      "path": "runtime/m5-r8/m8-policy7.json",
+      "bytes": 230,
+      "sha256": "5c35852574adce36ecad4c445dfe0947816b8ae0f01b1efca348758e7ec02b89"
+    },
+    {
+      "path": "runtime/m5-r8/m8-policy7.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r8/m8-queued-data.json",
+      "bytes": 10409,
+      "sha256": "fe3330cd44b88a15668bd87d589bf8c30ce49b669bba2e50d5c44d244f0a13c8"
+    },
+    {
+      "path": "runtime/m5-r8/m8-queued.json",
+      "bytes": 222,
+      "sha256": "2ab0320cd1fd8f22f790fa7c28c9c5b8f20f325df079050ececec456efdbce72"
+    },
+    {
+      "path": "runtime/m5-r8/m8-queued.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r8/m8.json",
+      "bytes": 214,
+      "sha256": "51f4d4edfd1e3a3b9fed6978b02a6b3c85e85bd14a3c9c19fb91952f532403af"
+    },
+    {
+      "path": "runtime/m5-r8/m8.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r8/native.json",
+      "bytes": 1821,
+      "sha256": "104cf8ba3f2c6c9fd3c699733abdad538d465696519dfc5f3b4257b88c9b381e"
+    },
+    {
+      "path": "runtime/m5-r8/parallel-data.json",
+      "bytes": 18698,
+      "sha256": "b7db83ec098796dcb8c3dfcf086bb46f651a69bfec5259efdd53de05191f43f2"
+    },
+    {
+      "path": "runtime/m5-r8/parallel-frozen.json",
+      "bytes": 154,
+      "sha256": "9e8d3a73efcb6e652e28001eefbac7fd5dbbadc6600a29315c5f03295597ba24"
+    },
+    {
+      "path": "runtime/m5-r8/parallel-frozen.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r8/parallel.rpc.jsonl.gz",
+      "bytes": 1591,
+      "sha256": "912faebe72f9e837196f30e0727cda6c01db5b9e53cc632920ec3c5fbd7c9df2"
+    },
+    {
+      "path": "runtime/m5-r8/r7-index.json",
+      "bytes": 146,
+      "sha256": "a24ec51128365994be05f5bfbd5085093b33c2ea3e7d941acfa5fbdf4ab63936"
+    },
+    {
+      "path": "runtime/m5-r8/r7-index.log",
+      "bytes": 41,
+      "sha256": "2177d8b70f9e1685012c98507c4d7e74f6a87a3f0c15e136e1d919ca0a150942"
+    },
+    {
+      "path": "runtime/m5-r8/r7-verified.json",
+      "bytes": 15121,
+      "sha256": "890b9b61e9d90a8288883c2566354761f274fd044f2b3c2a942d3695c11a7c13"
+    },
+    {
+      "path": "runtime/m5-r8/readback-frozen.json",
+      "bytes": 190,
+      "sha256": "6afa71f936dd541197abf68c2d2cf9c7ce69745a7d95c85082c5f6b61f92fae7"
+    },
+    {
+      "path": "runtime/m5-r8/readback-frozen.log",
+      "bytes": 10649,
+      "sha256": "b451b209fcf189a4483c0afa3af1baf9e965a4b7e8d63fd169d000eff9fd55b6"
+    },
+    {
+      "path": "runtime/m5-r8/recovery-final-data.json",
+      "bytes": 103502,
+      "sha256": "af41f7e8dab4221d2f4f5010c0b9f8d9b3574e59673d64d23714349222459164"
+    },
+    {
+      "path": "runtime/m5-r8/recovery-final-data.rpc.jsonl.gz",
+      "bytes": 4437,
+      "sha256": "268ddfa1090bd2eccb20998689b491bcf729e4ddc34fbab40c9cb0d02059cceb"
+    },
+    {
+      "path": "runtime/m5-r8/recovery-final.json",
+      "bytes": 208,
+      "sha256": "f5c987b5af568612b081b29b5de319834b6f532df993fcdd2c4c6db257278c7d"
+    },
+    {
+      "path": "runtime/m5-r8/recovery-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r8/recovery-frozen-data.json",
+      "bytes": 103498,
+      "sha256": "5cf13adabbb5560ac01e61221a09362ec0e5c668bda659a4dadf230d08bebfaa"
+    },
+    {
+      "path": "runtime/m5-r8/recovery-frozen-data.rpc.jsonl.gz",
+      "bytes": 4450,
+      "sha256": "a7ed2ba3425ae01ecd2f653b3a496d97294264232ea63bcecee90b2c0cbc9caa"
+    },
+    {
+      "path": "runtime/m5-r8/recovery-frozen.json",
+      "bytes": 208,
+      "sha256": "e382ee7d0d19afe8121253ca91408d672cc63c5f4528a03e079cc8dea979f2be"
+    },
+    {
+      "path": "runtime/m5-r8/recovery-frozen.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r8/regress.py",
+      "bytes": 1381,
+      "sha256": "18711bd23eb2c8b919c0c8c4bd8b354c45ba6b8cebcb0bd8548539b38c9644bb"
+    },
+    {
+      "path": "runtime/m5-r8/run.py",
+      "bytes": 753,
+      "sha256": "ddbf67d210745f452d5125e5c5e503600ac30c7a61175a7591f97c8b7cffd1b6"
+    },
+    {
+      "path": "runtime/m5-r8/seal.py",
+      "bytes": 11544,
+      "sha256": "b9ff2127c79e1a665582274111ed910a302baa2b98a0828255836f0ba8cbeb5a"
+    },
+    {
+      "path": "runtime/m5-r8/source-01.json",
+      "bytes": 733,
+      "sha256": "805eaa5540ac5f4e33b08758e1518aba5a3565238f32d37bfed22eee33b5bd6a"
+    },
+    {
+      "path": "runtime/m5-r8/source-02.json",
+      "bytes": 733,
+      "sha256": "274cb0f13d455b6e790b01dc699a68f20cba222899687b7c47f2889c9cd943a9"
+    },
+    {
+      "path": "runtime/m5-r8/source-final.json",
+      "bytes": 733,
+      "sha256": "b9e6b56fb07f4976ec275dfbd2ab43a16e38bdfb6c20279221521bf4e827c35d"
+    },
+    {
+      "path": "runtime/m5-r8/suite-frozen.json",
+      "bytes": 185,
+      "sha256": "4d6358d0eeadce08d6518e7b141308597f50d59539108fe1cc15b96f39ec539d"
+    },
+    {
+      "path": "runtime/m5-r8/suite-frozen.log",
+      "bytes": 12584,
+      "sha256": "3ca26468d6b3b49977e57009be9a2ec8881442f321fc3a6af74ae113fed81ded"
+    },
+    {
+      "path": "runtime/m5-r8/suite.json",
+      "bytes": 184,
+      "sha256": "3dca84c35f023d1589bad9de2b69fa2c1484110ceebe60c34ec1c51ed93ca138"
+    },
+    {
+      "path": "runtime/m5-r8/suite.log",
+      "bytes": 12464,
+      "sha256": "eac2f79bf9c32aef11d68faba6cce040c94e0b0ecb88d43499c513900d681a9d"
+    },
+    {
+      "path": "runtime/m5-r8/unit-a4-frozen.json",
+      "bytes": 225,
+      "sha256": "18858c5558a68f07ba8279e345fd49cbd46dc91ff934cb6b8b47a8b94d5f3974"
+    },
+    {
+      "path": "runtime/m5-r8/unit-a4-frozen.log",
+      "bytes": 6613,
+      "sha256": "06b4be83a9e812623c675f99bfc720dfd0a56a539cf5b127302664d1e20cc9eb"
+    },
+    {
+      "path": "runtime/m5-r8/upstream-frozen.json",
+      "bytes": 143,
+      "sha256": "f746aa1062420e0e0c1b71a8ff1d54f0f0e20af1611b154f62cbcea9730454b1"
+    },
+    {
+      "path": "runtime/m5-r8/upstream-frozen.log",
+      "bytes": 1895,
+      "sha256": "46de58545e80e8153f18a53af21e1642c1f993044f3cf1a3e6b1e200309868da"
+    },
+    {
+      "path": "runtime/m5-r8/v7-device-final-data.json",
+      "bytes": 25802,
+      "sha256": "eb0e526305e5323bf370f61bcee9caad615dc105883e0ab9150e584262ea5c88"
+    },
+    {
+      "path": "runtime/m5-r8/v7-device-final-data.rpc.jsonl.gz",
+      "bytes": 1603,
+      "sha256": "e6b536914f60ad272dbc754cfd4daaa8752800cd12101b6b85d243725c9b6e45"
+    },
+    {
+      "path": "runtime/m5-r8/v7-device-final.json",
+      "bytes": 230,
+      "sha256": "b8ecb8875d0b64609ecea314a275af82a417aa50b0920c9501ea2dda61265a96"
+    },
+    {
+      "path": "runtime/m5-r8/v7-device-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r8/v7-direct-data.json",
+      "bytes": 28840,
+      "sha256": "e47f2c430891842bae3a8ca88d9830fe638b7145b2758887f675ef6c6c440d26"
+    },
+    {
+      "path": "runtime/m5-r8/v7-direct-data.rpc.jsonl.gz",
+      "bytes": 1726,
+      "sha256": "621832e42ca91f40bcb3e13e1ac0517c8a39f37f7d5bbb2062f8ffdb81cb599a"
+    },
+    {
+      "path": "runtime/m5-r8/v7-direct-final-data.json",
+      "bytes": 28846,
+      "sha256": "75abd67c5bc174f1d7eb2ed31be2c3f7c01f448207dba795fed1115e632501d6"
+    },
+    {
+      "path": "runtime/m5-r8/v7-direct-final-data.rpc.jsonl.gz",
+      "bytes": 1737,
+      "sha256": "76c10d60aa430253e20864d7e7076cca323c601df55bf949f87bf4876cf3a918"
+    },
+    {
+      "path": "runtime/m5-r8/v7-direct-final.json",
+      "bytes": 229,
+      "sha256": "9155fb69481f66beb3fd5241a43defd276b09369ef78e70717771ec84e421584"
+    },
+    {
+      "path": "runtime/m5-r8/v7-direct-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r8/v7-direct.json",
+      "bytes": 223,
+      "sha256": "ec29d9c642a4f201fe48924cd01a53e8b8b30918abca94dde3ffea854c7822b4"
+    },
+    {
+      "path": "runtime/m5-r8/v7-direct.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r8/v7-downgrade-final-data.json",
+      "bytes": 41977,
+      "sha256": "aa6ac694326743f9d8e6899162f6ed4f38eb401ad3a630725de41c505c070064"
+    },
+    {
+      "path": "runtime/m5-r8/v7-downgrade-final-data.rpc.jsonl.gz",
+      "bytes": 2322,
+      "sha256": "2b262b9489ba9e2c93e2a47866eda91f0a8484155f814093cb1b2da1d6d48e85"
+    },
+    {
+      "path": "runtime/m5-r8/v7-downgrade-final.json",
+      "bytes": 235,
+      "sha256": "a145b9161b6e696e0206bbe2dd81e70966ad962528d7ff96966e978a2ac6064a"
+    },
+    {
+      "path": "runtime/m5-r8/v7-downgrade-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r8/v7-exit-direct-data.json",
+      "bytes": 30225,
+      "sha256": "ba0d5770360b15aa21757e954edf6190cb8997c3621f2eea854c134296498b95"
+    },
+    {
+      "path": "runtime/m5-r8/v7-exit-direct-data.rpc.jsonl.gz",
+      "bytes": 1733,
+      "sha256": "e5e4c1d3ba0279f01f4bcbc7f61d08ff1575ee2b4a1139178c2a23f8ef41eb2d"
+    },
+    {
+      "path": "runtime/m5-r8/v7-exit-direct.json",
+      "bytes": 227,
+      "sha256": "06d73f151f3fa4f2bb2db174392ea852ca0bb25a23931c893da8d6a8aa894516"
+    },
+    {
+      "path": "runtime/m5-r8/v7-exit-direct.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r8/v7-staging-final-data.json",
+      "bytes": 30047,
+      "sha256": "fb494e6d5aff72de85b4b15b8c00762715ec7303c7c0eca2fdfad3d79c898bd4"
+    },
+    {
+      "path": "runtime/m5-r8/v7-staging-final-data.rpc.jsonl.gz",
+      "bytes": 1878,
+      "sha256": "25af55d835d855487fd174a08317885535b0d5f74561b700c4d06631c46cb633"
+    },
+    {
+      "path": "runtime/m5-r8/v7-staging-final.json",
+      "bytes": 229,
+      "sha256": "f34283f5411cf6f151f76b2685b96364d0198d49318ea34845459b88bfead1e7"
+    },
+    {
+      "path": "runtime/m5-r8/v7-staging-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/m5-r8/verify.py",
+      "bytes": 4938,
+      "sha256": "26a7c1c021b4f8eb66b044e7be13ee76d5a8bad2c43070bca647866854a5cfde"
+    }
+  ],
+  "observations": [
+    "批次 upstream-frozen 的退出码 1 包含初次 M3 脱敏导出失败，已单独完整复跑 m3-legitimate-retry 并保留两次回执。设备撤销后拒绝 agent 重连可出现退出 1；受控 SIGKILL 在进程记录中保留 -9。",
+    "初次 OAuth 计数 mock 缺少 discovery.issuer；修复 fixture 后重跑。M3 首次导出时已撤销的本地 profile 缺少 accessToken；修复脱敏检查后重新实跑。",
+    {
+      "preliminaryM2BuildChangedDuringExpiryWait": {
+        "run": {
+          "label": "m2",
+          "receipt": "runtime/m5-r8/m2.json",
+          "log": "runtime/m5-r8/m2.log",
+          "command": [
+            "python3",
+            "scripts/accept_m2.py"
+          ],
+          "started": 1796325903.4219341,
+          "elapsedSeconds": 301.386,
+          "exit": 0
+        },
+        "report": {
+          "path": "runtime/m5-r8/m2-data.json",
+          "bytes": 43074,
+          "sha256": "f26e0a046c87b1cdd00116bcf88661cedee50f14786da72ceb2cddf40d1d8799"
+        },
+        "startupPid": 13795,
+        "startupBuild": "14869f495e78cce1171c470f28e82e9a3b450f31334cfc8f76f1291e34e981ed",
+        "independentDigest": "5350edc2bcb10b0d7199a967dfcc841586aee3b3be8ba613591a8838e2196a0a",
+        "commands": 19
+      },
+      "selectedFrozenM2": "m2-frozen"
+    },
+    "OAuth 本地类型分流采用无秘密占位符与计数 mock。M2 原协议的身份隔离使用一次性独立回环 fixture。",
+    "受管恢复依赖原管理员、原配对 Mac 和可信原目录。实测同次启动的 PID 退出证明；本轮没有重启主机验证跨开机分支。扫描上限、暂存归属不明、证据不足或 PID 仍存在时保持等待。独立观察为只读，符号链接及权限是单列的自有 fixture 布置。不同外部进程并发改文件按 M16 范围。"
+  ],
+  "branchHeadObserved": "75d60feaa047e3c5bd90d552a229f6a042340d00"
+}
