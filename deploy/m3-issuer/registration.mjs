@@ -122,18 +122,33 @@ function registrationStore(db, enabled, byToken, byUri) {
     if (enabled && typeof value === 'string' && /^[A-Za-z0-9_-]{43}$/.test(value) && byToken.has(hash(value)))
       return {kind: 'InitialAccessToken', jti: value};
   }
-  // idFactory runs after the provider validates the initial access token and
-  // before constructing Client or resolving any metadata (including remote URLs).
+  // A configured callback slot may register with its initial bearer token, or
+  // anonymously for DCR clients such as ChatGPT that cannot send an initial
+  // token; anonymous DCR still requires an exact pre-registered callback.
   function idFactory(ctx) {
-    const token = ctx.oidc.entities.InitialAccessToken?.jti;
-    const slot = token && byToken.get(hash(token));
     const b = ctx.oidc.body;
-    if (!slot || ctx.req.url !== '/reg' || ctx.req.headers.authorization !== 'Bearer ' + token ||
-        !keys(b, ['application_type','redirect_uris','grant_types','response_types','token_endpoint_auth_method']) ||
+    const auth = ctx.req.headers.authorization;
+    let slot;
+    if (auth !== undefined) {
+      if (typeof auth !== 'string' || !auth.startsWith('Bearer ')) refuse();
+      slot = byToken.get(hash(auth.slice(7)));
+    } else {
+      slot = Array.isArray(b?.redirect_uris) && b.redirect_uris.length === 1
+        ? byUri.get(b.redirect_uris[0]) : undefined;
+    }
+    if (!slot || ctx.req.url !== '/reg' ||
+        !keys(b, ['application_type','redirect_uris','grant_types','response_types','token_endpoint_auth_method',
+                  'client_name','client_uri','logo_uri','contacts','tos_uri','policy_uri','scope','software_id','software_version']) ||
         !only(b.redirect_uris, slot.redirectUri) || (b.application_type ?? 'web') !== 'web' ||
         !grants(b.grant_types) || !only(b.response_types, 'code') ||
         b.token_endpoint_auth_method !== 'none') refuse();
+    if (b.client_name !== undefined && (typeof b.client_name !== 'string' || !b.client_name || b.client_name.length > 200)) refuse();
     b.application_type = 'web'; b.response_modes = ['query'];
+    const existing = db.prepare('SELECT client,token,subject,resource FROM registration_slots WHERE uri=?').get(slot.redirectUri);
+    if (existing) {
+      if (existing.token !== slot.tokenSha256 || existing.subject !== slot.subject || existing.resource !== slot.resource) refuse();
+      return existing.client;
+    }
     return randomUUID();
   }
   function insert(id, metadata) {
@@ -141,7 +156,15 @@ function registrationStore(db, enabled, byToken, byUri) {
     if (!slot || !only(metadata.redirect_uris, slot.redirectUri)) refuse();
     db.exec('BEGIN IMMEDIATE');
     try {
-      // A successful registration consumes this bearer and callback together.
+      const existing = db.prepare('SELECT client,uri,token,subject,resource FROM registration_slots WHERE uri=?').get(slot.redirectUri);
+      if (existing) {
+        if (existing.client !== id || existing.token !== slot.tokenSha256 ||
+            existing.subject !== slot.subject || existing.resource !== slot.resource) refuse();
+        db.prepare("INSERT OR REPLACE INTO objects VALUES('Client',?,?,NULL)").run(id, JSON.stringify(metadata));
+        db.exec('COMMIT');
+        return;
+      }
+      // A new registration consumes this callback slot once.
       if (db.prepare('SELECT count(*) AS n FROM registration_slots').get().n >= 8 ||
           db.prepare('SELECT 1 FROM registration_slots WHERE uri=? OR token=?').get(slot.redirectUri, slot.tokenSha256)) refuse();
       db.prepare('INSERT INTO registration_slots VALUES(?,?,?,?,?)').run(id,slot.redirectUri,slot.tokenSha256,slot.subject,slot.resource);
@@ -187,5 +210,5 @@ function registrationStore(db, enabled, byToken, byUri) {
   }
   function allows(slot, raw) { return allowsScope(slot, raw); }
   return {enabled, binding, initial, insert, authorize, refreshAllowed, allowsScope: allows, scope,
-    feature: {enabled, initialAccessToken: true, issueRegistrationAccessToken: false, idFactory}};
+    feature: {enabled, initialAccessToken: false, issueRegistrationAccessToken: false, idFactory}};
 }
