@@ -1,5 +1,9 @@
 // Federated login providers (built-in Google, GitHub, Linux.do, Telegram and generic OIDC/OAuth2).
 import { createHash, createPublicKey, randomBytes, verify as cryptoVerify } from 'node:crypto';
+import { setDefaultAutoSelectFamily } from 'node:net';
+
+// Node happy-eyeballs can stall on hosts that advertise unreachable IPv6 (Telegram).
+setDefaultAutoSelectFamily(false);
 
 export class FederationError extends Error {
   constructor(code, message = code) {
@@ -156,6 +160,7 @@ async function fetchJson(url, options = {}, timeoutMs = 15000) {
   if (!response.ok || !body || body.error) {
     const err = new FederationError('provider_http_error');
     err.providerStatus = response.status;
+    err.providerCode = body && typeof body.error === 'string' ? body.error.slice(0, 80) : null;
     throw err;
   }
   return body;
@@ -204,7 +209,8 @@ async function exchangeCode(provider, code, stateRow) {
   try {
     result = await fetchJson(provider.tokenUrl, { method: 'POST', headers, body });
   } catch (err) {
-    if (err instanceof FederationError) throw new FederationError('token_failed');
+    console.error(JSON.stringify({event: 'federation.token_exchange_failed', provider: provider.name,
+      status: err?.providerStatus || null, code: err?.providerCode || err?.code || null}));
     throw new FederationError('token_failed');
   }
   if (!result.access_token && !result.id_token) throw new FederationError('token_failed');

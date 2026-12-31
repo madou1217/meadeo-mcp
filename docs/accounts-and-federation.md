@@ -129,5 +129,6 @@ python3 scripts/issuer_accounts.py unlink --provider google --provider-subject <
   - GitHub：创建 OAuth App `Meadeo MCP`（owner `madou1217`，回调 `https://issuer.mcp.meadeo.com/auth/federation/github/callback`）；真实登录授权→consent 显示 `Mea Deo`→Allow→code/token/refresh 通过。
   - Linux.do：在 `connect.linux.do/dash/sso` 创建应用 `Meadeo MCP`（回调 `https://issuer.mcp.meadeo.com/auth/federation/linuxdo/callback`）；真实登录授权→consent 显示 `MeaDeo`→Allow→code/token/refresh 通过。
   - 三个外部身份已通过 `issuer_accounts.py merge` 合并到原 `member` 账号（subject `17bd66e2-83b7-4db7-b737-5a4a3abc4f8e`），合并后 Linux.do 登录 consent 显示 `MeaDeo (member)`，id_token `sub` 为该 member subject。
-- Telegram：issuer 已支持 Telegram OIDC provider（`login.html` 需 BotFather 的 Client ID/Client Secret 与 Allowed URLs），但本机 Edge 未登录 Telegram 客户端/BotFather，无法自动创建机器人；需要提供 BotFather 凭据或在 Telegram 中扫码登录后才能启用。
+- Telegram：已在 BotFather Mini App 中把现有 `@MeaDeoBot` 切换为 OpenID Connect Login，Client ID `8415333508`，Redirect URI `https://issuer.mcp.meadeo.com/auth/federation/telegram/callback` 已登记，凭据已配置到 EC2 issuer。通过 Telegram Web K 打开 `@oauth` 登录 Mini App 点击 LOG IN 完成真实确认：issuer consent 显示 Telegram 账号名，code/state、token exchange、refresh 全部通过；Telegram 身份（`meadeooo`）已合并到 member 账号。
+- 注意：EC2 上 `oauth.telegram.org` 解析出不可达的 IPv6，Node fetch 的 happy-eyeballs 会超时；`federation.mjs` 已设置 `setDefaultAutoSelectFamily(false)` 走 IPv4 正常完成 token exchange。
 - Google OAuth 应用目前为测试状态（仅测试用户）；如需对所有 Google 用户开放，需在 Google Auth Platform 完成品牌配置并发布应用。

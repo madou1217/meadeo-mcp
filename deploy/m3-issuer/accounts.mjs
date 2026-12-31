@@ -87,7 +87,8 @@ export function createAccountStore(db, configAccounts = [], options = {}) {
     VALUES(?,?,?,?,?,?,?,?,'config',0,?,?)
     ON CONFLICT(subject) DO UPDATE SET
       username=excluded.username,
-      display_name=excluded.display_name,
+      display_name=CASE WHEN accounts.display_name='' OR accounts.display_name=accounts.username
+                        THEN excluded.display_name ELSE accounts.display_name END,
       clients=excluded.clients,
       password_salt=excluded.password_salt,
       password_hash=excluded.password_hash,
