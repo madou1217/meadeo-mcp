@@ -244,7 +244,8 @@ class Application:
         settings = service.settings
         if settings.issuer:
             for resource, scope in ((settings.resource, MCP_SCOPE), (settings.admin_audience, ADMIN_SCOPE)):
-                if request.method == "GET" and path == (META + urlsplit(resource).path).encode():
+                if request.method == "GET" and (path == (META + urlsplit(resource).path).encode()
+                                               or (resource == settings.resource and path == META.encode())):
                     return {"resource": resource, "authorization_servers": [settings.issuer],
                             "scopes_supported": [scope, CALL_SCOPE] + ([*FILE_SCOPES, "process:exec"] if scope == MCP_SCOPE else []), "bearer_methods_supported": ["header"]}
             if path == b"/api/v1/bootstrap/grants":

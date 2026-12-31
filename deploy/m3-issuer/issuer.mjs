@@ -241,6 +241,7 @@ const scopeDetails = {
   'files:write': ['Modify workspace files', 'Create, edit, move or write files in confirmed workspaces'],
   'process:exec': ['Run commands', 'Execute commands inside confirmed workspaces'],
   'offline_access': ['Stay connected', 'Refresh access without signing in again'],
+  'openid': ['Basic account identity', 'Confirm your Meadeo account identity'],
 };
 function loginPage(clientLabel, nonce) {
   return htmlPage({title: 'Sign in · Meadeo MCP', body: `
@@ -505,9 +506,22 @@ async function handleRequest(req, res) {
     const nonce = randomBytes(16).toString('base64url');
     res.setHeader('Content-Security-Policy', `default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; script-src 'nonce-${nonce}'; base-uri 'none'; form-action 'self' ${callback.origin}; frame-ancestors 'none'`);
     if (req.method === 'GET') {
-      const label = slot ? (callback.hostname === 'chatgpt.com' ? 'ChatGPT (custom app)' :
-        callback.hostname.endsWith('googleusercontent.com') ? 'Gemini (custom app)' :
-        callback.hostname + ' (custom app)') : `Application ${client.id}`;
+      let label = `Application ${client.id}`;
+      if (slot) {
+        const names = [['chatgpt.com', 'ChatGPT'], ['googleusercontent.com', 'Gemini'], ['claude.ai', 'Claude'],
+          ['perplexity.ai', 'Perplexity'], ['kimi.ai', 'Kimi'], ['moonshot.cn', 'Kimi'],
+          ['doubao.com', 'Doubao'], ['feishu.cn', 'Doubao'], ['mistral.ai', 'Le Chat']];
+        const match = names.find(([host]) => callback.hostname === host || callback.hostname.endsWith('.' + host));
+        const base = match ? match[1] : callback.hostname;
+        let clientName = '';
+        try {
+          const row = db.prepare("SELECT data FROM objects WHERE model='Client' AND id=?").get(client.id);
+          const data = row ? JSON.parse(row.data) : {};
+          if (typeof data.client_name === 'string') clientName = data.client_name.trim().slice(0, 80);
+        } catch {}
+        label = clientName && clientName.toLowerCase() !== base.toLowerCase() && clientName !== callback.hostname
+          ? `${base} (${callback.hostname}) · ${clientName}` : `${base} (custom app)`;
+      }
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
       return res.end(prompt.name === 'login' ? loginPage(label, nonce) : consentPage(label, params.resource, params.scope, nonce));
     }

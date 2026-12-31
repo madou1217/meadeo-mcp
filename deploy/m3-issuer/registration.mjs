@@ -28,6 +28,17 @@ function exactCallback(value) {
   catch { return false; }
 }
 
+function dynamicCallback(value) {
+  if (exactCallback(value)) return true;
+  try {
+    const u = URL.parse(value);
+    return !!u && u.protocol === 'http:' &&
+      ['127.0.0.1', 'localhost', '::1', '[::1]'].includes(u.hostname) &&
+      !u.username && !u.password && u.href === value && !u.search && !u.hash &&
+      !/[?\\\s*#]/.test(value) && !/%(?![0-9A-F]{2})/.test(value);
+  } catch { return false; }
+}
+
 const distinct = values => new Set(values).size === values.length;
 const memberId = 'meadeo-rpc';
 const oidcScopes = ['openid', 'offline_access'];
@@ -106,35 +117,58 @@ export function controlledRegistration(cfg, boundResource) {
       byToken.set(tokenSha256, enriched); byUri.set(redirectUri, enriched);
     }
   }
-  return db => registrationStore(db, enabled, byToken, byUri);
+  let dynamic = null;
+  if (enabled) {
+    const owners = validateNativePolicy(cfg);
+    const rules = owners.get(boundResource);
+    const members = cfg.accounts.filter(a => only(a?.clients, memberId));
+    const account = members.find(a => a.username === 'member') || (members.length === 1 ? members[0] : null);
+    if (rules?.length === 1 && rules[0].id === memberId && account) {
+      checkDelegation(boundResource, boundResource, rules[0].scopes);
+      dynamic = {subject: account.subject, resource: boundResource, scopes: [...rules[0].scopes]};
+    }
+  }
+  return db => registrationStore(db, enabled, byToken, byUri, dynamic);
 }
 
-function registrationStore(db, enabled, byToken, byUri) {
+function registrationStore(db, enabled, byToken, byUri, dynamic) {
+  const dynamicToken = client => hash('dynamic:' + client);
   if (enabled) db.exec(`CREATE TABLE IF NOT EXISTS registration_slots(
     client TEXT PRIMARY KEY, uri TEXT NOT NULL UNIQUE, token TEXT NOT NULL UNIQUE, subject TEXT NOT NULL, resource TEXT NOT NULL)`);
   function binding(id) {
     if (!enabled) return;
     const row = db.prepare('SELECT * FROM registration_slots WHERE client=?').get(id);
-    const slot = row && byUri.get(row.uri);
-    if (slot && slot.tokenSha256 === row.token && slot.subject === row.subject && slot.resource === row.resource) return slot;
+    if (!row) return;
+    const slot = byUri.get(row.uri);
+    if (slot) {
+      if (slot.tokenSha256 === row.token && slot.subject === row.subject && slot.resource === row.resource) return slot;
+      return;
+    }
+    if (!dynamic || row.subject !== dynamic.subject || row.resource !== dynamic.resource ||
+        row.token !== dynamicToken(row.client)) return;
+    return {...dynamic, redirectUri: row.uri, tokenSha256: row.token};
   }
   function initial(value) {
     if (enabled && typeof value === 'string' && /^[A-Za-z0-9_-]{43}$/.test(value) && byToken.has(hash(value)))
       return {kind: 'InitialAccessToken', jti: value};
   }
-  // A configured callback slot may register with its initial bearer token, or
-  // anonymously for DCR clients such as ChatGPT that cannot send an initial
-  // token; anonymous DCR still requires an exact pre-registered callback.
+  // Pre-registered callbacks can register with their initial bearer token.
+  // Anonymous DCR is allowed for configured slots and, when the deployment
+  // defines a single member delegation, for any exact HTTPS or loopback
+  // callback. User login and consent remain mandatory for every client.
   function idFactory(ctx) {
     const b = ctx.oidc.body;
     const auth = ctx.req.headers.authorization;
-    let slot;
+    const uri = Array.isArray(b?.redirect_uris) && b.redirect_uris.length === 1 ? b.redirect_uris[0] : undefined;
+    let slot, isDynamic = false;
     if (auth !== undefined) {
       if (typeof auth !== 'string' || !auth.startsWith('Bearer ')) refuse();
       slot = byToken.get(hash(auth.slice(7)));
-    } else {
-      slot = Array.isArray(b?.redirect_uris) && b.redirect_uris.length === 1
-        ? byUri.get(b.redirect_uris[0]) : undefined;
+    } else if (uri && byUri.has(uri)) {
+      slot = byUri.get(uri);
+    } else if (uri && dynamic && dynamicCallback(uri)) {
+      slot = {...dynamic, redirectUri: uri, tokenSha256: ''};
+      isDynamic = true;
     }
     if (!slot || ctx.req.url !== '/reg' ||
         !keys(b, ['application_type','redirect_uris','grant_types','response_types','token_endpoint_auth_method',
@@ -146,13 +180,19 @@ function registrationStore(db, enabled, byToken, byUri) {
     b.application_type = 'web'; b.response_modes = ['query'];
     const existing = db.prepare('SELECT client,token,subject,resource FROM registration_slots WHERE uri=?').get(slot.redirectUri);
     if (existing) {
-      if (existing.token !== slot.tokenSha256 || existing.subject !== slot.subject || existing.resource !== slot.resource) refuse();
+      const expected = isDynamic ? dynamicToken(existing.client) : slot.tokenSha256;
+      if (existing.token !== expected || existing.subject !== slot.subject || existing.resource !== slot.resource) refuse();
       return existing.client;
     }
     return randomUUID();
   }
   function insert(id, metadata) {
-    const slot = byUri.get(metadata.redirect_uris[0]);
+    const uri = metadata.redirect_uris[0];
+    let slot = byUri.get(uri), isDynamic = false;
+    if (!slot && dynamic && dynamicCallback(uri)) {
+      slot = {...dynamic, redirectUri: uri, tokenSha256: dynamicToken(id)};
+      isDynamic = true;
+    }
     if (!slot || !only(metadata.redirect_uris, slot.redirectUri)) refuse();
     db.exec('BEGIN IMMEDIATE');
     try {
@@ -164,8 +204,8 @@ function registrationStore(db, enabled, byToken, byUri) {
         db.exec('COMMIT');
         return;
       }
-      // A new registration consumes this callback slot once.
-      if (db.prepare('SELECT count(*) AS n FROM registration_slots').get().n >= 8 ||
+      const cap = isDynamic ? 64 : 8;
+      if (db.prepare('SELECT count(*) AS n FROM registration_slots').get().n >= cap ||
           db.prepare('SELECT 1 FROM registration_slots WHERE uri=? OR token=?').get(slot.redirectUri, slot.tokenSha256)) refuse();
       db.prepare('INSERT INTO registration_slots VALUES(?,?,?,?,?)').run(id,slot.redirectUri,slot.tokenSha256,slot.subject,slot.resource);
       db.prepare("INSERT INTO objects VALUES('Client',?,?,NULL)").run(id, JSON.stringify(metadata));
