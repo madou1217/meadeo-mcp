@@ -204,6 +204,7 @@ const pageCss = `
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(1200px 600px at 50% -10%,rgba(59,130,246,.18),transparent 60%),var(--bg);color:var(--text);display:flex;align-items:center;justify-content:center;padding:24px;min-height:100vh}
 .card{width:100%;max-width:430px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 30px 26px;box-shadow:var(--shadow)}
+.card.wide{max-width:760px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px;margin-bottom:20px;font-size:15px}
 .logo{width:36px;height:36px;border-radius:10px;display:inline-flex;flex:none;overflow:hidden;background:#2563eb}
 .logo img{width:100%;height:100%;display:block}
@@ -230,9 +231,9 @@ button.busy::before{content:"";display:inline-block;width:14px;height:14px;margi
 .btnlink{display:block;width:100%;margin-top:16px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--text);font-size:14px;font-weight:600;text-align:center;text-decoration:none}
 `;
 const guardScript = `(function(){document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){if(f.dataset.busy==='1'){e.preventDefault();return;}f.dataset.busy='1';var buttons=f.querySelectorAll('button');var btn=e.submitter||f.querySelector('button[type="submit"]')||buttons[0];if(btn&&btn.name&&!f.querySelector('input[data-submit-compat]')){var h=document.createElement('input');h.type='hidden';h.name=btn.name;h.value=btn.value;h.setAttribute('data-submit-compat','1');f.appendChild(h);}buttons.forEach(function(b){b.disabled=true;});if(btn){btn.classList.add('busy');if(btn.dataset.wait){btn.textContent=btn.dataset.wait;}}});});})();`;
-function htmlPage({title, error=false, body, nonce=null}) {
+function htmlPage({title, error=false, body, nonce=null, wide=false}) {
   const script = nonce ? `<script nonce="${htmlSafe(nonce)}">${guardScript}</script>` : '';
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="https://issuer.mcp.meadeo.com/logo.svg"><title>${htmlSafe(title)}</title><style>${pageCss}</style></head><body><main class="card${error ? ' error' : ''}"><div class="brand"><span class="logo"><img src="https://issuer.mcp.meadeo.com/logo.svg" alt="Meadeo MCP"></span><span>Meadeo MCP</span></div>${body}</main>${script}</body></html>`;
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="https://issuer.mcp.meadeo.com/logo.svg"><title>${htmlSafe(title)}</title><style>${pageCss}</style></head><body><main class="card${error ? ' error' : ''}${wide ? ' wide' : ''}"><div class="brand"><span class="logo"><img src="https://issuer.mcp.meadeo.com/logo.svg" alt="Meadeo MCP"></span><span>Meadeo MCP</span></div>${body}</main>${script}</body></html>`;
 }
 const scopeDetails = {
   'devices:read': ['View devices', 'List paired devices and read device information'],
@@ -476,10 +477,37 @@ function sendUnexpected(res) {
     'Content-Length': Buffer.byteLength(body), 'Cache-Control': 'no-store'});
   res.end(body);
 }
+function connectPage() {
+  return htmlPage({title: 'Connect AI apps · Meadeo MCP', wide: true, body: `
+    <h1>Connect Meadeo MCP</h1>
+    <p class="sub">One remote MCP endpoint for any AI client that supports OAuth 2.1. With Dynamic Client Registration, no callback or Client ID setup is required on the server.</p>
+    <div class="scopes">
+      <div class="scope"><span class="tick">◆</span><div><b>MCP endpoint</b><span><code>https://mcp.meadeo.com/mcp</code></span></div></div>
+      <div class="scope"><span class="tick">◆</span><div><b>OAuth issuer</b><span><code>https://issuer.mcp.meadeo.com</code></span></div></div>
+      <div class="scope"><span class="tick">◆</span><div><b>Discovery</b><span><code>https://issuer.mcp.meadeo.com/.well-known/oauth-authorization-server</code><br><code>https://mcp.meadeo.com/.well-known/oauth-protected-resource</code></span></div></div>
+    </div>
+    <p class="note"><strong>Quick start:</strong> add a remote MCP server with the MCP endpoint above, choose OAuth, then sign in as the Meadeo member and click Allow. If a client asks for manual OAuth endpoints, use:</p>
+    <div class="scopes">
+      <div class="scope"><span class="tick">•</span><div><b>Authorization URL</b><span><code>https://issuer.mcp.meadeo.com/auth</code></span></div></div>
+      <div class="scope"><span class="tick">•</span><div><b>Token URL</b><span><code>https://issuer.mcp.meadeo.com/token</code></span></div></div>
+      <div class="scope"><span class="tick">•</span><div><b>Registration URL</b><span><code>https://issuer.mcp.meadeo.com/reg</code> (Dynamic Client Registration; public client, no secret)</span></div></div>
+      <div class="scope"><span class="tick">•</span><div><b>Authorization Server Base URL</b><span><code>https://issuer.mcp.meadeo.com</code></span></div></div>
+      <div class="scope"><span class="tick">•</span><div><b>Resource</b><span><code>https://mcp.meadeo.com/mcp</code></span></div></div>
+      <div class="scope"><span class="tick">•</span><div><b>Scopes</b><span><code>openid offline_access devices:read calls:read files:read files:write process:exec</code></span></div></div>
+    </div>
+    <p class="note"><strong>Platforms:</strong> ChatGPT Web (Settings → Plugins → Add custom MCP server), Gemini Web (custom MCP app / Developer mode), Claude Web (Connectors → Add custom connector → Automatic registration / DCR), Perplexity (custom remote connector), Kimi Web (Kimi Plugins), Codex CLI (<code>codex mcp add meadeo --url https://mcp.meadeo.com/mcp</code>), Claude Code CLI (<code>claude mcp add --transport http meadeo https://mcp.meadeo.com/mcp</code>). Other platforms that require a pre-registered client can use <code>scripts/register_ai_client.py &lt;callback-url&gt;</code>.</p>
+    <p class="note">The server creates dynamic public clients (no client secret) only after exact HTTPS or loopback callbacks. Every connection still requires Meadeo member login and explicit consent. You can revoke access from the client or issuer at any time.</p>
+  `});
+}
+
 async function handleRequest(req, res) {
   if (req.headers.host !== url.host) { res.writeHead(403).end(); return; }
   if (Object.keys(req.headers).some(h => h === 'forwarded' || h.startsWith('x-forwarded-'))) {
     res.writeHead(403).end(); return;
+  }
+  if (req.method === 'GET' && (req.url === '/' || req.url === '/connect')) {
+    res.writeHead(200, {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store'});
+    res.end(connectPage()); return;
   }
   if (req.method === 'POST' && req.url === '/internal/grant-status') { await grantStatus(req, res); return; }
   // No management route. Reject chunked/oversized registration before the SDK reads JSON.
