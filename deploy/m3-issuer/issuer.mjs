@@ -277,14 +277,14 @@ function errorPage(out) {
   return htmlPage({title: heading + ' · Meadeo MCP', error: true, body: `
     <h1>${htmlSafe(heading)}</h1>
     <p class="sub">${htmlSafe(message)}</p>
-    <p class="note">授权会话已失效或已使用。请关闭此页面，回到 Gemini 重新点击连接，并只点一次「Allow」。<br>Do not use browser Back or refresh the approval page after submitting.</p>
+    <p class="note">授权会话已失效或已使用。请关闭此页面，回到发起连接的应用（ChatGPT / Gemini 等）重新点击连接，并只点一次「Allow」。<br>Do not use browser Back or refresh the approval page after submitting.</p>
     <div class="errbox">${details}</div>`});
 }
 function refusedPage() {
   return htmlPage({title: 'Request refused · Meadeo MCP', error: true, body: `
     <h1>Request could not be verified</h1>
     <p class="sub">The sign-in or consent request was invalid or expired.</p>
-    <p class="note">请关闭此页面，回到 Gemini 重新发起连接。<br>Close this page and start the connection again from Gemini.</p>`});
+    <p class="note">请关闭此页面，回到发起连接的应用（ChatGPT / Gemini 等）重新发起连接。<br>Close this page and start the connection again from the application.</p>`});
 }
 async function renderError(ctx, out) {
   ctx.type = 'html';
