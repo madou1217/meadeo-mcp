@@ -46,7 +46,7 @@ class Acceptance(Run):
         self.log, self.formal = root / "server.log", self.op / "issuer-v1.json"
         for path in (self.server, self.op, self.deps, self.handoff):
             path.mkdir(mode=0o700)
-        for name in ("issuer.mjs", "direct-tls.mjs", "storage.py"):
+        for name in ("issuer.mjs", "direct-tls.mjs", "registration.mjs", "accounts.mjs", "federation.mjs", "storage.py"):
             shutil.copyfile(ROOT / "deploy/m3-issuer" / name, self.deps / name)
         shutil.copyfile(ROOT / "scripts/m3-browser.mjs", self.deps / "m3-browser.mjs")
         self.deps.joinpath("node_modules").symlink_to(ROOT / "runtime/m3-deps/node_modules")

@@ -27,7 +27,7 @@ source-include = [
     "Dockerfile", ".dockerignore", "deploy/compose.meadeo.yml", "deploy/m11/**",
     "README.md", "SECURITY.md", "docs/M3-oauth.md", "docs/M4-agent.md",
     "locks/m0/sdk.txt", "locks/m4/websockets.txt", "docs/M10-verify.md.txt",
-    "deploy/m3-issuer/issuer.mjs", "deploy/m3-issuer/direct-tls.mjs", "deploy/m3-issuer/registration.mjs", "deploy/m3-issuer/storage.py", "deploy/m3-issuer/provision.py",
+    "deploy/m3-issuer/issuer.mjs", "deploy/m3-issuer/direct-tls.mjs", "deploy/m3-issuer/registration.mjs", "deploy/m3-issuer/accounts.mjs", "deploy/m3-issuer/federation.mjs", "deploy/m3-issuer/storage.py", "deploy/m3-issuer/provision.py",
     "deploy/m3-issuer/package.json", "deploy/m3-issuer/package-lock.json",
     "deploy/chatgpt/README.md", "deploy/chatgpt/package_plugin.py", "deploy/chatgpt/plugin.json",
     "deploy/chatgpt/assets/meadeo.png", "deploy/chatgpt/skills/meadeo-devices/SKILL.md",

@@ -128,10 +128,14 @@ export function controlledRegistration(cfg, boundResource) {
       dynamic = {subject: account.subject, resource: boundResource, scopes: [...rules[0].scopes]};
     }
   }
-  return db => registrationStore(db, enabled, byToken, byUri, dynamic);
+  let memberCheck = null;
+  const factory = db => registrationStore(db, enabled, byToken, byUri, dynamic,
+    subject => memberCheck ? memberCheck(subject) : [...byUri.values()].some(slot => slot.subject === subject));
+  factory.setMemberCheck = fn => { memberCheck = fn; };
+  return factory;
 }
 
-function registrationStore(db, enabled, byToken, byUri, dynamic) {
+function registrationStore(db, enabled, byToken, byUri, dynamic, isMember) {
   const dynamicToken = client => hash('dynamic:' + client);
   if (enabled) db.exec(`CREATE TABLE IF NOT EXISTS registration_slots(
     client TEXT PRIMARY KEY, uri TEXT NOT NULL UNIQUE, token TEXT NOT NULL UNIQUE, subject TEXT NOT NULL, resource TEXT NOT NULL)`);
@@ -222,7 +226,7 @@ function registrationStore(db, enabled, byToken, byUri, dynamic) {
         const client = ctx.oidc.client;
         const token = ctx.oidc.entities.RefreshToken;
         if (!client.grantTypes.includes('refresh_token') || !token || token.clientId !== client.clientId ||
-            token.accountId !== slot.subject)
+            !isMember(token.accountId))
           throw new errors.InvalidGrant();
         if (params.scope !== undefined) {
           const allowed = new Set([...slot.scopes, ...oidcScopes]);
@@ -242,8 +246,8 @@ function registrationStore(db, enabled, byToken, byUri, dynamic) {
     const slot = binding(client.clientId);
     const grant = ctx.oidc.entities.Grant;
     if (!(slot && client.grantTypes.includes('refresh_token') && grant &&
-          grant.accountId === slot.subject && grant.clientId === client.clientId &&
-          source.accountId === slot.subject && ctx.oidc.params.resource === slot.resource)) return false;
+          grant.accountId === source.accountId && isMember(grant.accountId) &&
+          grant.clientId === client.clientId && ctx.oidc.params.resource === slot.resource)) return false;
     const granted = scopeItems(grant.getResourceScope(slot.resource));
     const allowed = new Set(slot.scopes);
     return granted.length > 0 && granted.includes(scope) && granted.every(s => allowed.has(s));

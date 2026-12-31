@@ -25,7 +25,7 @@ cat > "$SERVER_HOME/server.json" <<'JSON'
 }
 JSON
 mkdir -p runtime/m3-deps
-cp deploy/m3-issuer/package*.json deploy/m3-issuer/issuer.mjs deploy/m3-issuer/storage.py runtime/m3-deps/
+cp deploy/m3-issuer/package*.json deploy/m3-issuer/issuer.mjs deploy/m3-issuer/direct-tls.mjs deploy/m3-issuer/registration.mjs deploy/m3-issuer/accounts.mjs deploy/m3-issuer/federation.mjs deploy/m3-issuer/storage.py runtime/m3-deps/
 npm ci --prefix runtime/m3-deps --ignore-scripts --omit=dev
 python3 deploy/m3-issuer/provision.py --issuer-home "$ISSUER_HOME" --server-home "$SERVER_HOME"
 python3 -m meadeo_mcp --home "$SERVER_HOME" server migrate

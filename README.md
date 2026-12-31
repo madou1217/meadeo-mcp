@@ -21,7 +21,8 @@ export RUN_DIR ENV_DIR="$RUN_DIR/venv" ISSUER_DIR="$RUN_DIR/$REL/deploy/m3-issue
 export PLUGIN_DIR="$RUN_DIR/$REL/deploy/chatgpt"
 unset PYTHONPATH PYTHONHOME
 for item in locks/m0/sdk.txt locks/m4/websockets.txt deploy/m3-issuer/issuer.mjs \
-    deploy/m3-issuer/direct-tls.mjs deploy/m3-issuer/registration.mjs deploy/m3-issuer/storage.py deploy/m3-issuer/provision.py \
+    deploy/m3-issuer/direct-tls.mjs deploy/m3-issuer/registration.mjs deploy/m3-issuer/accounts.mjs deploy/m3-issuer/federation.mjs \
+    deploy/m3-issuer/storage.py deploy/m3-issuer/provision.py \
     deploy/m3-issuer/package.json deploy/m3-issuer/package-lock.json deploy/chatgpt/README.md \
     deploy/chatgpt/package_plugin.py deploy/chatgpt/plugin.json deploy/chatgpt/assets/meadeo.png \
     deploy/chatgpt/skills/meadeo-devices/SKILL.md; do
@@ -52,6 +53,8 @@ meadeo-mcp build-info
 公网/远程 AI 客户端接入（ChatGPT、Gemini、Claude、Perplexity、Kimi、Codex/Claude Code 等）的标准步骤、端点与故障排查见[连接 AI 客户端](docs/connecting-ai-clients.md)。
 
 Windows 设备端当前通过 WSL2 Linux 运行，一键安装脚本与说明见[Windows 设备接入（WSL2）](docs/windows-device.md)。
+
+账号体系与外部登录（Google / GitHub / Linux.do / Telegram 及自定义 OIDC/OAuth2）见[账号与外部登录](docs/accounts-and-federation.md)。
 
 启用 OAuth 的独立回环实例可处理 `2025-03-26` 和 `2025-11-25` 握手，原生 CLI 使用 `2026-07-28`。不同版本使用各自的请求格式。协议不匹配应停止排查，不通过改头重试或降级。默认只启动本机原生授权；如需核对受控预登记的客户端，见[授权部署](docs/M3-oauth.md#受控预登记)和[只读插件](deploy/chatgpt/README.md)。不要把已启动的本机实例暴露到公网。
 

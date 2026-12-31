@@ -96,3 +96,4 @@ Status reflects what was actually exercised on the production EC2 deployment on 
 - Issuer pages: `deploy/m3-issuer/issuer.mjs` (also served at `/connect`)
 - Protected resource metadata: `meadeo_mcp/server/httpd.py`
 - Helper: `scripts/register_ai_client.py`
+- Accounts and social sign-in: `docs/accounts-and-federation.md`, `scripts/configure_federation.py`
