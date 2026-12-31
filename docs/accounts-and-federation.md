@@ -107,7 +107,27 @@ python3 scripts/configure_federation.py list
 - 可靠上下文（M16）的 AI 客户端 bridge target 仍绑定原始 member（`17bd66e2-...`）的设备/工作区；如果要用新账号通过 ChatGPT/Gemini 操作其设备，需要为该账号建立独立的 host adapter/target（当前未自动创建）。
 - `issuer-v1.json` 中的本地 `admin` 仍拥有 `meadeo-ctl` 管理权限；外部登录默认只创建 member 账号（`meadeo-rpc`）。
 
+## 账号管理与合并
+
+`scripts/issuer_accounts.py`（在 issuer 主机运行）用于检查/管理 `accounts` 与 `account_identities`：
+
+```bash
+python3 scripts/issuer_accounts.py list
+python3 scripts/issuer_accounts.py merge --from <social-username> --into member
+python3 scripts/issuer_accounts.py disable --account <username>
+python3 scripts/issuer_accounts.py enable --account <username>
+python3 scripts/issuer_accounts.py unlink --provider google --provider-subject <sub>
+```
+
+`merge` 会把源账号绑定的所有外部身份迁到目标账号（例如把 Google/GitHub/Linux.do 登录合并到原有 `member` 账号，从而访问 member 的设备/工作区与 M16 target），并删除源账号及其 token。
+
 ## 实测记录（2026-12-31/2027-01-01）
 
-在 EC2 生产 issuer 上用临时 mock OIDC/OAuth2 provider 走通 4 个 provider 的真实端到端：
-登录页 provider 按钮（Google/GitHub/Linux.do/Telegram）→ 外部登录回调 → 自动建号 → consent 页显示 `Signed in as Mock ...` → 回调 `code/state` → token exchange 200 → refresh 200；测试账号和 mock provider 配置已清理恢复。生产配置目前未填真实 OAuth 凭据，所以线上登录页暂时只显示本地用户名/密码，填入任何一组真实凭据并重启后即出现对应按钮。
+- 临时 mock OIDC/OAuth2 provider 走通 4 个 provider 的端到端（登录页按钮→回调→自动建号→consent→code/state→token/refresh 200），测试账号与 mock 配置已清理。
+- 真实 Edge 登录验证（生产 issuer）：
+  - Google：创建 Google Cloud 项目 `Meadeo MCP`（OAuth 同意屏幕外部/测试模式，测试用户 `madou1217@gmail.com`），Web OAuth 客户端重定向 URI 为 `https://issuer.mcp.meadeo.com/auth/federation/google/callback`；Edge 真实登录→consent 显示 `Deo Mea`→Allow→code/token/refresh 通过。
+  - GitHub：创建 OAuth App `Meadeo MCP`（owner `madou1217`，回调 `https://issuer.mcp.meadeo.com/auth/federation/github/callback`）；真实登录授权→consent 显示 `Mea Deo`→Allow→code/token/refresh 通过。
+  - Linux.do：在 `connect.linux.do/dash/sso` 创建应用 `Meadeo MCP`（回调 `https://issuer.mcp.meadeo.com/auth/federation/linuxdo/callback`）；真实登录授权→consent 显示 `MeaDeo`→Allow→code/token/refresh 通过。
+  - 三个外部身份已通过 `issuer_accounts.py merge` 合并到原 `member` 账号（subject `17bd66e2-83b7-4db7-b737-5a4a3abc4f8e`），合并后 Linux.do 登录 consent 显示 `MeaDeo (member)`，id_token `sub` 为该 member subject。
+- Telegram：issuer 已支持 Telegram OIDC provider（`login.html` 需 BotFather 的 Client ID/Client Secret 与 Allowed URLs），但本机 Edge 未登录 Telegram 客户端/BotFather，无法自动创建机器人；需要提供 BotFather 凭据或在 Telegram 中扫码登录后才能启用。
+- Google OAuth 应用目前为测试状态（仅测试用户）；如需对所有 Google 用户开放，需在 Google Auth Platform 完成品牌配置并发布应用。
