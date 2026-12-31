@@ -210,7 +210,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
 .logo img{width:100%;height:100%;display:block}
 h1{font-size:22px;line-height:1.3;margin:0 0 8px;font-weight:700;letter-spacing:-.2px}
 .sub{margin:0 0 20px;color:var(--muted);font-size:14px;line-height:1.55}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:var(--chip);padding:2px 6px;border-radius:6px;word-break:break-all}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:var(--chip);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere;word-break:normal}
 label{display:block;font-size:13px;font-weight:600;margin:0 0 14px}
 input{display:block;width:100%;margin-top:6px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--text);font-size:15px;outline:none;transition:border-color .15s,box-shadow .15s}
 input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.18)}
@@ -222,6 +222,7 @@ button.busy::before{content:"";display:inline-block;width:14px;height:14px;margi
 .scopes{display:flex;flex-direction:column;gap:8px;margin:0 0 18px}
 .scope{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--chip)}
 .scope .tick{color:var(--accent);font-weight:800;line-height:1.35;flex:none}
+.scope>div{min-width:0}
 .scope b{display:block;font-size:13.5px}
 .scope span{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.45}
 .note{font-size:12px;color:var(--muted);margin:0 0 16px;line-height:1.5}
@@ -229,6 +230,7 @@ button.busy::before{content:"";display:inline-block;width:14px;height:14px;margi
 .errbox{background:var(--chip);border-radius:10px;padding:12px 14px;font-size:12px;color:var(--muted);word-break:break-word;margin-top:16px;line-height:1.6}
 .errbox strong{color:var(--text)}
 .btnlink{display:block;width:100%;margin-top:16px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--text);font-size:14px;font-weight:600;text-align:center;text-decoration:none}
+@media(max-width:560px){body{padding:14px 12px;align-items:flex-start}.card{padding:22px 18px 20px;border-radius:16px}.card.wide{max-width:100%}.brand{margin-bottom:16px}h1{font-size:20px}.sub{font-size:13.5px;margin-bottom:16px}.scopes{gap:7px;margin-bottom:14px}.scope{padding:9px 10px;gap:8px}code{font-size:12px;padding:2px 5px}.note{font-size:12px}}
 `;
 const guardScript = `(function(){document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){if(f.dataset.busy==='1'){e.preventDefault();return;}f.dataset.busy='1';var buttons=f.querySelectorAll('button');var btn=e.submitter||f.querySelector('button[type="submit"]')||buttons[0];if(btn&&btn.name&&!f.querySelector('input[data-submit-compat]')){var h=document.createElement('input');h.type='hidden';h.name=btn.name;h.value=btn.value;h.setAttribute('data-submit-compat','1');f.appendChild(h);}buttons.forEach(function(b){b.disabled=true;});if(btn){btn.classList.add('busy');if(btn.dataset.wait){btn.textContent=btn.dataset.wait;}}});});})();`;
 function htmlPage({title, error=false, body, nonce=null, wide=false}) {
