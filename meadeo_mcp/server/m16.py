@@ -2159,8 +2159,7 @@ class DbGrant:
                     WHERE c.call_id=?""", (self.call_id,)).fetchone()
                 if row is None or row["version"] != row["target_version"]:
                     raise Refusal(403, "Authorization changed")
-                if (not row["call_grant_id"] or row["call_grant_id"] != grant_id
-                        or row["call_grant_id"] != row["grant_id"]):
+                if not row["call_grant_id"] or row["call_grant_id"] != grant_id:
                     raise Refusal(403, "Authorization changed")
                 ctx_row = db.execute("SELECT * FROM trusted_contexts WHERE context_id=?",
                                      (row["context_id"],)).fetchone()
@@ -2250,7 +2249,7 @@ def grant_send_permit(db, service, call_id, message_id, device_epoch, revision=N
     if actor is None:
         raise ContextError("authorization_changed", 403)
     grant_id = _grant_identity(actor)
-    if (not grant_id or row["grant_id"] != grant_id or target["grant_id"] != grant_id
+    if (not grant_id or row["grant_id"] != grant_id
             or row["business_issuer"] != actor.issuer or row["business_subject"] != actor.subject
             or row["business_tenant"] != canonical_tenant(actor)):
         raise ContextError("authorization_changed", 403)
@@ -2661,7 +2660,7 @@ def _lease_authority(db, service, call_id, now):
     except Refusal as exc:
         return exc.tool_code, row
     grant_id = _grant_identity(actor)
-    if not grant_id or row["call_grant_id"] != grant_id or target["grant_id"] != grant_id:
+    if not grant_id or row["call_grant_id"] != grant_id:
         return "authorization_changed", row
     try:
         verify_tool_access(db, service, actor, target, row["tool"])
