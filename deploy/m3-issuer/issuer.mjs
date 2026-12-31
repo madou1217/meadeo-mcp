@@ -215,6 +215,9 @@ input{display:block;width:100%;margin-top:6px;padding:11px 12px;border-radius:10
 input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.18)}
 button{width:100%;margin-top:4px;padding:12px 14px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:15px;font-weight:600;cursor:pointer;transition:background .15s}
 button:hover{background:var(--accent-hover)}
+button:disabled{opacity:.72;cursor:progress}
+button.busy::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;vertical-align:-2px;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .scopes{display:flex;flex-direction:column;gap:8px;margin:0 0 18px}
 .scope{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--chip)}
 .scope .tick{color:var(--accent);font-weight:800;line-height:1.35;flex:none}
@@ -226,8 +229,10 @@ button:hover{background:var(--accent-hover)}
 .errbox strong{color:var(--text)}
 .btnlink{display:block;width:100%;margin-top:16px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--text);font-size:14px;font-weight:600;text-align:center;text-decoration:none}
 `;
-function htmlPage({title, error=false, body}) {
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>${htmlSafe(title)}</title><style>${pageCss}</style></head><body><main class="card${error ? ' error' : ''}"><div class="brand"><span class="logo">M</span><span>Meadeo MCP</span></div>${body}</main></body></html>`;
+const guardScript = `(function(){document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){if(f.dataset.busy==='1'){e.preventDefault();return;}f.dataset.busy='1';var buttons=f.querySelectorAll('button');buttons.forEach(function(b){b.disabled=true;});var btn=f.querySelector('button[type="submit"]')||buttons[0];if(btn){btn.classList.add('busy');if(btn.dataset.wait){btn.textContent=btn.dataset.wait;}}});});})();`;
+function htmlPage({title, error=false, body, nonce=null}) {
+  const script = nonce ? `<script nonce="${htmlSafe(nonce)}">${guardScript}</script>` : '';
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>${htmlSafe(title)}</title><style>${pageCss}</style></head><body><main class="card${error ? ' error' : ''}"><div class="brand"><span class="logo">M</span><span>Meadeo MCP</span></div>${body}</main>${script}</body></html>`;
 }
 const scopeDetails = {
   'devices:read': ['View devices', 'List paired devices and read device information'],
@@ -237,18 +242,18 @@ const scopeDetails = {
   'process:exec': ['Run commands', 'Execute commands inside confirmed workspaces'],
   'offline_access': ['Stay connected', 'Refresh access without signing in again'],
 };
-function loginPage(clientLabel) {
+function loginPage(clientLabel, nonce) {
   return htmlPage({title: 'Sign in · Meadeo MCP', body: `
     <h1>Sign in to continue</h1>
     <p class="sub">${htmlSafe(clientLabel)} is requesting access to your Meadeo MCP server.</p>
     <form method="post">
       <label>Username<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus></label>
       <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
-      <button type="submit">Sign in</button>
+      <button type="submit" data-wait="Signing in…">Sign in</button>
     </form>
-    <p class="foot">Only accounts configured for this server can sign in.</p>`});
+    <p class="foot">Only accounts configured for this server can sign in.</p>`, nonce});
 }
-function consentPage(clientLabel, resource, scope) {
+function consentPage(clientLabel, resource, scope, nonce) {
   const items = (scope || '').split(' ').filter(Boolean).map(s => {
     const d = scopeDetails[s] || [s, 'Allow this permission'];
     return `<div class="scope"><span class="tick">✓</span><div><b>${htmlSafe(d[0])}</b><span>${htmlSafe(d[1])}</span></div></div>`;
@@ -258,8 +263,8 @@ function consentPage(clientLabel, resource, scope) {
     <p class="sub">${htmlSafe(clientLabel)} wants to connect to <code>${htmlSafe(resource)}</code> with the following permissions:</p>
     <div class="scopes">${items}</div>
     <p class="note">Device actions still require a trusted conversation context. You can disconnect this app at any time to revoke access.</p>
-    <form method="post"><button type="submit" name="approve" value="yes">Allow</button></form>
-    <p class="foot">You will return to the application after approval.</p>`});
+    <form method="post"><button type="submit" name="approve" value="yes" data-wait="Allowing…">Allow</button></form>
+    <p class="foot">You will return to the application after approval.</p>`, nonce});
 }
 function errorPage(out) {
   const desc = String(out.error_description || '');
@@ -497,11 +502,12 @@ async function handleRequest(req, res) {
     if (slot ? (params.redirect_uri !== slot.redirectUri || params.resource !== slot.resource || !registration.allowsScope(slot, params.scope)) :
         (callback.protocol !== 'http:' || callback.hostname !== '127.0.0.1' || callback.pathname !== '/callback'))
       throw new InteractionRefused();
-    res.setHeader('Content-Security-Policy', `default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'self' ${callback.origin}; frame-ancestors 'none'`);
+    const nonce = randomBytes(16).toString('base64url');
+    res.setHeader('Content-Security-Policy', `default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${nonce}'; base-uri 'none'; form-action 'self' ${callback.origin}; frame-ancestors 'none'`);
     if (req.method === 'GET') {
       const label = slot ? 'Gemini (custom app)' : `Application ${client.id}`;
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
-      return res.end(prompt.name === 'login' ? loginPage(label) : consentPage(label, params.resource, params.scope));
+      return res.end(prompt.name === 'login' ? loginPage(label, nonce) : consentPage(label, params.resource, params.scope, nonce));
     }
     phase = 'form-origin-or-type';
     if (req.method !== 'POST' || req.headersDistinct.origin?.length !== 1 || req.headers.origin !== url.origin ||
