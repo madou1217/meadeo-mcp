@@ -505,7 +505,9 @@ async function handleRequest(req, res) {
     const nonce = randomBytes(16).toString('base64url');
     res.setHeader('Content-Security-Policy', `default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; script-src 'nonce-${nonce}'; base-uri 'none'; form-action 'self' ${callback.origin}; frame-ancestors 'none'`);
     if (req.method === 'GET') {
-      const label = slot ? 'Gemini (custom app)' : `Application ${client.id}`;
+      const label = slot ? (callback.hostname === 'chatgpt.com' ? 'ChatGPT (custom app)' :
+        callback.hostname.endsWith('googleusercontent.com') ? 'Gemini (custom app)' :
+        callback.hostname + ' (custom app)') : `Application ${client.id}`;
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
       return res.end(prompt.name === 'login' ? loginPage(label, nonce) : consentPage(label, params.resource, params.scope, nonce));
     }
