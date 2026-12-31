@@ -205,8 +205,8 @@ const pageCss = `
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(1200px 600px at 50% -10%,rgba(59,130,246,.18),transparent 60%),var(--bg);color:var(--text);display:flex;align-items:center;justify-content:center;padding:24px;min-height:100vh}
 .card{width:100%;max-width:430px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 30px 26px;box-shadow:var(--shadow)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px;margin-bottom:20px;font-size:15px}
-.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex:none}
-.error .logo{background:linear-gradient(135deg,#ef4444,#f97316)}
+.logo{width:36px;height:36px;border-radius:10px;display:inline-flex;flex:none;overflow:hidden;background:#2563eb}
+.logo img{width:100%;height:100%;display:block}
 h1{font-size:22px;line-height:1.3;margin:0 0 8px;font-weight:700;letter-spacing:-.2px}
 .sub{margin:0 0 20px;color:var(--muted);font-size:14px;line-height:1.55}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:var(--chip);padding:2px 6px;border-radius:6px;word-break:break-all}
@@ -232,7 +232,7 @@ button.busy::before{content:"";display:inline-block;width:14px;height:14px;margi
 const guardScript = `(function(){document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){if(f.dataset.busy==='1'){e.preventDefault();return;}f.dataset.busy='1';var buttons=f.querySelectorAll('button');buttons.forEach(function(b){b.disabled=true;});var btn=f.querySelector('button[type="submit"]')||buttons[0];if(btn){btn.classList.add('busy');if(btn.dataset.wait){btn.textContent=btn.dataset.wait;}}});});})();`;
 function htmlPage({title, error=false, body, nonce=null}) {
   const script = nonce ? `<script nonce="${htmlSafe(nonce)}">${guardScript}</script>` : '';
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>${htmlSafe(title)}</title><style>${pageCss}</style></head><body><main class="card${error ? ' error' : ''}"><div class="brand"><span class="logo">M</span><span>Meadeo MCP</span></div>${body}</main>${script}</body></html>`;
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="https://issuer.mcp.meadeo.com/logo.svg"><title>${htmlSafe(title)}</title><style>${pageCss}</style></head><body><main class="card${error ? ' error' : ''}"><div class="brand"><span class="logo"><img src="https://issuer.mcp.meadeo.com/logo.svg" alt="Meadeo MCP"></span><span>Meadeo MCP</span></div>${body}</main>${script}</body></html>`;
 }
 const scopeDetails = {
   'devices:read': ['View devices', 'List paired devices and read device information'],
@@ -503,7 +503,7 @@ async function handleRequest(req, res) {
         (callback.protocol !== 'http:' || callback.hostname !== '127.0.0.1' || callback.pathname !== '/callback'))
       throw new InteractionRefused();
     const nonce = randomBytes(16).toString('base64url');
-    res.setHeader('Content-Security-Policy', `default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${nonce}'; base-uri 'none'; form-action 'self' ${callback.origin}; frame-ancestors 'none'`);
+    res.setHeader('Content-Security-Policy', `default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; script-src 'nonce-${nonce}'; base-uri 'none'; form-action 'self' ${callback.origin}; frame-ancestors 'none'`);
     if (req.method === 'GET') {
       const label = slot ? 'Gemini (custom app)' : `Application ${client.id}`;
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
@@ -544,7 +544,7 @@ async function handleRequest(req, res) {
       if (res.headersSent) { res.destroy(); return; }
       const body = refusedPage();
       res.writeHead(403, {'Content-Type': 'text/html; charset=utf-8', 'Content-Length': Buffer.byteLength(body),
-        'Cache-Control': 'no-store', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'"});
+        'Cache-Control': 'no-store', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'"});
       res.end(body);
       return;
     }

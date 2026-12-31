@@ -199,9 +199,14 @@ class ModernEndpoint:
         self.tools = {tool.name: tool for tool, _ in tools}
         self.scopes = {tool.name: scope for tool, scope in tools}
         self.validators = {name: Draft202012Validator(tool.input_schema) for name, tool in self.tools.items()}
-        self.server = Server(service.version["service"], version=service.version["version"], on_ping=None,
-                             on_list_tools=self.list_tools, on_call_tool=self.call_tool,
-                             get_tool_input_schema=lambda name: self.tools[name].input_schema if name in self.tools else None)
+        self.server = Server(
+            service.version["service"], version=service.version["version"],
+            title="Meadeo MCP",
+            description="Meadeo MCP server: device, workspace file, search and process tools.",
+            website_url="https://mcp.meadeo.com",
+            icons=[types.Icon(src="https://mcp.meadeo.com/logo.svg", mime_type="image/svg+xml", sizes=["any"])],
+            on_ping=None, on_list_tools=self.list_tools, on_call_tool=self.call_tool,
+            get_tool_input_schema=lambda name: self.tools[name].input_schema if name in self.tools else None)
         self.server.middleware = [self.check_scope]
         self.app = self.server.streamable_http_app(
             json_response=False, stateless_http=True, max_request_body_size=BODY_LIMIT,

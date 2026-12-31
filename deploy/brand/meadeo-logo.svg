@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Meadeo MCP">
+  <defs>
+    <linearGradient id="mg" x1="12" y1="10" x2="116" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2563eb"/>
+      <stop offset="0.55" stop-color="#4f46e5"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="mh" x1="28" y1="24" x2="100" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.98"/>
+      <stop offset="1" stop-color="#dbeafe" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#mg)"/>
+  <rect x="4.75" y="4.75" width="118.5" height="118.5" rx="29.25" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5"/>
+  <path d="M34 90V44c0-2.8 3.3-4.2 5.4-2.3L64 65.5 88.6 41.7C90.7 39.8 94 41.2 94 44v46" fill="none" stroke="url(#mh)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="34" cy="90" r="5.6" fill="#ffffff"/>
+  <circle cx="94" cy="90" r="5.6" fill="#ffffff"/>
+  <circle cx="64" cy="65.5" r="5.2" fill="#c7d2fe"/>
+</svg>
