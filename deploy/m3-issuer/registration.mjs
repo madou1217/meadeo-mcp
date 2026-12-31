@@ -30,8 +30,19 @@ function exactCallback(value) {
 
 const distinct = values => new Set(values).size === values.length;
 const memberId = 'meadeo-rpc';
-// Provisioned native grants stay unchanged. Only devices:read is ever delegated.
-const memberScopes = new Set([scope, 'calls:read', 'files:read', 'files:write']);
+const oidcScopes = ['openid', 'offline_access'];
+function scopeItems(raw) {
+  return typeof raw === 'string' ? [...new Set(raw.split(' ').filter(Boolean))] : [];
+}
+function allowsScope(slot, raw) {
+  const items = scopeItems(raw);
+  if (!items.length) return false;
+  const allowed = new Set([...slot.scopes, ...oidcScopes]);
+  return items.every(s => allowed.has(s)) && items.includes(scope);
+}
+// Provisioned native grants stay unchanged; registered delegates remain bounded by the
+// member resource rule and must include the base devices:read scope.
+const memberScopes = new Set([scope, 'calls:read', 'files:read', 'files:write', 'process:exec']);
 const name = s => typeof s === 'string' && s.length > 0 && s.trim() === s && !/\p{Cc}/u.test(s);
 function validateNativePolicy(cfg) {
   const owners = new Map(), ids = new Set();
@@ -91,7 +102,8 @@ export function controlledRegistration(cfg, boundResource) {
       if (typeof subject !== 'string' || !subject || account.length !== 1 || !only(account[0].clients, memberId) ||
           rules?.length !== 1 || rules[0].id !== memberId) invalid();
       checkDelegation(boundResource, resource, rules[0].scopes);
-      byToken.set(tokenSha256, slot); byUri.set(redirectUri, slot);
+      const enriched = {...slot, scopes: [...rules[0].scopes]};
+      byToken.set(tokenSha256, enriched); byUri.set(redirectUri, enriched);
     }
   }
   return db => registrationStore(db, enabled, byToken, byUri);
@@ -147,8 +159,13 @@ function registrationStore(db, enabled, byToken, byUri) {
         const client = ctx.oidc.client;
         const token = ctx.oidc.entities.RefreshToken;
         if (!client.grantTypes.includes('refresh_token') || !token || token.clientId !== client.clientId ||
-            token.accountId !== slot.subject || (params.scope !== undefined && params.scope !== scope))
+            token.accountId !== slot.subject)
           throw new errors.InvalidGrant();
+        if (params.scope !== undefined) {
+          const allowed = new Set([...slot.scopes, ...oidcScopes]);
+          const requested = scopeItems(params.scope);
+          if (!requested.length || !requested.every(s => allowed.has(s))) throw new errors.InvalidGrant();
+        }
       } else throw new errors.InvalidGrant();
       return;
     }
@@ -156,17 +173,19 @@ function registrationStore(db, enabled, byToken, byUri) {
     const raw = route === 'resume' ? params : (ctx.method === 'POST' ? ctx.oidc.body : ctx.query);
     if (raw.redirect_uri !== slot.redirectUri || params.redirect_uri !== slot.redirectUri ||
         raw.request_uri !== undefined || raw.registration !== undefined) throw new errors.InvalidRequest();
-    if (raw.scope !== scope || params.scope !== scope) throw new errors.InvalidScope('read-only scope required');
+    if (!allowsScope(slot, raw.scope) || !allowsScope(slot, params.scope)) throw new errors.InvalidScope('scope outside delegated policy');
   }
   function refreshAllowed(ctx, client, source) {
     const slot = binding(client.clientId);
     const grant = ctx.oidc.entities.Grant;
-    return Boolean(slot && client.grantTypes.includes('refresh_token') && grant &&
-      grant.accountId === slot.subject && grant.clientId === client.clientId &&
-      source.accountId === slot.subject && source.scope === scope &&
-      ctx.oidc.params.resource === slot.resource &&
-      grant.getResourceScope(slot.resource) === scope);
+    if (!(slot && client.grantTypes.includes('refresh_token') && grant &&
+          grant.accountId === slot.subject && grant.clientId === client.clientId &&
+          source.accountId === slot.subject && ctx.oidc.params.resource === slot.resource)) return false;
+    const granted = scopeItems(grant.getResourceScope(slot.resource));
+    const allowed = new Set(slot.scopes);
+    return granted.length > 0 && granted.includes(scope) && granted.every(s => allowed.has(s));
   }
-  return {enabled, binding, initial, insert, authorize, refreshAllowed, scope,
+  function allows(slot, raw) { return allowsScope(slot, raw); }
+  return {enabled, binding, initial, insert, authorize, refreshAllowed, allowsScope: allows, scope,
     feature: {enabled, initialAccessToken: true, issueRegistrationAccessToken: false, idFactory}};
 }

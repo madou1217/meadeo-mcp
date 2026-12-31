@@ -355,7 +355,7 @@ const op = new Provider(cfg.issuer, {
       if (slot) {
         registration.authorize(ctx, slot);
         if (resource !== slot.resource) throw new errors.InvalidTarget();
-        return {audience: resource, scope: registration.scope, accessTokenFormat: 'opaque', accessTokenTTL: 300};
+        return {audience: resource, scope: slot.scopes.join(' '), accessTokenFormat: 'opaque', accessTokenTTL: 300};
       }
       const rule = policy.get(client.clientId)?.resources.find(r => r.uri === resource);
       if (!rule) throw new errors.InvalidTarget();
@@ -431,7 +431,7 @@ async function handleRequest(req, res) {
     res.setHeader('Referrer-Policy', 'same-origin');
     // Chromium also checks the native callback at the end of the form's redirect chain.
     const callback = new URL(params.redirect_uri);
-    if (slot ? (params.redirect_uri !== slot.redirectUri || params.resource !== slot.resource || params.scope !== registration.scope) :
+    if (slot ? (params.redirect_uri !== slot.redirectUri || params.resource !== slot.resource || !registration.allowsScope(slot, params.scope)) :
         (callback.protocol !== 'http:' || callback.hostname !== '127.0.0.1' || callback.pathname !== '/callback'))
       throw new InteractionRefused();
     res.setHeader('Content-Security-Policy', `default-src 'none'; form-action 'self' ${callback.origin}; frame-ancestors 'none'`);

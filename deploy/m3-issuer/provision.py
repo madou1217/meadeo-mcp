@@ -22,7 +22,7 @@ from urllib.parse import unquote, urlsplit
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from storage import storage_acl, check_directory, existing_database, file_identity
 
-from meadeo_mcp.oauth import FILE_SCOPES, ADMIN_SCOPE, CALL_SCOPE, MCP_SCOPE
+from meadeo_mcp.oauth import FILE_SCOPES, ADMIN_SCOPE, CALL_SCOPE, MCP_SCOPE, PROCESS_SCOPE
 from meadeo_mcp.security import SafetyError
 from meadeo_mcp.server.direct_tls import material, transport_binding
 from meadeo_mcp.server.oauth import policy_name as name, read_introspection
@@ -147,7 +147,7 @@ def check_slots(cfg, resource, rules, subjects):
     slots = reg.get("slots")
     require(isinstance(slots, list) and 1 <= len(slots) <= 8 and resource.endswith("/mcp"))
     owners = [cid for cid, uri in rules if uri == resource]
-    require(owners == ["meadeo-rpc"] and set(rules[owners[0], resource]) <= {MCP_SCOPE, CALL_SCOPE, *FILE_SCOPES})
+    require(owners == ["meadeo-rpc"] and set(rules[owners[0], resource]) <= {MCP_SCOPE, CALL_SCOPE, *FILE_SCOPES, PROCESS_SCOPE})
     callbacks, tokens = set(), set()
     for slot in slots:
         require(isinstance(slot, dict) and slot.keys() == {"redirectUri", "subject", "resource", "tokenSha256"})
