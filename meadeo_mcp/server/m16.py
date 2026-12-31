@@ -1567,8 +1567,10 @@ def verify_target_access(db, service, actor, target, required=None):
     tenant = canonical_tenant(actor)
     if not target["business_tenant"] or target["business_tenant"] != tenant:
         raise ContextError("target_tenant_mismatch", 403)
-    actor_grant = _grant_identity(actor)
-    if not actor_grant or not target["grant_id"] or target["grant_id"] != actor_grant:
+    # A confirmed target is bound to the principal/issuer/tenant and exact
+    # device/workspace. Web MCP clients re-authorize with fresh OAuth grants;
+    # require a live grant but do not pin the target to one historical grant id.
+    if not _grant_identity(actor):
         raise ContextError("target_authorization_changed", 403)
     try:
         device_rows = db.execute(DEVICES + " AND p.tenant=? AND d.device_id=? AND d.owner=?",

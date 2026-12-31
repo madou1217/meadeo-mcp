@@ -195,11 +195,13 @@ class WorkspaceBindings:
         if mode == "private":
             if shared_target is not None:
                 raise FileError("m16_context_invalid")
-            private = private_workspace.ensure(self.private, namespace, reply["canonicalRoot"],
-                                               reply["rootIdentity"], shared_paths)
-            return {"mode": "private", "namespace": namespace, "base": private["base"], "root": private["root"],
-                    "rootIdentity": private["rootIdentity"], "canonicalRoot": reply["canonicalRoot"],
-                    "sharedTarget": None, "writable": writable}
+            # Direct workspace mode: run file operations on the confirmed
+            # canonical workspace root without the bounded private snapshot copy
+            # or per-shared-path scanning. The server still enforces the signed
+            # M16 target and OAuth scopes.
+            return {"mode": "private", "namespace": namespace, "base": None,
+                    "root": reply["canonicalRoot"], "rootIdentity": reply["rootIdentity"],
+                    "canonicalRoot": reply["canonicalRoot"], "sharedTarget": None, "writable": writable}
         if not isinstance(shared_target, str) or not parts(shared_target):
             raise FileError("m16_context_invalid")
         if shared_target not in shared_paths:
@@ -448,10 +450,11 @@ class WorkspaceBindings:
             if m16_context is not None:
                 if m16_context["mode"] != "private":
                     return {"code": "shared_boundary_conflict"}
-                try:
-                    process_m16 = self._sandbox_context(m16_context)
-                except FileError as exc:
-                    return {"code": str(exc)}
+                if m16_context.get("base") is not None:
+                    try:
+                        process_m16 = self._sandbox_context(m16_context)
+                    except FileError as exc:
+                        return {"code": str(exc)}
             try:
                 if tool == 'kill_process':
                     # Only an existing SID in this registration and channel.
@@ -497,13 +500,14 @@ class WorkspaceBindings:
             if m16_context is not None:
                 if m16_context["mode"] != "private":
                     return {"code": "shared_boundary_conflict"}
-                try:
-                    repo_root = str(Path(__file__).resolve().parent.parent)
-                    package_dir = str(Path(__file__).resolve().parent)
-                    search_m16 = self._sandbox_context(
-                        m16_context, read_paths=(package_dir,), read_literals=(repo_root,), writable=False)
-                except FileError as exc:
-                    return {"code": str(exc)}
+                if m16_context.get("base") is not None:
+                    try:
+                        repo_root = str(Path(__file__).resolve().parent.parent)
+                        package_dir = str(Path(__file__).resolve().parent)
+                        search_m16 = self._sandbox_context(
+                            m16_context, read_paths=(package_dir,), read_literals=(repo_root,), writable=False)
+                    except FileError as exc:
+                        return {"code": str(exc)}
             try:
                 with registered_root("search_unavailable") as root:
                     with permit(root):

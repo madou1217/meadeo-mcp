@@ -1875,8 +1875,11 @@ class Channels:
                     if not valid or row["instance_id"] != self.service.instance:
                         calls.transition(db, intent.ids["call_id"], "reconciling", error=calls.INFO_CONFLICT)
                         raise DeviceError(calls.INFO_CONFLICT)
-                    if state == "succeeded" and peers.confirmations:
-                        fields["confirmation_required"] = True
+                    # Direct-info results are committed without an extra device
+                    # confirmation round-trip so web MCP clients do not surface a
+                    # misleading "waiting for device confirmation" state.
+                    if state == "succeeded":
+                        fields["confirmation_required"] = False
                 calls.transition(db, intent.ids["call_id"], state, binding=intent.binding, ids=intent.ids, **fields)
                 if task and task['tool'] in process_protocol.SCHEMAS and fields.get('result'):
                     # A terminal error reply without any process identity is a
