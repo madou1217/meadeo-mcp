@@ -198,25 +198,88 @@ function htmlSafe(input) {
   if (typeof input === 'boolean') return input.toString();
   return '';
 }
+const pageCss = `
+:root{color-scheme:light dark;--bg:#f4f6fb;--card:#fff;--text:#101828;--muted:#667085;--line:#e4e7ec;--accent:#2563eb;--accent-hover:#1d4ed8;--chip:#f2f4f7;--shadow:0 18px 50px rgba(16,24,40,.12)}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0f19;--card:#111827;--text:#f9fafb;--muted:#9ca3af;--line:#1f2937;--accent:#3b82f6;--accent-hover:#60a5fa;--chip:#1f2937;--shadow:0 18px 50px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(1200px 600px at 50% -10%,rgba(59,130,246,.18),transparent 60%),var(--bg);color:var(--text);display:flex;align-items:center;justify-content:center;padding:24px;min-height:100vh}
+.card{width:100%;max-width:430px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 30px 26px;box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px;margin-bottom:20px;font-size:15px}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex:none}
+.error .logo{background:linear-gradient(135deg,#ef4444,#f97316)}
+h1{font-size:22px;line-height:1.3;margin:0 0 8px;font-weight:700;letter-spacing:-.2px}
+.sub{margin:0 0 20px;color:var(--muted);font-size:14px;line-height:1.55}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:var(--chip);padding:2px 6px;border-radius:6px;word-break:break-all}
+label{display:block;font-size:13px;font-weight:600;margin:0 0 14px}
+input{display:block;width:100%;margin-top:6px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--text);font-size:15px;outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.18)}
+button{width:100%;margin-top:4px;padding:12px 14px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:15px;font-weight:600;cursor:pointer;transition:background .15s}
+button:hover{background:var(--accent-hover)}
+.scopes{display:flex;flex-direction:column;gap:8px;margin:0 0 18px}
+.scope{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--chip)}
+.scope .tick{color:var(--accent);font-weight:800;line-height:1.35;flex:none}
+.scope b{display:block;font-size:13.5px}
+.scope span{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.45}
+.note{font-size:12px;color:var(--muted);margin:0 0 16px;line-height:1.5}
+.foot{margin:18px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.errbox{background:var(--chip);border-radius:10px;padding:12px 14px;font-size:12px;color:var(--muted);word-break:break-word;margin-top:16px;line-height:1.6}
+.errbox strong{color:var(--text)}
+.btnlink{display:block;width:100%;margin-top:16px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--text);font-size:14px;font-weight:600;text-align:center;text-decoration:none}
+`;
+function htmlPage({title, error=false, body}) {
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>${htmlSafe(title)}</title><style>${pageCss}</style></head><body><main class="card${error ? ' error' : ''}"><div class="brand"><span class="logo">M</span><span>Meadeo MCP</span></div>${body}</main></body></html>`;
+}
+const scopeDetails = {
+  'devices:read': ['View devices', 'List paired devices and read device information'],
+  'calls:read': ['View call history', 'Inspect durable tool calls and their results'],
+  'files:read': ['Read workspace files', 'Read files inside confirmed workspaces'],
+  'files:write': ['Modify workspace files', 'Create, edit, move or write files in confirmed workspaces'],
+  'process:exec': ['Run commands', 'Execute commands inside confirmed workspaces'],
+  'offline_access': ['Stay connected', 'Refresh access without signing in again'],
+};
+function loginPage(clientLabel) {
+  return htmlPage({title: 'Sign in · Meadeo MCP', body: `
+    <h1>Sign in to continue</h1>
+    <p class="sub">${htmlSafe(clientLabel)} is requesting access to your Meadeo MCP server.</p>
+    <form method="post">
+      <label>Username<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit">Sign in</button>
+    </form>
+    <p class="foot">Only accounts configured for this server can sign in.</p>`});
+}
+function consentPage(clientLabel, resource, scope) {
+  const items = (scope || '').split(' ').filter(Boolean).map(s => {
+    const d = scopeDetails[s] || [s, 'Allow this permission'];
+    return `<div class="scope"><span class="tick">✓</span><div><b>${htmlSafe(d[0])}</b><span>${htmlSafe(d[1])}</span></div></div>`;
+  }).join('');
+  return htmlPage({title: 'Authorize access · Meadeo MCP', body: `
+    <h1>Authorize access</h1>
+    <p class="sub">${htmlSafe(clientLabel)} wants to connect to <code>${htmlSafe(resource)}</code> with the following permissions:</p>
+    <div class="scopes">${items}</div>
+    <p class="note">Device actions still require a trusted conversation context. You can disconnect this app at any time to revoke access.</p>
+    <form method="post"><button type="submit" name="approve" value="yes">Allow</button></form>
+    <p class="foot">You will return to the application after approval.</p>`});
+}
 function errorPage(out) {
-  return `<!DOCTYPE html>
-    <html>
-    <head>
-      <meta http-equiv="X-UA-Compatible" content="IE=edge">
-      <meta charset="utf-8">
-      <title>oops! something went wrong</title>
-      <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-      <style>
-        @import url(https://fonts.googleapis.com/css?family=Roboto:400,100);h1{font-weight:100;text-align:center;font-size:2.3em}body{font-family:Roboto,sans-serif;margin-top:25px;margin-bottom:25px}.container{padding:0 40px 10px;width:274px;background-color:#F7F7F7;margin:0 auto 10px;border-radius:2px;box-shadow:0 2px 2px rgba(0,0,0,.3);overflow:hidden}pre{white-space:pre-wrap;white-space:-moz-pre-wrap;white-space:-pre-wrap;white-space:-o-pre-wrap;word-wrap:break-word;margin:0 0 0 1em;text-indent:-1em}
-      </style>
-    </head>
-    <body>
-      <div class="container">
-        <h1>oops! something went wrong</h1>
-        ${Object.entries(out).map(([key, value]) => `<pre><strong>${key}</strong>: ${htmlSafe(value)}</pre>`).join('')}
-      </div>
-    </body>
-    </html>`;
+  const desc = String(out.error_description || '');
+  const expired = /interaction session (?:id cookie )?not found/i.test(desc);
+  const heading = expired ? 'Authorization session expired' : 'Something went wrong';
+  const message = expired
+    ? 'This authorization link was already used or has expired. Close this page and click Connect again from the application.'
+    : 'The authorization request could not be completed. Close this page and try again from the application.';
+  const details = Object.entries(out).map(([key, value]) => `<div><strong>${htmlSafe(key)}</strong>: ${htmlSafe(value)}</div>`).join('');
+  return htmlPage({title: heading + ' · Meadeo MCP', error: true, body: `
+    <h1>${htmlSafe(heading)}</h1>
+    <p class="sub">${htmlSafe(message)}</p>
+    <p class="note">授权会话已失效或已使用。请关闭此页面，回到 Gemini 重新点击连接，并只点一次「Allow」。<br>Do not use browser Back or refresh the approval page after submitting.</p>
+    <div class="errbox">${details}</div>`});
+}
+function refusedPage() {
+  return htmlPage({title: 'Request refused · Meadeo MCP', error: true, body: `
+    <h1>Request could not be verified</h1>
+    <p class="sub">The sign-in or consent request was invalid or expired.</p>
+    <p class="note">请关闭此页面，回到 Gemini 重新发起连接。<br>Close this page and start the connection again from Gemini.</p>`});
 }
 async function renderError(ctx, out) {
   ctx.type = 'html';
@@ -434,13 +497,11 @@ async function handleRequest(req, res) {
     if (slot ? (params.redirect_uri !== slot.redirectUri || params.resource !== slot.resource || !registration.allowsScope(slot, params.scope)) :
         (callback.protocol !== 'http:' || callback.hostname !== '127.0.0.1' || callback.pathname !== '/callback'))
       throw new InteractionRefused();
-    res.setHeader('Content-Security-Policy', `default-src 'none'; form-action 'self' ${callback.origin}; frame-ancestors 'none'`);
+    res.setHeader('Content-Security-Policy', `default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'self' ${callback.origin}; frame-ancestors 'none'`);
     if (req.method === 'GET') {
-      const form = prompt.name === 'login'
-        ? '<label>Username <input name="username" autocomplete="username"></label><label>Password <input name="password" type="password" autocomplete="current-password"></label><button>Sign in</button>'
-        : `<p>Allow ${escape(client.id)} to access ${escape(params.resource)} with ${escape(params.scope)}?</p><button name="approve" value="yes">Allow</button>`;
+      const label = slot ? 'Gemini (custom app)' : `Application ${client.id}`;
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
-      return res.end(`<!doctype html><title>Meadeo authorization</title><form method="post">${form}</form>`);
+      return res.end(prompt.name === 'login' ? loginPage(label) : consentPage(label, params.resource, params.scope));
     }
     phase = 'form-origin-or-type';
     if (req.method !== 'POST' || req.headersDistinct.origin?.length !== 1 || req.headers.origin !== url.origin ||
@@ -475,8 +536,10 @@ async function handleRequest(req, res) {
     if (err instanceof InteractionRefused) {
       console.error(JSON.stringify({event: 'interaction.refused', phase}));
       if (res.headersSent) { res.destroy(); return; }
-      res.writeHead(403);
-      res.end();
+      const body = refusedPage();
+      res.writeHead(403, {'Content-Type': 'text/html; charset=utf-8', 'Content-Length': Buffer.byteLength(body),
+        'Cache-Control': 'no-store', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'"});
+      res.end(body);
       return;
     }
     if (err instanceof errors.OIDCProviderError) { sendProtocolError(req, res, err); return; }
