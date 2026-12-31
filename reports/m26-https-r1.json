@@ -1,0 +1,207 @@
+{
+  "requirement": "req_c6e9bc8a7adcefc0",
+  "revision": 1,
+  "stage": "do",
+  "platform": "native macOS arm64",
+  "version": "0.2.0a3",
+  "input": {
+    "checkpoint": "0a1c6506be0ced852c64be0952de333ec84b9675",
+    "tree": "4955699fb8fab286ca9a69fc817498b425adcc64",
+    "M25": "9710de34531e40475c15f475e4c406961e9a86fb",
+    "receipt": "55dca4fcab9b196c57030de2868db70d5ec91fbc",
+    "sameTreeAsHeadAndM25": true,
+    "receiptPeeledToM25": true,
+    "pathsCheckedAtStart": 164,
+    "extraAtStart": 0,
+    "r4ReportSha256": "328bc5f688be824e9e9d9ab576bc5d4c487ac04aa6ddcada9262b3be1ab86dab",
+    "previousArchiveVerification": "M25 report only; no M25 archive opened"
+  },
+  "candidate": {
+    "changedExisting": 14,
+    "newProductPaths": [
+      "deploy/m3-issuer/direct-tls.mjs",
+      "meadeo_mcp/server/direct_tls.py"
+    ],
+    "productSha256": {
+      "README.md": "b6e61c581c3881c63c37d72e034e5e4defba580ba480c277d1eb8a9abb3bd5d4",
+      "deploy/chatgpt/package_plugin.py": "8cad8f8fb4be21f47751798c0939a14f4622f60b20cc0a7536882bece0041627",
+      "deploy/m3-issuer/direct-tls.mjs": "0109be8eea2da90cc373f8630ae8b5cca23ceb3a98a79aaa05f1f8fdfa4605d5",
+      "deploy/m3-issuer/issuer.mjs": "405537e4bf49f76629a923aa736c0abdee4a40f04978cab96aa1ff764fded4ca",
+      "deploy/m3-issuer/provision.py": "2bab887756ce485374b61f734b70e03eb8227d6438c4c1b7f4e68c24f02f9848",
+      "deploy/m3-issuer/storage.py": "36b84b91d4ac4669c238fc2b79d3563b5d159cea4874db65ef172f7a5a79dec5",
+      "docs/M3-oauth.md": "887566c690bfb6e293011dd79844bd1d78ef613b36aed7e9f6a8bdc548cbc877",
+      "meadeo_mcp/__init__.py": "873aedf5cccb7ff4773af53e74fc9d0a68d43021dafeca80bfde20c864d26f3f",
+      "meadeo_mcp/doctor.py": "4dda64bc170ac442a61d2263b5af6b59bfeb80dafd8f10231ccf30ddebebaa3c",
+      "meadeo_mcp/oauth.py": "46c7dbdb60f2c94ef4706d6c21c1d41ba908d337d7726e1173054286155a2f44",
+      "meadeo_mcp/server/config.py": "18dc445769abb54592df537ae8a7492f8a5e2bf807d8f0ed62c76d2d3311e764",
+      "meadeo_mcp/server/direct_tls.py": "f912e4fd5bdf3bf74d8c8946c987cb32346c5db1196d0b491b38a0dcb3d56763",
+      "meadeo_mcp/server/httpd.py": "aee939143fb873cf126a390379c691daca7b5f63f6193eaff72750bb1a7c4d11",
+      "meadeo_mcp/server/oauth.py": "c8f3f52a1f25e35810e9ef70233177e147c4757605ea9899620fc01c847735b3",
+      "meadeo_mcp/server/protocol.py": "8a859da4b88759db085510859a085d9b0eceb883a57deeef4839ba2034d742ac",
+      "pyproject.toml": "dec5ea29664446430c2f12a16fcb6ad830a4235b2134b529349288248d16bd6e"
+    },
+    "inputModesUnchanged": true,
+    "otherInputPathsUnchanged": true,
+    "extraPathsAfterCleanup": [
+      "reports/m26-https-r1.json",
+      "deploy/m3-issuer/direct-tls.mjs",
+      "meadeo_mcp/server/direct_tls.py"
+    ]
+  },
+  "build": {
+    "python": "3.13.18",
+    "uv": "0.12.7",
+    "node": "26.15.0",
+    "dependencyWheelsCheckedAgainstManifestAndLocks": 29,
+    "nodeProductionInstalled": 40,
+    "pipCheck": true,
+    "pythonSourcesVerified": 38,
+    "sdistFilesVerified": 60,
+    "wheelRecordRowsVerified": 43,
+    "wheelBuiltFromExtractedSdist": true,
+    "onlyEntryPoint": "meadeo-mcp",
+    "pythonBuild": "8bb4a0d8c11f497e6fa9015f43bda620d44b237632df3604c8c91f154b4235b2",
+    "manifestSha256": "789ce99289a01aa1f93c66cab6e198d9fc97912265a020034656cf55d6353f5c",
+    "archives": {
+      "meadeo_mcp-0.2.0a3.tar.gz": {
+        "size": 172489,
+        "sha256": "dea1eb1a722352c7bfaa0992ccd1d7dbe56769547a36a132e144f5a158e7a8dc"
+      },
+      "meadeo_mcp-0.2.0a3-py3-none-any.whl": {
+        "size": 116376,
+        "sha256": "3809477a4adee758869d17d6f4eb2af4498396764d4ea472145951b9bbf70b1b"
+      }
+    },
+    "unchangedLocks": {
+      "locks/m0/sdk.txt": "4124f01d2135004efb647fa7e488731f5baf05a7cc6b7598fea0c086719ea0ab",
+      "locks/m4/websockets.txt": "7121c777d4260672f95a481a48c43211bd6fa6f5a76c9e4155b987ee73b08f7c",
+      "deploy/m3-issuer/package-lock.json": "c2b333cc6aa80aa37e2a2173c716a4507c7acfa6abe4e287cd8cf5c74dd022df"
+    }
+  },
+  "checks": {
+    "http": {
+      "stops": [
+        {
+          "role": "mcp",
+          "exit": 0,
+          "groupGone": true
+        },
+        {
+          "role": "issuer",
+          "exit": 0,
+          "groupGone": true
+        }
+      ],
+      "issuer": 200,
+      "mcp": 200,
+      "portsRebound": 2
+    },
+    "registration": {
+      "stops": [
+        {
+          "role": "issuer-first",
+          "exit": 0,
+          "groupGone": true
+        },
+        {
+          "role": "issuer-restarted",
+          "exit": 0,
+          "groupGone": true
+        },
+        {
+          "role": "mcp",
+          "exit": 0,
+          "groupGone": true
+        }
+      ],
+      "issuer-first": {
+        "status": 200,
+        "tls": "TLSv1.3"
+      },
+      "untrustedCertificate": "rejected",
+      "mcp": {
+        "status": 200,
+        "tls": "TLSv1.3"
+      },
+      "wrongHost": 403,
+      "forwarded": 403,
+      "cleartextRejected": true,
+      "anonymous": 401,
+      "resourceMetadata": 200,
+      "registration": 201,
+      "issuer-restarted": {
+        "status": 200,
+        "tls": "TLSv1.3"
+      },
+      "sameDatabase": true,
+      "doctor": true,
+      "preview": {
+        "originalClient": true,
+        "anonymousS256": true,
+        "promptNone": "login_required",
+        "exactCallback": true,
+        "followed": false,
+        "archive": false
+      },
+      "portsRebound": 2
+    },
+    "native": {
+      "stops": [
+        {
+          "role": "mcp",
+          "exit": 0,
+          "groupGone": true
+        },
+        {
+          "role": "issuer",
+          "exit": 0,
+          "groupGone": true
+        }
+      ],
+      "handshake": {
+        "initialize": 200,
+        "notifications/initialized": 202,
+        "tools/list": 200,
+        "tools/call": 200,
+        "server/discover": 200
+      },
+      "nativeCallback": true,
+      "signedIndependentMember": true,
+      "onlyDeviceRead": true,
+      "tools": [
+        "server_info",
+        "list_devices",
+        "get_device_info"
+      ],
+      "sameBuildInstanceProcess": true,
+      "revoked": true,
+      "afterRevoke": 401,
+      "beforeExpiry": true,
+      "portsRebound": 2
+    }
+  },
+  "firstVerificationError": {
+    "phase": "wheel RECORD enumeration",
+    "observed": "43 RECORD rows vs 47 ZIP entries; assertion failed",
+    "resolution": "4 directory entries excluded; all 43 file entries individually verified against RECORD, size and content as applicable. No artifact changes."
+  },
+  "runtimeScope": "Direct verified IPv4 loopback TLS only. Two independent EC leaves, transient private CA, process-local trust; no proxy or keychain. Interactive flow used a local in-process user agent, not a browser. Real credential-free preview and separate signed native identity. No account or secret evidence retained.",
+  "remainingGates": [
+    "M11 public tunnel and production DNS are not exercised",
+    "M16 official ChatGPT authorization and private tools are not exercised",
+    "M19 trusted conversation isolation and M12 terminal capabilities are not exercised",
+    "No actual device call, external network, shared repository submission, publication or deployment. Independent Review pending."
+  ],
+  "cleanup": {
+    "stoppedProcesses": 7,
+    "allGroupsGone": true,
+    "socketPairsReboundAfterEachOfThreeRuns": true,
+    "runWorkspaceRemoved": true,
+    "remainingReleaseFiles": [
+      "manifest.json",
+      "meadeo_mcp-0.2.0a3-py3-none-any.whl",
+      "meadeo_mcp-0.2.0a3.tar.gz"
+    ],
+    "keychainChanged": false
+  }
+}

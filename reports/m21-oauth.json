@@ -1,0 +1,426 @@
+{
+  "requirement": "req_58dacd6c06ffcdba",
+  "m13Base": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+  "revision": 7,
+  "inputCommit": "d0cea9ffb4ef87b17dfe428387ec65224033fc37",
+  "recordedAt": "2026-12-16T17:18:54.195053+00:00",
+  "history": {
+    "r2": {
+      "frozenReportSha256": "939a07258dc53c09802516a3f52ea1bde0f8f2d54a4ac8808b2e8f8f952a171c",
+      "wrongSessionSubject": {
+        "http": 500,
+        "callbackHeader": false
+      }
+    },
+    "r3": "No source change; no historical replay in R5.",
+    "r4": {
+      "frozenCommit": "09d356fa863bb83a7aaa19394578d2eefa0bd698",
+      "frozenReportSha256": "8bb43ccafbeb9573c2686819601f52ff06791276b99360c9396b5c3e50cedffb",
+      "reviewFinding": "Static module import prevented native-only startup when registration.mjs was absent, including omitted or disabled configuration. R4 post-fix wrong-subject HTTP 400 did not cover this installation boundary."
+    },
+    "r5": {
+      "frozenCommit": "38893d8e256c3c4a708e0765396e044b5d713714",
+      "reportPath": "reports/m21-oauth.json",
+      "frozenReportSha256": "fd7ad2ffd92091b0d7deb6a4e9175ca0f568f25ec9b82c5357f51ae5761cb1c0",
+      "independentReviewFindings": [
+        "A noncanonical percent escape accepted as an exact URL could be rewritten by Location.",
+        "Untyped scope membership could match a substring instead of one exact permission."
+      ],
+      "operatorCorrections": [
+        {
+          "stage": "minimalOmitted",
+          "outcome": "operation assertion failed with issuer Origin on back-channel form",
+          "unconsumedCodes": 1,
+          "accessTokenRows": 0,
+          "issuerChangedAfterAttempt": false
+        },
+        {
+          "operation": "Removed OIDC nonce from a pure OAuth read-only authorization, without extending the requested scope.",
+          "observedWithNonce": {
+            "http": 303,
+            "callback": true,
+            "issued": false,
+            "error": "invalid_request",
+            "forms": []
+          }
+        }
+      ],
+      "historicalOnly": true
+    },
+    "r6": {
+      "frozenCommit": "d0cea9ffb4ef87b17dfe428387ec65224033fc37",
+      "frozenReportSha256": "8682c468d695ace2cec0d8172d5d388d5dee5f1881e512b1d88940077ed073b0",
+      "reviewFindings": [
+        "Duplicate object members (including escaped equivalent names) were not rejected before authorization configuration was interpreted.",
+        "Native bindings of non-slot and administrator accounts were not validated as unique arrays of known native client IDs."
+      ],
+      "replayed": false
+    }
+  },
+  "environment": {
+    "platform": "darwin",
+    "python": "3.13.18",
+    "mcp": "2.3.0",
+    "node": "26.15.0",
+    "lockedPackages": {
+      "oidc-provider": "9.16.0",
+      "koa": "3.3.0",
+      "encodeurl": "2.0.3"
+    },
+    "matchedPackageLockSha256": "ea2089945cc4d1267cef4e2d44e3b77c9fd742c90a045adeddd58c78eda61471",
+    "testedSourceSha256": {
+      "issuer.mjs": "a521f129fe57327dff127c55e439fe29fea3efd3304a1f23cfb168919f194280",
+      "registration.mjs": "ede0efb7d692400b31859a32063843b5fc5c6e4ee3464b1a0a3c864e284b7950",
+      "storage.py": "5a45cbdeb9da070dba04fb6ed909b58ded46ae17289af51d3f7b3a4d3e4070a3"
+    },
+    "matchedInstalledPackages": 41
+  },
+  "handoff": {
+    "files": "Native-only: issuer.mjs, unchanged storage.py, locked node_modules and private native issuer config. Omit registration or set enabled=false. Enabled: additionally ship registration.mjs beside issuer.mjs and explicitly enable valid offline slots. Missing module or invalid enabled policy fails startup; no fallback.",
+    "enable": "On a stopped issuer, explicitly configure registration.enabled=true and 1..8 slots: exact canonical HTTPS redirectUri (no query, bare ? or fragment), pre-provisioned limited subject, read-only MCP resource, tokenSha256 (SHA-256 hex of the independent random 32-byte base64url bearer text). Restart; one registration per slot, max 8 persisted.",
+    "protocol": "Bearer-authenticated /reg, JSON up to 4096 bytes; one redirect_uri in redirect_uris, grant_types=[authorization_code], response_types=[code], token_endpoint_auth_method=none. No remote metadata, registration management, or authorization-time registration.",
+    "disable": "Omit registration or set enabled=false and restart. No new dynamic authorizations or code exchange; this is not bulk revocation of outstanding tokens.",
+    "evidenceBoundary": "Loopback only; HTTPS example.invalid callbacks inspected in Location, never resolved or followed. Native protocol regression only, not a browser or native-user acceptance. No real client account, ChatGPT, public issuer, M11 deployment, M12, M16 or M19 validation.",
+    "validation": "Duplicate decoded JSON member names are rejected before mode selection. Enabled mode validates all native identities, bindings, resource rules and slot restrictions before serving. Native and dynamic authorizations still run through oidc-provider."
+  },
+  "preListenRefusals": {
+    "cases": [
+      "duplicateMember",
+      "escapedMember",
+      "shadowedEnable",
+      "shadowedRegistration",
+      "nonSlot_stringBinding",
+      "nonSlot_duplicateBinding",
+      "nonSlot_unknownBinding",
+      "nonSlot_validatorBinding",
+      "admin_stringBinding",
+      "admin_duplicateBinding",
+      "admin_unknownBinding",
+      "admin_validatorBinding",
+      "duplicateSubject",
+      "duplicateUsername",
+      "malformedSalt",
+      "malformedDigest",
+      "nonArrayRules",
+      "ambiguousScope",
+      "mixedAdminScope",
+      "duplicateNativeScope",
+      "ttlString",
+      "zeroTtl",
+      "uriQuery",
+      "adminSlot",
+      "query",
+      "locationRewrite",
+      "lowercaseEscape",
+      "moduleMissing"
+    ],
+    "eachExit": 1,
+    "eachExpectedDiagnosticObserved": true,
+    "listenerObserved": false,
+    "method": "Polled the chosen IPv4 loopback socket at startup and inspected the actual child exit and expected diagnostic; never replayed old sources.",
+    "temporaryDirectoryRemoved": true
+  },
+  "issuerSessions": {
+    "minimalOmitted": {
+      "pid": 1713,
+      "discoveryHttp": 200,
+      "registrationAdvertised": false,
+      "registrationEndpointExact": null,
+      "pkce": [
+        "S256"
+      ],
+      "dbInode": 1242383525,
+      "modulePresent": false,
+      "native": {
+        "http": 303,
+        "callback": true,
+        "exactBytes": true,
+        "stateMatched": true,
+        "issued": true,
+        "error": null,
+        "forms": [
+          "login",
+          "consent"
+        ],
+        "exchange": 200,
+        "signedSubjectMatched": true,
+        "revocations": [
+          200
+        ]
+      },
+      "regHttp": 404,
+      "exit": 0
+    },
+    "enabled": {
+      "pid": 1721,
+      "discoveryHttp": 200,
+      "registrationAdvertised": true,
+      "registrationEndpointExact": true,
+      "pkce": [
+        "S256"
+      ],
+      "dbInode": 1242383525,
+      "modulePresent": true,
+      "mismatchRegistrationHttp": 400,
+      "registrations": [
+        {
+          "http": 201,
+          "clientFp": "f5b65afe24cf092c",
+          "exactMetadata": true
+        },
+        {
+          "http": 201,
+          "clientFp": "6c6612cd6be0a152",
+          "exactMetadata": true
+        }
+      ],
+      "authorizations": [
+        {
+          "http": 303,
+          "callback": true,
+          "exactBytes": true,
+          "stateMatched": true,
+          "issued": true,
+          "error": null,
+          "forms": [
+            "login",
+            "consent"
+          ]
+        },
+        {
+          "http": 303,
+          "callback": true,
+          "exactBytes": true,
+          "stateMatched": true,
+          "issued": true,
+          "error": null,
+          "forms": [
+            "login",
+            "consent"
+          ]
+        }
+      ],
+      "wrongSessionSubject": {
+        "http": 400,
+        "callback": false,
+        "issued": false,
+        "forms": []
+      },
+      "mismatch": {
+        "http": 400,
+        "callback": false,
+        "issued": false,
+        "forms": []
+      },
+      "unknown": {
+        "http": 400,
+        "callback": false,
+        "issued": false,
+        "forms": []
+      },
+      "noPKCE": {
+        "http": 303,
+        "callback": true,
+        "exactBytes": true,
+        "stateMatched": true,
+        "issued": false,
+        "error": "invalid_request",
+        "forms": []
+      },
+      "adminResource": {
+        "http": 303,
+        "callback": true,
+        "exactBytes": true,
+        "stateMatched": true,
+        "issued": false,
+        "error": "invalid_target",
+        "forms": []
+      },
+      "adminScope": {
+        "http": 303,
+        "callback": true,
+        "exactBytes": true,
+        "stateMatched": true,
+        "issued": false,
+        "error": "invalid_scope",
+        "forms": []
+      },
+      "consumedSlotHttp": 400,
+      "exit": 0
+    },
+    "restarted": {
+      "pid": 1723,
+      "discoveryHttp": 200,
+      "registrationAdvertised": true,
+      "registrationEndpointExact": true,
+      "pkce": [
+        "S256"
+      ],
+      "dbInode": 1242383525,
+      "modulePresent": true,
+      "originalClients": [
+        {
+          "http": 303,
+          "callback": true,
+          "exactBytes": true,
+          "stateMatched": true,
+          "issued": true,
+          "error": null,
+          "forms": [
+            "login",
+            "consent"
+          ],
+          "clientFp": "f5b65afe24cf092c"
+        },
+        {
+          "http": 303,
+          "callback": true,
+          "exactBytes": true,
+          "stateMatched": true,
+          "issued": true,
+          "error": null,
+          "forms": [
+            "login",
+            "consent"
+          ],
+          "clientFp": "6c6612cd6be0a152"
+        }
+      ],
+      "exit": 0
+    },
+    "minimalDisabled": {
+      "pid": 1735,
+      "discoveryHttp": 200,
+      "registrationAdvertised": false,
+      "registrationEndpointExact": null,
+      "pkce": [
+        "S256"
+      ],
+      "dbInode": 1242383525,
+      "modulePresent": false,
+      "oldClients": [
+        {
+          "http": 400,
+          "callback": false,
+          "issued": false,
+          "forms": []
+        },
+        {
+          "http": 400,
+          "callback": false,
+          "issued": false,
+          "forms": []
+        }
+      ],
+      "regHttp": 404,
+      "oldExchange": [
+        401,
+        "invalid_client"
+      ],
+      "native": {
+        "http": 303,
+        "callback": true,
+        "exactBytes": true,
+        "stateMatched": true,
+        "issued": true,
+        "error": null,
+        "forms": [
+          "login",
+          "consent"
+        ],
+        "exchange": 200,
+        "signedSubjectMatched": true,
+        "revocations": [
+          200
+        ]
+      },
+      "exit": 0
+    }
+  },
+  "issuerCleanup": {
+    "privateDirectoryRemoved": true,
+    "listenerClosedAfterEachStop": true
+  },
+  "freshSubjectAndMcp": {
+    "migrate": 0,
+    "issuerPid": 5001,
+    "mcpPid": 5003,
+    "registration": {
+      "http": 201,
+      "clientFp": "a9d151427ae8305a"
+    },
+    "exchangeCallbackMismatch": {
+      "http": 400,
+      "error": "invalid_grant",
+      "tokenIssued": false
+    },
+    "exchangeWrongVerifier": {
+      "http": 400,
+      "error": "invalid_grant",
+      "tokenIssued": false
+    },
+    "dynamic": {
+      "callbackHttp": 303,
+      "exactBytes": true,
+      "stateMatched": true,
+      "forms": [
+        "login",
+        "consent"
+      ],
+      "exchange": 200,
+      "scope": "devices:read",
+      "ttl": 300,
+      "refreshIssued": false
+    },
+    "introspection": {
+      "http": 200,
+      "active": true,
+      "subjectMatched": true,
+      "audienceMatched": true,
+      "scope": "devices:read"
+    },
+    "adminHttp": 401,
+    "server/discover": {
+      "http": 200
+    },
+    "tools/list": {
+      "http": 200
+    },
+    "tools/call": {
+      "http": 200,
+      "serverInfoPid": 5003,
+      "buildSha": "6d104ad4575b79178940316fd1a9220d3df19689b136d1297bbb39d47a0c04b3",
+      "protocolVersion": "2026-07-28",
+      "requestId": "d8dde9527f7b4557b4950f1d7fa0b53d"
+    },
+    "revocation": {
+      "http": 200,
+      "identicalRequestHttp": 401,
+      "refusedRequestId": "6b6d37988f794d97859d2ff8e6a73f05",
+      "beforeNaturalExpiry": true,
+      "beforeExecutions": 1,
+      "afterExecutions": 0,
+      "refusalEvents": 1
+    },
+    "native": {
+      "callbackHttp": 303,
+      "exactBytes": true,
+      "stateMatched": true,
+      "forms": [
+        "login",
+        "consent"
+      ],
+      "exchange": 200,
+      "signedSubjectMatched": true,
+      "revocations": [
+        200
+      ]
+    },
+    "mcpExit": 0,
+    "issuerExit": 0,
+    "cleanup": {
+      "ownedDirectoryRemoved": true,
+      "bothPortsClosed": true
+    }
+  }
+}

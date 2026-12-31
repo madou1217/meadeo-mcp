@@ -1,0 +1,61 @@
+# Native connection verification
+
+Install the reviewed native wheel in Python 3.13, then use an explicit server
+origin and a separately trusted issuer. There is no default public service,
+legacy client.json import, binary download, or legacy protocol fallback.
+
+```
+meadeo-mcp doctor --url "$MCP_BASE" --issuer "$TRUSTED_ISSUER"
+meadeo-mcp setup --url "$MCP_BASE" --issuer "$TRUSTED_ISSUER"
+meadeo-mcp --home "$CLIENT_HOME" verify --url "$MCP_BASE" \
+  --issuer "$TRUSTED_ISSUER" --device "$DEVICE_ID" \
+  --workspace "$WORKSPACE_ID" --workdir "$WORKSPACE_LABEL" --report verify.json
+```
+
+`--node` remains an alias of `--device`; conflicting values fail. The role home
+must contain native OAuth and a registered, connected host conversation with
+that exact confirmed target. `--workdir` labels the workspace the operator
+selected; it never grants access, sends an absolute path, or changes authority.
+All file paths on the wire are relative to the confirmed workspace. Required
+consent includes devices:read, calls:read, files:read, files:write and process:exec.
+
+Doctor and verify check anonymous readiness, exact Python source build, storage
+schema, native product identity, resource and the operator-supplied issuer before
+opening a role home or obtaining any token. They follow no advertised foreign
+issuer. A mismatch fails before credential refresh and signed device actions.
+`--discovery-only` verifies schema availability and marks deviceIOVerified=false.
+It cannot establish that a device workflow works.
+
+Verify discovers actual authorized tools and inputSchema. The report maps six
+historical tools: agentdock_context, recall_search, list_dir, read_file,
+exec_command and file_edit. Native identifiers are deviceId/workspaceId;
+read_file uses byte offset/length. Historical line ranges, edit delete and
+implicit dry-run semantics are unsupported. The client validates every input
+against the discovered schema and verifies actual output windows, cursor
+progression, hashes, search terminal state, process identity and real exit code.
+A running search first page is followed even if hasMore=false. A process start
+receipt is an admission/handle, not its terminal result. Its original call_id is
+observed until processFinal confirms an exit; pending final confirmation never
+passes as a completed process.
+
+Each invocation creates a unique directory containing its small verification
+artifacts. It changes only those new files through MCP and retains them for
+owner inspection. No device subprocess is run by the client. It executes a
+bounded Python AST validation command through start_process, reads both output
+streams by byte cursor, and requires exit_code=0 and group_gone=true. Failure
+reports preserve recorded call IDs and diagnostics and return a nonzero exit.
+Never resubmit writes after a timeout or lost response; inspect get_tool_result
+and `ctl calls show --id <call_id> --include-events` instead.
+
+The diagnosis distinguishes anonymous identity mismatch, old build/protocol,
+authentication failure, permission denial, unavailable target, missing
+capability, input contract mismatch, observation timeout, actual execution
+failure, and unconfirmed results. A negative acceptance assertion passing means
+the failed/blocked operation was correctly rejected; it is not a business pass.
+
+M10 evidence uses disposable OAuth subjects and software WebAuthn only for
+protocol wiring. It does not verify real hardware user presence, production
+HTTPS routes or chatgpt.com user consent. Those user actions require their own
+publication-stage manual checks. Checkpoint candidates and locally built
+packages are not formal source publications; sourceRef/sourceCommit/sourceTree
+are issued by requirement management after independent Review and publication.

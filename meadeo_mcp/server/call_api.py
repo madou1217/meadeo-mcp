@@ -144,35 +144,41 @@ async def handle(service, request, headers, send=None):
     cid = match[1].decode() if match[1] else None
     product_events = bool(match[2])
     params = request.query_params
-    if cid is None and not product_events and "includeQueue" in params:
-        allowed = {"includeQueue", "workspace"}
-        if set(params) - allowed or len(params.multi_items()) != len(params):
-            raise Refusal(400, "invalid_call_page")
-        include = params.get("includeQueue")
-        if include not in ("0", "1"):
-            raise Refusal(400, "invalid_call_page")
-        workspace = params.get("workspace")
-        if workspace is not None and not identifier(workspace):
-            raise Refusal(400, "invalid_call_page")
-
-        def authenticate_admin():
-            return service.oauth.check(request.headers, admin=True, required=CALL_SCOPE)
-
-        actor = await asyncio.to_thread(authenticate_admin)
-        global_audit = ADMIN_SCOPE in actor.scopes
-        if workspace is None and not global_audit:
-            raise Refusal(403, "workspace_scope_required", code="workspace_scope_required")
-
-        def admin_list():
-            with service.session() as (db, _):
-                tenant = m16.canonical_tenant(actor)
-                if workspace is not None:
-                    workspaces.managed(db, service, actor, workspace)
-                return m16.list_calls_filter(db, workspace_id=workspace,
-                                             include_queue=include == "1", tenant=tenant,
-                                             detailed=bool(global_audit and workspace is None))
-
-        return JSONResponse(await asyncio.to_thread(admin_list), headers=headers)
+    original = await asyncio.to_thread(service.oauth.check, request.headers, admin=True, required=(CALL_SCOPE,ADMIN_SCOPE))
+    privileged = ADMIN_SCOPE in original.scopes
+    read_context = None
+    if not privileged:
+        def verify_read():
+            with service.session(write=True) as (db,_):
+                ctx=m16.verify_context(db,request.headers,'GET',request.url.path,b'')
+                target=m16.context_target(db,ctx,original)
+                return ctx,target
+        try:read_context=await asyncio.to_thread(verify_read)
+        except m16.ContextError as exc:raise Refusal(403,'conversation_context_required') from None
+    else:
+        def log_access():
+            from .observability import access
+            with service.session(write=True) as (db,_):access(db,original,'audit.calls','allowed',request_id=request.scope.get('meadeo.request_id'))
+        await asyncio.to_thread(log_access)
+    if cid is None and not product_events and 'includeQueue' in params:
+        if (set(params)-{'includeQueue','workspace','after','limit'}
+                or len(params.multi_items()) != len(params)
+                or params.get('includeQueue') not in ('0','1')):
+            raise Refusal(400,'invalid_call_page')
+        workspace=params.get('workspace')
+        limit=number(params.get('limit','100'),1,100)
+        after=params.get('after','')
+        if 'after' in params and not re.fullmatch('[a-f0-9]{32}',after):
+            raise Refusal(400,'invalid_call_page')
+        def scoped_list():
+            with service.session() as (db,_):
+                page=calls.read(db,service,original,admin=privileged,context=read_context,
+                                after=after,limit=limit,management=True,workspace=workspace)
+                visible=page['calls']
+                ids=[r['call_id'] for r in visible]
+                queued=[dict(r) for cid in ids for r in db.execute("SELECT call_id AS callId,state,blocked_on AS blockedOn FROM call_queue WHERE call_id=? AND state='queued'",(cid,))] if params.get('includeQueue')=='1' else []
+                return {**page,'calls':visible,'queued':queued,'counts':{'scope':{'visiblePage':len(visible)}},'countScope':'authorized_page','limits':m16.LIMITS}
+        return JSONResponse(await asyncio.to_thread(scoped_list),headers=headers)
     allowed = {"after", "limit"} if product_events or cid is None else set()
     if set(params) - allowed or len(params.multi_items()) != len(params):
         raise Refusal(400, "invalid_call_page")
@@ -184,16 +190,15 @@ async def handle(service, request, headers, send=None):
         raise Refusal(400, "invalid_call_page")
 
     def authenticate():
-        return service.oauth.check(request.headers, admin=True, required=CALL_SCOPE)
+        return service.oauth.check(request.headers, admin=True, required=(CALL_SCOPE,ADMIN_SCOPE))
 
     def project(actor, cursor, size, *, blocked, depend):
         with service.session() as (db, _):
             if product_events:
-                return calls.event_page(db, service, actor, cid, cursor, size, blocked=blocked, depend=depend)
-            return calls.read(db, service, actor, cid, admin=True, after=cursor, limit=size, blocked=blocked, depend=depend)
+                return calls.event_page(db, service, actor, cid, cursor, size, blocked=blocked, depend=depend,context=read_context,admin=privileged)
+            return calls.read(db, service, actor, cid, admin=privileged, after=cursor, limit=size, blocked=blocked, depend=depend,context=read_context,management=True)
 
     streaming = product_events and request.headers.get('accept', '').strip().lower() == 'text/event-stream'
-    original = await asyncio.to_thread(authenticate)
     if not streaming:
         return JSONResponse(await service.channels.project(original, project, after, limit, authenticate=authenticate), headers=headers)
 

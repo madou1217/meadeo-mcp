@@ -35,6 +35,22 @@ def safe_url(value, *, origin_only=False):
     return value
 
 
+def management_path(path):
+    # Compare the wire spelling everywhere. An escape may not stand in for
+    # a literal pchar, a delimiter, a control, or the start of another escape.
+    pchar = r"[A-Za-z0-9._~!$&'()*+,;=:@-]"
+    segment = rf"(?:{pchar}|%[0-9A-F]{{2}})+"
+    if (not isinstance(path, str) or path in ("/mcp", "/mcp/")
+            or not re.fullmatch(rf"(?:/{segment})+/?", path)
+            or any(part in (".", "..") for part in path.split("/"))):
+        raise SafetyError("Expected an unambiguous management resource path")
+    for escape in re.findall(r"%([0-9A-F]{2})", path):
+        octet = int(escape, 16)
+        if octet < 32 or octet == 127 or chr(octet) in "/\\?#%" or re.fullmatch(pchar, chr(octet)):
+            raise SafetyError("Ambiguous management resource escape")
+    return path
+
+
 def location(value):
     url = urlsplit(safe_url(value))
     return f"{url.scheme}://{url.netloc}"
@@ -45,16 +61,25 @@ def connection(url, timeout):
     return cls(url.hostname, url.port, timeout=timeout)
 
 
-def fetch(url, *, form=None, headers=None, method=None, body=None, timeout=3):
+def fetch(url, *, query=None, form=None, headers=None, method=None, body=None, timeout=3, peer=None):
     """Return status, headers and bounded bytes. Never expose an issuer response in errors."""
     dest = urlsplit(safe_url(url))
+    target = dest.path or "/"
+    if query is not None:
+        # A fresh public authorization preflight only. Keep arbitrary query strings
+        # out of configured endpoints; never combine a query with secrets or a body.
+        if (headers is not None or form is not None or body is not None or method not in (None, "GET")
+                or not isinstance(query, dict) or not query):
+            raise SafetyError("Invalid OAuth discovery query")
+        target += "?" + urlencode(query)
     fields = {"Accept": "application/json", **(headers or {})}
     if form is not None:
         body = urlencode(form).encode("ascii")
         fields["Content-Type"] = "application/x-www-form-urlencoded"
     try:
-        with closing(connection(dest, timeout)) as conn:
-            conn.connect()
+        with closing(peer.connect(dest, timeout) if peer else connection(dest, timeout)) as conn:
+            if not peer:
+                conn.connect()
             sock = conn.sock
 
             def abort():
@@ -67,7 +92,7 @@ def fetch(url, *, form=None, headers=None, method=None, body=None, timeout=3):
             timer.daemon = True
             timer.start()
             try:
-                conn.request(method or ("POST" if body is not None else "GET"), dest.path or "/", body, fields)
+                conn.request(method or ("POST" if body is not None else "GET"), target, body, fields)
                 with conn.getresponse() as response:
                     raw = response.read(LIMIT + 1)
                     if len(raw) > LIMIT:
@@ -99,13 +124,13 @@ def document(url, *, media=("application/json",), **kwargs):
         raise SafetyError("Invalid OAuth JSON document") from None
 
 
-def discovery(issuer):
+def discovery(issuer, *, peer=None):
     origin = location(issuer)
     path = urlsplit(issuer).path.rstrip("/")
     for url in (origin + "/.well-known/oauth-authorization-server" + path,
                 issuer.rstrip("/") + "/.well-known/openid-configuration"):
         try:
-            data = document(url)
+            data = document(url, peer=peer)
         except SafetyError:
             if url.endswith("/openid-configuration"):
                 raise

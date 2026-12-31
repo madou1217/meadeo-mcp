@@ -1,40 +1,63 @@
-"""Local modern-only ingress to the locked SDK's Streamable HTTP transport."""
+"""Authenticated local ingress to the locked SDK's Streamable HTTP transport."""
+import hashlib
 import json
 import os
 import sqlite3
 import sys
 import time
+from urllib.parse import urlsplit
 
 import anyio
 from jsonschema import Draft202012Validator
 from mcp import types
 from mcp.server.lowlevel import Server
 from mcp.shared.exceptions import MCPError
-from mcp.shared.inbound import classify_inbound_request
+from mcp.shared.inbound import (InboundLadderRejection, classify_inbound_request,
+                                find_duplicated_routing_header)
 from mcp.server.transport_security import RequestBodyLimitMiddleware, TransportSecuritySettings
+from mcp.types.methods import validate_client_notification, validate_client_request
 from mcp.types.version import HANDSHAKE_PROTOCOL_VERSIONS
 from pydantic import ValidationError
 from starlette.requests import Request
 from starlette.responses import JSONResponse, Response
+from .config import loopback_origin
+from .state import object_pairs
 from . import calls, m16
 from .channels import _error_detail, busy
 from .resources import DeviceError, ResourceRef, Scope
 from .oauth import Refusal, RequestGrant
+from .observability import advice as diagnostic_advice
 from ..agent_protocol import audit
-from .. import search_protocol
-from ..workspace_tools import SCHEMAS, permission as needed, valid_args
-from ..oauth import MCP_SCOPE
+from .. import path_policy, redaction, search_protocol
+from ..file_tools import SCHEMAS as FILE_TOOLS
+from ..workspace_tools import SCHEMAS, READ_TOOLS, permission as needed, valid_args
+from ..oauth import CALL_SCOPE, FILE_SCOPES, MCP_SCOPE
 from ..security import SafetyError
 
+LOCAL_HANDSHAKES = ("2025-03-26", "2025-11-25")
+HANDSHAKE_METHODS = ("initialize", "notifications/initialized", "tools/list", "tools/call")
 BODY_LIMIT = 1024 * 1024
+RESULT_LIMIT = 768 * 1024
 
 
 SERVER_INFO = types.Tool(name="server_info", description="Running Meadeo server build, start time and capabilities.",
                          input_schema={"type": "object", "properties": {}, "additionalProperties": False})
+PROFILE_SECURITY = [{"type": "oauth2", "scopes": [MCP_SCOPE]}]
+GET_PROFILE = types.Tool(
+    name="get_profile", description="Identify the authenticated member on this connection.",
+    input_schema=SERVER_INFO.input_schema,
+    output_schema={"type": "object", "properties": {"id": {"type": "string", "minLength": 1, "pattern": r"\S"}},
+                   "required": ["id"], "additionalProperties": False},
+    annotations=types.ToolAnnotations(read_only_hint=True, destructive_hint=False, open_world_hint=False),
+    meta={"openai/profile": True, "securitySchemes": PROFILE_SECURITY},
+)
+
+
 LIST_DEVICES = types.Tool(name="list_devices", description="List devices owned by the authenticated subject.",
                           input_schema=SERVER_INFO.input_schema)
 DEVICE_INFO = types.Tool(name="get_device_info", description="Read platform information from a connected device.",
                          input_schema={"type": "object", "properties": {"deviceId": {"type": "string", "maxLength": 128},
+                                                             "resume_call_id": {"type":"string","pattern":"^[0-9a-f]{32}$","maxLength":32},
                                                              "async": {"type": "boolean", "description":
                                                                  "Requires agentEventTime on the connected device."}},
                                        "required": ["deviceId"], "additionalProperties": False})
@@ -46,6 +69,70 @@ GET_RESULT = types.Tool(name="get_tool_result", description="Read a durable call
 LIST_CALLS = types.Tool(name="list_remote_tool_calls", description="List visible durable calls.",
                         input_schema={"type": "object", "properties": {"after": CALL_ID,
                             "limit": {"type": "integer", "minimum": 1, "maximum": 100}}, "additionalProperties": False})
+
+
+def invalid_argument_code(tool, args):
+    """Keep semantic path rejection explicit without dispatching to a device."""
+    values = []
+    if tool == "start_process":
+        values.append(args.get("cwd", "."))
+    elif tool in ("list_directory", "get_file_info", "start_search"):
+        values.append(args.get("path"))
+    elif tool in ("read_file", "write_file", "create_directory"):
+        values.append(args.get("path"))
+    elif tool == "edit_block":
+        values.append(args.get("file_path"))
+    elif tool == "move_file":
+        values.extend((args.get("source"), args.get("destination")))
+    elif tool == "read_multiple_files":
+        values.extend(args.get("paths", []))
+    if tool == "start_search":
+        values.extend(args.get("include", []))
+        values.extend(args.get("exclude", []))
+    for value in values:
+        try:
+            path_policy.relative_parts(value, dot_root=tool in
+                                       ("list_directory", "get_file_info", "start_search", "start_process"))
+        except (path_policy.InvalidPath, TypeError):
+            return "invalid_path"
+    return "invalid_arguments"
+
+
+def client_result(tool, result, rid):
+    """Redact every outbound payload and enforce the encoded response bound."""
+    if isinstance(result, dict):
+        result = redaction.redact_result(tool, result)
+        if result.get('code'):
+            from .observability import advice
+            result={**result,'requestId':result.get('requestId',rid),'nextAction':result.get('nextAction',advice(result['code'],result.get('state')))}
+    try:
+        encoded = json.dumps(result, ensure_ascii=False, separators=(",", ":")).encode()
+    except (TypeError, ValueError):
+        encoded = b""
+    if not encoded or len(encoded) > RESULT_LIMIT:
+        audit("tool.refused", tool=tool, requestId=rid, code="result_frame_limit")
+        return {"code": "result_frame_limit", "requestId": rid,
+                "nextAction": diagnostic_advice("result_frame_limit"),
+                "truncated": True, "originalBytes": len(encoded) if encoded else None,
+                "retainedBytes": 0, "droppedBytes": len(encoded) if encoded else None}
+    return result
+
+
+def result_error_code(result):
+    """Return the public error code for direct results and projected search/read results."""
+    if not isinstance(result, dict):
+        return None
+    code = result.get("code")
+    if isinstance(code, str) and code:
+        return code
+    if result.get("searchState") == "failed":
+        reason = result.get("reason")
+        if reason in search_protocol.ERRORS:
+            return reason
+    nested = result.get("result")
+    if isinstance(nested, dict):
+        return result_error_code(nested)
+    return None
 
 
 async def reject_handshake(scope, receive, send):
@@ -72,7 +159,7 @@ class ModernEndpoint:
         self.service = service
         tools = [(SERVER_INFO, Scope.NONE)]
         if getattr(service.settings, "issuer", None):
-            tools.extend([(LIST_DEVICES, Scope.OWNED_DEVICES), (DEVICE_INFO, Scope.DEVICE),
+            tools.extend([(GET_PROFILE, Scope.PROFILE), (LIST_DEVICES, Scope.OWNED_DEVICES), (DEVICE_INFO, Scope.DEVICE),
                           (GET_RESULT, Scope.CALLS), (LIST_CALLS, Scope.CALLS)])
             for name, spec in SCHEMAS.items():
                 inputs = {**spec, "properties": {**spec["properties"], "deviceId": {"type": "string", "maxLength": 128},
@@ -117,7 +204,7 @@ class ModernEndpoint:
                               "server/discover", "ping"):
                     return True
                 return (method == "tools/call" and isinstance(item.get("params"), dict)
-                        and item["params"].get("name") == "server_info")
+                        and item["params"].get("name") in ("server_info", "get_profile"))
             if items and all(public_only(item) for item in items):
                 return None
             raise m16.ContextError("trusted_context_required", 401)
@@ -139,29 +226,70 @@ class ModernEndpoint:
 
     async def check_scope(self, ctx, call_next):
         # This grant can never acquire additional methods as SDK defaults evolve.
+        handshake = ctx.request.scope.get("meadeo.handshake")
+        if handshake and ctx.method in ("initialize", "notifications/initialized"):
+            return await call_next(ctx)
         if ctx.method not in ("server/discover", "tools/list", "tools/call"):
             raise MCPError(code=types.METHOD_NOT_FOUND, message="Method not found")
         actor = ctx.request.scope.get("meadeo.principal")
         reader = ctx.method == "tools/call" and self.scopes.get(ctx.params.get("name")) == Scope.CALLS
+        profile_call = ctx.method == "tools/call" and self.scopes.get(ctx.params.get("name")) == Scope.PROFILE
         file_access = bool(actor and actor.scopes.intersection({"files:read", "files:write", "process:exec"}))
         file_method = ctx.method in ("server/discover", "tools/list") or self.scopes.get(ctx.params.get("name")) == Scope.WORKSPACE
-        if actor and MCP_SCOPE not in actor.scopes and not reader and not (file_access and file_method):
+        if actor and MCP_SCOPE not in actor.scopes and not reader and not (file_access and file_method) and not (profile_call and self.tool_allowed(ctx.request, actor, ctx.params.get("name"))):
             raise MCPError(code=-32003, message="Insufficient scope: " + MCP_SCOPE)
-        meta = ctx.params["_meta"]
+        meta = ctx.params.get("_meta") or {}
         try:
-            types.ClientCapabilities.model_validate(meta[types.CLIENT_CAPABILITIES_META_KEY])
+            if types.CLIENT_CAPABILITIES_META_KEY in meta:
+                types.ClientCapabilities.model_validate(meta[types.CLIENT_CAPABILITIES_META_KEY])
             if types.CLIENT_INFO_META_KEY in meta:
                 types.Implementation.model_validate(meta[types.CLIENT_INFO_META_KEY])
         except ValidationError:
             raise MCPError(code=types.INVALID_PARAMS, message="Invalid client metadata") from None
-        return await call_next(ctx)
+        result = await call_next(ctx)
+        if ctx.method == "tools/list":
+            for tool in result["tools"]:
+                if tool["name"] == GET_PROFILE.name:
+                    tool["securitySchemes"] = PROFILE_SECURITY
+        return result
+
+    def local_oauth(self, request):
+        settings = self.service.settings
+        if not getattr(settings, "issuer", None) or not request.scope.get("meadeo.principal"):
+            return False
+        # The socket address comes from ASGI, never from proxy/Host headers.
+        bound = request.scope.get("server")
+        issuer = urlsplit(settings.issuer)
+        if settings.transport == 'tls':
+            return (bound and tuple(bound) == (settings.host, settings.port)
+                    and request.scope.get('scheme') == 'https'
+                    and settings.host == '127.0.0.1' and settings.issuer_port != settings.port)
+        return (issuer.port is not None and bound and tuple(bound) == (settings.host, settings.port)
+                and settings.origin == loopback_origin(*bound)
+                and settings.issuer == loopback_origin("127.0.0.1", issuer.port))
+
+    def tool_allowed(self, request, actor, name):
+        resource = self.scopes.get(name)
+        if resource == Scope.PROFILE:
+            settings = self.service.settings
+            return (actor is not None and settings.host == "127.0.0.1" and self.local_oauth(request)
+                    and settings.origin != settings.issuer and actor.issuer == settings.issuer
+                    and actor.audience == settings.resource and MCP_SCOPE in actor.scopes
+                    and actor.expires_at > time.time())
+        if actor is None:  # bootstrap exposes only server_info
+            return resource == Scope.NONE
+        if resource == Scope.CALLS:
+            return CALL_SCOPE in actor.scopes
+        if resource == Scope.WORKSPACE:
+            permission = "files:read" if name in READ_TOOLS else "files:write"
+            return permission in actor.scopes and (name in FILE_TOOLS or MCP_SCOPE in actor.scopes)
+        return resource in (Scope.NONE, Scope.OWNED_DEVICES, Scope.DEVICE) and MCP_SCOPE in actor.scopes
 
     async def list_tools(self, ctx, params):
         if params.cursor is not None:
             raise MCPError(code=types.INVALID_PARAMS, message="Invalid tools cursor")
         actor = ctx.request.scope.get("meadeo.principal")
-        return types.ListToolsResult(tools=[t for name, t in self.tools.items() if name not in SCHEMAS or
-            (actor and {"exec":"process:exec","read":"files:read","write":"files:write"}[needed(name)] in actor.scopes)])
+        return types.ListToolsResult(tools=[t for name, t in self.tools.items() if (name not in SCHEMAS and self.tool_allowed(ctx.request, actor, name)) or (name in SCHEMAS and actor and {"exec":"process:exec","read":"files:read","write":"files:write"}[needed(name)] in actor.scopes)])
 
     def server_info(self, protocol):
         caps = self.server.get_capabilities(protocol_version=protocol)
@@ -173,8 +301,19 @@ class ModernEndpoint:
             raise MCPError(code=types.INVALID_PARAMS, message="Unknown tool")
         args = ctx.params.get("arguments", {})
         if not self.validators[params.name].is_valid(args):
+            rid = (ctx.request.scope or {}).get("meadeo.request_id") if hasattr(ctx, "request") else None
+            audit("tool.refused", tool=params.name, requestId=rid, code="invalid_tool_arguments")
             raise MCPError(code=types.INVALID_PARAMS, message="Invalid tool arguments")
         resource_scope = self.scopes[params.name]
+        if resource_scope == Scope.PROFILE:
+            actor = ctx.request.scope.get("meadeo.principal")
+            if not self.tool_allowed(ctx.request, actor, params.name):
+                raise MCPError(code=-32003, message="Profile unavailable")
+            # Domain-separated, unambiguous tuple of verified, immutable identity fields.
+            binding = json.dumps(["meadeo-profile-v1", actor.issuer, actor.subject], separators=(",", ":")).encode()
+            result = {"id": hashlib.sha256(binding).hexdigest()}
+            return types.CallToolResult(structured_content=result,
+                                        content=[types.TextContent(type="text", text=json.dumps(result))])
         if resource_scope != Scope.NONE:
             scope = ctx.request.scope
             rid = scope["meadeo.request_id"]
@@ -183,6 +322,12 @@ class ModernEndpoint:
             target = None
             def authenticate():
                 return self.service.check_grant(ctx.request.headers)
+            async def diagnostic_refusal(code):
+                from .observability import mcp_refusal
+                def persist():
+                    with self.service.session(write=True) as (db,_):
+                        mcp_refusal(db,self.service,actor,m16_ctx,target,code,rid,params.name)
+                await anyio.to_thread.run_sync(persist)
             try:
                 if m16_ctx is None:
                     raise m16.ContextError("trusted_context_required", 401)
@@ -215,7 +360,9 @@ class ModernEndpoint:
                         permission = needed(params.name)
                         payload = {k: v for k, v in args.items() if k not in ("deviceId", "workspaceId", "async")}
                         if not valid_args(params.name, payload):
-                            raise MCPError(code=types.INVALID_PARAMS, message="Invalid file arguments or byte budget")
+                            code = invalid_argument_code(params.name, payload)
+                            audit("tool.refused", tool=params.name, requestId=rid, code=code)
+                            raise Refusal(400, code, code=code)
                     if m16_ctx is not None:
                         if target is None:
                             raise m16.ContextError("target_not_confirmed", 403)
@@ -269,30 +416,33 @@ class ModernEndpoint:
                         context=m16_ctx, target=target,
                         idempotency_key=(m16_ctx.get("idempotency_key", "") if m16_ctx else ""))
             except m16.ContextError as exc:
+                await diagnostic_refusal(exc.code)
                 audit("tool.refused", tool=params.name, requestId=rid, code=exc.code, status=exc.status)
-                payload = {"code": exc.code, "requestId": rid, **exc.details}
-                return types.CallToolResult(is_error=True, structured_content=payload,
-                                            content=[types.TextContent(type="text", text=json.dumps(payload))])
+                payload = {"code": exc.code, "requestId": rid, "nextAction":diagnostic_advice(exc.code), **exc.details}
+                result = payload
             except m16.CapacityError as exc:
-                payload = {"code": exc.code, "requestId": rid, "retryAfter": exc.retry_after, **exc.details}
-                return types.CallToolResult(is_error=True, structured_content=payload,
-                                            content=[types.TextContent(type="text", text=json.dumps(payload))])
+                await diagnostic_refusal(exc.code)
+                audit("tool.refused",tool=params.name,requestId=rid,code=exc.code)
+                payload = {"code": exc.code, "requestId": rid, "retryAfter": exc.retry_after, "nextAction":diagnostic_advice(exc.code), **exc.details}
+                result = payload
             except Refusal as exc:
                 code = exc.tool_code
+                await diagnostic_refusal(code)
                 audit("tool.refused", tool=params.name, requestId=rid, code=code, status=exc.status)
                 payload = {"code": code, "requestId": rid, **getattr(exc, "details", {})}
-                return types.CallToolResult(is_error=True, structured_content=payload,
-                                            content=[types.TextContent(type="text", text=json.dumps(payload))])
+                result = payload
             except (DeviceError, SafetyError, OSError, sqlite3.Error) as exc:
                 code = str(exc) if isinstance(exc, DeviceError) else "device_busy" if busy(exc) else "device_unavailable"
+                await diagnostic_refusal(code)
                 audit("tool.refused", tool=params.name, requestId=rid, code=code, detail=_error_detail(exc))
-                return types.CallToolResult(is_error=True, structured_content={"code": code, "requestId": rid},
-                                            content=[types.TextContent(type="text", text=code)])
-            if "code" in result:
-                audit("tool.refused", tool=params.name, requestId=rid, code=result["code"])
+                result = {"code": code, "requestId": rid}
+            result = client_result(params.name, result, rid)
+            error_code = result_error_code(result)
+            if error_code is not None:
+                audit("tool.refused", tool=params.name, requestId=rid, code=error_code)
             else:
                 audit("tool.execute", tool=params.name, requestId=rid)
-            return types.CallToolResult(is_error="code" in result, structured_content=result,
+            return types.CallToolResult(is_error=error_code is not None, structured_content=result,
                                         content=[types.TextContent(type="text", text=json.dumps(result))])
         print(json.dumps({"event": "tool.execute", "tool": SERVER_INFO.name,
                           "requestId": ctx.request.scope["meadeo.request_id"]}), file=sys.stderr, flush=True)
@@ -349,14 +499,69 @@ class ModernEndpoint:
                 state["sent"] = True
                 return {"type": "http.request", "body": body, "more_body": False}
             return await receive()
+        started = False
         async def reply(message):
+            nonlocal started
             if message["type"] == "http.response.start":
+                if started:
+                    raise RuntimeError("MCP response already committed")
+                started = True
                 fields = dict(message["headers"])
                 fields.update({k.lower().encode(): v.encode() for k, v in headers.items()})
                 message["headers"] = list(fields.items())
             await send(message)
         if len(versions) != 1 or versions[0] in HANDSHAKE_PROTOCOL_VERSIONS:
+            # Keep the accepted M20 loopback-only handshake on the same SDK
+            # execution chain. Authentication and M16 checks above apply first.
             adapter = RequestBodyLimitMiddleware(reject_handshake, BODY_LIMIT)
+            try:
+                raw = json.loads(body.decode('utf-8'), object_pairs_hook=object_pairs)
+                json.dumps(raw, ensure_ascii=False, allow_nan=False).encode('utf-8')
+                version = versions[0] if versions else None
+                if (self.local_oauth(request) and len(versions) <= 1
+                        and version in (None, *LOCAL_HANDSHAKES)
+                        and (version is not None or raw.get('method') == 'initialize')):
+                    self.check_handshake(raw, request.headers, version)
+                    request.scope['meadeo.handshake'] = True
+                    adapter = self.server.session_manager.handle_request
+            except (ValueError, KeyError, TypeError, AttributeError, RecursionError):
+                pass
         else:
             adapter = self.server.session_manager.handle_request
         await adapter(request.scope, replay_receive, reply)
+
+    @staticmethod
+    def check_handshake(raw, headers, version):
+        if raw["method"] not in HANDSHAKE_METHODS:
+            raise ValueError
+        if any(k in ("mcp-method", "mcp-name", "mcp-session-id", "last-event-id") or
+               k.startswith("mcp-param-") for k in headers):
+            raise ValueError
+        method, params = raw["method"], raw.get("params", {})
+        meta = params.get("_meta", {})
+        if not isinstance(meta, dict) or any(k.startswith("io.modelcontextprotocol/") for k in meta):
+            raise ValueError
+        if method == "initialize":
+            proposal = params.get("protocolVersion")
+            if proposal not in LOCAL_HANDSHAKES or version not in (None, proposal):
+                raise ValueError
+            # Both handshake versions share the SDK model; icons arrived in November.
+            if (proposal == "2025-03-26" and isinstance(info := params.get("clientInfo"), dict)
+                    and "icons" in info):
+                raise ValueError
+            validate_client_request(method, proposal, params)
+            caps = params["capabilities"]
+            if "extensions" in caps or (proposal == "2025-03-26" and (
+                    caps.keys() & {"tasks", "elicitation"} or isinstance(sampling := caps.get("sampling"), dict)
+                    and sampling.keys() & {"tools", "context"})):
+                raise ValueError
+        elif "protocolVersion" in params or "clientInfo" in params or "capabilities" in params:
+            raise ValueError
+        if method == "notifications/initialized":
+            if "id" in raw or params.keys() - {"_meta"}:
+                raise ValueError
+            validate_client_notification(method, version, params)
+        elif type(raw.get("id")) not in (int, str):
+            raise ValueError
+        elif method != "initialize":
+            validate_client_request(method, version, params)

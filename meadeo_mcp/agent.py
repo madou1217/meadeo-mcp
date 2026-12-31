@@ -18,9 +18,9 @@ import threading
 import time
 
 from . import __version__, agent_drain
-from . import (info_receipts, execution_lease, m9_protocol, m9_receipts, os_sandbox, private_workspace,
+from . import (info_receipts, execution_lease, m9_protocol, m9_receipts, os_sandbox, path_policy, private_workspace, redaction, shared_policy,
                process_observer, search_protocol, process_protocol)
-from .workspace_tools import WRITE_TOOLS
+from .workspace_tools import READ_TOOLS, WRITE_TOOLS
 from .file_tools import FileError
 from .agent_protocol import (BINDING, CHANNEL, DRAIN_HEADER, M16_HEADER, M16_VERSION, RECEIPT_HEADER, RECEIPT_VERSION, CORRELATION, EVENT_TIME_HEADER, FILE_FRAME_LIMIT, FILE_HEADER, HEARTBEAT, STALE,
                              WORKSPACE_CONFIRM_HEADER, audit, bound, check_pairing, correlation, identifier, matches, parse_frame,
@@ -178,25 +178,31 @@ class WorkspaceBindings:
     def _m16_execution(self, task, reply):
         from .file_tools import parts
         raw = task.get("m16")
-        if (not isinstance(raw, dict) or set(raw) != {"namespace", "mode", "sharedTarget", "writable"}
+        if (not isinstance(raw, dict)
+                or set(raw) != {"namespace", "mode", "sharedTarget", "writable", "sharedPaths"}
                 or not private_workspace.valid_namespace(raw["namespace"])
                 or raw["mode"] not in ("private", "shared")
-                or type(raw["writable"]) is not bool):
+                or type(raw["writable"]) is not bool
+                or not private_workspace.valid_shared_paths(raw["sharedPaths"])):
             raise FileError("m16_context_invalid")
         if self.private is None:
             raise FileError("m16_private_unavailable")
         if not self.m16_capable:
             raise FileError("os_isolation_unavailable")
         namespace, mode, shared_target = raw["namespace"], raw["mode"], raw["sharedTarget"]
+        shared_paths = tuple(raw["sharedPaths"])
         writable = raw["writable"]
         if mode == "private":
             if shared_target is not None:
                 raise FileError("m16_context_invalid")
-            private = private_workspace.ensure(self.private, namespace, reply["canonicalRoot"], reply["rootIdentity"])
+            private = private_workspace.ensure(self.private, namespace, reply["canonicalRoot"],
+                                               reply["rootIdentity"], shared_paths)
             return {"mode": "private", "namespace": namespace, "base": private["base"], "root": private["root"],
                     "rootIdentity": private["rootIdentity"], "canonicalRoot": reply["canonicalRoot"],
                     "sharedTarget": None, "writable": writable}
         if not isinstance(shared_target, str) or not parts(shared_target):
+            raise FileError("m16_context_invalid")
+        if shared_target not in shared_paths:
             raise FileError("m16_context_invalid")
         if task["tool"] in process_protocol.SCHEMAS or task["tool"] in search_protocol.SCHEMAS:
             raise FileError("shared_boundary_conflict")
@@ -208,8 +214,9 @@ class WorkspaceBindings:
                 names = parts(path)
             except FileError:
                 raise FileError("shared_boundary_conflict") from None
-            if not names or not (path == shared_target or path.startswith(shared_target + "/")):
+            if not names or not path_policy.within(path, shared_target):
                 raise FileError("shared_boundary_conflict")
+        shared_policy.verify(self.private, reply["canonicalRoot"], reply["rootIdentity"], shared_target)
         return {"mode": "shared", "namespace": namespace, "base": None, "root": reply["canonicalRoot"],
                 "rootIdentity": reply["rootIdentity"], "canonicalRoot": reply["canonicalRoot"],
                 "sharedTarget": shared_target, "writable": writable}
@@ -332,7 +339,7 @@ class WorkspaceBindings:
         return reply
 
     def execute(self, task, call_id=None, ids=None):
-        from .file_tools import execute
+        from .file_tools import exact_binding, execute
         from .workspace_tools import permission as needed
         wid, revision, tool = task["workspaceId"], task["workspaceRevision"], task["tool"]
         def check_lease():
@@ -533,10 +540,58 @@ class WorkspaceBindings:
                 audit("agent.search_operation_failed", call_id=call_id, errno=exc.errno, tool=tool,
                       workspaceId=wid, generation=revision)
                 return {"code": "search_unavailable"}
-        options = {"staging": partial(self.journal.staging, call_id=call_id)} if self.journal is not None else {}
-        if m16_context is not None and m16_context["mode"] == "shared":
+        def publication_audit(event, **fields):
+            audit(event, tool=tool, call_id=call_id, workspaceId=wid,
+                  generation=revision, **fields)
+
+        options = {"audit_event": publication_audit}
+        if self.journal is not None:
+            options["staging"] = partial(self.journal.staging, call_id=call_id)
+        shared_mode = m16_context is not None and m16_context["mode"] == "shared"
+        if shared_mode and task["tool"] in READ_TOOLS:
+            try:
+                with registered_root("file_unavailable") as root, permit(root):
+                    with shared_policy.snapshot(self.private, m16_context["canonicalRoot"],
+                                                m16_context["rootIdentity"],
+                                                m16_context["sharedTarget"]) as snap:
+                        @contextmanager
+                        def snapshot_permit(fd):
+                            check_lease()
+                            yield
+                        with exact_binding():
+                            result = execute(snap["root"], tool, task["arguments"], snapshot_permit,
+                                             check_lease=check_lease)
+                        if not result.get("code"):
+                            shared_policy.verify(self.private, m16_context["canonicalRoot"],
+                                                 m16_context["rootIdentity"],
+                                                 m16_context["sharedTarget"])
+                    return result
+            except FileError as exc:
+                return {"code": str(exc)}
+        if shared_mode:
             options["require_precondition"] = True
-        result = execute(active_root, tool, task["arguments"], permit, check_lease=check_lease, **options)
+        result = None
+        if shared_mode:
+            try:
+                with shared_policy.mutation(self.private, m16_context["canonicalRoot"],
+                                            m16_context["rootIdentity"],
+                                            m16_context["sharedTarget"], task) as shared:
+                    options["expected"] = shared["expected"]
+                    options["proof"] = shared["proof"]
+                    options["accept"] = shared["accept"]
+                    with exact_binding():
+                        result = execute(active_root, tool, task["arguments"], permit,
+                                         check_lease=check_lease, **options)
+                    shared["result"] = result
+            except FileError as exc:
+                if result is None:
+                    return {"code": str(exc)}
+                audit("agent.publication_unconfirmed", tool=tool, call_id=call_id,
+                      reason=str(exc), workspaceId=wid, generation=revision)
+                return {"code": "publication_unconfirmed", **result}
+        else:
+            result = execute(active_root, tool, task["arguments"], permit,
+                             check_lease=check_lease, **options)
         if result.get("code") in {"workspace_boundary", "unsafe_parent", "not_found", "permission_denied", "file_unavailable"}:
             try:
                 with registered_root("file_unavailable") as root, permit(root):
@@ -635,7 +690,7 @@ def record_file_result(registrations, binding, ids, task, ticket, ack_time):
 
 def _publish_file_result(registrations, binding, ids, task, ticket, ack_time):
     journal = registrations.journal
-    result = registrations.execute(task, ids["call_id"])
+    result = redaction.redact_result(task["tool"], registrations.execute(task, ids["call_id"]))
     body = {**ids, "instanceId": journal.record["instanceId"], "deviceId": binding["deviceId"],
             "epoch": binding["epoch"], "tool": task["tool"], "workspaceId": task["workspaceId"],
             "workspaceRevision": task["workspaceRevision"], "taskSha256": agent_drain.result_digest(task),
@@ -692,6 +747,7 @@ async def file_reply(ws, binding, ids, task, registrations, ticket=None, ack_tim
             registrations.receipts.discard(ids['call_id'])
         return
     reply = await asyncio.to_thread(registrations.execute, task, ids["call_id"], ids)
+    reply = redaction.redact_result(task["tool"], reply)
     result = {"type": "file_result", "workspaceId": task["workspaceId"], "workspaceRevision": task["workspaceRevision"],
               "tool": task["tool"], "result": reply, "agentTime": datetime.now(timezone.utc).isoformat()}
     raw = json.dumps({**binding, **ids, **result}, ensure_ascii=False)
@@ -1164,10 +1220,11 @@ async def handle_channel(ws, binding, timed, files, tasks, registrations):
                     or not isinstance(task["tool"], str) or (task["tool"] in WRITE_TOOLS and ticket is None)
                     or ("m16" in task and (not registrations.m16_capable
                         or not isinstance(task["m16"], dict)
-                        or set(task["m16"]) != {"namespace", "mode", "sharedTarget", "writable"}
+                        or set(task["m16"]) != {"namespace", "mode", "sharedTarget", "writable", "sharedPaths"}
                         or not private_workspace.valid_namespace(task["m16"]["namespace"])
                         or task["m16"]["mode"] not in ("private", "shared")
-                        or type(task["m16"]["writable"]) is not bool))
+                        or type(task["m16"]["writable"]) is not bool
+                        or not private_workspace.valid_shared_paths(task["m16"]["sharedPaths"])))
                     or not valid_args(task["tool"], task["arguments"])
                     or (task["tool"] in process_protocol.SCHEMAS and not registrations.processes)
                     or (task["tool"] in search_protocol.SCHEMAS and not registrations.search_capable)

@@ -38,6 +38,8 @@ def entry(db, cid):
 
 def require_unsent(db, cid, revision, device, until):
     """An admission is consumed only by calls.transition in this transaction."""
+    from . import maintenance
+    maintenance.call_admit(db, cid)
     row = calls.record(db, cid)
     entry = db.execute('SELECT device_id,expires FROM offline_calls WHERE call_id=?', (cid,)).fetchone()
     history = db.execute('SELECT seq,revision,type FROM events WHERE call_id=? LIMIT 2', (cid,)).fetchall()

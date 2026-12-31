@@ -556,17 +556,17 @@ class Run:
         self.results.update(processes=[], rejectedCandidate="e567f8357283b203319e93e7db48f506ac0cbb80",
                             previousReportSha256=R1_SHA)
         self.results["sourceSha256"] = {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in
-            ("deploy/m3-issuer/issuer.mjs", "deploy/m3-issuer/package-lock.json", "deploy/m3-issuer/provision.py",
+            ("deploy/m3-issuer/issuer.mjs", "deploy/m3-issuer/direct-tls.mjs", "deploy/m3-issuer/package-lock.json", "deploy/m3-issuer/provision.py",
              "deploy/m3-issuer/storage.py", "scripts/m3_storage_checks.py", "scripts/accept_m3.py",
              "scripts/m3-browser.mjs", "locks/m0/sdk.txt")}
         self.bootstrap()
-        for name in ("issuer.mjs", "storage.py"):
+        for name in ("issuer.mjs", "direct-tls.mjs", "storage.py"):
             shutil.copyfile(ROOT / "deploy/m3-issuer" / name, self.deps / name)
         shutil.copyfile(ROOT / "scripts/m3-browser.mjs", self.deps / "m3-browser.mjs")
         installed = json.loads((self.deps/"node_modules/oidc-provider/package.json").read_text())
         require(installed["version"] == "9.16.0", "Installed issuer version differs from lock")
         self.results["issuerPackage"] = installed["name"] + "@" + installed["version"]
-        deployed = {"issuer.mjs": "deploy/m3-issuer/issuer.mjs", "storage.py": "deploy/m3-issuer/storage.py",
+        deployed = {"issuer.mjs": "deploy/m3-issuer/issuer.mjs", "direct-tls.mjs": "deploy/m3-issuer/direct-tls.mjs", "storage.py": "deploy/m3-issuer/storage.py",
                     "package-lock.json": "deploy/m3-issuer/package-lock.json", "m3-browser.mjs": "scripts/m3-browser.mjs"}
         self.results["deployedSha256"] = {name: file_state(self.deps/name)["sha256"] for name in deployed}
         require(all(self.results["deployedSha256"][n] == self.results["sourceSha256"][p] for n, p in deployed.items()),

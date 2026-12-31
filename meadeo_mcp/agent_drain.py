@@ -13,6 +13,7 @@ from .agent_protocol import (CORRELATION, DRAIN_PATH, FILE_FRAME_LIMIT, RECEIPT_
                              correlation, identifier, secret)
 from .file_tools import FileError, READ_TOOLS, SCHEMAS, parts, root_handle, target, rename_exclusive, valid_result
 from .oauth import EndpointRefused, document
+from . import redaction
 from .security import SafetyError
 from .server.state import checked_file, exists, object_pairs, publish, read_json
 
@@ -199,6 +200,8 @@ def read_outbox(private, names, cred):
             or any(datetime.fromisoformat(body[k]).utcoffset() != timedelta(0) for k in ("ackTime", "agentTime"))
             or tool not in SCHEMAS or tool in READ_TOOLS or not isinstance(result, dict)):
         raise SafetyError("Invalid receipt binding")
+    result = redaction.redact_result(tool, result)
+    entry["body"]["result"] = body["result"] = result
     # Check the closed result schema before sending anything. The service
     # independently checks the original arguments and every dispatch binding.
     args = {k: result[k] for k in ("path", "source") if k in result}

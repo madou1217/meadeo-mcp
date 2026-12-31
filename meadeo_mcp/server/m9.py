@@ -1392,6 +1392,9 @@ def request_control(db, actor, ctx, target, call_id, action, expected_revision, 
                                         or not 1 <= len(idempotency_key) <= 128):
         raise _refusal(400, "invalid_idempotency_key")
     link, lineage, authority = resolve_control_lineage(db, actor, ctx, target, call_id, service)
+    from . import maintenance
+    if action == 'resume':
+        maintenance.call_admit(db, lineage['root_call_id'])
     if service is not None and getattr(service, "oauth", None) is not None and grant_verdict is not True:
         raise _refusal(403, "authorization_revoked")
     request = request if isinstance(request, dict) else {}
@@ -1599,6 +1602,8 @@ def correct_call(db, service, actor, ctx, target, call_id, expected_revision, id
                                         or not 1 <= len(idempotency_key) <= 128):
         raise _refusal(400, "invalid_idempotency_key")
     link, lineage, authority = resolve_control_lineage(db, actor, ctx, target, call_id, service)
+    from . import maintenance
+    maintenance.call_admit(db, lineage['root_call_id'])
     if service is not None and getattr(service, "oauth", None) is not None and grant_verdict is not True:
         raise _refusal(403, "authorization_revoked")
     digest_value = control_request_digest("correct", call_id, expected_revision, request)

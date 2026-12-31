@@ -3,17 +3,37 @@ import base64
 import hashlib
 from .file_tools import FileError
 from .process_protocol import CAP, PAGE
+from . import redaction
 
 
 class Output:
     def __init__(self):
         self.data = bytearray()
         self.total = 0
-        self.closed = False
+        self._closed = False
+        self.redactor = redaction.StreamRedactor()
+
+    @property
+    def closed(self):
+        return self._closed
+
+    @closed.setter
+    def closed(self, value):
+        value = bool(value)
+        if value and not self._closed:
+            self._emit(self.redactor.feed(b"", final=True))
+        self._closed = value
+
+    def _emit(self, data):
+        if not data:
+            return
+        self.total += len(data)
+        room = CAP - len(self.data)
+        if room > 0:
+            self.data.extend(data[:room])
 
     def append(self, data):
-        self.total += len(data)
-        self.data.extend(data[:CAP-len(self.data)])
+        self._emit(self.redactor.feed(bytes(data)))
 
     def snapshot(self):
         retained = bytes(self.data)

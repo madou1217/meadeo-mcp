@@ -1,0 +1,206 @@
+{
+  "requirement": "req_c6e9bc8a7adcefc0",
+  "revision": 6,
+  "stage": "do",
+  "completedUTC": "2026-12-17T01:47:03.991929+00:00",
+  "version": "0.2.0a3",
+  "platform": "Darwin arm64",
+  "release": "Unpublished local candidate; independent review pending.",
+  "source": {
+    "fixedInput": "712223d9372f091dbb00b0dcb1ee05e69e60fd26",
+    "tree": "f519186476c6f7b3be40cb7aff81ccf1556d074e",
+    "onlyParentM25": "9710de34531e40475c15f475e4c406961e9a86fb",
+    "m25Receipt": "55dca4fcab9b196c57030de2868db70d5ec91fbc",
+    "publishedRefAndPeeledReceiptMatch": true,
+    "entryPathsAndModesVerified": 171,
+    "extraPathsAtEntry": [],
+    "m25Delta": 23,
+    "identity": "Current native dispatch retained. No account or execution tier inferred from historical text or changed.",
+    "m25ReleaseEvidence": "Historical report and locks byte-checked against parent; prior archives not opened."
+  },
+  "staticReview": {
+    "registration": "Enabled-slot actual MCP binding, exclusive RPC owner, allowed member scopes, member-only subject, exact callback, distinct callback and approval digest, one to eight slots. Disabled slots impose no exclusive owner rule. Pre-existing policy validated before additions or publication; no secret or digest in the Node projection.",
+    "ttl": "Python exact int type, 1..2^53-1. JS reviver uses raw JSON primitive source, then safe positive integer check, before persistent DB creation. No synthetic negative policy cases.",
+    "upgrade": "M25 signature, ordered before/after changes and in-place append only after full validation. Native-only pure policy does not need a filesystem role, Node or a real URL; call sites and idempotent branch inspected, tests not executed.",
+    "resource": "Shared Node origin and raw resource URI validation. TLS uses real per-process contexts with IPv4 bind and actual transport checks; authenticated principal and SDK validation retained; management paths with/without trailing slash remain distinct."
+  },
+  "changedInputSha256": {
+    "deploy/m3-issuer/direct-tls.mjs": "440a536ce254d864b2f77e21cdf4633154b278a59a0c3a3a3180a291b74e8e78",
+    "deploy/m3-issuer/issuer.mjs": "c4253e783f979bacd26e05b530cbe5d6d6c275934d1a650270a663918f9d108b",
+    "deploy/m3-issuer/provision.py": "7838ea295ca7fc80da29c4bfbfa6bd2ad9636ab9d8f61949b5c0955b836586ad",
+    "docs/M3-oauth.md": "b8097e0c7212c3abcedb71ab9b9d52b652176ef7fa7849de61467f50ff5a8be3"
+  },
+  "finalComparison": {
+    "unchangedInputFiles": 167,
+    "changedInputFiles": 4,
+    "allGitModesUnchanged": true,
+    "onlyAddedPath": "reports/m26-https-r6.json",
+    "changedProductBytesEqualFinalSdist": true
+  },
+  "build": {
+    "python": "3.13.18",
+    "uv": "0.12.7 bundled backend; offline/no-config/no-cache",
+    "node": "26.15.0",
+    "openssl": "3.5.10",
+    "wheelFromExtractedFinalSdist": true,
+    "lockedWheelMediaVerified": 29,
+    "offlineProductionNpmPackages": 40,
+    "pipCheck": true,
+    "lockSha256": {
+      "locks/m0/sdk.txt": "4124f01d2135004efb647fa7e488731f5baf05a7cc6b7598fea0c086719ea0ab",
+      "locks/m4/websockets.txt": "7121c777d4260672f95a481a48c43211bd6fa6f5a76c9e4155b987ee73b08f7c",
+      "deploy/m3-issuer/package-lock.json": "c2b333cc6aa80aa37e2a2173c716a4507c7acfa6abe4e287cd8cf5c74dd022df"
+    },
+    "pythonFilesIdenticalInTreeSdistWheelAndInstall": 38,
+    "wheelRecordDigestsAndLengthsVerified": 43,
+    "onlyEntry": "meadeo-mcp = meadeo_mcp.cli:main",
+    "installedPythonBuild": "256790304ebf8521047de860e45ea9cedce4a90248277f0a848750a2228aaf2a",
+    "archives": {
+      "meadeo_mcp-0.2.0a3-py3-none-any.whl": {
+        "bytes": 117557,
+        "files": 43,
+        "sha256": "115b65d188eb9257e6dbb0a7971db7c4963910a22c5db41ed6da110bb01aed07"
+      },
+      "meadeo_mcp-0.2.0a3.tar.gz": {
+        "bytes": 177488,
+        "files": 60,
+        "sha256": "2ac178de2144f45d1c7b5aaefe85b5adfe1419dac39f9a7a88dd54b73b7db61d"
+      }
+    },
+    "manifestLocation": "tls/r6/manifest.json",
+    "manifestSha256": "9b4558004d422946e4179638dbf4941ba5e4483576298a58a47e24d3adb358f6",
+    "manifestEvidence": "Archive size and digest plus individual member sizes and digests; R5 evidence structure followed from in-tree report, not compared to historical runtime serialization."
+  },
+  "live": {
+    "http": {
+      "issuerDiscovery": 200,
+      "ready": 200,
+      "challenge": 401,
+      "exactTrailingSlashMetadata": 200,
+      "unslashedMetadata": 404,
+      "exits": [
+        [
+          0,
+          true
+        ],
+        [
+          0,
+          true
+        ]
+      ],
+      "portsRebound": 2
+    },
+    "registration": {
+      "enabledPolicyReuse": true,
+      "issuerDiscovery": 200,
+      "ready": 200,
+      "tls": [
+        "TLSv1.3",
+        "TLSv1.3"
+      ],
+      "untrustedChain": "refused",
+      "wrongHost": 403,
+      "forwarded": 403,
+      "plaintext": "closed without HTTP response",
+      "anonymousMCP": 401,
+      "resourceMetadata": 200,
+      "register": 201,
+      "sameDatabase": true,
+      "restartedTLS": "TLSv1.3",
+      "promptNoneExactCallback": "login_required; state and issuer checked; not followed",
+      "previewArchive": false,
+      "exits": [
+        [
+          0,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          0,
+          true
+        ]
+      ],
+      "portsRebound": 2
+    },
+    "native": {
+      "http": {
+        "initialize": 200,
+        "notifications/initialized": 202,
+        "tools/list": 200,
+        "tools/call": 200,
+        "server/discover": 200
+      },
+      "doctor": true,
+      "registrationDisabled": true,
+      "pkce": "S256",
+      "formalLogin": true,
+      "subjectMatched": true,
+      "businessScopes": [
+        "devices:read"
+      ],
+      "handshakeVersion": "2025-11-25",
+      "tools": [
+        "get_device_info",
+        "list_devices",
+        "server_info"
+      ],
+      "serviceIdentityMatched": true,
+      "formalRevoke": true,
+      "newRequestBeforeExpiry": 401,
+      "exits": [
+        [
+          0,
+          true
+        ],
+        [
+          0,
+          true
+        ]
+      ],
+      "portsRebound": 2
+    },
+    "wrongSAN": {
+      "formalProvisionExit": 1,
+      "specificMismatch": true,
+      "issuerConfig": false,
+      "serverBinding": false,
+      "issuerDatabase": false
+    }
+  },
+  "firstErrors": [
+    {
+      "where": "initial memory registry lookup",
+      "observed": "No matching M26 entry (rg exit 1).",
+      "resolution": "Used fixed input only; no prior session opened."
+    },
+    {
+      "where": "wheel provenance comparison",
+      "observed": "First RECORD name comparison included four ZIP directory entries; assertion failed.",
+      "resolution": "Excluded directory entries only. Compared all 43 regular files, RECORD hashes and sizes and installed sources on unchanged artifacts."
+    }
+  ],
+  "cleanup": {
+    "serviceExits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "groupsGone": 7,
+    "portsRebound": 6,
+    "ownedScratchRemoved": true,
+    "remaining": [
+      "manifest.json",
+      "meadeo_mcp-0.2.0a3-py3-none-any.whl",
+      "meadeo_mcp-0.2.0a3.tar.gz"
+    ],
+    "keychainModified": false
+  },
+  "boundary": "Isolated local Mac loopback only. No device calls, public DNS, tunnel, ChatGPT authorization, real user, browser, conversation or terminal acceptance, AWS, Git write, publication or approval. M11/M16/M19/M12 remain separate. No test cases or acceptance scripts added."
+}

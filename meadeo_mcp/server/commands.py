@@ -34,7 +34,7 @@ def add_commands(subs):
             op.add_argument("--files-read", action="store_true")
             op.add_argument("--files-write", action="store_true")
             op.add_argument("--process-exec", action="store_true",
-                            help="Request shell execution as the device OS user, not a workspace sandbox")
+                            help="Request shell execution confined to the conversation-private OS boundary")
             scopes.add_argument("--calls-read", action="store_true", help="Also request durable call read access")
             scopes.add_argument("--calls-read-only", action="store_true", help="Request only durable call read access")
             op.add_argument("--client-id", help="Registered native OAuth client ID")
@@ -86,6 +86,21 @@ def add_commands(subs):
                              description=f"Server state defaults to {CONTROL_HOME / 'server'}.")
     actions = server.add_subparsers(dest="action", required=True)
     actions.add_parser("migrate", help="Initialize or verify the versioned database")
+    for action in ('backup', 'backup-verify', 'restore', 'restore-release'):
+        op = actions.add_parser(action, help='Explicit private, coordinated offline recovery')
+        if action in ('backup', 'restore'):
+            op.add_argument('--issuer-home', type=Path, required=True)
+            op.add_argument('--agent-home', type=Path, required=True)
+        if action == 'backup':
+            op.add_argument('--output', type=Path, required=True)
+            op.add_argument('--source-commit', required=True)
+        if action in ('backup-verify', 'restore'):
+            op.add_argument('--from', dest='from_backup', type=Path, required=True)
+        if action == 'restore':
+            op.add_argument('--server-port', type=int, help='Explicit TLS DNS-origin listener rebind')
+            op.add_argument('--issuer-port', type=int, help='Explicit TLS DNS-origin listener rebind')
+        if action == 'restore-release':
+            op.add_argument('--acknowledge', required=True, help='Exact backup ID; enables only new calls')
     recover = actions.add_parser("recover-legacy-cleanup", help="Verify V7 cleanup on the original Mac with the service stopped")
     recover.add_argument("--workspace-id", required=True)
     recover.add_argument("--original-agent-home", required=True, type=Path)
@@ -101,6 +116,12 @@ def add_commands(subs):
                           description=f"Admin state defaults to {CONTROL_HOME / 'admin'}.")
     ctl.add_argument("--url", default=DEFAULT_ORIGIN)
     actions = ctl.add_subparsers(dest="action", required=True)
+    status = actions.add_parser("status",help="Read authorized live operational status")
+    status.add_argument("--json",action="store_true")
+    audit = actions.add_parser("audit").add_subparsers(dest="operation",required=True)
+    export = audit.add_parser("export")
+    export.add_argument("--call",required=True)
+    export.add_argument("--output",required=True,type=Path)
     bootstrap = actions.add_parser("bootstrap").add_subparsers(dest="operation", required=True)
     importer = bootstrap.add_parser("import", help="Create the admin profile from a private handoff")
     importer.add_argument("--from-server-home", required=True, type=Path)
@@ -119,10 +140,16 @@ def add_commands(subs):
     show.add_argument("--id", required=True)
     show.add_argument("--include-leases", action="store_true")
     calls = actions.add_parser("calls").add_subparsers(dest="operation", required=True)
-    calls.add_parser("show").add_argument("--id", required=True)
+    call_show = calls.add_parser("show")
+    call_show.add_argument("--id", required=True)
+    call_show.add_argument("--include-events", action="store_true")
+    call_show.add_argument("--host-home",type=Path)
     call_list = calls.add_parser("list")
+    call_list.add_argument("--host-home",type=Path)
     call_list.add_argument("--workspace")
     call_list.add_argument("--include-queue", action="store_true")
+    call_list.add_argument("--after")
+    call_list.add_argument("--limit", type=int, choices=range(1,101), default=100, metavar="1..100")
     calls.add_parser("reconcile").add_argument("--id", required=True)
     for operation in ("pause", "cancel", "resume"):
         control = calls.add_parser(operation)
@@ -306,6 +333,11 @@ def run(args):
         raise SafetyError("The local bootstrap service requires POSIX private directories")
     from .state import open_home
 
+    if args.command == 'server' and args.action in ('backup', 'backup-verify', 'restore', 'restore-release'):
+        from .backup import cli
+        print(json.dumps(cli(args)))
+        return 0
+
     if args.command == "agent":
         from ..agent import run as run_agent
         path = Path(args.home).expanduser() if args.home else CONTROL_HOME.expanduser() / "agent"
@@ -349,7 +381,19 @@ def run(args):
     try:
         with open_home(path, role, create=initialize) as home:
             if role == "admin":
-                if args.action == "bootstrap":
+                import re
+                if args.action in ("status","audit"):
+                    from .admin import admin_request
+                    if args.action == "status":
+                        result=admin_request(home,args.url,"GET","/api/v1/status",response_limit=1024*1024)
+                        print(json.dumps(result) if args.json else json.dumps(result,indent=2))
+                    else:
+                        if not re.fullmatch('[0-9a-f]{32}',args.call):raise SafetyError('Invalid call identifier')
+                        result=admin_request(home,args.url,"GET","/api/v1/audit/calls/"+args.call,response_limit=2*1024*1024)
+                        from .observability import publish_export
+                        publish_export(args.output,result)
+                        print(json.dumps({'exported':True,'callId':args.call}))
+                elif args.action == "bootstrap":
                     from .grants import issue_file
                     issue_file(home, args.url, args.output)
                     print("MCP test grant issued")
@@ -360,10 +404,15 @@ def run(args):
                     if args.operation == "list":
                         from urllib.parse import urlencode
                         query = {"includeQueue": "1" if args.include_queue else "0"}
+                        query["limit"] = args.limit
+                        if args.after is not None:
+                            if not re.fullmatch('[a-f0-9]{32}',args.after):
+                                raise SafetyError('Invalid call cursor')
+                            query["after"] = args.after
                         if args.workspace:
                             query["workspace"] = args.workspace
                         result = admin_request(home, args.url, "GET", "/api/v1/calls?" + urlencode(query),
-                                               workspace=True)
+                                               workspace=True,host_home=getattr(args,"host_home",None))
                         print(json.dumps(result))
                     elif args.operation in ("pause", "cancel", "resume", "correct"):
                         return _call_control(home, args)
@@ -375,7 +424,19 @@ def run(args):
                                                    response_limit=2 * FILE_FRAME_LIMIT)
                         else:
                             result = admin_request(home, args.url, "GET", "/api/v1/calls/" + args.id,
-                                                   response_limit=2 * FILE_FRAME_LIMIT)
+                                                   response_limit=2 * FILE_FRAME_LIMIT,host_home=getattr(args,"host_home",None))
+                        if getattr(args, "include_events", False):
+                            events, after = [], 0
+                            for _ in range(128):
+                                page = admin_request(home, args.url, "GET", "/api/v1/calls/" + args.id + "/events?after=" + str(after), response_limit=2 * FILE_FRAME_LIMIT,host_home=getattr(args,"host_home",None))
+                                rows = page.get("events", [])
+                                events.extend(rows)
+                                if not rows or not page.get("hasMore", False):
+                                    break
+                                after = rows[-1]["seq"]
+                            else:
+                                raise SafetyError("Call event pagination limit exceeded")
+                            result = {**result, "exportedEvents": events}
                         print(json.dumps(result))
                 elif args.action == "workspaces":
                     from .admin import workspace_cli

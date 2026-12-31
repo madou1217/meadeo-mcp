@@ -18,7 +18,7 @@ import uuid
 
 from .agent_protocol import audit
 from .agent_drain import search_fence
-from . import os_sandbox, search_protocol as limits
+from . import os_sandbox, redaction, search_protocol as limits
 from .file_tools import FileError
 
 LIMIT_REASONS = {"max_results", "entry_limit", "depth_limit", "result_bytes_limit", "read_limit"}
@@ -314,6 +314,7 @@ class SearchManager:
                         row = msg["row"]
                         if not limits.valid_row(row):
                             raise ValueError("Invalid worker row")
+                        row = {**row, "snippet": redaction.redact_text(row["snippet"])}
                         cost = len(json.dumps(row).encode())
                         if len(s.rows)>=s.max_results or s.retained+cost>limits.MAX_RETAINED:
                             raise ValueError("Worker exceeded result budget")

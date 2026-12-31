@@ -12,10 +12,11 @@ import time
 from urllib.parse import urlencode, urlsplit
 import webbrowser
 
-from .oauth import FILE_SCOPES, PROCESS_SCOPE, ADMIN_SCOPE, CALL_SCOPE, MCP_SCOPE, META, discovery, document, endpoint, fetch, location, safe_url
+from .oauth import FILE_SCOPES, PROCESS_SCOPE, ADMIN_SCOPE, CALL_SCOPE, MCP_SCOPE, META, discovery, document, endpoint, fetch, location, management_path, safe_url
 from .oauth_callback import adapter, response as callback_response
 from .security import SafetyError
-from .server.config import version_one
+from .server.config import check_origin, version_one
+from .server.direct_tls import https_origin
 from .server.state import CLIENT_PROFILE, PROFILE, exists, publish, read_json
 
 SECRET = "oauth.json"
@@ -33,12 +34,17 @@ def discover_resource(origin, admin, *, link=None, expected_issuer=None):
         from .rpc import envelope
         msg, hdr = envelope("tools/list", {})
         code, headers, _ = fetch(origin + "/mcp", body=json.dumps(msg).encode(), headers=hdr)
-    challenge = headers.get("WWW-Authenticate", "")
-    match = re.search(r'(?:^Bearer\s+|,\s*)resource_metadata="([^"]+)"', challenge, re.I)
-    if code != 401 or not challenge.lower().startswith("bearer ") or not match:
-        raise SafetyError("Resource did not advertise Bearer metadata")
-    url = match[1]
-    if location(url) != origin or not urlsplit(url).path.startswith(META + "/"):
+    # This native product advertises one Bearer challenge for the actual
+    # endpoint and role. Do not choose among challenges, realms or audiences.
+    challenges = headers.get_all("WWW-Authenticate", [])
+    realm = "meadeo-admin" if admin else "meadeo-mcp"
+    match = (re.fullmatch(rf'Bearer realm="{realm}", resource_metadata="([^"]+)"', challenges[0])
+             if len(challenges) == 1 else None)
+    if code != 401 or not match:
+        raise SafetyError("Resource did not advertise unambiguous role metadata")
+    url = safe_url(match[1])
+    prefix = origin + META
+    if not url.startswith(prefix + "/"):
         raise SafetyError("Invalid resource metadata location")
     if link is not None:
         from .request_link import require
@@ -47,12 +53,11 @@ def discover_resource(origin, admin, *, link=None, expected_issuer=None):
         require(url == origin + META + path and headers.get_all('Location') is None and
                 headers.get_all('WWW-Authenticate') == [f'Bearer realm="{realm}", resource_metadata="{url}"'])
     data = document(url)
-    resource = data.get("resource")
+    resource = origin + ("/api/v1" if admin else "/mcp")
     issuers = data.get("authorization_servers")
     scopes = data.get("scopes_supported")
-    if (not isinstance(scopes, list) or location(resource) != origin or url != origin + META + urlsplit(resource).path
-            or (resource == origin + "/mcp") == admin or not isinstance(issuers, list) or len(issuers) != 1
-            or (ADMIN_SCOPE if admin else MCP_SCOPE) not in scopes):
+    if (data.get("resource") != resource or not isinstance(issuers, list) or len(issuers) != 1
+            or not isinstance(scopes, list) or (ADMIN_SCOPE if admin else MCP_SCOPE) not in scopes):
         raise SafetyError("Protected resource metadata mismatch")
     if link is not None:
         from .request_link import publish

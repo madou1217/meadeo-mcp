@@ -1,0 +1,58 @@
+{
+  "requirement": "req_8c60dafc464bd34b",
+  "revision": 2,
+  "stage": "do",
+  "candidateVersion": "0.2.0a2",
+  "status": "blocked",
+  "inputCommit": "2e7c583356aa1cfc61e0ad2de502661b8615b377",
+  "platform": "Darwin/arm64",
+  "nativeAccountProjectionMatched": true,
+  "steps": [
+    {
+      "stepIndex": 0,
+      "status": "blocked",
+      "verified": {
+        "checkoutFilesMatchedBytesAndGitModes": 161,
+        "missingPaths": 0,
+        "extraPathsBeforeReport": 0,
+        "m22ToInitialChangedPaths": 17,
+        "initialToFixedAddedPaths": [
+          "reports/m25-native.json"
+        ],
+        "fourSourceCommitsTreesPublicationRefsTargetsAndCommonParentMatched": true,
+        "commonParent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+        "integratedReviewedProductBlobsMatched": {
+          "M20": 2,
+          "M21": 2,
+          "M23LockedInputs": 3
+        },
+        "fixedMemberSha256": {
+          "deploy/chatgpt/package_plugin.py": "03c722654a9e767fcac70c5b0906c2c752daad4386cae84983d552017972b735",
+          "deploy/chatgpt/README.md": "fd2f2487f0636eee580577997ee50f352d860ebee518e52a628464999ce04248",
+          "reports/m25-native.json": "db94de9d9e79180fca051e6c92effc29220746d7ca03415163851b94247d635e"
+        }
+      },
+      "finding": "Both product paths remain at the fixed input. The preview can use its native fallback, and the packager still reads private deployment fields from command-line arguments. Source inspection only.",
+      "blocker": "The stage write scope covers the card report and its dedicated temporary area, not the two product files that require revision. No product writes or substitute copies were made."
+    },
+    {
+      "stepIndex": 1,
+      "status": "not_run",
+      "reason": "No revised source candidate. No build or installation."
+    },
+    {
+      "stepIndex": 2,
+      "status": "not_run",
+      "reason": "No revised installed distribution. No registration, callback, login, handshake or revocation attempted."
+    },
+    {
+      "stepIndex": 3,
+      "status": "not_run",
+      "reason": "No runtime or installation created. No runtime cleanup or port-rebind result claimed."
+    }
+  ],
+  "releaseArtifactsCreated": 0,
+  "networkRequestsMade": 0,
+  "gitWrites": false,
+  "reviewReady": false
+}

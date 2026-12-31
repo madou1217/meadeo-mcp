@@ -1,6 +1,6 @@
 # M6：配对设备上的进程会话
 
-`process:exec` 允许受信任主体以 **agent 的真实 OS 用户**运行任意 shell 命令。workspace 只选择设备、授权和起始目录，不是 chroot、容器或 OS sandbox。命令可以访问该用户能访问的文件、网络、同 UID 进程及私有状态。不要给不受信任的用户这个 scope；需要 OS 级隔离时，应先隔离 agent 的用户和运行环境。
+`process:exec` 允许受信任主体在已确认的 workspace 上运行 shell 命令。M16 私有执行要求 agent 通过真实 OS 内核沙箱（本机 macOS 为 `sandbox-exec`）运行命令，并在执行前用探针确认：写入仅限本对话允许目录，外部 stat/读取、本地 TCP 连接及向域外父进程发信号均被拒绝；Unix domain socket 只允许在本对话私有目录内绑定和连接，探针验证同域往返可用且跨对话连接与绑定被拒绝。workspace 与 `cwd` 只选择授权和起始目录，不是安全边界；OS 沙箱不可用或探针失败时返回 `os_isolation_unavailable`，不会退回仅 `cwd` 或仅 `exec` 授权执行。不要给不受信任的用户这个 scope；请只声明实际探针验证过的边界。
 
 V12 在发送根观察前写入持久重证标记；服务重启后，在同一审批代次完成重新绑定前拒绝披露相关历史。协议 `searchTools:2` 才可承接搜索；worker 确认登记根失效时通知 agent，撤销旧代次不依赖客户端继续翻页。搜索派发时持久登记该代次的观察责任；设备换连接后，整连接清理回执不代表根身份已重证。agent 的审计输出通过有界队列投递，不能代替进程组清理证明。
 
@@ -58,7 +58,7 @@ V12 在发送根观察前写入持久重证标记；服务重启后，在同一�
 
 `X-Meadeo-Process-Final-Ack: 1` 在双方通过 welcome 协商后启用：agent 重投原终态元数据与同一时间戳，不重发命令或 stdin；server 在原路由上提交唯一终态事件后才确认。不同 epoch 或不匹配的确认不结清本地待办。重试限于原连接、16 个会话槽及 120 秒保留期。查原 call 时，首次 `result` 是历史回执；若它为 running 且没有可信终态，`terminalObservation=unconfirmed`，不能据此判断进程仍活着。请凭 SID 读取实时状态，不要再次启动。旧端没有入账确认能力。
 
-启动握手与组回收不占用注册表或进程表锁。副作用在原代次入口重新核对，撤销先封住后续准入，再等待已进入操作；无可靠证明仍为清理未确认。心跳不等待工作区确认、文件写入、进程启动或终态重投。进程审计降级诊断不要求设备具有搜索能力。以上不是 OS sandbox 或对话隔离声明。
+启动握手与组回收不占用注册表或进程表锁。副作用在原代次入口重新核对，撤销先封住后续准入，再等待已进入操作；无可靠证明仍为清理未确认。心跳不等待工作区确认、文件写入、进程启动或终态重投。进程审计降级诊断不要求设备具有搜索能力。M16 私有执行使用已验证的 OS 沙箱；观察记录、`cwd` 或 `exec` scope 本身都不是 OS 隔离证明。
 
 ### 并发重证与单笔启动回执
 
@@ -68,7 +68,7 @@ V12 在发送根观察前写入持久重证标记；服务重启后，在同一�
 
 ### 启动预留、目录复检与状态观察
 
-启动所有者在派生前用当前批准根重新解析原相对 cwd（不跟随链接），与已持目录描述符核对设备号和 inode。健康根下子目录变更只拒绝本次启动；根身份失效沿原登记路径处理。这是起始目录检查，不限制进程之后的 OS 访问。
+启动所有者在派生前用当前批准根重新解析原相对 cwd（不跟随链接），与已持目录描述符核对设备号和 inode。健康根下子目录变更只拒绝本次启动；根身份失效沿原登记路径处理。`cwd` 只是起始目录检查，不限制或替代进程运行时的 OS 边界；M16 私有执行必须通过真实 OS 沙箱探针，否则拒绝启动。
 
 握手就绪不等于 SID 已交付。等待方在预算内选择交付，否则放弃并请求停止。双方按同一对象归还已放弃且清理已确认的预留；可见终态仍保留 120 秒，未确认的清理义务不因等待结束释放。agent 的有界诊断事件 `process.reservation` 在预留、交付决定、释放和正常过保留期时记录原 start call、当时的握手/派生/交付状态、清理确认和本 epoch 占用槽数，不含命令、路径或流内容。诊断缺失不是未派生或已清理证明。
 
@@ -88,7 +88,8 @@ V12 在发送根观察前写入持久重证标记；服务重启后，在同一�
   side effects; expiration is a tool error (`execution_lease_expired`), not a
   successful write. A stdin receipt can report bytes already written. Cleanup
   is not subject to this deadline. Nothing here replays a command, changes the
-  process runtime limit or makes its working directory an OS sandbox.
+  process runtime limit or treats its working directory as an OS sandbox. M16
+  private command workers require the real OS sandbox probe to pass.
 * A management event stream keeps its original authorization. Each call or
   pagination frame is freshly authorized and projected at the last sent cursor,
   after transport backpressure. Loss of access ends only the subscription; it

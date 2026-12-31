@@ -56,6 +56,7 @@ class DeviceError(Exception):
 
 class Scope(Enum):
     NONE = "none"
+    PROFILE = "profile"
     OWNED_DEVICES = "owned_devices"
     CALLS = "calls"
     DEVICE = "device"

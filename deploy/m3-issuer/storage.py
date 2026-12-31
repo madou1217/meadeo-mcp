@@ -65,7 +65,7 @@ class LinuxACL:
                        if line.partition(b" ")[0] == ids[0].encode("ascii")]
         require(len(entries) == 1 and len(entries[0]) == 2)
         fields = entries[0][1].split()
-        require(len(fields) == 3 and fields[0] in (b"tmpfs", b"ext4", b"xfs")
+        require(len(fields) == 3 and fields[0] in (b"tmpfs", b"ext4", b"xfs", b"overlay")
                 and b"noacl" not in fields[2].split(b","))
         for name in ("system.posix_acl_access", "system.posix_acl_default"):
             try:
@@ -143,7 +143,7 @@ def existing_database(parent, acl):
     return db
 
 
-def preflight(filename, parent):
+def preflight(filename, parent, expected=None):
     require(not filename.name.casefold().startswith(DB))
     acl = storage_acl()
     check_directory(filename.parent, parent, acl)
@@ -152,7 +152,12 @@ def preflight(filename, parent):
     check_directory(filename.parent, parent, acl)
     cfg = file_identity(parent, filename.name, acl)
     db = existing_database(parent, acl)
-    if db is None:
+    require(0 < cfg.st_size <= 16384)
+    def identity(st):
+        return [str(st.st_dev), str(st.st_ino)] if st else None
+    if expected is not None:
+        require(expected == [identity(cfg), identity(db)])
+    if db is None and expected is not None:
         fd = os.open(DB, os.O_CREAT | os.O_EXCL | os.O_RDWR | os.O_NOFOLLOW, 0o600, dir_fd=parent)
         try:
             db = os.fstat(fd)
@@ -161,13 +166,27 @@ def preflight(filename, parent):
             os.fsync(parent)
         finally:
             os.close(fd)
-    require(not os.path.samestat(cfg, db))
-    return [[str(s.st_dev), str(s.st_ino)] for s in (cfg, db)]
+    require(db is None or not os.path.samestat(cfg, db))
+    return [identity(cfg), identity(db)]
 
 
 if __name__ == "__main__":
     try:
-        identities = preflight(Path(sys.argv[1]), 3)
+        if sys.argv[1] == "--tls-fds":
+            acl = storage_acl()
+            check_directory(Path(sys.argv[2]), 3, acl)
+            for fd, name in enumerate(("tls-cert.pem", "tls-key.pem"), 4):
+                st = os.fstat(fd)
+                private_stat(st)
+                require(0 < st.st_size <= 131072 and os.path.samestat(st, file_identity(3, name, acl)))
+                acl.check(fd)
+            if len(sys.argv) == 4:
+                # The immutable certificate bytes from the Node TLS options, not a reopened path.
+                from meadeo_mcp.server.direct_tls import checked_leaf
+                checked_leaf(sys.stdin.buffer.read(131073), sys.argv[3])
+            sys.exit(0)
+        expected = json.loads(sys.argv[3]) if sys.argv[2:3] == ["--open-db"] else None
+        identities = preflight(Path(sys.argv[1]), 3, expected)
     except (OSError, ValueError, AttributeError, IndexError):
         sys.exit(1)
     print(json.dumps(identities))

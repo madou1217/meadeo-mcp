@@ -8,6 +8,7 @@ import uuid
 from ..agent_protocol import CORRELATION, correlation, valid_info
 from ..workspace_tools import SCHEMAS, READ_TOOLS, permission, valid_result
 from ..security import SafetyError
+from .. import redaction
 from . import info_history, m16
 from .resources import ACTIVE_GRANTS, Scope, canonical_tenant
 
@@ -95,6 +96,8 @@ def event(db, cid, revision, action, detail):
     db.execute("INSERT INTO events VALUES(?,?,?,?,?)",
                (cid, seq, revision, action, datetime.now(timezone.utc).isoformat(timespec="microseconds")))
     db.execute("INSERT INTO call_event_details VALUES(?,?,?)", (cid, seq, encode(detail)))
+    from .observability import call_event
+    call_event(db, cid, seq, action)
 
 
 def process_final(db, service, binding, result, stamp):
@@ -127,6 +130,13 @@ def process_final(db, service, binding, result, stamp):
 def accept(db, service, ref, actor, rid, rpc_id, arguments, tool="get_device_info", call_id=None):
     if not db.in_transaction or ref.scope not in (Scope.DEVICE, Scope.WORKSPACE):
         raise SafetyError("Device call requires a transaction and a device binding")
+    from .oauth import Refusal
+    from .maintenance import admit
+    admit(db)
+    if db.execute("SELECT 1 FROM config WHERE key='diagnostic_capacity' AND value='exhausted'").fetchone():
+        raise Refusal(503, "diagnostic_capacity_exhausted")
+    if getattr(getattr(service, "observability", None), "errors", 0):
+        raise Refusal(503, "diagnostic_persistence_unavailable")
     ref.authorize(db, service, actor)
     cid = call_id or uuid.uuid4().hex
     if not isinstance(cid, str) or len(cid) != 32:
@@ -156,6 +166,8 @@ def transition(db, cid, state, *, binding=None, ids=None, result=None, error=Non
     if not db.in_transaction:
         raise SafetyError("Call transition requires a transaction")
     previous = record(db, cid)
+    if isinstance(result, dict) and previous is not None:
+        result = redaction.redact_result(previous["tool"], result)
     late = (receipt_digest is not None and previous and previous["permission"] == "write"
             and previous["state"] == "reconciling" and state in ("succeeded", "failed", "reconciling"))
     if info_receipt is not None:
@@ -277,6 +289,8 @@ def transition(db, cid, state, *, binding=None, ids=None, result=None, error=Non
         from . import m9
         m9.observe_process_result(db, cid, previous["tool"], state, result, error)
     m16.after_call_transition(db, cid, state, error=error, result=result, tool=previous["tool"])
+    from .observability import refresh_side_effect
+    refresh_side_effect(db,cid)
     return record(db, cid)
 
 
@@ -302,6 +316,7 @@ def checked_file_receipt(db, instance, ticket, body):
                 "taskSha256": authority["taskSha256"], "messageId": row["message_id"],
                 "revision": row["wire_revision"], "requestId": row["request_id"]}
     result = body["result"]
+    result = redaction.redact_result(row["tool"], result) if row is not None else result
     if (row["instance_id"] != instance or row["permission"] != "write"
             or any(body[k] != v or type(body[k]) is not type(v) for k, v in expected.items())
             or not valid_result(row["tool"], authority["arguments"], result)):
@@ -363,6 +378,8 @@ def accept_file_receipt(db, service, ticket, body):
 
 def snapshot(row, *, with_result=True):
     result = json.loads(row["result"]) if with_result and row["result"] is not None else None
+    if result is not None:
+        result = redaction.redact_result(row["tool"], result)
     binding = ({"workspaceId": row["workspace_id"], "permission": row["permission"],
                 "workspaceRevision": row["workspace_revision"]} if row["workspace_id"] else {})
     return {**binding, "call_id": row["call_id"], "tool": row["tool"], "deviceId": row["device_id"],
@@ -398,7 +415,7 @@ def _visible_snapshot(db, actor, row):
         final=db.execute("""SELECT x.detail FROM events e JOIN call_event_details x USING(call_id,seq)
             WHERE e.call_id=? AND e.type='process_final'""",(row['call_id'],)).fetchone()
         if final:
-            item['processFinal']=json.loads(final[0])
+            item['processFinal']=redaction.redact_result("start_process", json.loads(final[0]))
             item['terminalObservation'] = 'confirmed'
         elif (item['result'] or {}).get('process_state') == 'running':
             # This is the original start receipt, not a current liveness assertion.
@@ -473,15 +490,16 @@ def recover_unconfirmed(db):
         transition(db, cid, "reconciling", error="restart_without_confirmed_result")
 
 
-def read(db, service, actor, cid=None, *, admin=False, after="", limit=100, blocked=None, depend=None, context=None):
+def read(db, service, actor, cid=None, *, admin=False, after="", limit=100, blocked=None, depend=None, context=None, management=False, workspace=None):
     from .resources import principal, service_key
     from .oauth import Refusal
-    from ..oauth import CALL_SCOPE
-    if actor and CALL_SCOPE not in actor.scopes:
+    from ..oauth import CALL_SCOPE,ADMIN_SCOPE
+    required_scope=ADMIN_SCOPE if admin and actor and ADMIN_SCOPE in actor.scopes else CALL_SCOPE
+    if actor and required_scope not in actor.scopes:
         refusal = Refusal(403, "Insufficient scope")
-        refusal.required_scope = CALL_SCOPE
+        refusal.required_scope = required_scope
         raise refusal
-    principal(service, actor, CALL_SCOPE, admin)
+    principal(service, actor, required_scope, admin or management)
     if blocked is None:
         blocked = service.channels.disclosure_blocked
     sql = RECORD + f""" JOIN devices v ON v.device_id=c.device_id
@@ -498,18 +516,24 @@ def read(db, service, actor, cid=None, *, admin=False, after="", limit=100, bloc
     sql += " AND p.issued_by=?" if admin else " AND c.actor=?"
     tenant = canonical_tenant(actor)
     args = (*service_key(service), tenant, tenant, tenant, actor.subject)
-    if not admin:
+    if workspace is not None:
+        sql += " AND d.workspace_id=?"
+        args += (workspace,)
+    if not admin and not management:
         sql += " AND (d.workspace_id IS NULL OR d.permission IN (?,?,?))"
         args += ("read" if "files:read" in actor.scopes else "", "write" if "files:write" in actor.scopes else "",
                  "exec" if "process:exec" in actor.scopes else "")
     if context is not None:
         ctx, target = context
+        if management:
+            try:target=m16.context_target(db,ctx,actor)
+            except m16.ContextError:raise Refusal(404,'call_not_found') from None
         if target is None:
             raise Refusal(403, "target_not_confirmed")
         # Cross-conversation calls with a valid identity are indistinguishable
         # from absent calls; target authorization failures are explicit 403s.
         if cid is not None:
-            state, detail = m16.call_scope(db, service, ctx, target, actor, cid)
+            state, detail = m16.call_scope(db, service, ctx, target, actor, cid, management_read=management)
             if state == "missing":
                 raise Refusal(404, "call_not_found")
             if state == "resource_forbidden":
@@ -548,9 +572,9 @@ def read(db, service, actor, cid=None, *, admin=False, after="", limit=100, bloc
     return {"calls": page, "nextCursor": None, "hasMore": False}
 
 
-def event_page(db, service, actor, cid, after, limit, *, blocked=None, depend=None):
+def event_page(db, service, actor, cid, after, limit, *, blocked=None, depend=None, context=None, admin=True):
     from .oauth import Refusal
-    visible = read(db, service, actor, cid, admin=True, blocked=blocked, depend=depend)
+    visible = read(db, service, actor, cid, admin=admin, blocked=blocked, depend=depend, context=context, management=True)
     first, last = db.execute("SELECT min(seq),max(seq) FROM events WHERE call_id=?", (cid,)).fetchone()
     if first is None:
         raise SafetyError("Durable call is missing its history")

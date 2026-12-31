@@ -1,0 +1,1162 @@
+{
+  "requirement": "req_ebd35998de4d44c2",
+  "revision": 11,
+  "stage": "do",
+  "attempt": "Do03",
+  "stepIndex": 4,
+  "asOfUtc": "2026-12-17T00:52:50.221827+00:00",
+  "disposition": "split-evidence audit completed; submit for independent Review, not approval or release",
+  "scope": "只读核验既有子路径和版本原证。a1–a4 保留，Do01/Do02 的原阻塞和 R10 整版未通过均不改写。没有新角色、请求、进程操作、代码改动或竞态复现。",
+  "native": {
+    "accountProjectionMatchesDispatch": true,
+    "model": "gpt-6.2-astra",
+    "effort": "xhigh",
+    "observedTier": null
+  },
+  "versions": {
+    "R10": {
+      "checkpoint": "46bf7a058ee629f13b0ddde683a1cb32d249c27c",
+      "tree": "f712f050cccd29bb8b1691ea3f465bc5ad31c82f",
+      "parent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+      "pythonSources": 44,
+      "recomputedBuildSha": "9607e6900c828a54e6ebc6b9cabe32d11282781c1fa7bf76c3fbe7fc81b67e77"
+    },
+    "R11.Do01": {
+      "checkpoint": "9739b29c2643e3f2f2ef2eb56c96eb7bd16f116f",
+      "tree": "198b9098720f09b10e7410e10953fae1b93f3bdf",
+      "parent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+      "pythonSources": 44,
+      "recomputedBuildSha": "003d7023ccc05bebeef344d08b97c1eab02578eb2ff0d611e59e2eeeb79d2520"
+    },
+    "R11.Do02": {
+      "checkpoint": "766e4d34ee7445a6a34c1ff3a4824c2a347dcb20",
+      "tree": "e8bd804640c39c30497c17e010b402c58934eeae",
+      "parent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+      "pythonSources": 44,
+      "recomputedBuildSha": "003d7023ccc05bebeef344d08b97c1eab02578eb2ff0d611e59e2eeeb79d2520"
+    }
+  },
+  "inputGate": {
+    "fixedPathsByteAndModeVerified": 165,
+    "previousArtifactsDigestVerified": 313,
+    "historicalCountsByRevision4Through11": [
+      24,
+      22,
+      35,
+      24,
+      13,
+      18,
+      40,
+      136
+    ],
+    "extraDo02Artifact": {
+      "path": "runtime/m14-r11-do02/input-gate.json",
+      "sha256": "179d3e36d42227265c017beecd0368f4a3b2e8e1df88f4eed04ccef5a0b3e781"
+    },
+    "r4UnreferencedNamesOnly": 25,
+    "unknownAdditionalPaths": 0,
+    "M4AndM8VerifiedAncestors": true,
+    "parentImpact": "M13 已验收的搜索、工作区及清退为共同父树，没有合并其他分支；Do03 不改这些能力。",
+    "Do01ToCurrentOnlyTrackedDelta": "reports/m14-acceptance-r11-do02.json",
+    "Do02BusinessExecution": {
+      "status": "not_run",
+      "newInstances": 0,
+      "newAgents": 0,
+      "mcpCallsIssued": 0,
+      "liveObservations": [],
+      "firstBusinessError": null,
+      "cleanup": "Not applicable: no role provisioned, no service started or suspended."
+    }
+  },
+  "buildVerification": {
+    "method": "直接从三个 Git 树读取排序后的 44 个包内 .py；按相对包路径、NUL、8 字节大端长度、原字节计算 SHA-256。另比对当前工作区内容/模式及历史工件。",
+    "R10Starts": [
+      {
+        "record": "start-1.json",
+        "pid": 54573,
+        "buildSha": "9607e6900c828a54e6ebc6b9cabe32d11282781c1fa7bf76c3fbe7fc81b67e77"
+      },
+      {
+        "record": "start-2.json",
+        "pid": 57385,
+        "buildSha": "9607e6900c828a54e6ebc6b9cabe32d11282781c1fa7bf76c3fbe7fc81b67e77"
+      },
+      {
+        "record": "start-3.json",
+        "pid": 59861,
+        "buildSha": "9607e6900c828a54e6ebc6b9cabe32d11282781c1fa7bf76c3fbe7fc81b67e77"
+      },
+      {
+        "record": "start-4.json",
+        "pid": 60070,
+        "buildSha": "9607e6900c828a54e6ebc6b9cabe32d11282781c1fa7bf76c3fbe7fc81b67e77"
+      },
+      {
+        "record": "start-5.json",
+        "pid": 69133,
+        "buildSha": "9607e6900c828a54e6ebc6b9cabe32d11282781c1fa7bf76c3fbe7fc81b67e77"
+      }
+    ],
+    "R11Starts": [
+      {
+        "pid": 28568,
+        "listening": "server-1.ndjson",
+        "serverInfo": "server-info-1.json",
+        "instanceId": "df599062-11c5-464c-9c79-247372d44a19"
+      },
+      {
+        "pid": 37158,
+        "listening": "server-2.ndjson",
+        "serverInfo": "a2-lifecycle.ndjson",
+        "instanceId": "df599062-11c5-464c-9c79-247372d44a19"
+      },
+      {
+        "pid": 44926,
+        "listening": "server-3.ndjson",
+        "serverInfo": "server-info-3.json",
+        "instanceId": "df599062-11c5-464c-9c79-247372d44a19"
+      },
+      {
+        "pid": 46669,
+        "listening": "server-4.ndjson",
+        "serverInfo": "server-info-4.json",
+        "instanceId": "df599062-11c5-464c-9c79-247372d44a19"
+      },
+      {
+        "pid": 47801,
+        "listening": "server-5.ndjson",
+        "serverInfo": "server-info-5.json",
+        "instanceId": "df599062-11c5-464c-9c79-247372d44a19"
+      },
+      {
+        "pid": 62085,
+        "listening": "c2-server-1.ndjson",
+        "serverInfo": "c2-setup.ndjson",
+        "instanceId": "6ed47afd-1fed-4dc2-9df4-ae70fc4e7140"
+      },
+      {
+        "pid": 66453,
+        "listening": "c2-server-2.ndjson",
+        "serverInfo": "c2-server-info-2.json",
+        "instanceId": "6ed47afd-1fed-4dc2-9df4-ae70fc4e7140"
+      }
+    ],
+    "sourceDeltas": {
+      "meadeo_mcp/server/calls.py": {
+        "R10": "95ac376e98fb880f0c4abc3398d0de7d317bc6d9c8d7bc6d39729f639eaefe4e",
+        "R11": "b2e5f5918d503df6355d937b4137bcd9ddefd00057ba1f001e7cfb777f850016"
+      },
+      "meadeo_mcp/server/info_confirmations.py": {
+        "R10": "14d8fd9383b61010a629eedfd98ff80a81cc998c8010f9c02f96289dca0a034b",
+        "R11": "71dc4d17ae419c590fe0e78f1e793adab05f0efa66926161c5fd0cc589c2cfa6"
+      }
+    },
+    "unchangedSourceFiles": 42
+  },
+  "equivalence": {
+    "claim": "只确认旧代校验、退租、拒绝及拒绝不落成功的子路径等价。不声称 R10/R11 整个确认协议表现或实际调度时序相同。",
+    "unchangedFileSha256": {
+      "meadeo_mcp/agent.py": "75edd1ed363d8f3c6f44dd47d79a9d03ddbf0cd12f2a9960ab681b76a5bc3568",
+      "meadeo_mcp/info_receipts.py": "94116385050693ef6cafd589de2f38e7f7a26aa3a07d9a0f3022be66c129c76e",
+      "meadeo_mcp/server/call_api.py": "1ed87ab2080590855b7a93e7f4f838c09ca9444a9ad45781c541976dcc14f016",
+      "meadeo_mcp/server/channels.py": "1437679d6f4dee6689a7dbc8aa5d61a9d2720b5eb13343972128cd6ab1b5b876",
+      "meadeo_mcp/server/devices.py": "0b07f83a2f1b4adf4ed86fb7540da4dd98664c9769578d85c758fe1e92c95812",
+      "meadeo_mcp/server/info_history.py": "49b145bbae7a6c9e0acee1d786ab57dad10e0234c9bba5e5ec6e402e5584aafa",
+      "meadeo_mcp/server/leases.py": "d4d39c392550ccbef3c3a1ee02ed5bf93d88c8d30f570a0814842eef763a6b12",
+      "meadeo_mcp/server/protocol.py": "05bcb9819074fd625f776447f5ca097445722669eb0b60f00b793b5fbf20ad3a",
+      "meadeo_mcp/server/store.py": "41bc7583145c2d91975b474edd6a1aa6f5fb3590462cbf5959700b35bd197499"
+    },
+    "unchangedCallsFunctionSha256": {
+      "event": "f28092f9b22b382ea6e5316d40f9112bf01d4338f85351bba2d9151924ccdd5f",
+      "record": "526be21df683c67ede354873429903a9a2c6ecbdbe3abd749e7d69bb7219760b",
+      "transition": "9b363c61178f29561ce193a7a29ff14be09489ee3ec78bd85efbb4640859da40",
+      "snapshot": "89582cd541203e89e501e85535f38641604d0d10a0ab4d1c092a65bb98d84e6a",
+      "read": "de878ebae461555ccb13bfe2c63e04b0777da3a5946d4ac52314747da5e0aaf2",
+      "visible_snapshot": "b067f0de5f6fc22b05ce691ba12e15feab28e56bd2446f9e5dd6df2e0fc367c8"
+    },
+    "chain": [
+      "devices.py:65–77 / leases.py:20–42：认证握手在写事务中提升同设备 epoch、关闭旧租约；require 对当前未撤销、未结束的设备代次及心跳作检查。",
+      "channels.py:84–98,899–953：当前 peer 替换旧 peer，唤醒或作废其 pending；532–590,629–704：只向授权目标的当前 peer 派发；按原 call、request、message 和 revision 匹配。",
+      "channels.py:820–862,888–897：校验结果前后检查调用与 peer；await 重验后失效或 future 已结束时丢弃并 continue，不走 stage(succeeded)。498–527：即使走到写入，事务内仍检查租约、授权、实例与原 ACK/时间。448–466：已派发未确认的异常转 reconciling 而非重新入队。",
+      "channels.py:226–361 / calls.py:125–208：对账为当前授权租约查原操作回执，不派发原任务。写事务再次核查当前租约、原调用不可变身份、回执、原 ACK、时间和摘要，必要时才记录原代成功；缓存确认结束再读当前投影。",
+      "R11 变更一 info_confirmations.py:17–32,62–97：首次 await 前预占每 peer 最多 16 个名额并按 cid 去重；发送前验证后才可匹配响应，结束统一释放。它处理已有结果的确认，不写新派发；退租唤醒的 unavailable 不是成功或冲突。agent.py:397–401 保留有界后台确认，读循环不等待其回包。",
+      "R11 变更二 calls.py:387–442：仅 event_page 函数变更，type 和合法 state 分离。待确认或冲突时不披露成功；可信确认新序号仅公开 confirmed。call_api.py:62–90 让 JSON/SSE 共用读投影，SSE 每条在重鉴权后重读。该路径不写事件、不派发也不改变原结果。"
+    ],
+    "composition": "拒绝在写成功及新确认路径之前；换代后不能凭旧结果穿过写门禁。随后允许的成功是按原回执的独立对账，不是旧包覆盖。R11 新逻辑与拒绝的交界由静态对照支撑，读写接口的表现由 R11 自己的原件支撑，不以不同调用拼成同一次执行。"
+  },
+  "R10RejectionOnly": {
+    "wholeRevisionAccepted": false,
+    "onlyCredit": "旧代结果校验/拒绝子路径；以下后续读回只解释该次历史原调用，不为 R11 确认和事件投影背书。",
+    "serverPid": 69133,
+    "rolePids": {
+      "oldA": 70260,
+      "successorA": 71080
+    },
+    "instanceId": "f0bb7b42-5cb2-4901-b2d7-ae87cfc60991",
+    "original": {
+      "call_id": "fa8af617f4054973928cf2e0a2557e4a",
+      "deviceId": "3aac3c80-a6f5-4be1-af01-1afdb9702afa",
+      "epoch": 3,
+      "requestId": "624bc529c5964d169ae6a43ab336e71b",
+      "messageId": "54a5892869ef42c7b68811105d20cefe",
+      "revision": 1
+    },
+    "timeline": [
+      {
+        "source": "server-c2.ndjson",
+        "line": 174,
+        "at": 1797463943.766312,
+        "event": "call.dispatch",
+        "epoch": 3,
+        "pid": 69133
+      },
+      {
+        "source": "A-c2-send-1.ndjson",
+        "line": 8,
+        "at": 1797463943.774697,
+        "event": "agent.receive",
+        "epoch": 3,
+        "pid": 70260
+      },
+      {
+        "source": "A-c2-send-1.ndjson",
+        "line": 9,
+        "at": 1797463943.776279,
+        "event": "agent.ack",
+        "epoch": 3,
+        "pid": 70260
+      },
+      {
+        "source": "A-c2-send-1.ndjson",
+        "line": 10,
+        "at": 1797463943.776885,
+        "event": "agent.executed",
+        "epoch": 3,
+        "pid": 70260
+      },
+      {
+        "source": "A-c2-send-1.ndjson",
+        "line": 11,
+        "at": 1797463943.777611,
+        "event": "agent.result",
+        "epoch": 3,
+        "pid": 70260
+      },
+      {
+        "source": "server-c2.ndjson",
+        "line": 175,
+        "at": 1797463943.780569,
+        "event": "call.result_validation",
+        "epoch": 3,
+        "pid": 69133
+      },
+      {
+        "source": "server-c2.ndjson",
+        "line": 176,
+        "at": 1797463943.998888,
+        "event": "call.invalidated",
+        "epoch": 3,
+        "pid": 69133,
+        "reason": "replaced"
+      },
+      {
+        "source": "server-c2.ndjson",
+        "line": 178,
+        "at": 1797463944.001219,
+        "event": "device.connected",
+        "epoch": 4,
+        "pid": 69133
+      },
+      {
+        "source": "server-c2.ndjson",
+        "line": 179,
+        "at": 1797463944.011093,
+        "event": "device.heartbeat",
+        "epoch": 4,
+        "pid": 69133
+      },
+      {
+        "source": "server-c2.ndjson",
+        "line": 180,
+        "at": 1797463944.0137658,
+        "event": "call.discarded",
+        "epoch": 3,
+        "pid": 69133,
+        "reason": "lease_fenced"
+      }
+    ],
+    "successorHeartbeatUtc": "2026-12-16T23:32:24.010535+00:00",
+    "timingMeaning": "服务端先收旧结果并进入应用层校验，后出现新租约心跳，随后原校验以 lease_fenced 丢弃。非网络抓包，不能称新租约后首次收到旧帧。",
+    "preReconcile": {
+      "state": "reconciling",
+      "error": "device_disconnected",
+      "resultSha256": null,
+      "exit": 0
+    },
+    "durableSequence": [
+      [
+        1,
+        "queued"
+      ],
+      [
+        2,
+        "dispatching"
+      ],
+      [
+        3,
+        "dispatched"
+      ],
+      [
+        4,
+        "acknowledged"
+      ],
+      [
+        5,
+        "reconciling"
+      ],
+      [
+        6,
+        "succeeded"
+      ],
+      [
+        7,
+        "info_confirmation"
+      ]
+    ],
+    "originalAckTime": "2026-12-16T23:32:23.774950+00:00",
+    "originalExecutionTime": "2026-12-16T23:32:23.776896+00:00",
+    "lookupEpoch": 4,
+    "receiptSha256": "59b0ad6781fca7072766b0ee8f3cd447bd3a4614caa33ed8ef9908e2f4d1bcb0",
+    "finalResultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518",
+    "reconcile": [
+      {
+        "state": "succeeded",
+        "exit": 0,
+        "reconciliation": "matched_original_receipt"
+      },
+      {
+        "state": "succeeded",
+        "exit": 0,
+        "reconciliation": "no_pending_receipt"
+      }
+    ],
+    "controls": [
+      {
+        "call_id": "fa8af617f4054973928cf2e0a2557e4a",
+        "deviceId": "3aac3c80-a6f5-4be1-af01-1afdb9702afa",
+        "epoch": 3,
+        "messageId": "54a5892869ef42c7b68811105d20cefe",
+        "revision": 1,
+        "requestId": "624bc529c5964d169ae6a43ab336e71b",
+        "dispatches": 1,
+        "executions": 1,
+        "dispatchLine": 174,
+        "agentRaw": "A-c2-send-1.ndjson",
+        "agentLines": [
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "call_id": "00a5fd252597487cb67001ddd09bc315",
+        "deviceId": "3aac3c80-a6f5-4be1-af01-1afdb9702afa",
+        "epoch": 4,
+        "messageId": "eab92c4089f4426aaeb0286f82a1baca",
+        "revision": 1,
+        "requestId": "6924612d3ef34167ab662baa895bd721",
+        "dispatches": 1,
+        "executions": 1,
+        "dispatchLine": 184,
+        "agentRaw": "A-c2-successor.ndjson",
+        "agentLines": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "call_id": "a8e04807f7bc414ab754646f0e0f56e5",
+        "deviceId": "82d98dcc-0642-4a60-93ca-e4613dff1ce4",
+        "epoch": 1,
+        "messageId": "43127bfcaf0e4cafa26e2aed7fd24e05",
+        "revision": 1,
+        "requestId": "627db9ac81654a08a3e52750a6e30059",
+        "dispatches": 1,
+        "executions": 1,
+        "dispatchLine": 191,
+        "agentRaw": "B-c2.ndjson",
+        "agentLines": [
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "operationsLocator": "runtime/m14-r10/a5.ndjson:2–13; final-ledger-c2.json 原 call_id；A-c2-successor.ndjson 的原代回执查账；retirement-c2.ndjson。",
+    "cleanup": "原件记录设备/角色撤销，活动租约 0、进程退出、两个监听拒绝连接。"
+  },
+  "R11OwnEvidence": {
+    "a1a2": {
+      "offlineEpoch": 1,
+      "onlineEpoch": 2,
+      "originalRead": {
+        "call_id": "db38b371849843ca891081f9144c18e1",
+        "messageId": "8d43a997462e4a6baf8e63f54b31598b",
+        "epoch": 2,
+        "state": "succeeded"
+      },
+      "postRestartRead": {
+        "call_id": "026b63078c8142f89c030cc14eb8b329",
+        "messageId": "f87d0b8b367b4c2c9ef5a3d9a69088ff",
+        "epoch": 3,
+        "state": "succeeded"
+      },
+      "observedRetrySecondsRange": [
+        0.25,
+        4.948772102921727
+      ],
+      "source": "lease-A-{paused,resumed}.json; a2-lifecycle.ndjson; A-2-events.ndjson; a{1,2}-read-after-start2.json"
+    },
+    "a3NoDurableAck": [
+      {
+        "role": "A",
+        "call_id": "0fb4e1b06dd14f7b95dfddd1443804cb",
+        "deviceId": "e39372c5-9a9a-451c-a0ad-0cd242a4fa7d",
+        "epoch": 6,
+        "requestId": "2f1abfebea3a45808df40d78c6c4589e",
+        "messageId": "acceffde4d6d4e16b5eae18584a26f9f",
+        "revision": 1,
+        "lookupEpoch": 7,
+        "receivedAt": "2026-12-17T00:06:27.161816+00:00",
+        "executedAt": "2026-12-17T00:06:27.163849+00:00",
+        "receiptSha256": "d40f35ba0c39def0d69ed0c49ce477a8e560c76ed5788c18ae084aa8af3d5c06",
+        "resultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518",
+        "states": [
+          "reconciling",
+          "succeeded",
+          "succeeded"
+        ],
+        "reconciliations": [
+          "matched_original_receipt",
+          "no_pending_receipt"
+        ],
+        "confirmationSeq": 6,
+        "serverDurableAck": false,
+        "rawOperations": [
+          "a3-0fb4e1b06dd14f7b95dfddd1443804cb-show.json",
+          "a3-0fb4e1b06dd14f7b95dfddd1443804cb-reconcile-1.json",
+          "a3-0fb4e1b06dd14f7b95dfddd1443804cb-reconcile-2.json"
+        ]
+      },
+      {
+        "role": "B",
+        "call_id": "b88f2c6fefb5482fb269ad0cb1cafcb3",
+        "deviceId": "30d1606e-f747-4641-9075-b7be2ff543b9",
+        "epoch": 4,
+        "requestId": "4c56dc7448564fc4b9350df81d9ba0ce",
+        "messageId": "704bdf0e19684928adc5e7f5534896d7",
+        "revision": 1,
+        "lookupEpoch": 5,
+        "receivedAt": "2026-12-17T00:06:27.169040+00:00",
+        "executedAt": "2026-12-17T00:06:27.174204+00:00",
+        "receiptSha256": "48c11d79a179a48890c09e62bccc290ad9fa77dd1d040739e4cfbdf9cb46a8e5",
+        "resultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518",
+        "states": [
+          "reconciling",
+          "succeeded",
+          "succeeded"
+        ],
+        "reconciliations": [
+          "matched_original_receipt",
+          "no_pending_receipt"
+        ],
+        "confirmationSeq": 6,
+        "serverDurableAck": false,
+        "rawOperations": [
+          "a3-b88f2c6fefb5482fb269ad0cb1cafcb3-show.json",
+          "a3-b88f2c6fefb5482fb269ad0cb1cafcb3-reconcile-1.json",
+          "a3-b88f2c6fefb5482fb269ad0cb1cafcb3-reconcile-2.json"
+        ]
+      }
+    ],
+    "positiveCursor": {
+      "call_id": "b338b5501c434c8e977d5d74c77b2908",
+      "originalAckTime": "2026-12-17T00:02:38.617027+00:00",
+      "executedAt": "2026-12-17T00:02:38.618458+00:00",
+      "originalServerSequence": [
+        [
+          1,
+          "queued"
+        ],
+        [
+          2,
+          "dispatching"
+        ],
+        [
+          3,
+          "dispatched"
+        ],
+        [
+          4,
+          "acknowledged"
+        ],
+        [
+          5,
+          "succeeded"
+        ],
+        [
+          6,
+          "info_confirmation"
+        ]
+      ],
+      "pendingRead": {
+        "call_id": "b338b5501c434c8e977d5d74c77b2908",
+        "seq": 5,
+        "revision": 1,
+        "type": "reconciling",
+        "state": "reconciling",
+        "serverTime": "2026-12-17T00:02:38.623326+00:00",
+        "detail": {
+          "error": "info_confirmation_pending"
+        },
+        "source": "server"
+      },
+      "after": 5,
+      "jsonEqualsSse": true,
+      "returned": {
+        "call_id": "b338b5501c434c8e977d5d74c77b2908",
+        "seq": 6,
+        "revision": 1,
+        "type": "info_confirmation",
+        "state": "succeeded",
+        "serverTime": "2026-12-17T00:02:55.943322+00:00",
+        "detail": {
+          "outcome": "confirmed"
+        },
+        "source": "server"
+      },
+      "McpResultEqualsList": {
+        "exit": 0,
+        "call_id": "b338b5501c434c8e977d5d74c77b2908",
+        "state": "succeeded",
+        "resultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518",
+        "requestId": "25ce380751514480b3aecb99e81f4e63",
+        "messageId": "04da78e62c384de193fb0b6b2a1b0163",
+        "epoch": 3
+      },
+      "repeatedReconciliation": [
+        "no_pending_receipt",
+        "no_pending_receipt"
+      ],
+      "source": "a3-pending-page.json; a3-pending-resumed.json/.sse; a3-get_tool_result.json; a3-list_remote_tool_calls.json; a3-reconcile-{1,2}.json; final-readonly-ledger.json"
+    },
+    "a4": {
+      "uniqueQueue": {
+        "call_id": "4134538a6a6d4b4f99bfc45b5fafcbd7",
+        "expires": 1797466617.98351,
+        "epochs": [
+          8,
+          9
+        ],
+        "observedQueuedOnly": 4
+      },
+      "noDispatchControls": [
+        {
+          "call_id": "9c5a4a6d83cd4d7193cd6576a984f8ef",
+          "state": "failed",
+          "error": "offline_expired"
+        },
+        {
+          "call_id": "dcc83771fe264fec9429a24d148ff315",
+          "state": "failed",
+          "error": "invalid_access_token"
+        }
+      ],
+      "manual": {
+        "call_id": "c1a4007c624e461aa19a6be61472a271",
+        "reads": [
+          {
+            "state": "reconciling",
+            "reconciliation": "receipt_missing_or_inconclusive",
+            "resultSha256": null,
+            "nextAction": "manual_review_no_replay"
+          },
+          {
+            "state": "reconciling",
+            "reconciliation": "receipt_missing_or_inconclusive",
+            "resultSha256": null,
+            "nextAction": "manual_review_no_replay"
+          },
+          {
+            "state": "reconciling",
+            "reconciliation": "receipt_missing_or_inconclusive",
+            "resultSha256": null,
+            "nextAction": "manual_review_no_replay"
+          }
+        ]
+      },
+      "source": "a4-cross-lease-admission.json; a4-expired.json; a4-revoked-final.json; a4-<call_id>-reconcile-{1,2}.json; c2-retire.ndjson"
+    },
+    "a5Handoff": {
+      "originalBefore": {
+        "call_id": "4134538a6a6d4b4f99bfc45b5fafcbd7",
+        "deviceId": "c675a3c6-4885-4b6e-a51a-d9f4b9125cf2",
+        "epoch": 9,
+        "requestId": "883592148907493590faaa717871dadf",
+        "messageId": "7c8d76d6112044178f1b2b6b7f48a39f",
+        "revision": 1,
+        "state": "succeeded",
+        "resultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518"
+      },
+      "originalAfter": {
+        "call_id": "4134538a6a6d4b4f99bfc45b5fafcbd7",
+        "deviceId": "c675a3c6-4885-4b6e-a51a-d9f4b9125cf2",
+        "epoch": 9,
+        "requestId": "883592148907493590faaa717871dadf",
+        "messageId": "7c8d76d6112044178f1b2b6b7f48a39f",
+        "revision": 1,
+        "state": "succeeded",
+        "resultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518",
+        "reconciliation": "no_pending_receipt"
+      },
+      "newReadbacks": [
+        {
+          "call_id": "d8d45e88f2034451aa3e6b60c605d82c",
+          "deviceId": "c675a3c6-4885-4b6e-a51a-d9f4b9125cf2",
+          "epoch": 10,
+          "requestId": "7a7cb8e714914203aa9b1270a63344da",
+          "messageId": "3bfab9a1f7ea41eab08b8d5188786dc0",
+          "revision": 1,
+          "state": "succeeded",
+          "resultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518"
+        },
+        {
+          "call_id": "94adf25d4d2c401d965dbb1675df6bd1",
+          "deviceId": "0c271cca-1b88-4fa6-9eee-078051b24cbe",
+          "epoch": 2,
+          "requestId": "d037e2ca6cbc4c7787c238943a47d245",
+          "messageId": "27c8aad615f74ff890008cae14eb6c92",
+          "revision": 1,
+          "state": "succeeded",
+          "resultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518"
+        }
+      ],
+      "leaseEpochs": [
+        9,
+        10
+      ],
+      "source": "a5-handoff.json, final-readonly-ledger.json 及下列逐调用日志行"
+    },
+    "rawLedgerTotals": [
+      {
+        "cohort": 1,
+        "calls": 11,
+        "rawEventCounts": {
+          "agent.receive": 8,
+          "agent.ack": 8,
+          "agent.executed": 8,
+          "agent.result": 8,
+          "call.dispatch": 8
+        },
+        "openLeases": 0,
+        "wrongRoutes": 0,
+        "reportedStaleOrDiscarded": 0,
+        "roleRevocations": {
+          "client": true,
+          "admin": true
+        },
+        "integrity": "ok"
+      },
+      {
+        "cohort": 2,
+        "calls": 9,
+        "rawEventCounts": {
+          "agent.receive": 7,
+          "agent.ack": 7,
+          "agent.executed": 7,
+          "agent.result": 7,
+          "call.dispatch": 7
+        },
+        "openLeases": 0,
+        "wrongRoutes": 0,
+        "reportedStaleOrDiscarded": 0,
+        "roleRevocations": {
+          "client": true,
+          "admin": true
+        },
+        "integrity": "ok"
+      }
+    ],
+    "perCallRecount": [
+      {
+        "cohort": 1,
+        "call_id": "026b63078c8142f89c030cc14eb8b329",
+        "deviceId": "e39372c5-9a9a-451c-a0ad-0cd242a4fa7d",
+        "epoch": 3,
+        "messageId": "f87d0b8b367b4c2c9ef5a3d9a69088ff",
+        "requestId": "a97fe8daa54f4695a2cfefc9bcf23a75",
+        "revision": 1,
+        "finalState": "succeeded",
+        "dispatch": 1,
+        "executed": 1,
+        "rawLines": [
+          "A-2-events.ndjson:13",
+          "A-2-events.ndjson:14",
+          "A-2-events.ndjson:15",
+          "A-2-events.ndjson:16",
+          "server-2-events.ndjson:43"
+        ]
+      },
+      {
+        "cohort": 1,
+        "call_id": "0fb4e1b06dd14f7b95dfddd1443804cb",
+        "deviceId": "e39372c5-9a9a-451c-a0ad-0cd242a4fa7d",
+        "epoch": 6,
+        "messageId": "acceffde4d6d4e16b5eae18584a26f9f",
+        "requestId": "2f1abfebea3a45808df40d78c6c4589e",
+        "revision": 1,
+        "finalState": "succeeded",
+        "dispatch": 1,
+        "executed": 1,
+        "rawLines": [
+          "A-3-events.ndjson:22",
+          "A-3-events.ndjson:23",
+          "A-3-events.ndjson:24",
+          "A-3-events.ndjson:25",
+          "server-4-events.ndjson:82"
+        ]
+      },
+      {
+        "cohort": 1,
+        "call_id": "47a89a3eae91433c84a4ae6e6c3cbd38",
+        "deviceId": "e39372c5-9a9a-451c-a0ad-0cd242a4fa7d",
+        "epoch": 5,
+        "messageId": "5d18ee3421d24560aff820562c0afd33",
+        "requestId": "3f1070d8d02a49409d3c700cd06c1f67",
+        "revision": 1,
+        "finalState": "succeeded",
+        "dispatch": 1,
+        "executed": 1,
+        "rawLines": [
+          "A-3-events.ndjson:11",
+          "A-3-events.ndjson:12",
+          "A-3-events.ndjson:13",
+          "A-3-events.ndjson:14",
+          "server-3-events.ndjson:99"
+        ]
+      },
+      {
+        "cohort": 1,
+        "call_id": "9c5a4a6d83cd4d7193cd6576a984f8ef",
+        "deviceId": "e39372c5-9a9a-451c-a0ad-0cd242a4fa7d",
+        "epoch": null,
+        "messageId": null,
+        "requestId": "61cdf48694094b80ae2cc1eb679cc195",
+        "revision": 1,
+        "finalState": "failed",
+        "dispatch": 0,
+        "executed": 0,
+        "rawLines": []
+      },
+      {
+        "cohort": 1,
+        "call_id": "a8c8c0f2bb94490b83848229ceb5ce08",
+        "deviceId": "e39372c5-9a9a-451c-a0ad-0cd242a4fa7d",
+        "epoch": null,
+        "messageId": null,
+        "requestId": "c2eccb32adc24f86bf7588195362853e",
+        "revision": 1,
+        "finalState": "failed",
+        "dispatch": 0,
+        "executed": 0,
+        "rawLines": []
+      },
+      {
+        "cohort": 1,
+        "call_id": "b338b5501c434c8e977d5d74c77b2908",
+        "deviceId": "e39372c5-9a9a-451c-a0ad-0cd242a4fa7d",
+        "epoch": 3,
+        "messageId": "04da78e62c384de193fb0b6b2a1b0163",
+        "requestId": "25ce380751514480b3aecb99e81f4e63",
+        "revision": 1,
+        "finalState": "succeeded",
+        "dispatch": 1,
+        "executed": 1,
+        "rawLines": [
+          "A-2-events.ndjson:22",
+          "A-2-events.ndjson:23",
+          "A-2-events.ndjson:24",
+          "A-2-events.ndjson:25",
+          "server-2-events.ndjson:113"
+        ]
+      },
+      {
+        "cohort": 1,
+        "call_id": "b88f2c6fefb5482fb269ad0cb1cafcb3",
+        "deviceId": "30d1606e-f747-4641-9075-b7be2ff543b9",
+        "epoch": 4,
+        "messageId": "704bdf0e19684928adc5e7f5534896d7",
+        "requestId": "4c56dc7448564fc4b9350df81d9ba0ce",
+        "revision": 1,
+        "finalState": "succeeded",
+        "dispatch": 1,
+        "executed": 1,
+        "rawLines": [
+          "B-1.ndjson:27",
+          "B-1.ndjson:28",
+          "B-1.ndjson:29",
+          "B-1.ndjson:30",
+          "server-4-events.ndjson:83"
+        ]
+      },
+      {
+        "cohort": 1,
+        "call_id": "db38b371849843ca891081f9144c18e1",
+        "deviceId": "e39372c5-9a9a-451c-a0ad-0cd242a4fa7d",
+        "epoch": 2,
+        "messageId": "8d43a997462e4a6baf8e63f54b31598b",
+        "requestId": "c882e47d092f437e9973fe1fa630427d",
+        "revision": 1,
+        "finalState": "succeeded",
+        "dispatch": 1,
+        "executed": 1,
+        "rawLines": [
+          "A-1.ndjson:6",
+          "A-1.ndjson:7",
+          "A-1.ndjson:8",
+          "A-1.ndjson:9",
+          "server-1-events.ndjson:64"
+        ]
+      },
+      {
+        "cohort": 1,
+        "call_id": "dcc83771fe264fec9429a24d148ff315",
+        "deviceId": "e39372c5-9a9a-451c-a0ad-0cd242a4fa7d",
+        "epoch": null,
+        "messageId": null,
+        "requestId": "45f1fef2f5bd46a89cba0f40c6b6bee7",
+        "revision": 1,
+        "finalState": "failed",
+        "dispatch": 0,
+        "executed": 0,
+        "rawLines": []
+      },
+      {
+        "cohort": 1,
+        "call_id": "de9e1433455541469b579a730866e4e6",
+        "deviceId": "e39372c5-9a9a-451c-a0ad-0cd242a4fa7d",
+        "epoch": 8,
+        "messageId": "70fd309206c741aaaab0b7fa25862bbd",
+        "requestId": "f1e22c1aaeec45f29a1bcdb846626a0b",
+        "revision": 1,
+        "finalState": "succeeded",
+        "dispatch": 1,
+        "executed": 1,
+        "rawLines": [
+          "A-4-events.ndjson:3",
+          "A-4-events.ndjson:4",
+          "A-4-events.ndjson:5",
+          "A-4-events.ndjson:6",
+          "server-5-events.ndjson:134"
+        ]
+      },
+      {
+        "cohort": 1,
+        "call_id": "f9276d0dbe3e40aa93b9d2ab252e9d3d",
+        "deviceId": "30d1606e-f747-4641-9075-b7be2ff543b9",
+        "epoch": 5,
+        "messageId": "a27fb63cebf5471ca04efa06818298a4",
+        "requestId": "4d97fc81150648099cd191391b3a5ef9",
+        "revision": 1,
+        "finalState": "succeeded",
+        "dispatch": 1,
+        "executed": 1,
+        "rawLines": [
+          "B-1.ndjson:39",
+          "B-1.ndjson:40",
+          "B-1.ndjson:41",
+          "B-1.ndjson:42",
+          "server-5-events.ndjson:104"
+        ]
+      },
+      {
+        "cohort": 2,
+        "call_id": "07edf814af2d4e959cea598bfb8f8f0a",
+        "deviceId": "c675a3c6-4885-4b6e-a51a-d9f4b9125cf2",
+        "epoch": null,
+        "messageId": null,
+        "requestId": "54d4d7d63d834948a7c816b6d3c4476f",
+        "revision": 1,
+        "finalState": "failed",
+        "dispatch": 0,
+        "executed": 0,
+        "rawLines": []
+      },
+      {
+        "cohort": 2,
+        "call_id": "1f61368d14184aeabed0e791129ce0f1",
+        "deviceId": "c675a3c6-4885-4b6e-a51a-d9f4b9125cf2",
+        "epoch": 9,
+        "messageId": "efc18d95f0824be7a2ab56482b952a1f",
+        "requestId": "e267fc8199f14d7b876362bf1ecd27f9",
+        "revision": 1,
+        "finalState": "succeeded",
+        "dispatch": 1,
+        "executed": 1,
+        "rawLines": [
+          "c2-A-9-events.ndjson:8",
+          "c2-A-9-events.ndjson:9",
+          "c2-A-9-events.ndjson:10",
+          "c2-A-9-events.ndjson:11",
+          "c2-server-2-events.ndjson:68"
+        ]
+      },
+      {
+        "cohort": 2,
+        "call_id": "4134538a6a6d4b4f99bfc45b5fafcbd7",
+        "deviceId": "c675a3c6-4885-4b6e-a51a-d9f4b9125cf2",
+        "epoch": 9,
+        "messageId": "7c8d76d6112044178f1b2b6b7f48a39f",
+        "requestId": "883592148907493590faaa717871dadf",
+        "revision": 1,
+        "finalState": "succeeded",
+        "dispatch": 1,
+        "executed": 1,
+        "rawLines": [
+          "c2-A-9-events.ndjson:3",
+          "c2-A-9-events.ndjson:4",
+          "c2-A-9-events.ndjson:5",
+          "c2-A-9-events.ndjson:6",
+          "c2-server-2-events.ndjson:16"
+        ]
+      },
+      {
+        "cohort": 2,
+        "call_id": "555a22c7e11a41fb8feafffdc9a8f99a",
+        "deviceId": "c675a3c6-4885-4b6e-a51a-d9f4b9125cf2",
+        "epoch": 2,
+        "messageId": "d9f6f569eed24ffead78f3f171a99801",
+        "requestId": "5088890b1b8a4b1fa85efe8693858ff0",
+        "revision": 1,
+        "finalState": "succeeded",
+        "dispatch": 1,
+        "executed": 1,
+        "rawLines": [
+          "c2-A-2-events.ndjson:3",
+          "c2-A-2-events.ndjson:4",
+          "c2-A-2-events.ndjson:5",
+          "c2-A-2-events.ndjson:6",
+          "c2-server-1-events.ndjson:40"
+        ]
+      },
+      {
+        "cohort": 2,
+        "call_id": "94adf25d4d2c401d965dbb1675df6bd1",
+        "deviceId": "0c271cca-1b88-4fa6-9eee-078051b24cbe",
+        "epoch": 2,
+        "messageId": "27c8aad615f74ff890008cae14eb6c92",
+        "requestId": "d037e2ca6cbc4c7787c238943a47d245",
+        "revision": 1,
+        "finalState": "succeeded",
+        "dispatch": 1,
+        "executed": 1,
+        "rawLines": [
+          "c2-B-1-events.ndjson:8",
+          "c2-B-1-events.ndjson:9",
+          "c2-B-1-events.ndjson:10",
+          "c2-B-1-events.ndjson:11",
+          "c2-server-2-events.ndjson:85"
+        ]
+      },
+      {
+        "cohort": 2,
+        "call_id": "c1a4007c624e461aa19a6be61472a271",
+        "deviceId": "c675a3c6-4885-4b6e-a51a-d9f4b9125cf2",
+        "epoch": 6,
+        "messageId": "56d67395753d49cc94a0648f78ee32aa",
+        "requestId": "085d3d6d08ec4b00bf10af1920e049b4",
+        "revision": 1,
+        "finalState": "reconciling",
+        "dispatch": 0,
+        "executed": 0,
+        "rawLines": []
+      },
+      {
+        "cohort": 2,
+        "call_id": "d8d45e88f2034451aa3e6b60c605d82c",
+        "deviceId": "c675a3c6-4885-4b6e-a51a-d9f4b9125cf2",
+        "epoch": 10,
+        "messageId": "3bfab9a1f7ea41eab08b8d5188786dc0",
+        "requestId": "7a7cb8e714914203aa9b1270a63344da",
+        "revision": 1,
+        "finalState": "succeeded",
+        "dispatch": 1,
+        "executed": 1,
+        "rawLines": [
+          "c2-A-successor-1-events.ndjson:3",
+          "c2-A-successor-1-events.ndjson:4",
+          "c2-A-successor-1-events.ndjson:5",
+          "c2-A-successor-1-events.ndjson:6",
+          "c2-server-2-events.ndjson:77"
+        ]
+      },
+      {
+        "cohort": 2,
+        "call_id": "e292efd3321a4342b02d37a258a1f391",
+        "deviceId": "c675a3c6-4885-4b6e-a51a-d9f4b9125cf2",
+        "epoch": 6,
+        "messageId": "c2909eba00d34cd68193ee1e20afea0a",
+        "requestId": "3d986a1b43924bc49f998de6d68cdb52",
+        "revision": 1,
+        "finalState": "succeeded",
+        "dispatch": 1,
+        "executed": 1,
+        "rawLines": [
+          "c2-A-6-events.ndjson:3",
+          "c2-A-6-events.ndjson:4",
+          "c2-A-6-events.ndjson:5",
+          "c2-A-6-events.ndjson:6",
+          "c2-server-1-events.ndjson:163"
+        ]
+      },
+      {
+        "cohort": 2,
+        "call_id": "f616faca94b1462299b92ed44969782d",
+        "deviceId": "c675a3c6-4885-4b6e-a51a-d9f4b9125cf2",
+        "epoch": 4,
+        "messageId": "8149fec8b43545c1ba25b068f99d2c77",
+        "requestId": "48f0cf34aca6446d934d895e3b2ef9d3",
+        "revision": 1,
+        "finalState": "succeeded",
+        "dispatch": 1,
+        "executed": 1,
+        "rawLines": [
+          "c2-A-4-events.ndjson:3",
+          "c2-A-4-events.ndjson:4",
+          "c2-A-4-events.ndjson:5",
+          "c2-A-4-events.ndjson:6",
+          "c2-server-1-events.ndjson:96"
+        ]
+      }
+    ],
+    "ledgerMethod": "逐条从两个 cohort 的服务和 agent 原 NDJSON 取 dispatch/receive/ack/executed/result，核对五个关联字段、call_id 及持久总账，不把确认/查账算执行。两组 20 笔、15 次处理，每笔至多 1 次。",
+    "observedOldResultDiscards": 0,
+    "retirement": "两组均已撤权，租约全关闭；第一组 cohort1-retirement.json、第二组 c2-retire.ndjson：各 4 个 PID 的 ps 退出 1，各 2 个端口 connectErrno=61；private-state-retired.json 确认临时私有目录已退场。"
+  },
+  "auditBoundaries": [
+    "Do01 没有实测旧结果跨新租约完成校验；Do02 零业务；Do03 没有运行任何角色。R10 的 P1 与整版未通过原样保留。",
+    "本轮只读检查中，曾将零字节 a3-loss-before.json 当作 JSON 导致解码失败；已按字节长度核明并排除为运行证据。历史首错继续以原报告为准，未拿空文件、预检、HTTP 状态或源码作实测。",
+    "只覆盖只读 get_device_info 的执行次数；未证实写入/进程副作用恰好一次。M16 须在组合构建重验真实交接、旧代隔离、并发及实际写副作用，必要时核进程与原任务回执。发布前未完成组合版重验，不得标记整链通过。"
+  ],
+  "reviewHandoff": {
+    "conditions": [
+      "R10 拒绝子路径核实",
+      "R11 自有确认/投影、交接与总账核实",
+      "M16 组合重验及发布门禁保留"
+    ],
+    "independentReview": "待需求管理固定候选后独立判断",
+    "humanAcceptance": false,
+    "committedOrPushed": false
+  },
+  "sourceArtifactsSha256": {
+    "reports/m14-acceptance-r10.json": "4b3fba89b954ab85698691a616dffb1e0e51521a93b8476bd804be05a1e51685",
+    "reports/m14-acceptance-r11.json": "8ab816327b773ce8a8ac05419a3758fed2eac0c0e8081ec57c37169ecd95f5d3",
+    "reports/m14-acceptance-r11-do02.json": "619a24b5d8b152731801e71129d5c220d42565bf6d98f3e9bcfe48b827e1c7c8",
+    "runtime/m14-r11-do02/input-gate.json": "179d3e36d42227265c017beecd0368f4a3b2e8e1df88f4eed04ccef5a0b3e781",
+    "runtime/m14-r10/build.json": "437b2029bb609cd8ce75e28bdc9275255a039d39e4dbe3dca17f774045fd57d4",
+    "runtime/m14-r11/build.json": "f52cb6136e0610df5cbe68b6a1b3464c76ef9a184950d94ef38012a68aaa3fbc",
+    "runtime/m14-r10/start-1.json": "94149dc3c4c9fce627c08e7571b0dda662c3caaf2233a9f2db4e7783a0ae5862",
+    "runtime/m14-r10/start-2.json": "201d56128e0eeff8fad558bcdca19319c16ded4cee667b4cccbbfc3cae29f764",
+    "runtime/m14-r10/start-3.json": "31c0504e1527484b3e92180388c1c851ad072283cd8c8d636e22eb027affbf4d",
+    "runtime/m14-r10/start-4.json": "51364cbba6ce0fe4f9b49f735bdb1d2248a2c2ce8a882fcddf378e5ed3e3e3ad",
+    "runtime/m14-r10/start-5.json": "e25eab33004cdd5437ceb2aa479e7b67795602c13fdc21a7fbfe304edbf4ce5d",
+    "runtime/m14-r10/a5.ndjson": "4ccabde8d2bde769b6683ee2314ba63db487398c201e7cd2936c9618ad8e91e7",
+    "runtime/m14-r10/server-c2.ndjson": "f962b1a8f2d018c41db27b5a0d0d00ba808efc3d7bd7325ef29f50d20c3bbfc1",
+    "runtime/m14-r10/A-c2.ndjson": "8e179c50c0c809261c0ede8e8a64c778abfd564f0bb078b3a2dac176f8a01cd1",
+    "runtime/m14-r10/A-c2-send-1.ndjson": "5e7594eb2472d46760f3a5090c5c6bbfad67421c3d539b584579832b3b6a25bb",
+    "runtime/m14-r10/A-c2-successor.ndjson": "6be33478200c2b340d202ac1a8cb4bf3a550618028af446b498939f0d755a17c",
+    "runtime/m14-r10/B-c2.ndjson": "086a685b258de4a23140cdaf99f5dc96cb5e847a07dc75771b97aee80a389703",
+    "runtime/m14-r10/a5-correlations.json": "ebace5ed9a6703dcda717cbd3613a44b9b2a1ffb436519a5035f884aac36d05f",
+    "runtime/m14-r10/final-ledger-c2.json": "a53c17d558b39cf5008bebbeb8f25fbd15e6f050cb1e7dbb61b2cf74ac683b87",
+    "runtime/m14-r10/retirement-c2.ndjson": "99c8014f5387ee6a48f52bc38f70cd26d3f3b7b4c23220d5b6df4d343d9d8fc9",
+    "runtime/m14-r11/A-1.ndjson": "5af40bc36d5827426680dde332a4076887e37d5342b2b088dc070c5c5153b5d0",
+    "runtime/m14-r11/A-2-events.ndjson": "b9b389ff6b2905fb906fc78575411f3be95cd81db44a57bedd26faea52aa6c39",
+    "runtime/m14-r11/A-2.ndjson": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime/m14-r11/A-3-events.ndjson": "330a7b61691005a8e2fa4df861f33eb2f12322337a2669e0884b083ff6d9722a",
+    "runtime/m14-r11/A-4-events.ndjson": "23706f35530eab65b705ba80864aef74bf22023d00c662c763d8f809de32101a",
+    "runtime/m14-r11/A-5-events.ndjson": "0d019c1404969eb1bb5d5788a89d5bac076d3c9f63aca01ceb52fdea7b4aa751",
+    "runtime/m14-r11/B-1.ndjson": "3cfc830016a1dcb6b89fbcabdb1c6a171459f900c009e295324b800df714f061",
+    "runtime/m14-r11/a2-lifecycle.ndjson": "46efe7c28b4a682ba386586c0d4dc5ea111bd82f25c8d3334e888cde6ee51acc",
+    "runtime/m14-r11/a3.ndjson": "b4fcc781485bf78a65946183758c449258060c7d9141f7207924fa07f3c72c21",
+    "runtime/m14-r11/c2-A-1-events.ndjson": "c1822b74f358072bdb4c5f95ba16da026fd1067a3cd2428487dfb8c04c245b25",
+    "runtime/m14-r11/c2-A-1.ndjson": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime/m14-r11/c2-A-2-events.ndjson": "6f76e7576af8b665c8090c989cec5b0843bfaf9d0ab11b6c419c7fa468a00030",
+    "runtime/m14-r11/c2-A-3-events.ndjson": "b4a3b17093a3be5ccb1de20bd312ec965dd2081d42b8bb5d8d85badf6b55cfe1",
+    "runtime/m14-r11/c2-A-4-events.ndjson": "69d1fe65d542779d4e7b1c27d5b1b6e97ead9ebdb23cc8b4dbe911ea5bdc1e64",
+    "runtime/m14-r11/c2-A-5-events.ndjson": "77f09fc45cec550c3b86b1f384b51ea2721efd0fd5bbf136703bc260dfc49808",
+    "runtime/m14-r11/c2-A-6-events.ndjson": "bfd549a89892793f280deb621de3b6a8689a178966ca38729ef4724f62ba2193",
+    "runtime/m14-r11/c2-A-7-events.ndjson": "948711232c7861373bb70dff7b64e0b2a1d382b3120fb443c9c02477bbcf772f",
+    "runtime/m14-r11/c2-A-8-events.ndjson": "7bb378adceea21d3444385ddbb37ff9e05056df1cde14750590747870cb332a6",
+    "runtime/m14-r11/c2-A-8.ndjson": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime/m14-r11/c2-A-9-events.ndjson": "4dd967f244c1ff62f77f5f58ed3c63e227879fe16163384e6d9c973706aa4df7",
+    "runtime/m14-r11/c2-A-9.ndjson": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime/m14-r11/c2-A-successor-1-events.ndjson": "e65ccdecd4a143180e2b01318c54cf33c7714d5156de93130409b79b193eb622",
+    "runtime/m14-r11/c2-B-1-events.ndjson": "a0a929a5fd0e76efa4cf718b0b486bfb9252f51b426feb5949ec3325028fdb5b",
+    "runtime/m14-r11/c2-B-1.ndjson": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime/m14-r11/c2-issuer.ndjson": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime/m14-r11/c2-retire.ndjson": "9f14b754702e4941c84829b3775ab2562cc6ac409353bd35f89b46c0a04bb8dc",
+    "runtime/m14-r11/c2-server-1-events.ndjson": "c542f9af388c832b578b3ef94e68ca5b0bc5a1bbbcd9b41a1d3ae0824c0dad8e",
+    "runtime/m14-r11/c2-server-1.ndjson": "2774293311702596463d97bc3a957b64ff699638b363a4104ef81c1a27df99aa",
+    "runtime/m14-r11/c2-server-2-events.ndjson": "c761d16fb4955fb180c4f1905ab4b51631e57788ede25e99233cf5e0b647a55a",
+    "runtime/m14-r11/c2-server-2.ndjson": "9f9cd89269959e5f72a6891d2e26198f27826d006c3eecaf7f6e96cf06d6b9cd",
+    "runtime/m14-r11/c2-setup.ndjson": "44bfc8a12b4e761c70065ee16bffd4d55a3d996b8ee3aac2e5ce89467ed06b70",
+    "runtime/m14-r11/server-1-events.ndjson": "6a80721266bc6d2f1af70205ea4269926e667b4d3de4b89869343201481a54ae",
+    "runtime/m14-r11/server-1.ndjson": "9cc89084ce4285361a92f1fb63f999d2e5e40ea97b1893ee3240ea8b5134f386",
+    "runtime/m14-r11/server-2-events.ndjson": "4242f8fad146087819054dc7260a51dbca0e67741df33467c4010ebf2b409910",
+    "runtime/m14-r11/server-2.ndjson": "471e4c52c42b05137a174208e2a1bdeb960e8311db835a7410d7a1c9f8f4a2e5",
+    "runtime/m14-r11/server-3-events.ndjson": "03d994735d90b2e85c01bbdbdf8cb5d29f28b5f3ab38d91efbe5d3065111f6ed",
+    "runtime/m14-r11/server-3.ndjson": "fa06a03390a441014103bad7d57eb2458431bc69fab4a40cf8b86691b12a6deb",
+    "runtime/m14-r11/server-4-events.ndjson": "510e199e3345ea1f07b290715180c77351aba629e97ae24b599ba4721ebcd6fd",
+    "runtime/m14-r11/server-4.ndjson": "99cc10fc1b54589908f5018e4368915e78f548ef1d0fe9a4d7c7855bd16e00d4",
+    "runtime/m14-r11/server-5-events.ndjson": "e0cea50a34b213a330a88a844b8b07b639789b93d5b08ce051aacaefd1186ccb",
+    "runtime/m14-r11/server-5.ndjson": "49548141fc87c2a79521f866be769f252c8cd01db84096b0ef88380c319f829e",
+    "runtime/m14-r11/setup.ndjson": "22f5ce0223b6d7b36e23cd829417d856e124c3fbd22e150818a708c6bdd91b1a",
+    "runtime/m14-r11/server-info-1.json": "362bc6a005de20c0b83776c87e02be2d56a0780786c28052bd77746c25d7858d",
+    "runtime/m14-r11/server-info-3.json": "d33365a7af7fcd24fc54ba30a66822310fea9e7f3ef37439884bfe0f9a7e3d35",
+    "runtime/m14-r11/server-info-4.json": "956abfb5cb2085f8b32a758f598535e78a97f3f42452d146114e84fd56050a73",
+    "runtime/m14-r11/server-info-5.json": "fb17a7e14433f83d08733848a8dd91320dd548a9b5404fda04f77dc25849adf0",
+    "runtime/m14-r11/c2-server-info-2.json": "36603687c6bf86d0902643c97233b25a91341b978ec158e4206177d672367b2e",
+    "runtime/m14-r11/final-readonly-ledger.json": "df4cb41e88d3f01a280796298f2aafec50ba600510497e1f092ffa2b62e3360c",
+    "runtime/m14-r11/a5-handoff.json": "8ccb8deb136d5dc049ac31fadb04364a36ad5b2036f67d25deceb47129dd4099",
+    "runtime/m14-r11/a3-dual-receipts.json": "4990311b785e2379f6cf47e742bc370be140417acd266d286ff941acf133e328",
+    "runtime/m14-r11/a3-dual-durable-events.json": "0478e5f33fb7af64de7887b0f6a3f49bd934c92995bf26044e9d82963735520d",
+    "runtime/m14-r11/a3-0fb4e1b06dd14f7b95dfddd1443804cb-show.json": "87826b0481f3c0da7d3c999eb20729336b2800f77d0b97bf442b8b3a600e086e",
+    "runtime/m14-r11/a3-0fb4e1b06dd14f7b95dfddd1443804cb-reconcile-1.json": "1ebb1082bcc717952c14ea77f859eb3fb4d44ae44218bb75e8d309b42996fe65",
+    "runtime/m14-r11/a3-0fb4e1b06dd14f7b95dfddd1443804cb-reconcile-2.json": "e64f6594ab73b006e7a76dee7f0123481db3dd10abbc18e658ed17dcfe69d923",
+    "runtime/m14-r11/a3-b88f2c6fefb5482fb269ad0cb1cafcb3-show.json": "451d255fffd160887db1b04f2c5b76894e69365a3676ce6266e02c4f89c5abfd",
+    "runtime/m14-r11/a3-b88f2c6fefb5482fb269ad0cb1cafcb3-reconcile-1.json": "56c4649122e8809036fafe0fb0d0544ae9e9e481ffcc254f7543f7cc6bc96eb0",
+    "runtime/m14-r11/a3-b88f2c6fefb5482fb269ad0cb1cafcb3-reconcile-2.json": "9363d2c362d07f9ef38af42d5cf65bf0dbab4bb2313947d284e3399144c6a42d",
+    "runtime/m14-r11/a3-pending-page.json": "4f657dcb81e7f690f212e6d107ebb636d02a48428bb60a08979a4157b34a5099",
+    "runtime/m14-r11/a3-pending-resumed.json": "422d1fe2d9490010335ab1e3bf3f094e02ba107cd49d0db73f6ead7e5ede52e4",
+    "runtime/m14-r11/a3-pending-resumed.sse": "72ee9f882f8ea55543efba969e9af98b85d0cf1bab995c137f1559e201fc0b00",
+    "runtime/m14-r11/a3-get_tool_result.json": "0734e98353ac92a1dc2f74a759e3504b01361bd1ab77c950804e4eef30fc68bf",
+    "runtime/m14-r11/a3-list_remote_tool_calls.json": "0734e98353ac92a1dc2f74a759e3504b01361bd1ab77c950804e4eef30fc68bf",
+    "runtime/m14-r11/a3-reconcile-1.json": "b2393034ff6d9143071b9060cdeb672da5a983d4e46b6c0efb389220c057243e",
+    "runtime/m14-r11/a3-reconcile-2.json": "b2393034ff6d9143071b9060cdeb672da5a983d4e46b6c0efb389220c057243e",
+    "runtime/m14-r11/a4-c1a4007c624e461aa19a6be61472a271-reconcile-1.json": "18eac539468826d93455f0e2fdf6041d4062194d1ba2fb686bf866b0e571e050",
+    "runtime/m14-r11/a4-c1a4007c624e461aa19a6be61472a271-reconcile-2.json": "18eac539468826d93455f0e2fdf6041d4062194d1ba2fb686bf866b0e571e050",
+    "runtime/m14-r11/a4-cross-lease-admission.json": "09727399324867f83560492fcee7ce01fb873680f36d9661989d4bd7d17c29f8",
+    "runtime/m14-r11/a4-expired.json": "b9bf079bf85486f2e7280262ce21911b70c19e88f6558a84e5067f387c0c860e",
+    "runtime/m14-r11/a4-revoked-final.json": "84ae7663dcde389f6a0a5c1ddb8e9589167a701d68b9f7200de5956fd38830b3",
+    "runtime/m14-r11/cohort1-retirement.json": "6220953901ddc47d1658289293fdf6bece8cf9df475131739b12e7d765711d68",
+    "runtime/m14-r11/private-state-retired.json": "a13871d172ffd51c59b5495c24ec18f54766e747f71ca73aeb4d0db37b3c5ccc",
+    "runtime/m14-r11/lease-A-paused.json": "fe93955bb586fbaa13086eb106034fa56ce9a9e5bfd79a97bcc99a2637a97cb4",
+    "runtime/m14-r11/lease-A-resumed.json": "a02cbca6b08d1d3734e5ae97640512dfbb0cca87f97d99001f8bdb7f8c9fc2c6",
+    "runtime/m14-r11/a1-read-after-start2.json": "ba7ec775f2db76b525f98725a59a1f9f5fc501bd724743f1fd37708d2f4e5dba",
+    "runtime/m14-r11/a2-read-after-start2.json": "cc556773ef313a30eb5baad3d550ef6391d6bba5dd354f5e47551b74ac13ea07"
+  }
+}

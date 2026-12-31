@@ -1,0 +1,10 @@
+.git
+runtime
+evidence
+reports
+tests
+tools
+__pycache__
+*.pyc
+.venv
+node_modules

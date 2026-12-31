@@ -1,0 +1,185 @@
+{
+  "requirement": "req_c6e9bc8a7adcefc0",
+  "revision": 4,
+  "stage": "do",
+  "platform": "Darwin arm64",
+  "version": "0.2.0a3",
+  "release": "unpublished local candidate; independent Review pending",
+  "source": {
+    "fixedInput": "06a3a85d5f6e0edcc54df3ab471f802196be2ffa",
+    "tree": "04331a2becff0a9e9dc316493c2dee86b2809d6c",
+    "onlyParentM25": "9710de34531e40475c15f475e4c406961e9a86fb",
+    "publishedRefAndPeeledReceiptMatch": true,
+    "m25Receipt": "55dca4fcab9b196c57030de2868db70d5ec91fbc",
+    "m25ReleaseEvidence": "reports/m25-native-r4.json; no old archive re-opened",
+    "entryPathsAndModesVerified": 169,
+    "extraPathsAtEntry": [],
+    "deltaFromM25": 20,
+    "oldReportsUnchanged": true,
+    "identity": "Dispatched native context retained; no profile switch. No account identifiers or inferred model/effort recorded."
+  },
+  "staticReview": {
+    "resourcePolicy": "Both entry points compare every full URI against WHATWG origin + pathname, enforce scheme and distinct issuer origin; no parser-normalized aliases or empty path, no deduplication of different audiences. Provision locks roles, reads existing issuer config once and checks the same object before binding reuse, upgrade or publication. Pipe limited to 16384 bytes; origins and rule URIs only. Negative stale-policy cases reviewed statically.",
+    "managementAudience": "management_path accepts one final slash as literal data. Root, /mcp and /mcp/, empty internal segments, dot segments and escaped spelling remain invalid. Settings, provision, raw metadata route and single role-specific challenge, discovery, issuer and token audience compare exact paths. Both forms traced; live observation used /management:v1/ only.",
+    "unchanged": "TLS material, descriptor checks, SAN/validity/usage, static private listeners, host/origin policy, OAuth storage/client policy, SDK handshake, scopes and plugin permissions unchanged."
+  },
+  "changedInputSha256": {
+    "deploy/m3-issuer/direct-tls.mjs": "4bef5b1631fbcd54395711e933a2a3fe3196a27667847e5c3f166b71aa7d1410",
+    "deploy/m3-issuer/provision.py": "0ba4b48a7fb132d4444ddbcde64f58b222c98b5b4e650f78fadd79ef116271a6",
+    "docs/M3-oauth.md": "6ffb21a5c23013628b96d670e937a441a62a59cb17fb74b965da67c3d294a071",
+    "meadeo_mcp/oauth.py": "703c302b4a56342ba22baaf432e19b6aa15ff415d3e075eaa59ef2d9a62006f0"
+  },
+  "finalComparison": {
+    "unchangedInputFiles": 165,
+    "changedInputFiles": 4,
+    "allGitModesUnchanged": true,
+    "onlyAddedPath": "reports/m26-https-r4.json",
+    "changedProductBytesEqualFinalSdist": true
+  },
+  "build": {
+    "python": "3.13.18",
+    "uv": "0.12.7 bundled backend; offline/no-config/no-cache",
+    "node": "26.15.0",
+    "openssl": "3.5.10",
+    "wheelFromExtractedFinalSdist": true,
+    "lockSha256": {
+      "deploy/m3-issuer/package-lock.json": "c2b333cc6aa80aa37e2a2173c716a4507c7acfa6abe4e287cd8cf5c74dd022df",
+      "locks/m0/sdk.txt": "4124f01d2135004efb647fa7e488731f5baf05a7cc6b7598fea0c086719ea0ab",
+      "locks/m4/websockets.txt": "7121c777d4260672f95a481a48c43211bd6fa6f5a76c9e4155b987ee73b08f7c"
+    },
+    "lockedWheelMediaVerified": 29,
+    "offlineProductionNpmPackages": 40,
+    "pipCheck": true,
+    "pythonFilesIdenticalInTreeSdistWheelAndInstall": 38,
+    "wheelRecordDigestsAndLengthsVerified": 43,
+    "onlyEntry": "meadeo-mcp = meadeo_mcp.cli:main",
+    "installedPythonBuild": "256790304ebf8521047de860e45ea9cedce4a90248277f0a848750a2228aaf2a",
+    "archives": {
+      "meadeo_mcp-0.2.0a3-py3-none-any.whl": {
+        "sha256": "115b65d188eb9257e6dbb0a7971db7c4963910a22c5db41ed6da110bb01aed07",
+        "bytes": 117557,
+        "files": 43
+      },
+      "meadeo_mcp-0.2.0a3.tar.gz": {
+        "sha256": "b10f0dadd2456db25def321f7b215ee0329d100c58e293decc692ff406f59f35",
+        "bytes": 174787,
+        "files": 60
+      }
+    },
+    "manifestLocation": "tls/r4/manifest.json",
+    "manifestSha256": "97135f8c46ad9f3297492b4cf9699ecc0717228e113a24853368020a18d052b9",
+    "manifestEvidence": "Archive and individual member SHA-256 values from R4 artifacts. R3 runtime directory was not opened."
+  },
+  "live": {
+    "wrongSAN": {
+      "exit": 1,
+      "reason": "TLS leaf SAN does not match configured origin",
+      "bindingsAbsent": 2
+    },
+    "defaultHTTP": {
+      "issuerDiscovery": 200,
+      "ready": 200,
+      "adminChallenge": 401,
+      "adminMetadata": 200,
+      "audiencePath": "/management:v1/",
+      "unslashedMetadata": 404,
+      "discoverResourceAdminExact": true,
+      "managementLogin": false
+    },
+    "controlledRegistration": {
+      "tls": "TLSv1.3; loopback socket, hostname and pinned leaf verified for both roles and restarted issuer",
+      "issuerDiscovery": 200,
+      "mcpReady": 200,
+      "untrustedChain": "rejected",
+      "wrongHost": 403,
+      "forwarded": 403,
+      "anonymousMcp": 401,
+      "exactProtectedMetadata": 200,
+      "registrationRequests": 1,
+      "register": 201,
+      "originalDatabaseInodeOnRestart": true,
+      "preview": "installed build and original client verified using packaged preview-local: anonymous S256 prompt=none, exact callback/state/issuer and login_required; callback not followed, no ZIP"
+    },
+    "nativeCLI": {
+      "freshSeparateMember": true,
+      "registrationDisabled": true,
+      "doctor": true,
+      "entry": "installed CLI main; in-process non-interactive user agent followed only own issuer and exact native callback",
+      "signedLoginAndIntrospectionSubjectMatched": true,
+      "pkce": "S256",
+      "businessScopes": [
+        "devices:read"
+      ],
+      "version": "2025-11-25",
+      "http": {
+        "initialize": 200,
+        "notifications/initialized": 202,
+        "tools/list": 200,
+        "tools/call": 200,
+        "server/discover": 200
+      },
+      "tools": [
+        "get_device_info",
+        "list_devices",
+        "server_info"
+      ],
+      "serverInfoBuildInstanceAndPidMatched": true,
+      "formalRevoke": true,
+      "postRevokeNewProtectedRequest": 401,
+      "beforeIntrospectedExpiry": true
+    },
+    "plaintextToTLSIssuer": "On independently verified native issuer TLSv1.3 listener, clear HTTP closed without any HTTP reply."
+  },
+  "firstErrors": [
+    {
+      "where": "entry enumeration",
+      "observed": "Root .git pointer counted as an extra path.",
+      "resolution": "Excluded root Git metadata only, verified all 169 files/modes and remaining paths."
+    },
+    {
+      "where": "tool and source lookup",
+      "observed": "PATH uv was 0.9.8; guessed Homebrew and module wildcards had no match.",
+      "resolution": "Used exact local uv 0.12.7. Read the actual server/oauth.py; no build used the older uv."
+    },
+    {
+      "where": "wrong-SAN provision invocation",
+      "observed": "-I suppressed deployment sibling import: ModuleNotFoundError: storage. Exit 1 without binding is not SAN evidence.",
+      "resolution": "Used documented installed-environment Python with the deployment script path, no PYTHONPATH and no PTY. Same unchanged mismatch was specifically refused on SAN before either binding."
+    }
+  ],
+  "cleanup": {
+    "serviceExits": {
+      "http": [
+        0,
+        0
+      ],
+      "registrationIncludingRestart": [
+        0,
+        0,
+        0
+      ],
+      "native": [
+        0,
+        0
+      ],
+      "nativeTransportObservation": [
+        0
+      ]
+    },
+    "groupsGone": 8,
+    "portRebinds": {
+      "http": 2,
+      "registration": 2,
+      "native": 2,
+      "nativeTransportObservation": 1
+    },
+    "ownedScratchRemoved": true,
+    "remaining": [
+      "manifest.json",
+      "meadeo_mcp-0.2.0a3-py3-none-any.whl",
+      "meadeo_mcp-0.2.0a3.tar.gz"
+    ],
+    "keychainModified": false
+  },
+  "boundary": "Isolated Mac loopback only. No real users/devices, public DNS or tunnels, ChatGPT approval, conversation identity, terminal acceptance, AWS, external network or release. M11/M16/M19/M12 remain separate. No acceptance scripts or test cases added, no commit/push."
+}

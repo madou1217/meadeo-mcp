@@ -25,7 +25,7 @@ from ..security import SafetyError
 from ..oauth import FILE_SCOPES, ADMIN_SCOPE, CALL_SCOPE, MCP_SCOPE, META
 from .oauth import Refusal, RequestGrant, Validator
 from ..agent_protocol import DRAIN_PATH, RECEIPT_PATH, audit
-from . import call_api, calls, devices, dispositions, drains, m16, workspaces
+from . import call_api, calls, devices, dispositions, drains, m16, workspaces, observability
 from .channels import Channels
 from ..workspace_tools import SCHEMAS as FILE_TOOLS
 from ..agent_protocol import FILE_FRAME_LIMIT, identifier, require_channel_runtime
@@ -43,10 +43,21 @@ class Service:
         self.overrides = host, port
         self.settings = self.read_settings()
         self.authority = urlsplit(self.settings.origin).netloc
+        self.tls_context = resource_cert = None
+        if self.settings.transport:
+            from .direct_tls import material
+            self.tls_context, resource_cert, _ = material(home, self.settings.origin)
+            if Settings.parse(read_json(home.fd, "server.json", strict=True), *self.overrides) != self.settings:
+                raise SafetyError("TLS configuration changed during startup")
+        # Prepare the local trust binding and discover the issuer before SQLite
+        # can perform journal recovery or we enter the writable call recovery.
+        self.oauth = Validator(home, self.settings, None, resource_cert) if self.settings.issuer else None
         self.file_id = os.stat(DATABASE, dir_fd=home.fd, follow_symlinks=False)
         with database(home) as db, transaction(db, write=True):
             row = identity(db, self.settings.origin)
             self.instance = row["instance_id"]
+            if self.oauth:
+                self.oauth.bootstrap_digest = row["digest"]
             self.check_ready(db, row)
             workspaces.reject_unfinished(db)
             redo = dispositions.recover(self, db)
@@ -58,10 +69,21 @@ class Service:
                 raise SafetyError("Database foreign key check failed")
         dispositions.retired(self, redo)
         self.started_at = datetime.now(timezone.utc).isoformat()
-        self.oauth = Validator(home, self.settings, row["digest"]) if self.settings.issuer else None
         self.issuer = None if self.oauth else GrantIssuer(self.settings.origin, self.instance)
         self.version = {**build_info(), "schemaVersion": SCHEMA, "instanceId": self.instance}
         self.channels = Channels(self)
+        # Keep WAL attached between request-owned connections. Otherwise two
+        # simultaneous openers can race the last-connection WAL recovery even
+        # before either reaches the process-local transaction writer gate.
+        self._wal_context = database(home, anchor=True)
+        self._wal_anchor = self._wal_context.__enter__()
+        try:
+            self._wal_anchor.execute('PRAGMA user_version').fetchone()
+            self.observability = observability.Observer(self)
+            self.observability.flush()
+        except BaseException:
+            self._wal_context.__exit__(*sys.exc_info())
+            raise
 
     def read_settings(self):
         return Settings.parse(read_json(self.home.fd, "server.json"), *self.overrides)
@@ -81,6 +103,8 @@ class Service:
                 if row["instance_id"] != self.instance:
                     raise SafetyError("Database instance changed")
                 yield db, row
+        if write and hasattr(self, "observability"):
+            self.observability.signal()
 
     def check_ready(self, db, row):
         if self.settings.issuer and row["status"] != "revoked":
@@ -111,6 +135,11 @@ class Service:
 
     def boundary(self, request):
         headers = request.headers
+        if self.settings.transport:
+            scheme = 'wss' if request.scope['type'] == 'websocket' else 'https'
+            if (not self.tls_context or request.scope.get('scheme') != scheme
+                    or tuple(request.scope.get('server') or ()) != (self.settings.host, self.settings.port)):
+                raise Refusal(403, "Direct TLS listener required")
         if not request.client or not ipaddress.ip_address(request.client.host).is_loopback:
             raise Refusal(403, "Loopback connection required")
         if headers.getlist("host") != [self.authority]:
@@ -123,6 +152,10 @@ class Service:
     def ready(self):
         with self.session(write=True) as (db, row):
             self.check_ready(db, row)
+            if db.execute("SELECT 1 FROM config WHERE key='diagnostic_capacity' AND value='exhausted'").fetchone():
+                raise SafetyError('Diagnostic capacity exhausted')
+        if getattr(getattr(self,"observability",None),"errors",0):
+            raise SafetyError("Diagnostic persistence unavailable")
         return {**self.version, "live": True, "ready": True}
 
     @contextmanager
@@ -503,6 +536,10 @@ class Application:
                     self.service.channels.start_expire_queue()
                 if event['type'] == 'lifespan.shutdown':
                     await self.service.channels.drain_observers()
+                    try:
+                        await anyio.to_thread.run_sync(self.service.observability.close)
+                    finally:
+                        self.service._wal_context.__exit__(None,None,None)
                     self.drain_confirmed = True
                 return event
             return await self.mcp.app(scope, lifecycle, send)
@@ -518,6 +555,16 @@ class Application:
             response_headers["X-Request-Id"] = request_id
         try:
             self.service.boundary(request)
+            if request.method == "GET" and (path in (b"/api/v1/status", b"/api/v1/metrics") or path.startswith(b"/api/v1/audit/calls/")):
+                if scope["query_string"]:
+                    import re
+                    params=request.query_params
+                    if (path!=b'/api/v1/status' or set(params)-{'activeAfter','unknownAfter','lockWaitingAfter'}
+                        or len(params.multi_items())!=len(params)
+                        or any(not re.fullmatch('[0-9a-f]{32}',v) for v in params.values())):
+                        raise Refusal(400,'invalid_diagnostic_query')
+                data = await observability.handle(self.service, request)
+                return await JSONResponse(data,headers=response_headers)(scope,receive,send)
             if path == b"/api/v1/calls" or path.startswith(b"/api/v1/calls/"):
                 response = await call_api.handle(self.service, request, response_headers, send)
                 return await response(scope, receive, send)
@@ -548,8 +595,15 @@ class Application:
         except (OSError, sqlite3.Error, SafetyError):
             status, data = 503, {"live": True, "ready": False, "error": "Service state unavailable"}
         if status >= 400 and "meadeo.request_id" in scope:
-            print(json.dumps({"event": "request.refused", "status": status, "requestId": scope["meadeo.request_id"]}),
-                  file=sys.stderr, flush=True)
+            rid=scope["meadeo.request_id"]
+            code="authorization_rejected" if status in (401,403) else "request_rejected"
+            data.update(requestId=rid,nextAction=observability.advice(code))
+            def record_rejection():
+                with self.service.session(write=True) as (db,_):
+                    observability.access(db,None,"request.refused",code,request_id=rid)
+            try:await anyio.to_thread.run_sync(record_rejection)
+            except (OSError,sqlite3.Error,SafetyError):pass
+            audit("request.refused",requestId=rid,errorCode=code,errorCategory=observability.category(code),nextAction=observability.advice(code))
         await JSONResponse(data, status, headers=response_headers)(scope, receive, send)
 
 
@@ -589,6 +643,7 @@ def serve(home, host, port):
                             interface="asgi3", http="h11", ws="websockets" if service.oauth else "none",
                             ws_max_size=FILE_FRAME_LIMIT, ws_max_queue=8, ws_per_message_deflate=False,
                             ws_ping_interval=None, proxy_headers=False,
+                            ssl_context_factory=(lambda *_: service.tls_context) if settings.transport else None,
                             lifespan="on", access_log=False, log_config=None,
                             server_header=False, timeout_graceful_shutdown=5)
     family = socket.AF_INET6 if ":" in settings.host else socket.AF_INET

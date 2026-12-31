@@ -24,6 +24,16 @@ VERSION = "2026-07-28"
 LIMIT = 4 * 1024 * 1024
 PARAMS_LIMIT = 1024 * 1024
 NAMESPACE = "io.modelcontextprotocol/"
+RPC_ERROR_DETAILS = frozenset((
+    "Method not found", "Invalid client metadata", "Invalid tools cursor", "Unknown tool",
+    "Invalid tool arguments", "Invalid file arguments or byte budget", "Device call request id is too long",
+))
+
+
+class RPCFailure(SafetyError):
+    def __init__(self, message, http_status, rpc_code=None):
+        self.http_status, self.rpc_code = http_status, rpc_code
+        super().__init__(message)
 
 
 def parse_json(raw):
@@ -106,11 +116,16 @@ def read_response(response, message):
         raise SafetyError(f"Unexpected MCP response (HTTP {response.status})")
     if (not isinstance(reply, dict) or reply.get("jsonrpc") != "2.0" or reply.get("id") != message["id"]
             or ("result" in reply) == ("error" in reply)):
-        raise SafetyError(f"Invalid MCP reply or request refused (HTTP {response.status})")
+        raise RPCFailure(f"Invalid MCP reply or request refused (HTTP {response.status})", response.status)
     if "error" in reply:
         error = reply["error"]
         code = error.get("code") if isinstance(error, dict) else None
-        raise SafetyError(f"RPC error {code if type(code) is int else 'unknown'} (HTTP {response.status})")
+        message = error.get("message") if isinstance(error, dict) else None
+        safe = (message in RPC_ERROR_DETAILS or (isinstance(message, str)
+                and message.startswith("Insufficient scope: ")))
+        detail = message if safe else ""
+        raise RPCFailure(f"RPC error {code if type(code) is int else 'unknown'}"
+                          + (f": {detail}" if detail else "") + f" (HTTP {response.status})", response.status, code)
     if response.status != 200 or not isinstance(reply["result"], dict):
         raise SafetyError(f"Invalid MCP result (HTTP {response.status})")
     return reply
@@ -263,4 +278,7 @@ def run(home, args):
             token = client_token(home, origin)
         result = _post(origin, token, message, headers, body, deadline, link)
     print(json.dumps(result, ensure_ascii=False))
-    return 1 if result["result"].get("isError") is True else 0
+    if not isinstance(result, dict) or "error" in result:
+        return 1
+    reply = result.get("result")
+    return 1 if isinstance(reply, dict) and reply.get("isError") is True else 0

@@ -1,0 +1,73 @@
+{
+  "requirement": "req_ebd35998de4d44c2",
+  "revision": 11,
+  "stage": "do",
+  "attempt": "Do02",
+  "fixedInput": "9739b29c2643e3f2f2ef2eb56c96eb7bd16f116f",
+  "tree": "198b9098720f09b10e7410e10953fae1b93f3bdf",
+  "status": "blocked",
+  "stepIndex": 4,
+  "recordedAt": "2026-12-17T00:27:07.804461+00:00",
+  "inputGate": {
+    "path": "runtime/m14-r11-do02/input-gate.json",
+    "sha256": "179d3e36d42227265c017beecd0368f4a3b2e8e1df88f4eed04ccef5a0b3e781"
+  },
+  "do01": {
+    "report": "reports/m14-acceptance-r11.json",
+    "sha256": "8ab816327b773ce8a8ac05419a3758fed2eac0c0e8081ec57c37169ecd95f5d3",
+    "stepStatusAsRecorded": [
+      [
+        0,
+        "done"
+      ],
+      [
+        1,
+        "done"
+      ],
+      [
+        2,
+        "done"
+      ],
+      [
+        3,
+        "done"
+      ],
+      [
+        4,
+        "blocked"
+      ]
+    ],
+    "carriedForwardWithoutRerun": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "priorOldFrameRejections": 0
+  },
+  "buildShaRecomputedOnly": "003d7023ccc05bebeef344d08b97c1eab02578eb2ff0d611e59e2eeeb79d2520",
+  "native": {
+    "accountProjectionMatched": true,
+    "observedModel": "gpt-6.2-astra",
+    "observedEffort": "xhigh",
+    "observedTier": null
+  },
+  "sourceOnly": {
+    "file": "meadeo_mcp/server/channels.py",
+    "lines": "845-860",
+    "observation": "The result path rechecks before allowing completion and has a discard path for a no-longer-current peer. Source is not evidence this path executed."
+  },
+  "businessExecution": {
+    "status": "not_run",
+    "newInstances": 0,
+    "newAgents": 0,
+    "mcpCallsIssued": 0,
+    "liveObservations": [],
+    "firstBusinessError": null,
+    "cleanup": "Not applicable: no role provisioned, no service started or suspended."
+  },
+  "blockedReason": "No new runtime evidence of lease_fenced. The timing-targeted exercise against the authorization check was not performed; historical or static evidence cannot satisfy this step.",
+  "remainingEvidence": "A genuine correlated discard, original-call state before reconciliation, receipt and repeated reconciliation, per-device processing ledger, and retirement for that same run.",
+  "sourceChanges": false,
+  "submittedForApproval": false
+}

@@ -6,6 +6,7 @@
     "node": ">=24"
   },
   "dependencies": {
+    "encodeurl": "2.0.3",
     "oidc-provider": "9.16.0"
   },
   "devDependencies": {

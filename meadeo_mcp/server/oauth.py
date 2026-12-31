@@ -6,7 +6,9 @@ from dataclasses import dataclass
 from functools import partial
 import re
 import time
-from urllib.parse import quote
+import sys
+import unicodedata
+from urllib.parse import quote, quote_plus
 
 from .identity import digest
 from ..oauth import EndpointRefused, FILE_SCOPES, ADMIN_SCOPE, MCP_SCOPE, discovery, document, endpoint
@@ -94,11 +96,41 @@ def principal(data, issuer, audience, required, *, allow_single_tenant=False):
                      grant_id, single and not tenant)
 
 
+def policy_name(value):
+    return (isinstance(value, str) and bool(value) and value == value.strip()
+            and not value.startswith("\ufeff") and not value.endswith("\ufeff")
+            and not any(unicodedata.category(ch) == "Cc" for ch in value))
+
+
+def read_introspection(private, settings, resource_cert):
+    """Read the exact provisioned schema without creating state or contacting the issuer."""
+    from .direct_tls import transport_binding
+    strict = bool(settings.transport) or sys.platform == "darwin"
+    if strict:
+        from .mac_acl import trusted_directory
+        trusted_directory(private)
+    cfg = read_json(private, "introspection.json", strict=strict)
+    expected = {"issuer": settings.issuer, **transport_binding(settings)}
+    if settings.transport:
+        fingerprint = cfg.get("issuerCert") if isinstance(cfg, dict) else None
+        if (not all(isinstance(v, str) and re.fullmatch("[a-f0-9]{64}", v)
+                    for v in (resource_cert, fingerprint)) or resource_cert == fingerprint):
+            raise SafetyError("Invalid introspection certificate binding")
+        expected.update(issuerCert=fingerprint, resourceCert=resource_cert)
+    if (not isinstance(cfg, dict) or cfg.keys() != expected.keys() | {"clientId", "clientSecret"}
+            or not policy_name(cfg["clientId"]) or not isinstance(cfg["clientSecret"], str) or not cfg["clientSecret"]
+            or any(type(cfg[k]) is not type(v) or cfg[k] != v for k, v in expected.items())):
+        raise SafetyError("Invalid introspection configuration or transport binding")
+    return cfg
+
+
 class Validator:
-    def __init__(self, home, settings, bootstrap_digest):
+    def __init__(self, home, settings, bootstrap_digest, resource_cert=None):
         self.bootstrap_digest = bootstrap_digest
         self.home = home
         self.settings = settings
+        self.resource_cert = resource_cert
+        self.peer = None
         self.single_tenant = False
         if home is not None:
             try:
@@ -109,20 +141,25 @@ class Validator:
             except (OSError, SafetyError):
                 pass
         self.authorization_header()
-        self.url = endpoint(discovery(settings.issuer), "introspection_endpoint")
+        self.url = endpoint(discovery(settings.issuer, peer=self.peer), "introspection_endpoint")
 
     def authorization_header(self, presented=None):
         with self.home.private() as private:
-            cfg = read_json(private, "introspection.json")
-        if (not isinstance(cfg, dict) or cfg.get("issuer") != self.settings.issuer
-                or not all(isinstance(cfg.get(k), str) and cfg[k] for k in ("clientId", "clientSecret"))):
-            raise SafetyError("Invalid introspection configuration")
+            cfg = read_introspection(private, self.settings, self.resource_cert)
+        if self.settings.transport:
+            from .direct_tls import IssuerPeer
+            if self.peer and self.peer.fingerprint != cfg["issuerCert"]:
+                raise SafetyError("Introspection TLS binding changed")
+            if not self.peer:
+                self.peer = IssuerPeer(self.settings, cfg["issuerCert"])
         if presented is not None and hmac.compare_digest(presented.encode(), cfg["clientSecret"].encode()):
             raise Refusal(401, "Invalid access token")
         basic = ":".join(quote(cfg[k], safe="-_.!~*'()") for k in ("clientId", "clientSecret"))
         return "Basic " + base64.b64encode(basic.encode()).decode()
 
     def check(self, headers, admin=False, *, required=None):
+        if self.bootstrap_digest is None:
+            raise Refusal(503, "Authorization unavailable")
         values = headers.getlist("authorization")
         match = re.fullmatch(r'Bearer ([A-Za-z0-9._~+/=-]{1,8192})', values[0], re.I) if len(values) == 1 else None
         if not match:
@@ -133,12 +170,12 @@ class Validator:
         if token.startswith(("md_", "mp_", "mc_", "m2.")) or hmac.compare_digest(
                 digest(token), self.bootstrap_digest):
             raise Refusal(401, "Invalid access token")
-        headers = {"Authorization": self.authorization_header(token)}
+        headers = {"Authorization": self.authorization_header()}
         deadline = time.monotonic() + 1.5
         for attempt in range(3):
             try:
                 data = document(self.url, form={"token": token, "token_type_hint": "access_token"},
-                                headers=headers)
+                                headers=headers, peer=self.peer)
                 break
             except EndpointRefused as exc:
                 if (exc.status < 500 or attempt == 2 or time.monotonic() >= deadline):
@@ -159,7 +196,7 @@ class Validator:
         target = self.settings.issuer.rstrip("/") + "/internal/grant-status"
         try:
             data = document(target, form={"grant_id": grant_id},
-                            headers={"Authorization": self.authorization_header()})
+                            headers={"Authorization": self.authorization_header()}, peer=self.peer)
         except (EndpointRefused, SafetyError) as exc:
             raise Refusal(503, "Authorization unavailable") from exc
         if not isinstance(data, dict) or type(data.get("active")) is not bool:

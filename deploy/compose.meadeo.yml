@@ -1,0 +1,33 @@
+name: meadeo-self
+services:
+  stack:
+    image: meadeo-self:${MEADEO_BUILD_ID:?set MEADEO_BUILD_ID}
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      args:
+        SOURCE_COMMIT: ${MEADEO_SOURCE_COMMIT:?set input checkpoint}
+        SOURCE_MANIFEST_SHA256: ${MEADEO_MANIFEST_SHA256:?set source manifest digest}
+    user: "${MEADEO_UID:-1000}:${MEADEO_GID:-1000}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    cpus: 1.0
+    mem_limit: 1g
+    pids_limit: 256
+    restart: "no"
+    stop_grace_period: 20s
+    environment:
+      SSL_CERT_FILE: /data/test-ca.pem
+    ports:
+      - "127.0.0.1:${MEADEO_SERVER_PORT:-18977}:19077"
+      - "127.0.0.1:${MEADEO_ISSUER_PORT:-18978}:19078"
+    volumes:
+      - type: bind
+        source: ${MEADEO_DATA:?set absolute private run directory}
+        target: /data
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m,mode=1777
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "2"}

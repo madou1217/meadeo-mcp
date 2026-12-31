@@ -1,0 +1,92 @@
+{
+  "requirement": "req_900754ecfe465cf9",
+  "revision": 1,
+  "stage": "do",
+  "attempt": 2,
+  "fixedInput": "4431d72b6cf727e54f207a4c35b01b1765525022",
+  "fixedTree": "dbde71efc693bc8df7701ee17f586f59f617ef2e",
+  "baselineVerifiedPaths": 165,
+  "m25ReceiptMatches": true,
+  "previousFirstErrorReportSha256": "c79c7badcc615ec849a999b7f668e123866be835c7539e29f240cf1dcb8db809",
+  "startUtc": "2026-12-17T00:09:38.297266+00:00",
+  "offline": {
+    "python": "3.13.18",
+    "uv": "0.12.7",
+    "node": "26.15.0",
+    "wheelManifestAndLocks": 29,
+    "pythonInstalledAndCompatible": 29,
+    "nodeCacheAndInstalledVersions": 40,
+    "separate0600EmptyNpmConfigs": true
+  },
+  "candidateBuildSha256": "d12ff49dc8fad533cb0be06e4759cd682f28f45fa5626ea971e50ebfe0d86e61",
+  "observations": [
+    {
+      "operation": "CLI build-info",
+      "exitCode": 0
+    },
+    {
+      "operation": "provision",
+      "exitCode": 0
+    },
+    {
+      "operation": "server migrate",
+      "exitCode": 0
+    },
+    {
+      "operation": "listener",
+      "role": "issuer",
+      "ownedPidExactIPv4Loopback": true
+    }
+  ],
+  "comparisons": {
+    "candidateBuildMatchesPreviousSource": true,
+    "twoDistinctOrdinaryBindingsAndSeparateAdmin": true
+  },
+  "firstError": {
+    "operation": "issuer discovery after confirmed listener",
+    "reason": "In-memory client helper named http shadowed the stdlib http module. AttributeError while resolving http.client.HTTPConnection, before connecting or sending discovery GET. No issuer HTTP failure observed.",
+    "sideEffectsRetried": false
+  },
+  "cleanup": {
+    "services": [
+      {
+        "role": "issuer",
+        "exitCode": 0,
+        "processGroupGone": true
+      }
+    ],
+    "portRebind": [
+      {
+        "role": "issuer",
+        "passed": true
+      }
+    ],
+    "privateRootEmpty": true
+  },
+  "limits": [
+    "No external entry, ChatGPT account selection, conversation isolation, device use or private resource access",
+    "No DCR, admin login, existing-role migration or fault injection in this run"
+  ],
+  "status": "blocked",
+  "endUtc": "2026-12-17T00:09:39.451433+00:00",
+  "notReached": [
+    "MCP startup",
+    "authorization and token exchange",
+    "both handshake versions and modern RPC",
+    "interleaved identities, refresh, reconnect and independent revocation"
+  ],
+  "runtimeCounts": {
+    "issuerProcesses": 1,
+    "mcpProcesses": 0,
+    "completedProvisions": 1,
+    "completedFreshMigrations": 1,
+    "memberOAuthLogins": 0,
+    "userTokensIssued": 0,
+    "profileRpcRequests": 0,
+    "revocations": 0
+  },
+  "finalInventory": {
+    "baselineUnchanged": 165,
+    "onlyExtraPath": "reports/m27-profile-r1-a2.json"
+  }
+}

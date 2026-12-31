@@ -11,6 +11,8 @@ import uuid
 from .security import SafetyError
 from .server.config import version_one
 from .server.state import object_pairs
+from . import path_policy
+from .redaction import diagnostic_record
 
 CHANNEL = "/agent/v1/connect"
 WORKSPACE_CONFIRM_HEADER = "X-Meadeo-Workspace-Confirm"
@@ -26,7 +28,7 @@ FILE_HEADER = "X-Meadeo-File-Tools"
 FILE_FRAME_LIMIT = 65536
 FRAME_LIMIT = 8192
 M16_HEADER = "X-Meadeo-M16"
-M16_VERSION = "1"
+M16_VERSION = "2"
 BINDING = {"schemaVersion", "deviceId", "epoch"}
 CORRELATION = {"requestId", "call_id", "messageId", "revision"}
 INFO_FIELDS = {"hostname", "os", "architecture", "agentVersion", "capabilities"}
@@ -77,7 +79,7 @@ class AgentAudit:
                 return
             event, at, fields = item
             try:
-                print(json.dumps(dict(event=event, pid=os.getpid(), at=at, **fields)), file=sys.stderr, flush=True)
+                print(json.dumps(diagnostic_record(event, {"pid":os.getpid(), **fields}, at=at)), file=sys.stderr, flush=True)
             except (OSError, ValueError) as exc:
                 self.errors += 1
                 self.last_errno = getattr(exc, 'errno', None)
@@ -112,7 +114,7 @@ def audit(event, **fields):
     if _agent_sink is not None:
         _agent_sink.emit(event, fields)
         return
-    print(json.dumps({"event": event, "pid": os.getpid(), "at": time.time(), **fields}),
+    print(json.dumps(diagnostic_record(event, {"pid":os.getpid(), **fields})),
           file=sys.stderr, flush=True)
 
 
@@ -179,8 +181,11 @@ REGISTRATION_FIELDS = {"workspaceId", "owner", "subject", "requestedPath", "perm
 
 
 def valid_path(path):
-    return (isinstance(path, str) and path.startswith("/") and path.isprintable()
-            and len(path.encode("utf-8", "surrogatepass")) <= 1024)
+    try:
+        path_policy.canonical_root(path)
+    except (path_policy.InvalidPath, TypeError):
+        return False
+    return True
 
 
 def valid_registration(value):
@@ -210,5 +215,6 @@ def valid_confirmation(reply, registration, files=False):
         if not valid_root_identity(identity):
             return False
         fields.add("rootIdentity")
-    return (set(reply) == fields and valid_path(root)
-            and not root.startswith("//") and posixpath.normpath(root) == root)
+    if set(reply) != fields or not valid_path(root):
+        return False
+    return True

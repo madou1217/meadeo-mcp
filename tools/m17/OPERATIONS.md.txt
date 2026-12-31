@@ -1,0 +1,103 @@
+M17 management operations
+
+Use a separate administrator home and management-audience OAuth grant with the
+management scope. Business calls:read alone never grants status, metrics or audit.
+
+  python3 -B -m meadeo_mcp --home "$ADMIN_HOME" ctl --url "$MCP_BASE" status --json
+  python3 -B -m meadeo_mcp --home "$ADMIN_HOME" ctl --url "$MCP_BASE" calls show --id "$CALL_ID" --include-events
+  python3 -B -m meadeo_mcp --home "$ADMIN_HOME" ctl --url "$MCP_BASE" audit export --call "$CALL_ID" --output "$NEW_PRIVATE_FILE"
+
+GET /api/v1/status and GET /api/v1/metrics return JSON. Requests use the existing
+admin_request authenticated client; do not put credentials in URLs, shell argv,
+logs or reports. Status details paginate with activeAfter, unknownAfter and
+lockWaitingAfter. Each section's total is independent of the page limit.
+
+Ordinary management-audience calls:read grants require the trusted host context
+signature for GET calls/list/events; ctl calls show/list accepts --host-home.
+The original call must match subject, tenant, conversation, target version and
+current device/workspace ACL. The reading grant is independent of the original
+MCP execution grant. An administrative audit role additionally requires the
+management scope and is restricted to its tenant and managed devices.
+
+Diagnostics use pseudonyms generated from a private instance HMAC key. JSON logs
+contain verified operation/correlation metadata; arbitrary user output and raw
+identity, headers, parameters and authorization material are withheld. Audit
+exports report the withheld original/retained/dropped byte counts. Projection
+SHA-256 is for the disclosed projection, not a claim of full source integrity.
+
+server.json accepts a strictly validated observability object. Defaults:
+logDays=7, logBytes=67108864, segmentBytes=8388608, eventDays=7,
+eventBytes=67108864, outputDays=7, outputBytes=67108864,
+callOutputBytes=1048576, accessDays=30, accessBytes=67108864,
+errorWindowSeconds=300, logRetentionSeconds=604800,
+eventRetentionSeconds=604800. Tests shorten actual retention/error windows.
+
+An idle WAL anchor connection stays open for the service lifetime, avoiding
+last-connection WAL recovery races between request and diagnostic connections.
+It is closed after the diagnostic worker drains at shutdown.
+
+A dedicated diagnostic worker wakes after committed mutations and every 60s.
+It rotates only private files named diagnostic-NNNNNNNN.jsonl in its own checked
+0700 directory. It never deletes workspace data, replay/receipt facts, product
+events or lease recovery state. Retained recovery data can therefore continue
+to consume disk; capacity exhaustion is an alert and makes readiness fail,
+not permission to remove uncertain execution evidence. JSON/SSE product history
+continues to use existing 410 semantics if a history is already truncated.
+Diagnostic trimming instead has its own explicit export watermarks.
+
+Metrics are committed event counters since schema-21 migration, queue timestamps
+from retained call history, and connections from retained durable lease history.
+The response identifies each source window. Capacity refusals before admission
+have a real requestId, durable refusal audit and admission_rejected counter.
+Context queues warn at the configured M16 context quota threshold as well as
+the instance quota threshold. No per-call, subject or conversation metric labels are exposed.
+Pre-authentication refusal counts are instance public categories without identity;
+authorized execution counts are tenant/device-manager scoped. Polling and replay
+are not execution. Expiring a recent-error alert does not erase cumulative errors.
+
+An unknown/reconciling side effect requires original-receipt reconciliation or
+manual review. Never blindly replay a write/process because a connection failed.
+A successful call admission or a closed client stream is not proof of execution.
+
+The Linux receipt topology runs the candidate resource server on approved Linux
+22008; its isolated issuer, client and native Mac agents run on Mac, connected by
+registered loopback SSH forwards. This does not claim Linux native agent sandbox
+coverage. Software WebAuthn fmt=none is a protocol fixture, not real hardware.
+
+Release checklist for the operator: review this candidate and evidence; approve
+any production routing separately. No production routes or existing services
+were changed. Any chatgpt.com sign-in/consent must be performed by the user;
+these records do not assert that interaction or a production deployment passed.
+
+Revision 2 corrections: all admitted-tool refusal branches use the shared client
+response redactor/bound; errors carry requestId and nextAction, and a response
+frame rejection reports explicit truncation byte counts. ctl calls list supports
+--workspace, --after and --limit (1..100); includeQueue applies the workspace and
+conversation authorization filter before paging. counts describe authorized_page.
+
+Logs now carry diagnosticSeq. A private cursor.json records the durable emitted
+sequence, segment and offset after log fsync. Startup reconciles retained log
+records with this cursor, including the fsync-before-cursor crash window. Old
+envelopes are matched to stable committed fields; unmapped legacy history is
+marked incomplete. An incomplete final line is removed with a visible byte-count
+marker. Complete corrupt records fail readiness rather than being silently
+removed. Every selected segment is capacity-checked, including existing later
+segments, and every log/cursor file is a single-link owner-private regular file.
+The controlled crash marker exists only in the acceptance entry wrapper; it does
+not modify business admission, execution, acknowledgement or result production.
+
+The revision-2 final metrics receipt also denies writes to the disposable
+diagnostic directory (0500, restored to 0700) and actually exceeds a 128-byte
+projection quota with an offline queued call. Both conditions return readiness
+503 and recover to 200, while protected status identifies the diagnostic alert.
+The public readiness response contains only a health conclusion. A quota does
+not authorize pruning nonterminal diagnostic evidence or protected recovery data.
+
+Long acceptance fixtures use the product's existing OAuth refresh-token flow,
+with the original identity/resource binding and scopes checked before and after
+renewal. Rotated credentials for clones of that same consent are saved through
+the checked private-store API; host keys and target confirmations remain intact.
+The receipt exposes only renewal metadata. No access-token TTL or authorization
+policy is increased to make a fixture pass. The twenty conversation lanes are
+exercised with four acceptance workers; this does not assert twenty simultaneous
+native dispatches.

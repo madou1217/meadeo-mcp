@@ -1,4 +1,8 @@
-"""Wire contract for owned, pipe-only process sessions (not an OS sandbox)."""
+"""Wire contract for owned, pipe-only process sessions.
+
+M16 device execution is confined by the verified OS sandbox; cwd is only a
+workspace-relative starting directory and is never a security boundary.
+"""
 from .agent_protocol import identifier
 from .file_tools import PATH, FileError, parts, schema, valid_args as validate
 

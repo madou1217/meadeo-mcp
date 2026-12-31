@@ -1,0 +1,255 @@
+{
+  "requirement": "req_8c60dafc464bd34b",
+  "revision": 1,
+  "stage": "do",
+  "localDate": "2026-12-17",
+  "platform": "Darwin arm64",
+  "version": "0.2.0a2",
+  "input": {
+    "commit": "fbf7b1e777ab0b6e362d0c149e52cec2b7e64bc8",
+    "tree": "b51241af699202113ff8b640fc0c246d57563dd0",
+    "baseline": "b4006d657c34799f33fca0a535ade8c3633be9c6",
+    "commonParent": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+    "sources": {
+      "M20": {
+        "source": "a15be6e8f41cdfd4aeceb04eb875c48481aca0f0",
+        "receipt": "1d9f0d81f0c030f228aa06d8a3594138e6fa49d0",
+        "tree": "28ae9974e5f61b552f46cdfc59b6c69c360edad5"
+      },
+      "M21": {
+        "source": "1d0efcef2a260e15db212f9e62c3e03d0e312b9b",
+        "receipt": "e0010a770a4f144370205ac412c0b2430fc150c7",
+        "tree": "75e5f77d79e10b618a3726ff925f1a5eb3009321"
+      },
+      "M22": {
+        "source": "b4006d657c34799f33fca0a535ade8c3633be9c6",
+        "receipt": "d76530fa47cda8014541203f6d5e8501e6d58cd0",
+        "tree": "998c9765a63caca0ec4100def56f946b0871c353"
+      },
+      "M23": {
+        "source": "d5d8ba89b0bc77b082782e74fee088cee550232d",
+        "receipt": "dc4e789a45da1ca6812e52ea4257719fae70612f",
+        "tree": "9ee83e84bf60352f2dc1184f681218ea453b8b77"
+      }
+    },
+    "filesMatchedBytesAndModes": 160,
+    "missing": 0,
+    "extraBeforeReport": 0,
+    "changedFromM22": 17,
+    "untrackedProductPathsRelativeToIndex": 7,
+    "reviewedM20AndM21FilesExact": 4,
+    "m23ProductDeltaFromReviewed": [
+      "README.md",
+      "package_plugin.py"
+    ],
+    "historicalSiblingReportsImported": false
+  },
+  "release": {
+    "manifest": "manifest.json",
+    "manifestSha256": "70e0ca7483f9361e1d3666338aa7990f8a622290cf3389d49b6fae08c1af9309",
+    "archives": {
+      "meadeo_mcp-0.2.0a2-py3-none-any.whl": {
+        "bytes": 113334,
+        "sha256": "5098a5ed620d2b1ad68c5b3e05c27ad6afcb026b9f929a87b94fc15dc2c325ba"
+      },
+      "meadeo_mcp-0.2.0a2.tar.gz": {
+        "bytes": 167350,
+        "sha256": "b899a400bd05c6092984b2aa9c28e89c7bafd3a2f7304c3119d28b41c605aa27"
+      }
+    },
+    "buildSha": "9bf636f94d38a6885b39f491fd3a514ee1c99ff1aa2fbc408d27d4639abf35cb",
+    "versions": {
+      "python": "3.13.18",
+      "uv": "0.12.7",
+      "node": "26.15.0",
+      "mcp": "2.3.0",
+      "mcp-types": "2.3.0",
+      "encodeurl": "2.0.3",
+      "oidc-provider": "9.16.0"
+    },
+    "buildPath": "Fresh sdist, verified bytes, uv built-in build-backend build-wheel from that sdist. No reused release.",
+    "sdistFiles": 58,
+    "sdistLocksIssuerPluginFiles": [
+      2,
+      6,
+      5
+    ],
+    "sdistMetadata": "Original pyproject byte-identical; normalized TOML semantically identical.",
+    "wheelRecordFiles": 42,
+    "wheelDirectoryEntries": 4,
+    "installedSourcesMatch": 37,
+    "entryPoint": "meadeo-mcp = meadeo_mcp.cli:main",
+    "legacyInstallEntries": 0,
+    "sourceExternalInstall": true,
+    "dualLockMediaWheels": 29,
+    "pipCheckPackages": 30,
+    "npmProductionPackagesLockedAndVerified": 40,
+    "npmInstall": "ci offline, scripts disabled, omit dev; only integrity-checked original cached tarballs copied into private cache"
+  },
+  "operationalNotes": [
+    "Input path comparison initially tripped on Git quoted paths; NUL-delimited verification passed.",
+    "Direct uv build --wheel from sdist exited 2: ModuleNotFoundError: No module named 'uv_build'. Used same-version built-in backend; no download or product edit.",
+    "First sdist check did not account for normalized pyproject.toml and pyproject.toml.orig; verified both explicitly. First RECORD check counted four ZIP directories as files; verified directories separately.",
+    "First npm ci stopped before config resolution: double-loading config \"/dev/null\" as \"global\", previously loaded as \"user\". Distinct empty config locations resolved it before installation."
+  ],
+  "loopback": {
+    "processes": [
+      {
+        "role": "issuer-default",
+        "loopbackOnly": true,
+        "exit": 0,
+        "groupGone": true
+      },
+      {
+        "role": "issuer-registration",
+        "loopbackOnly": true,
+        "exit": 0,
+        "groupGone": true
+      },
+      {
+        "role": "issuer-restarted",
+        "loopbackOnly": true,
+        "exit": 0,
+        "groupGone": true
+      },
+      {
+        "role": "mcp",
+        "loopbackOnly": true,
+        "exit": 0,
+        "groupGone": true
+      }
+    ],
+    "requests": [
+      {
+        "method": "initialize",
+        "http": 200,
+        "protocol": "2025-03-26"
+      },
+      {
+        "method": "notifications/initialized",
+        "http": 202,
+        "protocol": "2025-03-26"
+      },
+      {
+        "method": "initialize",
+        "http": 200,
+        "protocol": "2025-11-25"
+      },
+      {
+        "method": "notifications/initialized",
+        "http": 202,
+        "protocol": "2025-11-25"
+      },
+      {
+        "method": "server/discover",
+        "http": 200,
+        "protocol": "2026-07-28"
+      },
+      {
+        "method": "tools/list",
+        "http": 200,
+        "protocol": "2026-07-28"
+      },
+      {
+        "method": "tools/call",
+        "http": 200,
+        "protocol": "2026-07-28"
+      },
+      {
+        "method": "tools/call",
+        "http": 401,
+        "protocol": "2026-07-28"
+      }
+    ],
+    "schema": 9,
+    "defaultRegistrationHttp": 404,
+    "registrationHttp": 201,
+    "doctor": {
+      "ready": true,
+      "instanceBuildResourceIssuerMatch": true,
+      "sameDatabase": true
+    },
+    "preview": {
+      "memberCount": 4,
+      "zipWritten": false,
+      "sha256": "e819202218be35511e0054cf6ef532d02da07ba50ae1cf14500d7b4c252fbc49",
+      "clientMode": "provided",
+      "scope": "devices:read",
+      "preflight": {
+        "http": 303,
+        "locationCount": 1,
+        "exact": true,
+        "matchedState": true,
+        "matchedIssuer": true,
+        "loginRequired": true,
+        "code": false
+      },
+      "defaultScopes": [],
+      "tokenAuth": "none"
+    },
+    "refusals": {
+      "wrongCallback": {
+        "http": 400,
+        "redirect": false,
+        "code": false,
+        "archive": false
+      },
+      "unregistered": {
+        "http": 400,
+        "redirect": false,
+        "code": false,
+        "archive": false
+      }
+    },
+    "nativeBrowser": {
+      "loginForms": 1,
+      "consents": 1,
+      "realCallback": true,
+      "S256": true
+    },
+    "login": {
+      "freshDistinctSubjectMatch": true,
+      "signedSubject": true,
+      "authorizationCodeExchanged": true,
+      "businessScopes": [
+        "devices:read"
+      ]
+    },
+    "tools": [
+      "get_device_info",
+      "list_devices",
+      "server_info"
+    ],
+    "serverInfoMatches": true,
+    "revocation": {
+      "refreshAndAccessRevoked": true,
+      "replayHttp": 401,
+      "sameRequestAndToken": true,
+      "beforeNaturalExpiry": true,
+      "positiveExecutions": 1,
+      "replayExecutions": 0,
+      "matchedRefusal": true
+    },
+    "runtimePassed": true,
+    "forbiddenDestinationsAttempted": 0,
+    "portsRebindable": [
+      true,
+      true,
+      true
+    ],
+    "connectionEvidence": "Operation process guarded DNS and connects to assigned IPv4 loopback ports only. Each service listener checked by PID. Anonymous preflight followed no redirect. No system browser, remote deployment or external callback. Not a host-wide packet capture."
+  },
+  "cleanup": {
+    "privateRolesBuildCacheAndInstallationRemoved": true,
+    "operationProcessExited": 0,
+    "deliveryFilesOnly": 3,
+    "allSourcePathsAndModesUnchanged": true,
+    "onlyWorkspaceAddition": "reports/m25-native.json",
+    "gitIndexAtM22": true
+  },
+  "scopeLimits": [
+    "Local release candidate and loopback preflight only; login_required is not user authorization.",
+    "No remote ZIP, external TLS or public issuer qualification; no real ChatGPT login, installation, publication or traffic switch (M11/M12).",
+    "No device, terminal or file operations, real accounts or data; no session isolation or client matrix acceptance. M6/M14/M16 and later gates unchanged. No Git submission or approval."
+  ]
+}

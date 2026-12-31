@@ -1,0 +1,273 @@
+{
+  "requirement": "req_c6e9bc8a7adcefc0",
+  "revision": 19,
+  "stage": "do",
+  "completedUTC": "2026-12-17T13:57:12.914318+00:00",
+  "version": "0.2.0a3",
+  "release": "Local unpublished Darwin arm64 candidate. Pending independent review.",
+  "source": {
+    "fixedInput": "3bbb0a1f5c106fc74d5b32e76db8e68a3865159f",
+    "tree": "8c9db0550a99d092739ce76d78c02c8116cd1f9f",
+    "onlyParentM25": "9710de34531e40475c15f475e4c406961e9a86fb",
+    "m25Receipt": "55dca4fcab9b196c57030de2868db70d5ec91fbc",
+    "publishedRefAndPeeledReceiptMatch": true,
+    "entryPathsAndModesVerified": 173,
+    "extraPathsAtEntry": [],
+    "m25DeltaAtEntry": 29,
+    "identity": "Current native dispatch retained. Local account reference present; no independent model, effort or tier claim. No settings changed.",
+    "historicalRelease": "M25 report, R1-R8 reports and all three locks preserved unchanged; historical archives not reopened."
+  },
+  "changedInputSha256": {},
+  "staticReview": {
+    "inputCarriage": "Fixed checkpoint already carries the R11 six-file partial fixes. All 173 checkpoint paths match the working tree by content and Git mode, with no extra product path. No further product edit was needed.",
+    "startupOrder": "httpd.py validates configured TLS material, strict settings and the local introspection binding before opening SQLite or entering writable call recovery. store.migrate parses settings and reads/validates introspection.json before private-directory creation or database migration for OAuth-configured homes. Invalid private configuration or binding therefore fails before journal recovery or call-state changes.",
+    "tlsPortType": "server/oauth.py compares transport bindings with exact type equality and provision.py check_transport does the same, so boolean or float bind ports are rejected consistently; provision also validates before publication. Existing distinct leaf-certificate fingerprints and exact credential bindings remain enforced.",
+    "managementAudience": "oauth.py management_path validates the wire spelling without normalization: incomplete or ambiguous escapes, dot segments, control/delimiter escapes and encoded regular path characters are rejected, while canonical %HH escapes for non-pchar values and one trailing slash remain distinct exact audiences. config.py requires adminAudience to equal origin plus management_path(raw path), preserving M25 /management:v1 and /management:v1/ without stripping or redirecting.",
+    "preservedGates": "Default HTTP loopback, explicit OAuth TLS mode, independent issuer and resource origins, Host/Origin/Forwarded handling, exact resource and scope matching, SDK validation and controlled-registration delegation policies remain unchanged from the fixed input.",
+    "negativeBoundary": "Malformed private policies, cross-runtime decoding corner cases and unexercised management spellings were checked by source only. Default registration disabled was confirmed from provisioned configuration rather than a separate live /reg refusal; HTTPS doctor and archive preview were not separately run. No fault injection or synthetic response was used."
+  },
+  "build": {
+    "python": "3.13.18",
+    "uv": "0.12.7 bundled backend, offline/no-config/no-cache",
+    "node": "26.15.0",
+    "openssl": "3.5.10",
+    "wheelFromExtractedFinalSdist": true,
+    "lockSha256": {
+      "locks/m0/sdk.txt": "4124f01d2135004efb647fa7e488731f5baf05a7cc6b7598fea0c086719ea0ab",
+      "locks/m4/websockets.txt": "7121c777d4260672f95a481a48c43211bd6fa6f5a76c9e4155b987ee73b08f7c",
+      "deploy/m3-issuer/package-lock.json": "c2b333cc6aa80aa37e2a2173c716a4507c7acfa6abe4e287cd8cf5c74dd022df"
+    },
+    "lockedWheelMediaVerified": 29,
+    "offlineProductionNpmPackages": 40,
+    "pipCheck": true,
+    "wheelRecordDigestsAndLengthsVerified": 43,
+    "pythonFilesIdenticalInTreeSdistWheelAndInstall": 38,
+    "onlyEntry": "meadeo-mcp = meadeo_mcp.cli:main",
+    "pythonBuildSha": "f25078cd55ecf79d2e091c084ac1ea9a11d3419bbe3f7e508498665e95c8f226",
+    "archives": {
+      "meadeo_mcp-0.2.0a3-py3-none-any.whl": {
+        "bytes": 118456,
+        "files": 43,
+        "sha256": "8ebde8e3e45748d86f1a40d8808026a9df3472b6028672d5955d57e4e0cbb375"
+      },
+      "meadeo_mcp-0.2.0a3.tar.gz": {
+        "bytes": 180175,
+        "files": 60,
+        "sha256": "87c375ee051603f061ec6620e54e21b765922b2868786ed9f697cf641d00b88c"
+      }
+    },
+    "manifestLocation": "tls/r1987/manifest.json",
+    "manifestSha256": "1c7bcca005cdbac24fb2c5d1dcdf1cd72bdd4ddb3753ce8bc89da719ceaf644e",
+    "members": "Regular members by relative path with bytes and SHA-256; sdist paths relative to archive root. 103 combined archive members verified; final directory contains only manifest, wheel and sdist."
+  },
+  "live": {
+    "http": {
+      "ready": 200,
+      "issuerDiscovery": 200,
+      "issuerAndResourceSameLoopback": true,
+      "pkce": "S256",
+      "adminAudiencePath": "/management%20v1/",
+      "adminChallenge": 401,
+      "challengeResourceMetadataExact": true,
+      "exactEncodedTrailingSlashMetadata": 200,
+      "unslashedEncodedMetadata": 404,
+      "formalNativeLogin": true,
+      "businessScopes": [
+        "devices:read"
+      ],
+      "rpcTools": [
+        "get_device_info",
+        "list_devices",
+        "server_info"
+      ],
+      "adminLogin": true,
+      "adminScope": "admin:manage",
+      "adminConfigGetLogLevel": true,
+      "doctor": true,
+      "portsRebound": 2
+    },
+    "transport": {
+      "tls": [
+        "TLSv1.3",
+        "TLSv1.3"
+      ],
+      "independentLeafCertificates": true,
+      "distinctPublicKeys": true,
+      "loopbackIpSAN": true,
+      "verifiedChainAndHostname": true,
+      "untrustedChain": "refused",
+      "plaintext": "closed without HTTP response",
+      "restartTLS": "TLSv1.3"
+    },
+    "registration": {
+      "defaultDisabledInConfig": true,
+      "enabledPolicyReuse": true,
+      "enabledPolicyValidationExit": 0,
+      "configUnchangedOnReuse": true,
+      "sameDatabase": true,
+      "register": 201,
+      "registerRedirectGrantAndClientExact": true,
+      "wrongHostResource": 403,
+      "wrongHostIssuer": 403,
+      "forwardedResource": 403,
+      "forwardedIssuer": 403,
+      "wrongOriginResource": 403,
+      "anonymousMCP": 401,
+      "challengeResourceMetadataExact": true,
+      "resourceMetadata": 200,
+      "resourceAndIssuerExact": true,
+      "promptNoneExactCallback": "login_required; exact .invalid callback and state checked, not followed",
+      "portsRebound": 2
+    },
+    "native": {
+      "pkce": "S256",
+      "formalLogin": true,
+      "callbackTransport": "HTTP loopback",
+      "browserProxyScope": "in-process user agent restricted to the two loopback HTTPS origins and native HTTP callback",
+      "subjectMatched": true,
+      "businessScopes": [
+        "devices:read"
+      ],
+      "initialize": 200,
+      "handshakeVersion": "2025-11-25",
+      "notifications/initialized": 202,
+      "tools/list": 200,
+      "tools": [
+        "get_device_info",
+        "list_devices",
+        "server_info"
+      ],
+      "tools/call": 200,
+      "server/discover": 200,
+      "serviceIdentityMatched": true,
+      "formalRevoke": true,
+      "revokedLocally": true,
+      "expired": false,
+      "newRequestBeforeExpiry": 401,
+      "portsRebound": 2
+    },
+    "wrongSAN": {
+      "provisionExit": 1,
+      "specificMismatch": true,
+      "issuerConfig": false,
+      "serverPrivateBinding": false,
+      "issuerDatabase": false
+    }
+  },
+  "firstErrors": [
+    {
+      "where": "offline build backend",
+      "observed": "First build attempt selected /opt/homebrew/bin/uv 0.9.8 instead of the required offline backend.",
+      "resolution": "Rebuilt with /Users/model/.local/bin/uv 0.12.7 using --offline --no-config --no-cache; all archive and installed-member checks then passed."
+    },
+    {
+      "where": "prompt=none pre-registration probe",
+      "observed": "First probe included nonce without openid scope and received invalid_request at the exact .invalid callback.",
+      "resolution": "Request-parameter mistake under OIDC policy, not a product defect. Corrected to scope=devices:read without nonce; expected 303 login_required to the exact callback, not followed."
+    }
+  ],
+  "cleanup": {
+    "runs": [
+      {
+        "name": "HTTP compatibility",
+        "roles": 2,
+        "exits": [
+          [
+            0,
+            true
+          ],
+          [
+            0,
+            true
+          ]
+        ]
+      },
+      {
+        "name": "initial HTTPS and controlled-registration provisioning",
+        "roles": 2,
+        "exits": [
+          [
+            0,
+            true
+          ],
+          [
+            0,
+            true
+          ]
+        ]
+      },
+      {
+        "name": "same-database registration restart",
+        "roles": 2,
+        "exits": [
+          [
+            0,
+            true
+          ],
+          [
+            0,
+            true
+          ]
+        ]
+      },
+      {
+        "name": "HTTPS native login and revoke",
+        "roles": 2,
+        "exits": [
+          [
+            0,
+            true
+          ],
+          [
+            0,
+            true
+          ]
+        ]
+      },
+      {
+        "name": "final prompt=none and shutdown",
+        "roles": 2,
+        "exits": [
+          [
+            0,
+            true
+          ],
+          [
+            0,
+            true
+          ]
+        ]
+      }
+    ],
+    "serviceExits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "groupsGone": 10,
+    "distinctPortsRebound": 4,
+    "ownedScratchRemoved": true,
+    "privateFilesScrubbed": 52,
+    "remaining": [
+      "manifest.json",
+      "meadeo_mcp-0.2.0a3-py3-none-any.whl",
+      "meadeo_mcp-0.2.0a3.tar.gz"
+    ],
+    "keychainModified": false
+  },
+  "finalComparison": {
+    "unchangedInputFiles": 173,
+    "changedInputFiles": 0,
+    "allGitModesUnchanged": true,
+    "onlyAddedPath": "reports/m26-https-r9.json",
+    "packagedProductChangesMatchFinalSdist": true
+  },
+  "boundary": "Local loopback only. No public DNS or tunnel, external callback visit, ChatGPT authorization, real account, browser, device or private-tool operation, frontend, conversation or terminal acceptance, AWS, Git write, submission, publication or approval. Live HTTP used the canonical encoded trailing-slash management path /management%20v1/; literal /management:v1/ was verified statically, not live. M11/M16/M19/M12 remain separate."
+}

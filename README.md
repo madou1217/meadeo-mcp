@@ -1,55 +1,56 @@
-# Meadeo MCP
+# Meadeo MCP · 自研本机版
 
-**2026-12-03 实测**：公网 `mcp.meadeo.com/mcp` 和 OAuth 发现端点均返回 404。本仓库在 Mac 回环环境运行自有 server 与 agent。旧设备仍可使用 AgentDock 接入命令。M0 交付的是[架构决策](docs/M0-architecture.md)、[协议与版本锁](docs/M0-protocol.md)、[接口与迁移契约](docs/M0-target-contract.md)以及[路由观测与切流门禁](docs/M0-rollout.md)，待独立 Review。
+这里交付的是 **Meadeo 服务端、Mac 设备端、授权客户端和管理工具**。服务端接收 MCP 请求，按授权主体和工作区派发给主动连接的 Mac 设备端。设备端不需要入站监听。两端来自同一个 Python 安装包，不需要第三方设备代理、旧网关或旧账号。标准协议库与独立的 OAuth 授权服务仍使用开源依赖。
 
-> **2026-09-17 连接更新：**ChatGPT 的 Meadeo MCP 应用已实际创建并完成 OAuth，已修复认证后 `invalid Host header` 造成的 403，原生工具发现通过。实际 Mac 工具执行和本轮会话切换仍需独立确认。详见 [ChatGPT 连接状态](docs/chatgpt-connection-status.md)。
+这是本机候选，不是 ChatGPT 已接入的声明。没有预置公网地址。不要将回环地址填到远程客户端，也不要把既有域名、旧登录页或 `401` 当作服务身份的证明。
 
+## 安装与识别
 
-旧部署在 AWS 运行 NexusDock，设备端使用 AgentDock。下方列出其管理地址和 MCP 地址。
+以下只安装本机候选 `0.2.0a3`。先从可信交付人取得同一批 wheel、sdist、独立的摘要清单、两份锁所需的 wheel 介质；核对两份归档的文件名、大小和 SHA-256。仅版本号相同不能说明来自同一批。自研 CLI、服务和设备端由 wheel 提供；标准 MCP SDK `2.3.0`、WebSocket 库 `websockets 17.4` 和授权服务的 `oidc-provider 9.16.0` 是独立开源依赖，不是自研组件。
 
-**管理后台：** https://mcp.meadeo.com/login  
-**MCP 地址：** `https://mcp.meadeo.com/mcp`
+在源码目录**之外**操作。设置 `DIST_DIR`、`WHEELHOUSE` 为已核对的本地介质绝对路径，`PRIVATE_PARENT` 为当前用户独占的可信 Mac 本地目录（祖先不可被组或其他用户写入，不经过符号链接）。使用 CPython 3.13.18 和 uv 0.12.7；以下任一步失败即停止。只从 sdist 取两份锁、七个 issuer 部署文件和五个插件文件，不解出 Python 包、不在源码根目录启动命令。
 
-[完整操作手册](docs/操作手册.md) · [平台与验收矩阵](docs/平台与验收.md) · [安全说明](SECURITY.md) · [自动测试](https://github.com/madou1217/meadeo-mcp/actions)
-
-## 本机自有服务
-
-Mac 正式服务与自有 agent 使用同一个 CPython 3.13 环境，需按 SDK 和 WebSocket 两份锁安装。已有 M3 实例先停止自己的服务进程，保留角色目录，安装依赖后执行迁移。参见[环境安装、升级、设备配对与在线查询](docs/M4-agent.md)。
-
-M13 的 workspace 搜索使用 V9 存储。升级时先运行 `server migrate`。Mac agent 需要已安装的 `rg`，可从 `/opt/homebrew/bin` 或 `/usr/local/bin` 等系统程序目录发现。客户端需有 `files:read` 和已确认的 workspace 读权限。用 `start_search` 启动文件名或内容搜索，再将响应中的 `search_id`、`nextCursor` 传给 `get_more_search_results`。同一游标可重读。按 `hasMore` 翻页，按 `searchState` 和 `reason` 判断扫描结局。用 `list_searches` 查看当前 workspace 的会话，以 `stop_search` 取消运行中的搜索。终态页保留 120 秒。
-
-M3 在 Mac 上通过自托管 OAuth/OIDC issuer 分别授权 MCP 客户端和管理员。部署、登录、刷新、撤销与验收命令见[本机 OAuth 操作说明](docs/M3-oauth.md)。
-
-M2 的回环服务通过 MCP 2026-07-28 提供发现、工具列表和 `server_info`。启动、签发五分钟测试授权和使用 `rpc` 的命令见[本机 MCP 操作说明](docs/M2-local-mcp.md)。
-
-## 接入旧 AgentDock 设备
-
-安装 Python 3.10+，下载并解压本仓库，进入目录。Mac / Linux：
-
-```bash
-python3 meadeo.py setup --name my-device --autostart
+```sh
+set -eu
+umask 077
+: "${DIST_DIR:?set release directory}" "${WHEELHOUSE:?set local wheel directory}" "${PRIVATE_PARENT:?set private parent}"
+RUN_DIR="$(mktemp -d "$PRIVATE_PARENT/meadeo.XXXXXXXX")"
+cd "$RUN_DIR"
+REL=meadeo_mcp-0.2.0a3
+export RUN_DIR ENV_DIR="$RUN_DIR/venv" ISSUER_DIR="$RUN_DIR/$REL/deploy/m3-issuer"
+export PLUGIN_DIR="$RUN_DIR/$REL/deploy/chatgpt"
+unset PYTHONPATH PYTHONHOME
+for item in locks/m0/sdk.txt locks/m4/websockets.txt deploy/m3-issuer/issuer.mjs \
+    deploy/m3-issuer/direct-tls.mjs deploy/m3-issuer/registration.mjs deploy/m3-issuer/storage.py deploy/m3-issuer/provision.py \
+    deploy/m3-issuer/package.json deploy/m3-issuer/package-lock.json deploy/chatgpt/README.md \
+    deploy/chatgpt/package_plugin.py deploy/chatgpt/plugin.json deploy/chatgpt/assets/meadeo.png \
+    deploy/chatgpt/skills/meadeo-devices/SKILL.md; do
+  tar -xzf "$DIST_DIR/$REL.tar.gz" "$REL/$item"
+done
+uv --offline --no-config --no-cache venv --python python3.13 "$ENV_DIR"
+. "$ENV_DIR/bin/activate"
+uv --offline --no-config --no-cache pip install --python "$ENV_DIR/bin/python" --no-index \
+  --find-links "$WHEELHOUSE" --only-binary :all: --require-hashes \
+  -r "$REL/locks/m0/sdk.txt" -r "$REL/locks/m4/websockets.txt"
+uv --offline --no-config --no-cache pip install --python "$ENV_DIR/bin/python" --no-index --no-deps \
+  "$DIST_DIR/$REL-py3-none-any.whl"
+uv --offline --no-config --no-cache pip check --python "$ENV_DIR/bin/python"
+meadeo-mcp build-info
 ```
 
-Windows PowerShell：`py -3 meadeo.py setup --name my-pc --autostart`。
-先在后台生成一次性配对码，再按终端提示输入；工具不读取管理员密码。
+记录并在后续终端复用 `RUN_DIR`、`ENV_DIR`、`ISSUER_DIR`，进入同一个 `RUN_DIR` 并激活同一个环境，不另建环境。`build-info` 是 Python 源码摘要，不是归档摘要。
 
-## 验收
+1. 按[本机授权说明](docs/M3-oauth.md)创建专用角色目录、配置两个回环端口、初始化 issuer 并执行 `server migrate`，再分别启动 issuer 和 `server serve`。授权服务需要 Node.js，部署文件来自上面同版 sdist，不在 wheel 中。不要复用其他项目或账号的数据目录。
+2. 用部署时**独立确认**的地址执行 `meadeo-mcp doctor --url http://127.0.0.1:18977 --issuer http://127.0.0.1:18979`。命令不读令牌，只比对本地 Python 构建、就绪状态、存储版本、MCP 资源、issuer 和 S256 发现信息。它不能证明授权成功或设备在线。
+3. 按[首登用途表](docs/M3-oauth.md#首次登录先选用途再授权一次)为本次全部操作选最小权限，每个所需角色在独立 home 中只登录一次。对于具备设备或文件权限的用户，`meadeo-mcp --home "$CLIENT_HOME" rpc --url "$MCP_BASE" --method tools/list` 显示当前授权可见的工具。
+4. 按[设备配对说明](docs/M4-agent.md)签发一次性配对文件，执行 `agent pair` 和 `agent run`。经 `list_devices` 选定设备，用 `get_device_info` 核对目标。只对显式登记、已确认且授予相应权限的工作区操作。复用首登选定的文件权限，不在登记工作区时再登录。
 
-```bash
-python3 meadeo.py doctor
-python3 meadeo.py verify-local
-python3 meadeo.py token
-python3 meadeo.py verify --node NODE_ID --workdir /absolute/test/directory --report reports/local-acceptance.json
-```
+搜索需要设备上安装 `rg`。用 `start_search` 开始，按 `hasMore` 和 `nextCursor` 调用 `get_more_search_results`，以 `searchState` 和 `reason` 判断结果，或用 `stop_search` 取消。终态页保留 120 秒。
 
-未提供节点和目录的 `verify` 只发现设备，会返回未完成，不能当成读写验收。ChatGPT 原生连接器需要另行实测。
+## 连接客户端
 
-## 本次迭代
+启用 OAuth 的独立回环实例可处理 `2025-03-26` 和 `2025-11-25` 握手，原生 CLI 使用 `2026-07-28`。不同版本使用各自的请求格式。协议不匹配应停止排查，不通过改头重试或降级。默认只启动本机原生授权；如需核对受控预登记的客户端，见[授权部署](docs/M3-oauth.md#受控预登记)和[只读插件](deploy/chatgpt/README.md)。不要把已启动的本机实例暴露到公网。
 
-六种桌面 OS/CPU 的固定版本安装、SHA-256 校验和防路径穿越解压；用户级常驻服务；HTTP/SSE 与 stdio 适配；文件读写、同步命令、异步会话与隔离网关验收；跨平台 CI；日志轮转与私密配置。
+## 交付边界
 
-CI 使用一次性账户、容器和设备，不连接生产站点，不存储生产凭据。生产公网报告与隔离网关报告分别保存，不能互相代替。
-
-手机和平板作为网页控制端，不等于能读取整个手机系统。支持范围和未验收项见平台矩阵。
-
-本仓库自己的代码采用 MIT；依赖软件保留各自许可证，未复制或重新许可 NexusDock 服务端源码。
+设备、登录和工作区权限不能替代同账号多对话隔离。本版本不提供远程终端，不作为多会话并发写入、公网握手或公开插件的验收依据。正式接入还要验证受信会话、HTTPS 授权回调、目标用户的原生工具调用和撤权。[安全边界](SECURITY.md)

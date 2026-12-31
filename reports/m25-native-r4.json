@@ -1,0 +1,166 @@
+{
+  "revision": 4,
+  "requirement": "req_8c60dafc464bd34b",
+  "stage": "do",
+  "platform": "Darwin/arm64",
+  "version": "0.2.0a2",
+  "fixedInput": "f08db47b84e0672d72f7a865cdfb28ff7728e3d3",
+  "baselinePaths": 163,
+  "commonBase": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+  "sources": {
+    "M20": {
+      "source": "a15be6e8f41cdfd4aeceb04eb875c48481aca0f0",
+      "receipt": "1d9f0d81f0c030f228aa06d8a3594138e6fa49d0"
+    },
+    "M21": {
+      "source": "1d0efcef2a260e15db212f9e62c3e03d0e312b9b",
+      "receipt": "e0010a770a4f144370205ac412c0b2430fc150c7"
+    },
+    "M22": {
+      "source": "b4006d657c34799f33fca0a535ade8c3633be9c6",
+      "receipt": "d76530fa47cda8014541203f6d5e8501e6d58cd0"
+    },
+    "M23": {
+      "source": "d5d8ba89b0bc77b082782e74fee088cee550232d",
+      "receipt": "dc4e789a45da1ca6812e52ea4257719fae70612f"
+    }
+  },
+  "changes": {
+    "product": "deploy/chatgpt/package_plugin.py",
+    "sha256": "b1fa967bc207795fb9fc4817f2282460f5ee54855345c6bee8e530b6d7eac46e",
+    "description": "Guard absent or closed standard input before descriptor access. No additional catch, fallback, or manual change."
+  },
+  "artifacts": {
+    "meadeo_mcp-0.2.0a2-py3-none-any.whl": "5098a5ed620d2b1ad68c5b3e05c27ad6afcb026b9f929a87b94fc15dc2c325ba",
+    "meadeo_mcp-0.2.0a2.tar.gz": "550de5b45f2f57f185970f9811611391da570f78139aa34b9335f94caf611731"
+  },
+  "manifestSha256": "d798ccbf9428f580f2b5e3d6ff73a324d62281c23b36aafc599303c291d7a5fe",
+  "pythonBuildSha256": "9bf636f94d38a6885b39f491fd3a514ee1c99ff1aa2fbc408d27d4639abf35cb",
+  "build": {
+    "buildBackend": "uv 0.12.7",
+    "installedNodeProduction": 40,
+    "installedPythonDependencies": 29,
+    "installedPythonSourceFiles": 37,
+    "packagePluginSha256": "b1fa967bc207795fb9fc4817f2282460f5ee54855345c6bee8e530b6d7eac46e",
+    "pythonMedia": 29,
+    "sdistFiles": 58,
+    "wheelFromExtractedSdist": true,
+    "wheelRecordRows": 42,
+    "python": "3.13.18",
+    "node": "26.15.0",
+    "pythonDependencyCheck": true,
+    "isolatedOfflineInstall": true,
+    "npmOfflinePrivateCache": true,
+    "sdistOriginalConfigByteMatched": true,
+    "sdistNormalizedConfigEquivalent": true,
+    "productEntryPoints": 1
+  },
+  "runtime": {
+    "refusals": {
+      "preview-local-closedFd": {
+        "exit": 1,
+        "emptyStdout": true,
+        "genericOnly": true,
+        "noZip": true
+      },
+      "preview-local-emptyPipe": {
+        "exit": 1,
+        "emptyStdout": true,
+        "genericOnly": true,
+        "noZip": true
+      },
+      "candidate-https-closedFd": {
+        "exit": 1,
+        "emptyStdout": true,
+        "genericOnly": true,
+        "noZip": true
+      },
+      "candidate-https-emptyPipe": {
+        "exit": 1,
+        "emptyStdout": true,
+        "genericOnly": true,
+        "noZip": true
+      }
+    },
+    "stops": [
+      {
+        "role": "issuer-first",
+        "exit": 0,
+        "groupGone": true
+      },
+      {
+        "role": "mcp",
+        "exit": 0,
+        "groupGone": true
+      },
+      {
+        "role": "issuer-restarted",
+        "exit": 0,
+        "groupGone": true
+      }
+    ],
+    "previews": {
+      "registered": {
+        "exit": 0,
+        "archiveWritten": false,
+        "members": 4,
+        "sha256": "0688ff34c07dbc731988e22322aa5ef064696187e135e2a6ca60e1fe81d11090",
+        "exactCallbackStateIssuerChecked": true,
+        "anonymousOutcome": "login_required"
+      },
+      "callbackMismatch": {
+        "exit": 1,
+        "genericOnly": true,
+        "archiveWritten": false
+      },
+      "unregistered": {
+        "exit": 1,
+        "genericOnly": true,
+        "archiveWritten": false
+      }
+    },
+    "registrationStatus": 201,
+    "sameDatabase": true,
+    "readyIdentityMatched": true,
+    "localCallback": true,
+    "native": {
+      "signedSubjectMatched": true,
+      "onlyDeviceRead": true,
+      "resourceMatched": true,
+      "pkceS256": true
+    },
+    "handshake": {
+      "initialize": 200,
+      "notifications/initialized": 202,
+      "tools/list": 200,
+      "tools/call": 200
+    },
+    "toolCount": 3,
+    "serverInfoMatched": true,
+    "modernDiscovery": 200,
+    "nativeRevoked": true,
+    "afterRevoke": 401,
+    "beforeExpiry": true,
+    "allGroupsGone": true,
+    "portsRebindable": 2,
+    "runtimeComplete": true
+  },
+  "cleanup": {
+    "temporaryTreeRemoved": true,
+    "privateRegistrationDatabaseRemoved": true,
+    "registeredClientLoginAttempted": false,
+    "remainingReleaseFiles": 3,
+    "separateClientRevocationEndpointForRegistrationUsed": false
+  },
+  "networkEvidence": "Only verified IPv4 loopback listeners and reviewed same-origin endpoints. No redirect followed during plugin checks. Native user agent restricted to the issuer and its exact local callback. No packet capture claimed.",
+  "verificationNotes": [
+    "Input comparison uses regular-file type and Git executable bit, not exact POSIX access mask.",
+    "Initial pre-install npm config rejected duplicate empty config paths; no node_modules created. Installation then used distinct private empty config files.",
+    "RECORD counts regular files only; ZIP directory entries are not RECORD rows."
+  ],
+  "limits": [
+    "Local unpublished candidate only. No public HTTPS or remote plugin ZIP.",
+    "Anonymous login boundary is not user authorization. No real accounts, ChatGPT approval, device/terminal or isolation acceptance.",
+    "No production change or downstream gate approval."
+  ]
+}

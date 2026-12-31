@@ -1,0 +1,1249 @@
+{
+  "requirement": "req_900754ecfe465cf9",
+  "revision": 2,
+  "stage": "do",
+  "fixedInput": "f71ca811d667364c9452cf402f900cf8ff88522b",
+  "fixedTree": "7868277b6f6d3d03cc78bb2d3bb82b20d199d3da",
+  "baselineFiles": 167,
+  "soleM25ParentAndPublicationVerified": true,
+  "priorReportSha256": {
+    "m27-profile-r1-a2.json": "9e5216b50e3dba1cd90a7945fdaf6682fd29f062d6de9844e1c932c982cf8657",
+    "m27-profile-r1.json": "c79c7badcc615ec849a999b7f668e123866be835c7539e29f240cf1dcb8db809",
+    "m27-profile-r1-a3.json": "0365370c6956680ac528cd867c6a13a380ae73c9b028c641e53288dd5ded0069"
+  },
+  "startedUtc": "2026-12-17T00:35:18.278632+00:00",
+  "tools": {
+    "python": "3.13.18",
+    "node": "26.15.0",
+    "uv": "0.12.7",
+    "verifiedOfflineWheels": 29,
+    "uvPipCheck": true,
+    "lockedNodeProductionPackages": 40,
+    "distinctEmptyPrivateNpmConfigs": true
+  },
+  "observations": [
+    {
+      "operation": "CLI build-info",
+      "exitCode": 0
+    },
+    {
+      "operation": "formal provision",
+      "exitCode": 0
+    },
+    {
+      "operation": "server migrate",
+      "exitCode": 0
+    },
+    {
+      "operation": "listener",
+      "role": "issuer",
+      "pidAndExactLoopbackMatch": true
+    },
+    {
+      "operation": "issuer discovery",
+      "http": 200
+    },
+    {
+      "operation": "listener",
+      "role": "mcp",
+      "pidAndExactLoopbackMatch": true
+    },
+    {
+      "operation": "MCP readiness",
+      "http": 200
+    },
+    {
+      "operation": "protected resource metadata",
+      "http": 200
+    },
+    {
+      "operation": "native PKCE",
+      "member": "A",
+      "flow": "initial",
+      "http": [
+        303,
+        200,
+        303,
+        303,
+        200,
+        303,
+        303,
+        200
+      ],
+      "independentCookieJar": true,
+      "callbackStateIssuerMatched": true,
+      "loginConsent": true,
+      "method": "S256"
+    },
+    {
+      "operation": "A initial code exchange",
+      "http": 200
+    },
+    {
+      "operation": "A initial introspection",
+      "http": 200
+    },
+    {
+      "operation": "grant validation",
+      "member": "A",
+      "flow": "initial",
+      "scope": "devices:read",
+      "nonceChecked": true,
+      "signedIdTokenChecked": true,
+      "subjectIssuerAudienceClientMatched": true
+    },
+    {
+      "operation": "native PKCE",
+      "member": "B",
+      "flow": "initial",
+      "http": [
+        303,
+        200,
+        303,
+        303,
+        200,
+        303,
+        303,
+        200
+      ],
+      "independentCookieJar": true,
+      "callbackStateIssuerMatched": true,
+      "loginConsent": true,
+      "method": "S256"
+    },
+    {
+      "operation": "B initial code exchange",
+      "http": 200
+    },
+    {
+      "operation": "B initial introspection",
+      "http": 200
+    },
+    {
+      "operation": "grant validation",
+      "member": "B",
+      "flow": "initial",
+      "scope": "devices:read",
+      "nonceChecked": true,
+      "signedIdTokenChecked": true,
+      "subjectIssuerAudienceClientMatched": true
+    },
+    {
+      "operation": "RPC",
+      "member": "A",
+      "version": "2025-03-26",
+      "method": "initialize",
+      "purpose": "handshake",
+      "http": 200,
+      "media": "text/event-stream",
+      "negotiated": "2025-03-26"
+    },
+    {
+      "operation": "RPC",
+      "member": "A",
+      "version": "2025-03-26",
+      "method": "notifications/initialized",
+      "purpose": "handshake",
+      "http": 202,
+      "media": "application/json"
+    },
+    {
+      "operation": "RPC",
+      "member": "A",
+      "version": "2025-03-26",
+      "method": "tools/list",
+      "purpose": "discovery",
+      "http": 200,
+      "media": "text/event-stream",
+      "uniqueProfile": true,
+      "toolCount": 4,
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2",
+          "scopes": [
+            "devices:read"
+          ]
+        }
+      ],
+      "mirroredSecurity": true,
+      "openaiProfile": true,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    {
+      "operation": "RPC",
+      "member": "B",
+      "version": "2025-03-26",
+      "method": "initialize",
+      "purpose": "handshake",
+      "http": 200,
+      "media": "text/event-stream",
+      "negotiated": "2025-03-26"
+    },
+    {
+      "operation": "RPC",
+      "member": "B",
+      "version": "2025-03-26",
+      "method": "notifications/initialized",
+      "purpose": "handshake",
+      "http": 202,
+      "media": "application/json"
+    },
+    {
+      "operation": "RPC",
+      "member": "B",
+      "version": "2025-03-26",
+      "method": "tools/list",
+      "purpose": "discovery",
+      "http": 200,
+      "media": "text/event-stream",
+      "uniqueProfile": true,
+      "toolCount": 4,
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2",
+          "scopes": [
+            "devices:read"
+          ]
+        }
+      ],
+      "mirroredSecurity": true,
+      "openaiProfile": true,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    {
+      "operation": "RPC",
+      "member": "A",
+      "version": "2025-03-26",
+      "method": "tools/call",
+      "purpose": "interleaved",
+      "http": 200,
+      "media": "text/event-stream",
+      "onlyNonblankId": true,
+      "singleJsonTextMatched": true,
+      "verifiedBindingMatched": true
+    },
+    {
+      "operation": "RPC",
+      "member": "B",
+      "version": "2025-03-26",
+      "method": "tools/call",
+      "purpose": "interleaved",
+      "http": 200,
+      "media": "text/event-stream",
+      "onlyNonblankId": true,
+      "singleJsonTextMatched": true,
+      "verifiedBindingMatched": true
+    },
+    {
+      "operation": "RPC",
+      "member": "A",
+      "version": "2025-03-26",
+      "method": "tools/call",
+      "purpose": "interleaved",
+      "http": 200,
+      "media": "text/event-stream",
+      "onlyNonblankId": true,
+      "singleJsonTextMatched": true,
+      "verifiedBindingMatched": true
+    },
+    {
+      "operation": "RPC",
+      "member": "A",
+      "version": "2025-03-26",
+      "method": "tools/call",
+      "purpose": "running process",
+      "http": 200,
+      "media": "text/event-stream",
+      "pidInstanceBuildVersionMatched": true
+    },
+    {
+      "operation": "RPC",
+      "member": "anonymous",
+      "version": "2025-03-26",
+      "method": "tools/list",
+      "purpose": "no bearer",
+      "http": 401,
+      "media": "application/json",
+      "noIdentity": true
+    },
+    {
+      "operation": "RPC",
+      "member": "A",
+      "version": "2025-11-25",
+      "method": "initialize",
+      "purpose": "handshake",
+      "http": 200,
+      "media": "text/event-stream",
+      "negotiated": "2025-11-25"
+    },
+    {
+      "operation": "RPC",
+      "member": "A",
+      "version": "2025-11-25",
+      "method": "notifications/initialized",
+      "purpose": "handshake",
+      "http": 202,
+      "media": "application/json"
+    },
+    {
+      "operation": "RPC",
+      "member": "A",
+      "version": "2025-11-25",
+      "method": "tools/list",
+      "purpose": "discovery",
+      "http": 200,
+      "media": "text/event-stream",
+      "uniqueProfile": true,
+      "toolCount": 4,
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2",
+          "scopes": [
+            "devices:read"
+          ]
+        }
+      ],
+      "mirroredSecurity": true,
+      "openaiProfile": true,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    {
+      "operation": "RPC",
+      "member": "B",
+      "version": "2025-11-25",
+      "method": "initialize",
+      "purpose": "handshake",
+      "http": 200,
+      "media": "text/event-stream",
+      "negotiated": "2025-11-25"
+    },
+    {
+      "operation": "RPC",
+      "member": "B",
+      "version": "2025-11-25",
+      "method": "notifications/initialized",
+      "purpose": "handshake",
+      "http": 202,
+      "media": "application/json"
+    },
+    {
+      "operation": "RPC",
+      "member": "B",
+      "version": "2025-11-25",
+      "method": "tools/list",
+      "purpose": "discovery",
+      "http": 200,
+      "media": "text/event-stream",
+      "uniqueProfile": true,
+      "toolCount": 4,
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2",
+          "scopes": [
+            "devices:read"
+          ]
+        }
+      ],
+      "mirroredSecurity": true,
+      "openaiProfile": true,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    {
+      "operation": "RPC",
+      "member": "A",
+      "version": "2025-11-25",
+      "method": "tools/call",
+      "purpose": "interleaved",
+      "http": 200,
+      "media": "text/event-stream",
+      "onlyNonblankId": true,
+      "singleJsonTextMatched": true,
+      "verifiedBindingMatched": true
+    },
+    {
+      "operation": "RPC",
+      "member": "B",
+      "version": "2025-11-25",
+      "method": "tools/call",
+      "purpose": "interleaved",
+      "http": 200,
+      "media": "text/event-stream",
+      "onlyNonblankId": true,
+      "singleJsonTextMatched": true,
+      "verifiedBindingMatched": true
+    },
+    {
+      "operation": "RPC",
+      "member": "A",
+      "version": "2025-11-25",
+      "method": "tools/call",
+      "purpose": "interleaved",
+      "http": 200,
+      "media": "text/event-stream",
+      "onlyNonblankId": true,
+      "singleJsonTextMatched": true,
+      "verifiedBindingMatched": true
+    },
+    {
+      "operation": "RPC",
+      "member": "A",
+      "version": "2025-11-25",
+      "method": "tools/call",
+      "purpose": "running process",
+      "http": 200,
+      "media": "text/event-stream",
+      "pidInstanceBuildVersionMatched": true
+    },
+    {
+      "operation": "RPC",
+      "member": "anonymous",
+      "version": "2025-11-25",
+      "method": "tools/list",
+      "purpose": "no bearer",
+      "http": 401,
+      "media": "application/json",
+      "noIdentity": true
+    },
+    {
+      "operation": "RPC",
+      "member": "A",
+      "version": "2026-07-28",
+      "method": "tools/list",
+      "purpose": "discovery",
+      "http": 200,
+      "media": "application/json",
+      "uniqueProfile": true,
+      "toolCount": 4,
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2",
+          "scopes": [
+            "devices:read"
+          ]
+        }
+      ],
+      "mirroredSecurity": true,
+      "openaiProfile": true,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    {
+      "operation": "RPC",
+      "member": "B",
+      "version": "2026-07-28",
+      "method": "tools/list",
+      "purpose": "discovery",
+      "http": 200,
+      "media": "application/json",
+      "uniqueProfile": true,
+      "toolCount": 4,
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2",
+          "scopes": [
+            "devices:read"
+          ]
+        }
+      ],
+      "mirroredSecurity": true,
+      "openaiProfile": true,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    {
+      "operation": "RPC",
+      "member": "A",
+      "version": "2026-07-28",
+      "method": "tools/call",
+      "purpose": "interleaved",
+      "http": 200,
+      "media": "application/json",
+      "onlyNonblankId": true,
+      "singleJsonTextMatched": true,
+      "verifiedBindingMatched": true
+    },
+    {
+      "operation": "RPC",
+      "member": "B",
+      "version": "2026-07-28",
+      "method": "tools/call",
+      "purpose": "interleaved",
+      "http": 200,
+      "media": "application/json",
+      "onlyNonblankId": true,
+      "singleJsonTextMatched": true,
+      "verifiedBindingMatched": true
+    },
+    {
+      "operation": "RPC",
+      "member": "A",
+      "version": "2026-07-28",
+      "method": "tools/call",
+      "purpose": "interleaved",
+      "http": 200,
+      "media": "application/json",
+      "onlyNonblankId": true,
+      "singleJsonTextMatched": true,
+      "verifiedBindingMatched": true
+    },
+    {
+      "operation": "RPC",
+      "member": "A",
+      "version": "2026-07-28",
+      "method": "tools/call",
+      "purpose": "running process",
+      "http": 200,
+      "media": "application/json",
+      "pidInstanceBuildVersionMatched": true
+    },
+    {
+      "operation": "RPC",
+      "member": "anonymous",
+      "version": "2026-07-28",
+      "method": "tools/list",
+      "purpose": "no bearer",
+      "http": 401,
+      "media": "application/json",
+      "noIdentity": true
+    },
+    {
+      "operation": "A refresh",
+      "http": 200
+    },
+    {
+      "operation": "A refresh introspection",
+      "http": 200
+    },
+    {
+      "operation": "grant validation",
+      "member": "A",
+      "flow": "refresh",
+      "scope": "devices:read",
+      "nonceChecked": false,
+      "signedIdTokenChecked": true,
+      "subjectIssuerAudienceClientMatched": true
+    },
+    {
+      "operation": "RPC",
+      "member": "A",
+      "version": "2025-03-26",
+      "method": "tools/call",
+      "purpose": "after refresh",
+      "http": 200,
+      "media": "text/event-stream",
+      "onlyNonblankId": true,
+      "singleJsonTextMatched": true,
+      "verifiedBindingMatched": true
+    },
+    {
+      "operation": "RPC",
+      "member": "A",
+      "version": "2025-11-25",
+      "method": "tools/call",
+      "purpose": "after refresh",
+      "http": 200,
+      "media": "text/event-stream",
+      "onlyNonblankId": true,
+      "singleJsonTextMatched": true,
+      "verifiedBindingMatched": true
+    },
+    {
+      "operation": "RPC",
+      "member": "A",
+      "version": "2026-07-28",
+      "method": "tools/call",
+      "purpose": "after refresh",
+      "http": 200,
+      "media": "application/json",
+      "onlyNonblankId": true,
+      "singleJsonTextMatched": true,
+      "verifiedBindingMatched": true
+    },
+    {
+      "operation": "native PKCE",
+      "member": "A",
+      "flow": "reconnect",
+      "http": [
+        303,
+        200,
+        303,
+        303,
+        200,
+        303,
+        303,
+        200
+      ],
+      "independentCookieJar": true,
+      "callbackStateIssuerMatched": true,
+      "loginConsent": true,
+      "method": "S256"
+    },
+    {
+      "operation": "A reconnect code exchange",
+      "http": 200
+    },
+    {
+      "operation": "A reconnect introspection",
+      "http": 200
+    },
+    {
+      "operation": "grant validation",
+      "member": "A",
+      "flow": "reconnect",
+      "scope": "devices:read",
+      "nonceChecked": true,
+      "signedIdTokenChecked": true,
+      "subjectIssuerAudienceClientMatched": true
+    },
+    {
+      "operation": "RPC",
+      "member": "A",
+      "version": "2025-03-26",
+      "method": "tools/call",
+      "purpose": "after reconnect",
+      "http": 200,
+      "media": "text/event-stream",
+      "onlyNonblankId": true,
+      "singleJsonTextMatched": true,
+      "verifiedBindingMatched": true
+    },
+    {
+      "operation": "RPC",
+      "member": "A",
+      "version": "2025-11-25",
+      "method": "tools/call",
+      "purpose": "after reconnect",
+      "http": 200,
+      "media": "text/event-stream",
+      "onlyNonblankId": true,
+      "singleJsonTextMatched": true,
+      "verifiedBindingMatched": true
+    },
+    {
+      "operation": "RPC",
+      "member": "A",
+      "version": "2026-07-28",
+      "method": "tools/call",
+      "purpose": "after reconnect",
+      "http": 200,
+      "media": "application/json",
+      "onlyNonblankId": true,
+      "singleJsonTextMatched": true,
+      "verifiedBindingMatched": true
+    },
+    {
+      "operation": "B refresh",
+      "http": 200
+    },
+    {
+      "operation": "B refresh introspection",
+      "http": 200
+    },
+    {
+      "operation": "grant validation",
+      "member": "B",
+      "flow": "refresh",
+      "scope": "devices:read",
+      "nonceChecked": false,
+      "signedIdTokenChecked": true,
+      "subjectIssuerAudienceClientMatched": true
+    },
+    {
+      "operation": "RPC",
+      "member": "B",
+      "version": "2025-03-26",
+      "method": "tools/call",
+      "purpose": "after refresh",
+      "http": 200,
+      "media": "text/event-stream",
+      "onlyNonblankId": true,
+      "singleJsonTextMatched": true,
+      "verifiedBindingMatched": true
+    },
+    {
+      "operation": "RPC",
+      "member": "B",
+      "version": "2025-11-25",
+      "method": "tools/call",
+      "purpose": "after refresh",
+      "http": 200,
+      "media": "text/event-stream",
+      "onlyNonblankId": true,
+      "singleJsonTextMatched": true,
+      "verifiedBindingMatched": true
+    },
+    {
+      "operation": "RPC",
+      "member": "B",
+      "version": "2026-07-28",
+      "method": "tools/call",
+      "purpose": "after refresh",
+      "http": 200,
+      "media": "application/json",
+      "onlyNonblankId": true,
+      "singleJsonTextMatched": true,
+      "verifiedBindingMatched": true
+    },
+    {
+      "operation": "native PKCE",
+      "member": "B",
+      "flow": "reconnect",
+      "http": [
+        303,
+        200,
+        303,
+        303,
+        200,
+        303,
+        303,
+        200
+      ],
+      "independentCookieJar": true,
+      "callbackStateIssuerMatched": true,
+      "loginConsent": true,
+      "method": "S256"
+    },
+    {
+      "operation": "B reconnect code exchange",
+      "http": 200
+    },
+    {
+      "operation": "B reconnect introspection",
+      "http": 200
+    },
+    {
+      "operation": "grant validation",
+      "member": "B",
+      "flow": "reconnect",
+      "scope": "devices:read",
+      "nonceChecked": true,
+      "signedIdTokenChecked": true,
+      "subjectIssuerAudienceClientMatched": true
+    },
+    {
+      "operation": "RPC",
+      "member": "B",
+      "version": "2025-03-26",
+      "method": "tools/call",
+      "purpose": "after reconnect",
+      "http": 200,
+      "media": "text/event-stream",
+      "onlyNonblankId": true,
+      "singleJsonTextMatched": true,
+      "verifiedBindingMatched": true
+    },
+    {
+      "operation": "RPC",
+      "member": "B",
+      "version": "2025-11-25",
+      "method": "tools/call",
+      "purpose": "after reconnect",
+      "http": 200,
+      "media": "text/event-stream",
+      "onlyNonblankId": true,
+      "singleJsonTextMatched": true,
+      "verifiedBindingMatched": true
+    },
+    {
+      "operation": "RPC",
+      "member": "B",
+      "version": "2026-07-28",
+      "method": "tools/call",
+      "purpose": "after reconnect",
+      "http": 200,
+      "media": "application/json",
+      "onlyNonblankId": true,
+      "singleJsonTextMatched": true,
+      "verifiedBindingMatched": true
+    },
+    {
+      "operation": "A before revoke 1 introspection",
+      "http": 200
+    },
+    {
+      "operation": "A before revoke 2 introspection",
+      "http": 200
+    },
+    {
+      "operation": "A before revoke 3 introspection",
+      "http": 200
+    },
+    {
+      "operation": "revoke",
+      "member": "A",
+      "grant": "original chain",
+      "http": 200
+    },
+    {
+      "operation": "revoke",
+      "member": "A",
+      "grant": "reconnect",
+      "http": 200
+    },
+    {
+      "operation": "RPC",
+      "member": "A",
+      "version": "2025-03-26",
+      "method": "tools/call",
+      "purpose": "revoked initial",
+      "http": 401,
+      "media": "application/json",
+      "noIdentity": true,
+      "beforeExpiry": true
+    },
+    {
+      "operation": "RPC",
+      "member": "A",
+      "version": "2025-11-25",
+      "method": "tools/call",
+      "purpose": "revoked initial",
+      "http": 401,
+      "media": "application/json",
+      "noIdentity": true,
+      "beforeExpiry": true
+    },
+    {
+      "operation": "RPC",
+      "member": "A",
+      "version": "2026-07-28",
+      "method": "tools/call",
+      "purpose": "revoked initial",
+      "http": 401,
+      "media": "application/json",
+      "noIdentity": true,
+      "beforeExpiry": true
+    },
+    {
+      "operation": "RPC",
+      "member": "A",
+      "version": "2025-03-26",
+      "method": "tools/call",
+      "purpose": "revoked refresh",
+      "http": 401,
+      "media": "application/json",
+      "noIdentity": true,
+      "beforeExpiry": true
+    },
+    {
+      "operation": "RPC",
+      "member": "A",
+      "version": "2025-11-25",
+      "method": "tools/call",
+      "purpose": "revoked refresh",
+      "http": 401,
+      "media": "application/json",
+      "noIdentity": true,
+      "beforeExpiry": true
+    },
+    {
+      "operation": "RPC",
+      "member": "A",
+      "version": "2026-07-28",
+      "method": "tools/call",
+      "purpose": "revoked refresh",
+      "http": 401,
+      "media": "application/json",
+      "noIdentity": true,
+      "beforeExpiry": true
+    },
+    {
+      "operation": "RPC",
+      "member": "A",
+      "version": "2025-03-26",
+      "method": "tools/call",
+      "purpose": "revoked reconnect",
+      "http": 401,
+      "media": "application/json",
+      "noIdentity": true,
+      "beforeExpiry": true
+    },
+    {
+      "operation": "RPC",
+      "member": "A",
+      "version": "2025-11-25",
+      "method": "tools/call",
+      "purpose": "revoked reconnect",
+      "http": 401,
+      "media": "application/json",
+      "noIdentity": true,
+      "beforeExpiry": true
+    },
+    {
+      "operation": "RPC",
+      "member": "A",
+      "version": "2026-07-28",
+      "method": "tools/call",
+      "purpose": "revoked reconnect",
+      "http": 401,
+      "media": "application/json",
+      "noIdentity": true,
+      "beforeExpiry": true
+    },
+    {
+      "operation": "RPC",
+      "member": "B",
+      "version": "2025-03-26",
+      "method": "tools/call",
+      "purpose": "after A revocation",
+      "http": 200,
+      "media": "text/event-stream",
+      "onlyNonblankId": true,
+      "singleJsonTextMatched": true,
+      "verifiedBindingMatched": true
+    },
+    {
+      "operation": "RPC",
+      "member": "B",
+      "version": "2025-11-25",
+      "method": "tools/call",
+      "purpose": "after A revocation",
+      "http": 200,
+      "media": "text/event-stream",
+      "onlyNonblankId": true,
+      "singleJsonTextMatched": true,
+      "verifiedBindingMatched": true
+    },
+    {
+      "operation": "RPC",
+      "member": "B",
+      "version": "2026-07-28",
+      "method": "tools/call",
+      "purpose": "after A revocation",
+      "http": 200,
+      "media": "application/json",
+      "onlyNonblankId": true,
+      "singleJsonTextMatched": true,
+      "verifiedBindingMatched": true
+    },
+    {
+      "operation": "B before revoke 1 introspection",
+      "http": 200
+    },
+    {
+      "operation": "B before revoke 2 introspection",
+      "http": 200
+    },
+    {
+      "operation": "B before revoke 3 introspection",
+      "http": 200
+    },
+    {
+      "operation": "revoke",
+      "member": "B",
+      "grant": "original chain",
+      "http": 200
+    },
+    {
+      "operation": "revoke",
+      "member": "B",
+      "grant": "reconnect",
+      "http": 200
+    },
+    {
+      "operation": "RPC",
+      "member": "B",
+      "version": "2025-03-26",
+      "method": "tools/call",
+      "purpose": "revoked initial",
+      "http": 401,
+      "media": "application/json",
+      "noIdentity": true,
+      "beforeExpiry": true
+    },
+    {
+      "operation": "RPC",
+      "member": "B",
+      "version": "2025-11-25",
+      "method": "tools/call",
+      "purpose": "revoked initial",
+      "http": 401,
+      "media": "application/json",
+      "noIdentity": true,
+      "beforeExpiry": true
+    },
+    {
+      "operation": "RPC",
+      "member": "B",
+      "version": "2026-07-28",
+      "method": "tools/call",
+      "purpose": "revoked initial",
+      "http": 401,
+      "media": "application/json",
+      "noIdentity": true,
+      "beforeExpiry": true
+    },
+    {
+      "operation": "RPC",
+      "member": "B",
+      "version": "2025-03-26",
+      "method": "tools/call",
+      "purpose": "revoked refresh",
+      "http": 401,
+      "media": "application/json",
+      "noIdentity": true,
+      "beforeExpiry": true
+    },
+    {
+      "operation": "RPC",
+      "member": "B",
+      "version": "2025-11-25",
+      "method": "tools/call",
+      "purpose": "revoked refresh",
+      "http": 401,
+      "media": "application/json",
+      "noIdentity": true,
+      "beforeExpiry": true
+    },
+    {
+      "operation": "RPC",
+      "member": "B",
+      "version": "2026-07-28",
+      "method": "tools/call",
+      "purpose": "revoked refresh",
+      "http": 401,
+      "media": "application/json",
+      "noIdentity": true,
+      "beforeExpiry": true
+    },
+    {
+      "operation": "RPC",
+      "member": "B",
+      "version": "2025-03-26",
+      "method": "tools/call",
+      "purpose": "revoked reconnect",
+      "http": 401,
+      "media": "application/json",
+      "noIdentity": true,
+      "beforeExpiry": true
+    },
+    {
+      "operation": "RPC",
+      "member": "B",
+      "version": "2025-11-25",
+      "method": "tools/call",
+      "purpose": "revoked reconnect",
+      "http": 401,
+      "media": "application/json",
+      "noIdentity": true,
+      "beforeExpiry": true
+    },
+    {
+      "operation": "RPC",
+      "member": "B",
+      "version": "2026-07-28",
+      "method": "tools/call",
+      "purpose": "revoked reconnect",
+      "http": 401,
+      "media": "application/json",
+      "noIdentity": true,
+      "beforeExpiry": true
+    }
+  ],
+  "comparisons": {
+    "twoOrdinaryAndSeparateAdmin": true,
+    "migrationBuildReadinessMatch": true,
+    "independentTrustedOrigins": true,
+    "2025-03-26 A-B-A": true,
+    "2025-11-25 A-B-A": true,
+    "2026-07-28 A-B-A": true,
+    "A refresh stable": true,
+    "A reconnect stable": true,
+    "B refresh stable": true,
+    "B reconnect stable": true,
+    "B survives A on three versions": true
+  },
+  "cleanup": {
+    "services": [
+      {
+        "role": "mcp",
+        "exitCode": 0,
+        "groupGone": true
+      },
+      {
+        "role": "issuer",
+        "exitCode": 0,
+        "groupGone": true
+      }
+    ],
+    "portRebind": [
+      {
+        "role": "issuer",
+        "passed": true
+      },
+      {
+        "role": "mcp",
+        "passed": true
+      },
+      {
+        "role": "callback",
+        "passed": true
+      },
+      {
+        "role": "callback",
+        "passed": true
+      },
+      {
+        "role": "callback",
+        "passed": true
+      },
+      {
+        "role": "callback",
+        "passed": true
+      }
+    ],
+    "privateRootEmpty": true
+  },
+  "firstError": null,
+  "boundary": "Local native integration only. Duplicate arguments and password refusals statically reviewed, not exercised. No device, DCR, ChatGPT, conversation or production acceptance. No release built; prior RPCs not counted.",
+  "provisionSha256": "9b870794c5e109503ac4eb9bfe31c539c098dc9c47f181bdd6173ee931c9b3bb",
+  "sourceBuildSha256": "d12ff49dc8fad533cb0be06e4759cd682f28f45fa5626ea971e50ebfe0d86e61",
+  "endedUtc": "2026-12-17T00:35:22.118639+00:00",
+  "rpcCount": 62,
+  "status": "passed",
+  "finalVerification": {
+    "matchedUnmodifiedBaselineFiles": 165,
+    "unchangedModes": 167,
+    "changedFileSha256": {
+      "deploy/m3-issuer/provision.py": "9b870794c5e109503ac4eb9bfe31c539c098dc9c47f181bdd6173ee931c9b3bb",
+      "docs/M3-oauth.md": "49d3f8ee8ef412d9727835e7cc41cdc707cf52c4a472d92fbcde7ba77bba6e39"
+    },
+    "onlyAddedPath": "reports/m27-profile-r2.json",
+    "threeEarlierReportsUnchanged": true,
+    "beforeExpiry401NoProfile": {
+      "A": 9,
+      "B": 9
+    },
+    "BAliveAfterARevocationVersions": [
+      "2025-03-26",
+      "2025-11-25",
+      "2026-07-28"
+    ],
+    "revokedGrantChains": 4,
+    "deviceCalls": 0,
+    "denialBranchesForProvision": "static only"
+  }
+}

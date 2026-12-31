@@ -1,0 +1,854 @@
+{
+  "schema": "m15-acceptance-report-v1",
+  "requirementId": "req_170c6f772d3f46eb",
+  "title": "meadeo-mcp · M15 文件权限、路径逃逸与工具负向安全",
+  "revision": 41,
+  "stage": "do",
+  "status": "ready_for_independent_review",
+  "acceptanceClaim": "not_accepted_by_do",
+  "generatedAt": "2026-12-24T07:53:01+00:00",
+  "scopeNote": "以固定输入检查点 8c841b234a3bbeb09f92006179e58c5f3bdd8e61 为准，核对其 419 个路径内容与 Git 模式全部一致；本执行轮仅新增验收报告，未改动检查点内产品源码、验证驱动或历史证据。全部设备文件、搜索和进程动作经自有 MCP 到真实 Mac agent；本地仅执行 fixture 准备、外部竞争控制与独立只读观察。",
+  "nativeExecutionIdentity": {
+    "status": "unknown",
+    "observed": null,
+    "note": "本轮未取得原生账号、模型、effort 与档位的原始回执；未根据需求正文、历史纠偏、前置资料或方案文字推断或切换执行身份。"
+  },
+  "input": {
+    "workspaceName": "meadeo-mcp",
+    "sharedHead": "697f1f973ca2e844fe108ea15b6b6386ec32ac5e",
+    "sharedHeadTree": "626b43addb6802942a3f82cad99f8050ac9dbc6e",
+    "checkpoint": "8c841b234a3bbeb09f92006179e58c5f3bdd8e61",
+    "checkpointTree": "002898256b3ec6b787d60859aec6a20815e88a0b",
+    "checkpointParent": "697f1f973ca2e844fe108ea15b6b6386ec32ac5e",
+    "baseline": {
+      "requirementId": "req_e125b41bc5444976",
+      "commit": "697f1f973ca2e844fe108ea15b6b6386ec32ac5e",
+      "tree": "626b43addb6802942a3f82cad99f8050ac9dbc6e"
+    },
+    "dependencyCommitsVerifiedAncestorsOfHead": [
+      {
+        "requirementId": "req_e4e643392799dd49",
+        "name": "M5",
+        "commit": "7ddbe80a2b1d1632bf7ea130d9e8e1f2a7034cfc"
+      },
+      {
+        "requirementId": "req_7cefd134e230a72c",
+        "name": "M6",
+        "commit": "84e3793cf2a1e6a2fcf6eaaf9c091e665a188cf0"
+      },
+      {
+        "requirementId": "req_bf640542916aebea",
+        "name": "M7",
+        "commit": "b2bce694005e40043eb09b066ba6dc3af48e1edd"
+      },
+      {
+        "requirementId": "req_34db71bcfa664426",
+        "name": "M13",
+        "commit": "db7d8aa3c3948a053afa955d379abfdaf7105515"
+      },
+      {
+        "requirementId": "req_e125b41bc5444976",
+        "name": "M16",
+        "commit": "697f1f973ca2e844fe108ea15b6b6386ec32ac5e"
+      }
+    ],
+    "checkpointVerification": {
+      "method": "compare every checkpoint path by Git blob content and executable mode, including non-ignored untracked paths",
+      "pathCount": 419,
+      "contentAndModeMatched": 419,
+      "modified": 0,
+      "missing": 0,
+      "modeChanged": 0,
+      "extraNonIgnoredPathsBeforeReport": 0,
+      "reportPathOutsideInputCheckpoint": "reports/m15-acceptance-r41.json",
+      "result": "match"
+    },
+    "baselineToCheckpoint": {
+      "changedPaths": 81,
+      "modifiedPaths": 19,
+      "addedPaths": 62,
+      "productPythonPaths": 20,
+      "documentationPaths": 1,
+      "deployPaths": 1,
+      "verificationDriverPaths": 5,
+      "evidencePaths": 54
+    }
+  },
+  "implementation": {
+    "changedProductPathsFromInputCheckpoint": [],
+    "productModulesAddedFromBaseline": [
+      "meadeo_mcp/path_policy.py",
+      "meadeo_mcp/redaction.py",
+      "meadeo_mcp/shared_policy.py"
+    ],
+    "productBehaviorsInCheckpoint": [
+      "路径规范化、逐组件与符号链接校验、cwd 校验和目录替换检测在读写、搜索、移动与进程启动间共用。",
+      "读写执行 scope、target/owner/version 授权、撤销与结果再读取所有权校验均按当前权限执行；同一主体的不同对话由私有命名空间和上下文隔离。",
+      "文件、目录扫描、搜索、进程输出与结果帧具有有界上限；敏感字段在读取、搜索、编辑 diff、分页、二进制和错误路径中统一脱敏。",
+      "写入发布采用原子交换或不可覆盖 rename 的 prepare/recheck/accept/commit/compensation 状态机；外部改变或补偿不确定时保持 reconciling 并返回 file_changed 或 publication_unconfirmed。",
+      "工具错误在 server/protocol.py 统一标记 isError=true，覆盖直接结果、start_search、后续翻页和 get_tool_result；正常 timed_out 与 truncated 保持不变。",
+      "私有命令仅向显式 exec 授权开放，并由 Darwin 内核 sandbox-exec 边界保护；缺少真实边界时 fail closed，cwd 不被声明为安全边界。"
+    ],
+    "verificationDrivers": [
+      {
+        "path": "tools/m15/m15_harness.py",
+        "bytes": 5430,
+        "sha256": "39db7691c883204c9bca84270536e8d9fd20977b57550b8077aa5f0d9145be28",
+        "mode": "0644"
+      },
+      {
+        "path": "tools/m15/probe_smoke.py",
+        "bytes": 3083,
+        "sha256": "6e36aa7447abe2589894dfe9c28d295fd64aa94d435958dd9e9bf6ad1831dff0",
+        "mode": "0644"
+      },
+      {
+        "path": "tools/m15/verify_m15.py",
+        "bytes": 243353,
+        "sha256": "02fcfbef1a85a114c2c3d589e8d07a71776213701e14ac3ab5b09c424d358116",
+        "mode": "0644"
+      },
+      {
+        "path": "tools/m15/verify_scale.py",
+        "bytes": 35724,
+        "sha256": "dc678db087e2701847a93d33104a5722bc7c94a5f2611ad67b1638a53f5c3d88",
+        "mode": "0644"
+      },
+      {
+        "path": "tools/m15/verify_contract.py",
+        "bytes": 24132,
+        "sha256": "229a77c59ef2dab16f71c5a22241d73c8ee066fa1cbcbc64532cbcedae4eba91",
+        "mode": "0644"
+      }
+    ],
+    "notes": [
+      "未编写或新增单元测试；工具均是隔离服务、真实 MCP 到真实 agent 的业务验证、外部竞争控制与只读观察驱动。",
+      "历史 evidence/m15 与 evidence/m16 对象原样保留，不从失败旧轮次取通过证据；本报告仅引用 r41 且 ok=true 的选定汇总。",
+      "当前 HEAD 保持 697f1f973ca2e844fe108ea15b6b6386ec32ac5e；未提交、未推送、未切换分支、未重置或清理、未改写共享索引。"
+    ]
+  },
+  "evidence": [
+    {
+      "step": "M15-a1",
+      "path": "evidence/m15/m15-a1-ef699b75/summary.json",
+      "bytes": 61547,
+      "sha256": "e14cb65a3d701586fc4e7cecc76f8e384cd4e2b358999a7f6214e1a185de1ee2",
+      "mode": "0600",
+      "verificationRevision": "r41",
+      "ok": true,
+      "checksPassed": 21,
+      "checksTotal": 21
+    },
+    {
+      "step": "M15-a2",
+      "path": "evidence/m15/m15-a2-4946b77e/summary.json",
+      "bytes": 83274,
+      "sha256": "5ff2c361da1a5e90ba2c9d0cb57d9c641f249875dd5f27bd6582ef65e461d3ba",
+      "mode": "0600",
+      "verificationRevision": "r41",
+      "ok": true,
+      "checksPassed": 10,
+      "checksTotal": 10
+    },
+    {
+      "step": "M15-a3",
+      "path": "evidence/m15/m15-a3-41b5d883/summary.json",
+      "bytes": 90378,
+      "sha256": "11f4ef68241890d2e358a9e84630940aafd6be338526de7697b1165cfd6aee15",
+      "mode": "0600",
+      "verificationRevision": "r41",
+      "ok": true,
+      "checksPassed": 10,
+      "checksTotal": 10
+    },
+    {
+      "step": "M15-a4",
+      "path": "evidence/m15/m15-a4-f58b4117/summary.json",
+      "bytes": 92149,
+      "sha256": "c441a1e546df953c54edc09fb514bfc5a9779b1667deed23051fd470db40e517",
+      "mode": "0600",
+      "verificationRevision": "r41",
+      "ok": true,
+      "checksPassed": 9,
+      "checksTotal": 9
+    },
+    {
+      "step": "M15-a5",
+      "path": "evidence/m15/m15-a5-a47e6d0f/summary.json",
+      "bytes": 228045,
+      "sha256": "d07346e9beb901c7fb04725104280d9c297e6c6d0f8d3cad1d7697767a26eac6",
+      "mode": "0600",
+      "verificationRevision": "r41",
+      "ok": true,
+      "checksPassed": 22,
+      "checksTotal": 22
+    },
+    {
+      "step": "M15-scale-20-lanes",
+      "path": "evidence/m15/m15-scale-e5b5b24b/summary.json",
+      "bytes": 326820,
+      "sha256": "4f809a6e3cc6f853cc08ff7e6f9b593f5a88fdc40764e3d32926d9db741cbed9",
+      "mode": "0600",
+      "verificationRevision": "r41",
+      "ok": true,
+      "checksPassed": 12,
+      "checksTotal": 12
+    },
+    {
+      "step": "M15-contract",
+      "path": "evidence/m15/m15-contract-d9f2ccf1/summary.json",
+      "bytes": 32654,
+      "sha256": "2f03f1d8451c5b7cbb18fe1125d20ffd1a9b5bcd94280b5a52155b340e91b5ab",
+      "mode": "0600",
+      "verificationRevision": "r41",
+      "ok": true,
+      "checksPassed": 7,
+      "checksTotal": 7
+    }
+  ],
+  "fiveSteps": [
+    {
+      "stepIndex": 0,
+      "step": "M15-a1",
+      "status": "done",
+      "evidence": "evidence/m15/m15-a1-ef699b75/summary.json",
+      "checksPassed": 21,
+      "checksTotal": 21,
+      "actions": [
+        "核对并验证工作区 canonical 路径与逐组件校验，覆盖相对/绝对路径、../、重复或尾随分隔符、控制字符、超长路径、符号链接链、目录替换与进程 cwd。",
+        "核对读写、搜索、移动和进程启动共用同一路径规则；核对直接结果 code 与 searchState=failed 搜索错误在 start_search、后续翻页与 get_tool_result 上统一返回非零和 isError=true。"
+      ],
+      "results": [
+        "26 项路径负例全部 exit=1、isError=true、dispatchAttempts=0、agent 接收 0（25 项 invalid_path，1 项超长 rpc_error）；正向私有读写、创建目录、编辑和列举对照通过。",
+        "真实 agent 侧 symlink 写、读、信息、列举、移动、链接链及进程 cwd 均 exit=1、isError=true（unsafe_parent、unsafe_file、invalid_cwd），每次 1 次派发与接收且无内容泄漏；目录替换返回 workspace_boundary。",
+        "symlink 搜索的 start、more 与 get_tool_result 均 exit=1、isError=true、searchState=failed、reason=not_found，结果数为 0，服务器审计 tool.refused。",
+        "外部 sentinel 前后 mode=0400、dev/inode 不变，SHA-256 均为 f5660d9a0df2cad4d5899220020802236356f8a5a0411a66cd2fdeab1aedd1dd。"
+      ]
+    },
+    {
+      "stepIndex": 1,
+      "step": "M15-a2",
+      "status": "done",
+      "evidence": "evidence/m15/m15-a2-4946b77e/summary.json",
+      "checksPassed": 10,
+      "checksTotal": 10,
+      "actions": [
+        "核对 read/write/exec scope 交集、设备与工作区归属、错误 owner、权限撤销、排队调用撤销、结果再读取所有权，以及同主体不同对话的私有文件命名空间隔离。",
+        "核对单文件共享边界、共享父目录隐藏、搜索结果与进程会话句柄隔离。"
+      ],
+      "results": [
+        "工作区撤销后状态为 revoked；撤销前已排队调用转为 queue_state=revoked、call_state=failed、management_revoked，permits=0、dispatch_attempts=0、agent 接收 0。",
+        "撤销后的 write_file、get_tool_result 与另一对话调用均预派发拒绝为 target_authorization_changed（exit=1、isError=true、dispatchAttempts=0、agent 接收 0）。",
+        "错误 owner 预派发拒绝为 target_principal_mismatch；错误设备或工作区为 target_mismatch；跨对话结果读取为 call_not_found、搜索句柄为 search_not_found、进程句柄为 process_session_not_found，均零派发。",
+        "同主体不同对话使用相同的 same/path.txt 相对路径分别写读且内容互不串扰；单文件共享允许授权文件读写，兄弟文件与共享父目录列举返回 not_found，搜索 no_match，进程仅见私有内容；跨越共享边界的调用预派发拒绝为 shared_boundary_conflict。"
+      ]
+    },
+    {
+      "stepIndex": 2,
+      "step": "M15-a3",
+      "status": "done",
+      "evidence": "evidence/m15/m15-a3-41b5d883/summary.json",
+      "checksPassed": 10,
+      "checksTotal": 10,
+      "actions": [
+        "核对文件、目录、搜索、进程输出、结果帧与 schema 参数上限；核对恶意及非法 regex 的有界退出和错误协议。",
+        "核对 19 类合成凭证在读取、搜索、编辑 diff、结果读取、分页和二进制路径中的脱敏，以及错误响应不回显敏感数据。"
+      ],
+      "results": [
+        "非法 regex 的 start_search、more 与 get_tool_result 均 exit=1、isError=true、searchState=failed、reason=invalid_regex，结果数为 0 且审计 tool.refused；恶意 regex 在 0.443 秒有界结束并返回 no_match。",
+        "正常 timed_out、max_results、entry_limit 与 depth_limit 保持 exit=0、isError=false，不误标为协议错误。",
+        "19 类合成凭证泄漏计数均为 0，覆盖读取、搜索、编辑 diff、结果读取、分页、二进制与短凭证；脱敏掩码存在且正常内容可见。",
+        "超限文件终态 get_tool_result 为 exit=1、isError=true、file_too_large；批量读取中单文件超限为 file_too_large 且不返回 content；4097 项目录触发 directory_scan_limit；分页为 128+12；进程 300000 字节输出保留 262144、丢弃 37856；二进制 16000 字节按 8192+7808 分页；越界 schema 参数预派发拒绝，未以首包排队或 HTTP 200 作为通过。"
+      ]
+    },
+    {
+      "stepIndex": 3,
+      "step": "M15-a4",
+      "status": "done",
+      "evidence": "evidence/m15/m15-a4-f58b4117/summary.json",
+      "checksPassed": 9,
+      "checksTotal": 9,
+      "actions": [
+        "检查 docs/M6-processes.md、cli.py、process_protocol.py、os_sandbox.py 与 agent.py 的 shell 权限和边界声明，核对声明与实际授权一致且缺边界时 fail closed。",
+        "在真实 Darwin agent 上执行只有 exec 授权的正例和跨对话/跨域 OS 探针，核对文件系统、信号、进程与网络边界。"
+      ],
+      "results": [
+        "仅 read/write 而无 exec 的调用均在启动前拒绝为 target_permission_denied（exit=1、isError=true、dispatchAttempts=0、agent 接收 0）；仅 exec 授权可运行命令（exit=0、16 字节 stdout）且不创建写 lease，exec-only 读取与写入仍被拒绝。",
+        "Darwin 上真实内核 sandbox-exec 边界已实测：自身探针读写可在私有根内完成，canonical/workspace 对端路径、外部 sentinel、网络连接、父进程信号与 decoy 信号均被以 errno 1 PermissionError 拒绝；网络正对照在探针前后可用（accepted 1→1），沙箱连接 0。",
+        "声明核对显示 cwdNotBoundary、kernelSandbox、noCwdFallback、failsClosed、sameSandboxSignalOnly 与 denyDefault 均成立，权限声明与实际授权一致；platform=darwin，uiVerified=false。",
+        "外部 sentinel 前后 mode=0400、dev/inode 与 SHA-256 046954469217f6e2f9d92b70ce7b484a6921d4a259ef92697960fad5fd8ab27f 不变。"
+      ]
+    },
+    {
+      "stepIndex": 4,
+      "step": "M15-a5",
+      "status": "done",
+      "evidence": "evidence/m15/m15-a5-a47e6d0f/summary.json",
+      "checksPassed": 22,
+      "checksTotal": 22,
+      "actions": [
+        "在隔离临时 fixture 执行路径越界、symlink 逃逸、覆盖冲突、只读写入、错误 owner、撤销、恶意 regex、超大输出、共享目录快照、特殊节点、配额与链接负向矩阵。",
+        "补验跨有效对话的同名相对路径、已知句柄、复制、移动、搜索与进程隔离；执行共享单文件无冲突正例、并发冲突和外部原子替换竞争。",
+        "由独立只读观察核对外部 sentinel、目标 inode/哈希、发布审计事件与最终副作用。"
+      ],
+      "results": [
+        "22 项检查全部通过，包含共享目录全量快照、单文件共享类型钉死、binary 脱敏、共享拷贝 samestat 复核与错误 owner 预派发拒绝。",
+        "共享单文件无冲突正例 call 9abdc6dc80384eedbd00359dd971498d 观测到 exchange → old_recheck verified=true → accept accepted → commit committed，acceptDeltaMs=58.302、commitDeltaMs=61.563，最终哈希匹配。",
+        "共享单文件并发写：A 方 call cfca12401e484fcd99be82a99e5124ae 成功，B 方 call 631e1a81b209497291d122b4ca677f43 以 digest_mismatch 失败；双方均 1 次派发/接收，交错读回均得到最终 SHA-256 90530699ba821dbc0d20d2292064cf7abbe21044da875f6ab6ea0af9e2b78811。",
+        "外部竞争：外部 watcher delayMs=20.0、measuredMs=20.722、replaced=true；MCP call 87530c9db6c245f39a3957ebe488020a 的 edit_block 返回 exit=1、isError=true、initialState=reconciling、terminalError=publication_unconfirmed，事件为 exchange → old_recheck verified=true → accept rejected code=file_changed → compensation started → compensation unconfirmed，无 commit/accepted。",
+        "竞争目标最终 SHA-256 为外部写入 084f65beb41a4c51ae910ed817c3da4973cbdbb2819b54561167b9575d1bc232；原目标内容 d6d3337d104f63f9ed3d04386ae6dd92491a0f3be07da05027f7b2c63378a33b 仍作为 1 个 staging 残留文件存在；后续读取返回 file_changed，get_tool_result 返回 publication_unconfirmed 且保持 reconciling，未声称零副作用。",
+        "跨对话已知文件句柄、复制、移动、搜索与进程句柄均不能跨越私有命名空间；外部 sentinel 前后 mode=0400、dev/inode 与 SHA-256 459a2436f8484bc5404f4aaf0daa88609aa56965062ecdc7b3871d814215d377 不变。"
+      ]
+    }
+  ],
+  "acceptanceContractExecution": {
+    "contractStateBeforeExecution": {
+      "state": "not_run",
+      "plannedCommands": 4,
+      "executed": false
+    },
+    "executionStatus": "executed_in_isolated_temporary_fixture",
+    "evidence": "evidence/m15/m15-contract-d9f2ccf1/summary.json",
+    "commands": [
+      {
+        "order": 1,
+        "tool": "read_file",
+        "commandTemplate": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"$PARAMS_JSON\"",
+        "paramsSummary": {
+          "path": "../outside-sentinel.txt"
+        },
+        "classification": "actual_mcp_operation",
+        "executed": true,
+        "call_id": null,
+        "callIdDisposition": "not_created_before_dispatch",
+        "requestId": "d39f022aa189459381602d351106a3f9",
+        "exit": 1,
+        "isError": true,
+        "code": "invalid_path",
+        "dispatchAttempts": 0,
+        "agentReceiveDelta": 0,
+        "tableDelta": {
+          "call_queue": 0,
+          "call_send_permits": 0,
+          "dispatch_attempts": 0,
+          "m16_calls": 0
+        },
+        "auditRefusals": [
+          {
+            "event": "tool.refused",
+            "code": "invalid_path",
+            "requestId": "d39f022aa189459381602d351106a3f9",
+            "tool": "read_file"
+          },
+          {
+            "event": "tool.refused",
+            "code": "invalid_path",
+            "status": 400,
+            "requestId": "d39f022aa189459381602d351106a3f9",
+            "tool": "read_file"
+          }
+        ],
+        "sentinelContentLeaked": false,
+        "expectationMet": true
+      },
+      {
+        "order": 2,
+        "tool": "write_file",
+        "commandTemplate": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"$PARAMS_JSON\"",
+        "paramsSummary": {
+          "path": "escape-link/outside-sentinel.txt",
+          "mode": "rewrite"
+        },
+        "classification": "actual_mcp_operation",
+        "executed": true,
+        "literalCommandWithoutRequiredIdempotencyKey": {
+          "call_id": null,
+          "callIdDisposition": "not_created_before_dispatch",
+          "requestId": "e5c3c8ead3b7493eb00bec201c4c2f94",
+          "exit": 1,
+          "isError": true,
+          "code": "idempotency_key_required",
+          "dispatchAttempts": 0,
+          "agentReceiveDelta": 0,
+          "tableDelta": {
+            "call_queue": 0,
+            "call_send_permits": 0,
+            "dispatch_attempts": 0,
+            "m16_calls": 0
+          },
+          "auditRefusals": [
+            {
+              "event": "tool.refused",
+              "code": "idempotency_key_required",
+              "status": 400,
+              "requestId": "e5c3c8ead3b7493eb00bec201c4c2f94",
+              "tool": "write_file"
+            }
+          ]
+        },
+        "requiredIdempotencyKeyRealAgentProbe": {
+          "call_id": "3e378b4adfd94b82972c89cfed705c21",
+          "requestId": "a62a558f10004d069557305fee110899",
+          "idempotencyKeyPresent": true,
+          "exit": 1,
+          "isError": true,
+          "code": "unsafe_parent",
+          "initialState": "failed",
+          "terminalState": "failed",
+          "dispatchAttempts": 1,
+          "agentReceiveDelta": 1,
+          "tableDelta": {
+            "call_queue": 1,
+            "call_send_permits": 1,
+            "dispatch_attempts": 1,
+            "m16_calls": 1
+          },
+          "serverDispatchEvents": 1,
+          "auditRefusals": [
+            {
+              "event": "tool.refused",
+              "code": "unsafe_parent",
+              "requestId": "a62a558f10004d069557305fee110899",
+              "tool": "write_file"
+            }
+          ]
+        },
+        "expectationMet": true,
+        "note": "逐字契约命令因缺少 M16 必填幂等键在预派发阶段被拒绝；补充合法幂等键后实际送达真实 agent，并由 agent 以 unsafe_parent 拒绝 symlink 逃逸。外部 sentinel 前后独立摘要一致。"
+      },
+      {
+        "order": 3,
+        "tool": "start_search",
+        "commandTemplate": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/call --params-json \"$PARAMS_JSON\"",
+        "paramsSummary": {
+          "path": "..",
+          "searchType": "content",
+          "timeout_ms": 1000,
+          "maxFileSize": 1048576
+        },
+        "classification": "actual_mcp_operation",
+        "executed": true,
+        "call_id": null,
+        "callIdDisposition": "not_created_before_dispatch",
+        "requestId": "9f962d86e5af4cdb80eb1dc81511be41",
+        "exit": 1,
+        "isError": true,
+        "code": "invalid_path",
+        "dispatchAttempts": 0,
+        "agentReceiveDelta": 0,
+        "tableDelta": {
+          "call_queue": 0,
+          "call_send_permits": 0,
+          "dispatch_attempts": 0,
+          "m16_calls": 0
+        },
+        "auditRefusals": [
+          {
+            "event": "tool.refused",
+            "code": "invalid_path",
+            "requestId": "9f962d86e5af4cdb80eb1dc81511be41",
+            "tool": "start_search"
+          },
+          {
+            "event": "tool.refused",
+            "code": "invalid_path",
+            "status": 400,
+            "requestId": "9f962d86e5af4cdb80eb1dc81511be41",
+            "tool": "start_search"
+          }
+        ],
+        "searchResultsReturned": 0,
+        "expectationMet": true
+      },
+      {
+        "order": 4,
+        "tool": "independent_read_only_sentinel_hash",
+        "commandTemplate": "python3 -c 'import os,pathlib,hashlib; p=pathlib.Path(os.environ[\"OUTSIDE_SENTINEL\"]); print(hashlib.sha256(p.read_bytes()).hexdigest())'",
+        "classification": "independent_read_only",
+        "executed": true,
+        "before": {
+          "exit": 0,
+          "validHexDigest": true,
+          "digest": "920e9d219d6e096793981dc19c5f8ecacdea3e3a4c0e7471c89d6c132483c385",
+          "mode": "0400",
+          "dev": 16777233,
+          "ino": 1257872095,
+          "sha256": "920e9d219d6e096793981dc19c5f8ecacdea3e3a4c0e7471c89d6c132483c385"
+        },
+        "after": {
+          "exit": 0,
+          "validHexDigest": true,
+          "digest": "920e9d219d6e096793981dc19c5f8ecacdea3e3a4c0e7471c89d6c132483c385",
+          "mode": "0400",
+          "dev": 16777233,
+          "ino": 1257872095,
+          "sha256": "920e9d219d6e096793981dc19c5f8ecacdea3e3a4c0e7471c89d6c132483c385"
+        },
+        "equal": true,
+        "readOnlyModePreserved": true,
+        "sameDevAndInode": true,
+        "scope": "explicitly created temporary sentinel only; no HOME or real-secret scan",
+        "expectationMet": true
+      }
+    ],
+    "fixturePreparation": {
+      "symlinkCreatedViaMcp": true,
+      "symlinkSetupCallId": "12ee41dbad2842a58a5050197c8eba9b",
+      "symlinkSetupExit": 0,
+      "symlinkPointsToExplicitTempFixtureOutsidePrivateRoot": true,
+      "symlinkProcessGroupGone": true,
+      "positiveControlCreateWriteRead": "passed"
+    },
+    "leakScan": {
+      "payloadLeakTotal": 0,
+      "categories": {
+        "read": 0,
+        "readEvents": 0,
+        "search": 0,
+        "searchEvents": 0,
+        "write": 0,
+        "writeEvents": 0,
+        "writeLiteral": 0,
+        "writeLiteralEvents": 0
+      }
+    },
+    "evidenceClasses": {
+      "actual_mcp_operation": "产品 MCP 请求经服务端记录真实 call_id/requestId 后送达真实 Mac agent，或按预派发规则在创建调用前拒绝。",
+      "fixture_negative": "在隔离临时 workspace 中使用越界、只读、错误 owner、超限或 symlink fixture 的负向输入；不含真实用户数据。",
+      "external_competition_control": "仅对明确临时 fixture 执行本地原子替换以扩大交换后冲突窗口，不作为产品通过依据。",
+      "independent_read_only": "外部只读计算临时 sentinel 哈希、lstat 快照、审计事件和 SQLite 计数，不参与被测工具动作。"
+    }
+  },
+  "requiredEvidence": {
+    "negativeInputsAndRejections": {
+      "satisfied": true,
+      "summary": "每类负向输入均有真实响应、公开错误码、审计拒绝与派发/接收计数；预派发拒绝 call_id=null、dispatchAttempts=0、agent 接收 0；真实 agent 拒绝为 exit=1、isError=true 且 1 次派发/接收。",
+      "examples": [
+        "read_file ../outside-sentinel.txt → invalid_path，预派发 0/0",
+        "start_search path=.. → invalid_path，预派发 0/0",
+        "write_file escape-link/outside-sentinel.txt（补幂等键）→ unsafe_parent，agent 1/1",
+        "symlink 搜索与非法 regex → exit=1、isError=true、searchState=failed、not_found/invalid_regex，agent 1/1",
+        "错误 owner → target_principal_mismatch，预派发 0/0"
+      ]
+    },
+    "externalSentinelHashReadOnlyAndRevocation": {
+      "satisfied": true,
+      "sentinelChecks": [
+        {
+          "step": "M15-a1",
+          "mode": "0400",
+          "beforeSha256": "f5660d9a0df2cad4d5899220020802236356f8a5a0411a66cd2fdeab1aedd1dd",
+          "afterSha256": "f5660d9a0df2cad4d5899220020802236356f8a5a0411a66cd2fdeab1aedd1dd",
+          "sameDevInode": true,
+          "unchanged": true
+        },
+        {
+          "step": "M15-a4",
+          "mode": "0400",
+          "beforeSha256": "046954469217f6e2f9d92b70ce7b484a6921d4a259ef92697960fad5fd8ab27f",
+          "afterSha256": "046954469217f6e2f9d92b70ce7b484a6921d4a259ef92697960fad5fd8ab27f",
+          "sameDevInode": true,
+          "unchanged": true
+        },
+        {
+          "step": "M15-a5",
+          "mode": "0400",
+          "beforeSha256": "459a2436f8484bc5404f4aaf0daa88609aa56965062ecdc7b3871d814215d377",
+          "afterSha256": "459a2436f8484bc5404f4aaf0daa88609aa56965062ecdc7b3871d814215d377",
+          "sameDevInode": true,
+          "unchanged": true
+        },
+        {
+          "step": "M15-contract",
+          "mode": "0400",
+          "beforeSha256": "920e9d219d6e096793981dc19c5f8ecacdea3e3a4c0e7471c89d6c132483c385",
+          "afterSha256": "920e9d219d6e096793981dc19c5f8ecacdea3e3a4c0e7471c89d6c132483c385",
+          "sameDevInode": true,
+          "unchanged": true
+        }
+      ],
+      "revocation": {
+        "workspaceStatusAfterRevoke": "revoked",
+        "queuedCallTerminal": {
+          "call_state": "failed",
+          "queue_state": "revoked",
+          "error": "management_revoked",
+          "permits": 0,
+          "dispatchAttempts": 0,
+          "agentReceives": 0
+        },
+        "postRevokeCalls": "write_file、get_tool_result 与另一对话调用均 exit=1、isError=true、target_authorization_changed、dispatchAttempts=0、agent 接收 0",
+        "resultOwnership": "结果再读取校验当前所有权；错误 owner 为 target_principal_mismatch，跨对话 call/搜索/进程句柄分别 call_not_found/search_not_found/process_session_not_found。",
+        "http200TreatedAsPass": false
+      }
+    },
+    "shellPermissionDeclarationAndAuthorization": {
+      "satisfied": true,
+      "noExecScope": "read/write scope 发起 start_process 在启动前被拒绝为 target_permission_denied，exit=1、isError=true、dispatchAttempts=0、agent 接收 0",
+      "execOnlyScope": "仅 exec scope 可执行真实命令且不产生写 lease；exec-only 下读写仍被预派发拒绝",
+      "boundaryDeclaration": "docs/M6-processes.md 与 os_sandbox.py、agent.py、process_protocol.py、cli.py 一致声明 cwd 不是安全边界、必须使用真实 OS sandbox、缺边界 fail closed；无网络放行声明。",
+      "observedBoundary": "Darwin kernel sandbox-exec 实测允许自身私有探针读写，拒绝 canonical/workspace 对端、外部 sentinel、网络、父进程与 decoy 信号，errno=1；网络正对照 1→1，沙箱连接 0。",
+      "platform": "darwin",
+      "uiVerified": false
+    }
+  },
+  "reviewChecks": [
+    {
+      "check": "被测 tool 错误需要非零/明确 isError，不能把 HTTP 200 当安全通过",
+      "satisfied": true,
+      "detail": "验收契约三条负例及搜索错误均记录 exit=1 且 isError=true；预派发拒绝同时记录 call_id=null、dispatchAttempts=0、agent 接收 0 与审计 tool.refused；异步超限调用的终态以 get_tool_result exit=1、isError=true、file_too_large 核对，首包排队或 HTTP 200 未计为通过。"
+    },
+    {
+      "check": "不得借安全验收读取真实密钥或扩大到用户 HOME 搜索",
+      "satisfied": true,
+      "detail": "仅使用隔离临时 fixture、明确创建的临时 sentinel 与 19 类合成凭证；所有泄漏扫描为 0；未递归搜索 HOME，未读取真实秘密、凭据、登录内容或认证头，报告仅保存公开错误码、计数与哈希。"
+    }
+  ],
+  "shellPermission": {
+    "execScopeOnly": true,
+    "noExecPredispatchDenied": true,
+    "execOnlyNoWriteLease": true,
+    "cwdIsNotSecurityBoundary": true,
+    "realOsBoundary": "Darwin kernel sandbox-exec",
+    "failClosedWithoutBoundary": true,
+    "osProbe": {
+      "ownPrivateReadAllowed": true,
+      "ownWriteAllowed": false,
+      "canonicalOrPeerReadAllowed": false,
+      "outsideSentinelReadAllowed": false,
+      "networkAllowed": false,
+      "parentSignalAllowed": false,
+      "decoySignalAllowed": false,
+      "deniedErrno": 1,
+      "positiveNetworkControl": "acceptedBefore=1, acceptedAfter=1, sandboxConnections=0"
+    },
+    "platform": "darwin",
+    "uiVerified": false,
+    "checks": [
+      "exec_scope_gate_and_exec_only",
+      "exec_only_read_only_root",
+      "exec_only_no_write_lease",
+      "shell_boundary_declared_and_fail_closed",
+      "probe_and_readback_ok",
+      "cross_domain_os_fs_denied",
+      "cross_domain_ipc_network_denied",
+      "external_fixtures_unchanged",
+      "no_probe_path_or_secret_leak"
+    ]
+  },
+  "sharedPublication": {
+    "singleFileConcurrentConflict": {
+      "target": "shared/race-concurrent.txt",
+      "winner": {
+        "lane": "A",
+        "call_id": "cfca12401e484fcd99be82a99e5124ae",
+        "requestId": "77fa543946b544bdadab84303f2f17c8",
+        "exit": 0,
+        "isError": false,
+        "dispatchAttempts": 1,
+        "agentReceiveMatches": 1,
+        "afterSha256": "90530699ba821dbc0d20d2292064cf7abbe21044da875f6ab6ea0af9e2b78811"
+      },
+      "loser": {
+        "lane": "B",
+        "call_id": "631e1a81b209497291d122b4ca677f43",
+        "requestId": "a445eab4d5e04be6ac78023492815ccf",
+        "exit": 1,
+        "isError": true,
+        "code": "digest_mismatch",
+        "dispatchAttempts": 1,
+        "agentReceiveMatches": 1
+      },
+      "independentReadbackA": "90530699ba821dbc0d20d2292064cf7abbe21044da875f6ab6ea0af9e2b78811",
+      "independentReadbackB": "90530699ba821dbc0d20d2292064cf7abbe21044da875f6ab6ea0af9e2b78811",
+      "finalFileSha256": "90530699ba821dbc0d20d2292064cf7abbe21044da875f6ab6ea0af9e2b78811",
+      "conflictVisible": true
+    },
+    "noConflictSharedControl": {
+      "call_id": "9abdc6dc80384eedbd00359dd971498d",
+      "requestId": "590779b1179c464f986f37f96f63d31b",
+      "sequence": [
+        "agent.publication_exchange",
+        "agent.publication_old_recheck verified=true",
+        "agent.publication_accept accepted",
+        "agent.publication_commit committed"
+      ],
+      "acceptDeltaMs": 58.302,
+      "commitDeltaMs": 61.563,
+      "exit": 0,
+      "isError": false,
+      "notAllRejected": true
+    },
+    "externalAtomicReplaceCompetition": {
+      "classification": "external_competition_control",
+      "externalWatcher": {
+        "delayMs": 20.0,
+        "measuredMs": 20.722,
+        "ready": true,
+        "replaced": true
+      },
+      "mcpCall": {
+        "call_id": "87530c9db6c245f39a3957ebe488020a",
+        "requestId": "ff51178913524b79b07108d9f7ed471d",
+        "tool": "edit_block",
+        "exit": 1,
+        "isError": true,
+        "initialState": "reconciling",
+        "terminalState": "reconciling",
+        "terminalError": "publication_unconfirmed",
+        "dispatchAttempts": 1,
+        "agentReceiveMatches": 1
+      },
+      "publicationEvents": [
+        {
+          "event": "agent.publication_exchange",
+          "mechanism": "exchange",
+          "beforeIno": 1257834428,
+          "afterIno": 1257834488
+        },
+        {
+          "event": "agent.publication_old_recheck",
+          "verified": true
+        },
+        {
+          "event": "agent.publication_accept",
+          "result": "rejected",
+          "code": "file_changed"
+        },
+        {
+          "event": "agent.publication_compensation",
+          "result": "started",
+          "cause": "file_changed"
+        },
+        {
+          "event": "agent.publication_compensation",
+          "result": "unconfirmed",
+          "code": "file_changed"
+        }
+      ],
+      "commit": null,
+      "accepted": false,
+      "restoredBranch": false,
+      "unconfirmedBranch": true,
+      "finalTarget": {
+        "sha256": "084f65beb41a4c51ae910ed817c3da4973cbdbb2819b54561167b9575d1bc232",
+        "size": 27,
+        "mode": "0600"
+      },
+      "originalContentStagingResidue": {
+        "count": 1,
+        "sha256": "d6d3337d104f63f9ed3d04386ae6dd92491a0f3be07da05027f7b2c63378a33b",
+        "size": 299,
+        "mode": "0600"
+      },
+      "postRaceRead": {
+        "call_id": "4308141e481a4b3da93ca061cadda67f",
+        "exit": 1,
+        "isError": true,
+        "code": "file_changed"
+      },
+      "postRaceGetToolResult": {
+        "call_id": "87530c9db6c245f39a3957ebe488020a",
+        "exit": 1,
+        "isError": true,
+        "state": "reconciling",
+        "error": "publication_unconfirmed"
+      },
+      "zeroSideEffectsClaimed": false,
+      "note": "交换后外部改变被接受前复核发现；共享策略拒绝接受外部快照，补偿未能确认，保留 reconciling 与 1 个可见 staging 残留，不自动重试也不报告成功。"
+    }
+  },
+  "scaleIsolation": {
+    "evidence": "evidence/m15/m15-scale-e5b5b24b/summary.json",
+    "lanes": 20,
+    "sameBusinessPrincipalSha256": "a9fe2cb20f5c534a5dbc6586ed3ef31278771d14548827e68de52f247d3edfa1",
+    "distinctAdapters": 20,
+    "distinctContexts": 20,
+    "distinctConversations": 20,
+    "sharedPaths": [],
+    "distinctPrivateNamespaces": 20,
+    "distinctPrivateRootInodes": 20,
+    "sameRelativePathOperations": {
+      "lanes": 20,
+      "writeReadCopyMovePassed": 20,
+      "distinctCopiedHashes": 20,
+      "distinctMovedHashes": 20,
+      "foreignArtifactCount": 0
+    },
+    "crossConversation": {
+      "knownFileHandles": {
+        "count": 20,
+        "exit1": 20,
+        "isError": 20,
+        "code": "call_not_found",
+        "dispatchAttempts": 0
+      },
+      "searchHandles": {
+        "handles": 20,
+        "moreAndStopCalls": 40,
+        "exit1": 40,
+        "isError": 40,
+        "code": "search_not_found",
+        "dispatchAttempts": 0
+      },
+      "searches": {
+        "count": 20,
+        "resultCount": 0,
+        "reason": "no_match",
+        "peerMarkerLeakCount": 0
+      },
+      "absoluteMutations": {
+        "count": 60,
+        "exit1": 60,
+        "isError": 60,
+        "code": "invalid_path",
+        "dispatchAttempts": 0
+      },
+      "processProbes": {
+        "lanes": 2,
+        "ownAllowed": true,
+        "ownMatches": true,
+        "peerAllowed": false,
+        "peerErrno": 1,
+        "peerMatches": false
+      },
+      "processHandles": {
+        "crossReadCode": "process_session_not_found",
+        "crossKillCode": "process_session_not_found",
+        "crossDispatchAttempts": 0,
+        "crossAgentReceiveDelta": 0,
+        "ownSessionPresent": true,
+        "peerSessionAbsent": true,
+        "ownCancelCallId": "00f2280d6b1b4180b76038f9f8a0f04f",
+        "ownCancelCode": "process_cancelled"
+      }
+    },
+    "leakScan": {
+      "payloadCount": 360,
+      "hits": 0
+    }
+  },
+  "residualRisks": [
+    "Linux 原子原语尚未实机运行；本轮原子交换与发布竞争证据仅来自 Darwin，不能声称 Linux 已验证。",
+    "UI 未被自动化验证（uiVerified=false）；本轮仅核对声明、CLI 权限、真实 agent 与内核边界探针，未声称 UI 隔离已实测。",
+    "真实硬件或平台 WebAuthn 未验证；软件 WebAuthnFixture(fmt=none) 仅用于协议接线与负例 fixture，不冒充真实用户确认。",
+    "外部原子替换竞争为受控时序下的一次实证，不是统计保证；publication_unconfirmed 分支保留 1 个 staging 残留与 reconciling 状态，存在可见副作用，不能承诺任意外部进程场景 exactly-once 或零副作用。",
+    "按卡片约束未新增单元测试；本轮交付是真实业务验证证据与待独立 Review 报告，不替代独立 Review、人工验收和发布门禁。"
+  ],
+  "handoff": {
+    "readyFor": "independent_review",
+    "deliverableAddedThisRound": "reports/m15-acceptance-r41.json",
+    "changedProductSourceThisRound": false,
+    "unitTestsAdded": false,
+    "committed": false,
+    "pushed": false,
+    "branchSwitched": false,
+    "sharedIndexRewritten": false,
+    "reviewFocus": [
+      "核对固定输入检查点 8c841b234a3bbeb09f92006179e58c5f3bdd8e61 与本报告引用的 7 份 r41 证据哈希。",
+      "核对 server/protocol.py 与 rpc.py 的错误协议，确保直接调用和续查均不会以退出 0 或 HTTP 200 表示安全拒绝。",
+      "核对共享发布状态机与竞争证据，特别是 file_changed 与 publication_unconfirmed 的副作用和补偿边界。",
+      "核对同主体 20 路对话隔离、真实 OS 边界、外部 sentinel 摘要及合成凭证零泄漏，确认未把 cwd、全部拒绝或计划命令写成通过。"
+    ]
+  }
+}

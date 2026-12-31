@@ -1,0 +1,139 @@
+{
+  "requirement": "req_c6e9bc8a7adcefc0",
+  "revision": 20,
+  "stage": "do",
+  "verifiedUTC": "2026-12-18T18:00:07Z",
+  "version": "0.2.0a3",
+  "release": "Local unpublished Darwin arm64 candidate. Pending independent review.",
+  "roundScope": "Read-only confirmation that the R19 four-step work, archives and cleanup evidence match the fixed input; no rebuild or TLS business flow was re-executed.",
+  "inputCheckpoint": {
+    "commit": "7d1df2426e7f1c97d856bf66230efed18ca8e045",
+    "tree": "81dbdd4d3812eeb7c70be53bd53a078313c58ce9",
+    "onlyParentM25": "9710de34531e40475c15f475e4c406961e9a86fb",
+    "r19InputCommit": "3bbb0a1f5c106fc74d5b32e76db8e68a3865159f",
+    "r19InputTree": "8c9db0550a99d092739ce76d78c02c8116cd1f9f",
+    "onlyDeltaFromR19Input": "reports/m26-https-r9.json",
+    "r19InputPaths": 173,
+    "currentPaths": 174,
+    "contentAndGitModesMatchCheckpoint": true,
+    "extraPaths": []
+  },
+  "r19Report": {
+    "path": "reports/m26-https-r9.json",
+    "strictJSON": true,
+    "identityAndVersionConsistent": true,
+    "sourceFieldsMatchR19Input": true,
+    "unchangedByR20": true
+  },
+  "buildArtifactsVerified": {
+    "manifest": {
+      "location": "tls/r1987/manifest.json",
+      "bytes": 16789,
+      "sha256": "1c7bcca005cdbac24fb2c5d1dcdf1cd72bdd4ddb3753ce8bc89da719ceaf644e"
+    },
+    "wheel": {
+      "name": "meadeo_mcp-0.2.0a3-py3-none-any.whl",
+      "bytes": 118456,
+      "files": 43,
+      "sha256": "8ebde8e3e45748d86f1a40d8808026a9df3472b6028672d5955d57e4e0cbb375"
+    },
+    "sdist": {
+      "name": "meadeo_mcp-0.2.0a3.tar.gz",
+      "bytes": 180175,
+      "files": 60,
+      "sha256": "87c375ee051603f061ec6620e54e21b765922b2868786ed9f697cf641d00b88c"
+    },
+    "combinedManifestMembers": 103,
+    "memberBytesAndSha256Mismatches": 0,
+    "pythonBuildSha": "f25078cd55ecf79d2e091c084ac1ea9a11d3419bbe3f7e508498665e95c8f226",
+    "locksSha256MatchR19Report": true,
+    "wheelRecordRowsVerified": 43,
+    "singleConsoleEntry": "meadeo-mcp = meadeo_mcp.cli:main",
+    "pythonFilesMatchingTreeSdistWheel": 38,
+    "sdistPyprojectOrigMatchesTree": true,
+    "requiredDeploymentAndLockMembersPresentInSdist": true
+  },
+  "fourStepConfirmation": [
+    {
+      "stepIndex": 0,
+      "scope": "M25 fixed source, release and locks; independent HTTPS identities and listening separation; HTTP compatibility and forwarded-header rejection",
+      "status": "confirmed",
+      "basis": "Checkpoint file/mode comparison plus R19 report static review and verified build artifacts; live behavior not re-executed."
+    },
+    {
+      "stepIndex": 1,
+      "scope": "Explicit issuer HTTPS origin and formal provision with credential/certificate binding, HTTPS metadata and interactive security; default HTTP loopback preserved",
+      "status": "confirmed",
+      "basis": "Unchanged product source relative to R19 input plus R19 report evidence and verified artifacts; live behavior not re-executed."
+    },
+    {
+      "stepIndex": 2,
+      "scope": "MCP HTTPS service and authorization handshake with TLS, resource, Host, Origin and authentication checks; plaintext and forwarded-header rejection",
+      "status": "confirmed",
+      "basis": "Unchanged product source relative to R19 input plus R19 report evidence and verified artifacts; live behavior not re-executed."
+    },
+    {
+      "stepIndex": 3,
+      "scope": "Two independent TLS certificates, trusted temporary root, new subjects, registration persistence, authorization, handshake, revocation, HTTP compatibility and cleanup",
+      "status": "confirmed",
+      "basis": "R19 report live results and cleanup record, verified artifact directory contents and zero matching residual processes; live behavior not re-executed."
+    }
+  ],
+  "firstErrorsPreserved": [
+    {
+      "from": "reports/m26-https-r9.json",
+      "where": "offline build backend",
+      "summary": "First build used uv 0.9.8; rebuilt with the required offline uv 0.12.7 backend. No product defect."
+    },
+    {
+      "from": "reports/m26-https-r9.json",
+      "where": "prompt=none pre-registration probe",
+      "summary": "First probe included nonce without openid scope and received invalid_request at the exact .invalid callback; corrected to devices:read without nonce. No product defect."
+    }
+  ],
+  "cleanup": {
+    "r19Recorded": {
+      "serviceRuns": 5,
+      "rolesPerRun": 2,
+      "serviceExits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "groupsGone": 10,
+      "distinctPortsRebound": 4,
+      "privateFilesScrubbed": 52,
+      "keychainModified": false
+    },
+    "r20Observed": {
+      "r1987Entries": [
+        "manifest.json",
+        "meadeo_mcp-0.2.0a3-py3-none-any.whl",
+        "meadeo_mcp-0.2.0a3.tar.gz"
+      ],
+      "r1987EntryCount": 3,
+      "matchingProcesses": 0,
+      "sensitiveMarkerHitsInR19ReportAndManifest": 0,
+      "workspaceExtraPathsBeyondR20Report": []
+    }
+  },
+  "thisRound": {
+    "measured": [
+      "checkpoint 7d1df242 tree, parent and delta vs R19 input",
+      "174 checkpoint paths content and Git mode comparison plus extra-path scan",
+      "strict JSON parse of R19 report",
+      "SHA-256 and byte checks for three locks and r1987 wheel, sdist and manifest",
+      "103 archive member bytes/SHA-256 checks against manifest and tree",
+      "RECORD, entry point and sdist required-member checks",
+      "r1987 directory entry count and exclusive-path process-table check"
+    ],
+    "notExecuted": [
+      "offline build or reinstall",
+      "TLS handshake or live business flow",
+      "service start",
+      "external network or account access",
+      "Git commit, push or submission",
+      "change to product, test, lock, old report or stage settings"
+    ],
+    "changedPaths": [
+      "reports/m26-https-r10.json"
+    ]
+  },
+  "boundary": "Read-only confirmation of R19 evidence and artifacts. It is not a new build, TLS re-execution, independent acceptance or release approval. Local loopback only; no external sites, real accounts, devices, AWS, frontend, or Git writes. Existing R19 report remains authoritative for the recorded live results."
+}

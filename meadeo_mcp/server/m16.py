@@ -22,6 +22,7 @@ from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
+from .. import path_policy
 from ..security import SafetyError
 from ..workspace_tools import permission as needed, WRITE_TOOLS
 from .resources import (ACTIVE_GRANTS, DEVICES, DeviceError, ResourceRef, Scope, canonical_tenant,
@@ -1381,22 +1382,28 @@ def normalize_shared_paths(shared_paths):
         raise ContextError("invalid_shared_paths", 400)
     result = []
     for value in shared_paths:
-        if not isinstance(value, str) or not value or len(value.encode()) > 1024 or value.startswith("/"):
-            raise ContextError("invalid_shared_paths", 400)
-        parts = value.split("/")
-        if any(part in ("", ".", "..") for part in parts) or value != value.strip():
+        try:
+            if path_policy.shared_path(value) != value:
+                raise path_policy.InvalidPath("invalid_path")
+        except (path_policy.InvalidPath, TypeError):
             raise ContextError("invalid_shared_paths", 400)
         result.append(value)
     if len(set(result)) != len(result):
         raise ContextError("invalid_shared_paths", 400)
-    return sorted(result)
+    ordered = sorted(result)
+    for index, left in enumerate(ordered):
+        for right in ordered[index + 1:]:
+            if path_policy.within(right, left):
+                raise ContextError("invalid_shared_paths", 400)
+            if path_policy.alias_overlap(left, right):
+                raise ContextError("shared_path_alias", 409)
+    return ordered
 
 
 def norm_path(path):
-    if not isinstance(path, str) or not path or path.startswith("/") or len(path.encode()) > 1024:
-        raise DeviceError("invalid_path")
-    parts = path.split("/")
-    if any(part in ("", ".", "..") for part in parts) or path != path.strip():
+    try:
+        path_policy.relative_parts(path)
+    except (path_policy.InvalidPath, TypeError):
         raise DeviceError("invalid_path")
     return path
 
@@ -1407,7 +1414,7 @@ def is_shared(shared_paths, path):
     except DeviceError:
         raise ContextError("invalid_path", 400) from None
     for shared in shared_paths:
-        if path == shared or path.startswith(shared + "/"):
+        if path_policy.within(path, shared):
             return shared
     return None
 
@@ -1463,11 +1470,19 @@ def execution_mode(tool, args, shared_paths):
     if tool in ("get_device_info", "list_devices", "get_tool_result", "list_remote_tool_calls"):
         return "none", None
     if tool in ("start_process", "list_sessions", "list_processes", "interact_with_process",
-                "read_process_output", "kill_process", "start_search"):
+                "read_process_output", "kill_process"):
+        return "private", None
+    if tool == "start_search":
+        for path in call_target_paths(tool, args):
+            if any(path_policy.alias_overlap(path, shared) for shared in shared_paths):
+                raise ContextError("shared_path_alias", 409)
         return "private", None
     paths = call_target_paths(tool, args)
     if not paths:
         return "private", None
+    for path in paths:
+        if any(path_policy.alias_overlap(path, shared) for shared in shared_paths):
+            raise ContextError("shared_path_alias", 409)
     roots = [is_shared(shared_paths, path) for path in paths]
     if not any(roots):
         return "private", None
@@ -2074,6 +2089,8 @@ def record_call(db, call_id, ctx, target, actor, tool, request_digest, permissio
          ctx["conversation"], actor.issuer, actor.subject, canonical_tenant(actor), target["device_id"],
          target["workspace_id"], target["workspace_revision"], permission_class, tool, request_digest,
          idempotency_key, shared_target, ns, utc(), getattr(actor, "grant_id", "") or ""))
+    from .observability import bound_call
+    bound_call(db, call_id)
     if track_m9:
         from . import m9
         m9.on_call_accepted(db, call_id, tool,
@@ -2183,6 +2200,8 @@ def grant_send_permit(db, service, call_id, message_id, device_epoch, revision=N
     A revoked/invalid authority raises ContextError and prevents the send.
     """
     from .oauth import Refusal
+    from . import maintenance
+    maintenance.call_admit(db, call_id)
     now = time.time() if now is None else now
     row = db.execute("""SELECT c.*,d.state AS call_state,d.message_id AS wire_message,
             d.epoch AS wire_epoch,d.wire_revision AS wire_revision,d.request_id AS call_request_id,
@@ -2362,6 +2381,7 @@ PRE_EFFECT_ERRORS = frozenset({
     "dispatch_not_sent", "authorization_revoked", "send_permit_revoked",
     "os_isolation_unavailable", "m16_capability_required", "m16_private_unavailable",
     "m16_private_copy_limited", "m16_context_invalid", "shared_boundary_conflict",
+    "shared_binding_changed",
     "digest_required", "digest_mismatch", "workspace_boundary", "workspace_forbidden",
     "workspace_registration_changed", "workspace_reregistration_required",
     "workspace_root_confirmation_required", "workspace_revision_changed", "workspace_not_found",
@@ -2376,6 +2396,7 @@ PRE_EFFECT_ERRORS = frozenset({
     "volume_boundary", "file_too_large", "file_changed", "permission_preservation_failed",
     "offset_out_of_range", "invalid_character_offset", "length_below_character_size",
     "directory_scan_limit", "invalid_utf8", "file_unavailable", "exclusive_rename_unsupported",
+    "exchange_rename_unsupported",
     "not_text", "invalid_edit", "content_too_large", "match_count_mismatch", "diff_too_large",
     "invalid_regex", "invalid_cursor", "execution_lease_expired",
 })
@@ -2488,7 +2509,8 @@ def held_leases(db, workspace_id):
 
 
 def paths_overlap(left, right):
-    return left == right or left.startswith(right + "/") or right.startswith(left + "/")
+    return (left == right or left.startswith(right + "/") or right.startswith(left + "/")
+            or path_policy.alias_overlap(left, right))
 
 
 def lease_conflict(db, target, lock_key, shared_target, path, *, physical_scope=None, exclude_call_id=None):
@@ -3130,7 +3152,7 @@ def context_filter_sql(ctx, target):
              target["device_id"], target["workspace_id"]))
 
 
-def call_scope(db, service, ctx, target, actor, call_id):
+def call_scope(db, service, ctx, target, actor, call_id, *, management_read=False):
     """Return (state, detail) where state is visible, resource_forbidden or missing."""
     row = db.execute("SELECT * FROM m16_calls WHERE call_id=?", (call_id,)).fetchone()
     if row is None:
@@ -3143,7 +3165,10 @@ def call_scope(db, service, ctx, target, actor, call_id):
             or row["business_tenant"] != canonical_tenant(actor)):
         return "missing", None
     try:
-        verify_target_access(db, service, actor, target)
+        if not management_read:
+            verify_target_access(db, service, actor, target)
+        # Management calls:read has its own audience/grant. The caller
+        # must apply current device/workspace ACLs after this binding check.
     except ContextError as exc:
         return "resource_forbidden", exc.code
     return "visible", row
@@ -3272,5 +3297,8 @@ def list_calls_filter(db, workspace_id=None, include_queue=False, limit=200, *, 
 
 
 def next_dispatchable(db):
+    from . import maintenance
+    if db.execute('SELECT draining FROM lifecycle_control WHERE singleton=1').fetchone()[0]:
+        return None
     rows = fairness_order(db)
     return rows[0] if rows else None

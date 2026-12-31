@@ -17,6 +17,7 @@ import time
 
 from .agent_protocol import FILE_FRAME_LIMIT
 from .file_tools import FileError, DIR_FLAGS, READ_FLAGS, descend, identity, parts, approved_root, verify_directory
+from . import path_policy, redaction
 from . import search_protocol as limits
 
 CHUNK = 8192
@@ -34,14 +35,11 @@ def interrupted(signum, frame):
 
 
 def safe_root(path):
-    target = Path(path.casefold())
-    home = Path(str(Path.home().resolve()).casefold())
-    if (target == Path("/") or target == home or target in home.parents or target.is_relative_to(home / "library")
-            or (len(target.parts) == 3 and target.parts[1] in ("users","home"))
-            or (len(target.parts) >= 4 and target.parts[1] in ("users","home") and target.parts[3] == "library")
-            or target.is_relative_to("/system") or target.is_relative_to("/private/var") or os.path.ismount(path)
-            or (target.is_relative_to("/volumes") and len(target.parts) <= 3)
-            or limits.excluded(target.parts)):
+    try:
+        path_policy.search_root(path)
+    except path_policy.InvalidPath:
+        raise FileError("workspace_boundary") from None
+    if os.path.ismount(path) or limits.excluded(tuple(path.casefold().split("/"))):
         raise FileError("workspace_boundary")
 
 
@@ -145,7 +143,7 @@ class Scan:
                         self.check()
                         line = p.stdout.readline(CHUNK)
                 data = data.rstrip(b"\r\n") if not long else data
-                snippet = data[:512].decode("utf8", "ignore")
+                snippet = redaction.redact_bytes(data)[:512].decode("utf8", "ignore")
                 row = dict(path=rel, snippet=snippet, truncated=long or len(data)>512)
                 if not filename:
                     row["lineNumber"] = int(number)
@@ -328,6 +326,8 @@ def main():
         reason = str(exc)
         if reason in ("volume_boundary","invalid_path"):
             reason = "workspace_boundary"
+        elif reason == "file_changed":
+            reason = "directory_changed"
     except PermissionError:
         reason = "permission_denied"
     except (FileNotFoundError,NotADirectoryError):

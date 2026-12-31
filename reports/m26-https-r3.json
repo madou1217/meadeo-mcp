@@ -1,0 +1,235 @@
+{
+  "requirement": "req_c6e9bc8a7adcefc0",
+  "revision": 3,
+  "stage": "do",
+  "completedUTC": "2026-12-17T00:18:10.737846+00:00",
+  "candidate": "0.2.0a3 (R3, unpublished)",
+  "input": {
+    "commit": "5c9a7c117ec4365aaa5710a8b0fe032ddc71f9a1",
+    "tree": "70c11e6464927de9270c5a168472a4ce563b2a8e",
+    "soleParent": "9710de34531e40475c15f475e4c406961e9a86fb",
+    "m25Receipt": "55dca4fcab9b196c57030de2868db70d5ec91fbc",
+    "m25SourceAndPublicationRefTargetVerified": true,
+    "files": 168,
+    "initialExtraFiles": 0,
+    "deltaVersusM25": 19,
+    "oldReportsUnchanged": {
+      "reports/m25-native-r4.json": "328bc5f688be824e9e9d9ab576bc5d4c487ac04aa6ddcada9262b3be1ab86dab",
+      "reports/m26-https-r1.json": "8adcc0a47196f149663d17d10a5ad164a59f928d0d90a2c3fe2e25ce35660d0f",
+      "reports/m26-https-r2.json": "c6f2daea1be9139d669488842b418216c413d910c1294aa96f8d81453d30984d"
+    },
+    "oldPhysicalArchivesNotAccessed": true
+  },
+  "dispatch": "Current native dispatch used without overrides. Provider account binding present; exact model, effort and tier are not independently exposed here; authoritative native receipt belongs to dispatch.",
+  "static": {
+    "certificate": "checked_leaf inspects only ordered PEM chain head. Reject CA=true; if KU present disallow keyCertSign and require digitalSignature, keyEncipherment or keyAgreement; if EKU present require serverAuth. Exact typed SAN and validity preserved. Both roles validated before provision bindings; descriptor-bound SSL contexts on MCP, exact in-memory certificate buffer rechecked via safe local helper on issuer. Independent keys and pinned fingerprints preserved. CA and forbidden KU/EKU rejection, DNS and expiry edge cases are source evidence, not runtime negative trials.",
+    "http": "Issuer compares every original resource URI with parsed origin+path before selecting HTTP or TLS, checks canonical literal loopback with explicit port on HTTP, distinguishes issuer from resource, and permits audiences sharing a resource origin. Settings.parse checks separate canonical HTTP listeners in migrate, provision and serve. Header and plaintext impersonation are not accepted transport identity. Negative alias/mixed origin combinations audited statically.",
+    "admin": "Native discovery requires unique correct role challenge on actual protected endpoint; shared management_path for config + login, literal punctuation incl colon allowed, rejects dot segments, empty segments, escapes and MCP path. No normalization; advertised resource, path, issuer and role still checked before issuer contact.",
+    "unchanged": "SDK version checks, real socket termination, issuer interaction Origin, secure signed cookies, Host and forwarded header policy, registered-client policy, scope and private storage unchanged."
+  },
+  "changedInputSha256": {
+    "deploy/m3-issuer/direct-tls.mjs": "353faa5deb7e5bf40092cdfb872757996ec2dde07ea2238a797d352a52350167",
+    "deploy/m3-issuer/provision.py": "f510f5cb66e3cc139dcabec62887da705895aff827ceb44b80a34fb460d00b19",
+    "deploy/m3-issuer/storage.py": "27c580323811c864deb384e48b252a55da3116761611d56b21ebf8e30e0a0bfd",
+    "docs/M3-oauth.md": "ee826efa6cb7633e3bee0f3b8bbc4dda491e334aa8d1c194220fa4fe5405f0bc",
+    "meadeo_mcp/oauth.py": "b8caf2334865df59b100d1e8cef0804195cf5e635f71b33c8ac60c36167c1a63",
+    "meadeo_mcp/oauth_client.py": "45522250fe4f043b716ab9d6a4ed43ad940d1740597e39ca61f33cf9c4d12a4e",
+    "meadeo_mcp/server/config.py": "882a905cd931dcf857798ce0bc2e5c39f99f7410f46c84862fd247a23a5cd317",
+    "meadeo_mcp/server/direct_tls.py": "e76ad561a7db0b832c2acc34f78accf2186213c5960a244603f0889693f7ba97"
+  },
+  "recheck": {
+    "unchangedInputFiles": 160,
+    "allModesUnchanged": true,
+    "onlyExtraCandidatePath": "reports/m26-https-r3.json",
+    "method": "Explicit input tree blobs and Git modes vs filesystem enumeration incl ignored/untracked; changed release files rechecked against final sdist. Shared HEAD/index not used as content baseline."
+  },
+  "build": {
+    "python": "3.13.18",
+    "uv": "0.12.7 bundled backend, offline/no-config/no-cache",
+    "node": "26.15.0",
+    "openssl": "3.5.10",
+    "wheelFromExtractedFinalSdist": true,
+    "lockSha256": {
+      "deploy/m3-issuer/package-lock.json": "c2b333cc6aa80aa37e2a2173c716a4507c7acfa6abe4e287cd8cf5c74dd022df",
+      "locks/m0/sdk.txt": "4124f01d2135004efb647fa7e488731f5baf05a7cc6b7598fea0c086719ea0ab",
+      "locks/m4/websockets.txt": "7121c777d4260672f95a481a48c43211bd6fa6f5a76c9e4155b987ee73b08f7c"
+    },
+    "lockedWheelMediaVerified": 29,
+    "offlineProductionNpmPackages": 40,
+    "pipCheck": true,
+    "pythonFilesIdenticalInTreeSdistWheelAndInstall": 38,
+    "onlyEntry": "meadeo-mcp = meadeo_mcp.cli:main",
+    "installedPythonBuild": "8a16812ec5cb12b32c4c9147c3c588e5302c0eb1cd89b13112883bfbcdde3f72",
+    "archives": {
+      "meadeo_mcp-0.2.0a3-py3-none-any.whl": {
+        "sha256": "da20a455ab3a60e5ac138aa4a5b50f3cdd9c4901100217fa5f6c662b3ff9ce9e",
+        "bytes": 117548,
+        "files": 43
+      },
+      "meadeo_mcp-0.2.0a3.tar.gz": {
+        "sha256": "8df80fe1ec87cfd8304952d060f132ea8145ebba84ef27fc0717f8b9c0a532c8",
+        "bytes": 174342,
+        "files": 60
+      }
+    },
+    "manifestSha256": "6edfe12b358218f17b03c87fce22b658ad1376d2292de51d39771daf9ba96b76",
+    "manifestLocation": "tls/r3/manifest.json"
+  },
+  "live": {
+    "wrongSAN": {
+      "exit": 1,
+      "reason": "leaf SAN mismatch",
+      "bindingsAbsent": 2
+    },
+    "defaultHTTP": {
+      "discovery": 200,
+      "ready": 200,
+      "adminChallenge": 401,
+      "adminMetadata": 200,
+      "rawAudience": "/management:v1",
+      "managementLogin": false,
+      "cleanup": {
+        "exits": [
+          0,
+          0
+        ],
+        "groupsGone": 2,
+        "portsRebound": 2
+      }
+    },
+    "controlledRegistration": {
+      "issuer-first": {
+        "status": 200,
+        "tls": "TLSv1.3",
+        "verifiedNameAndLeaf": true,
+        "loopbackPeer": true
+      },
+      "mcp": {
+        "status": 200,
+        "tls": "TLSv1.3",
+        "verifiedNameAndLeaf": true,
+        "loopbackPeer": true
+      },
+      "untrustedCertificate": "rejected",
+      "wrongHost": 403,
+      "forwarded": 403,
+      "anonymousMcp": 401,
+      "protectedMetadata": 200,
+      "register": 201,
+      "issuer-restart": {
+        "status": 200,
+        "tls": "TLSv1.3",
+        "verifiedNameAndLeaf": true,
+        "loopbackPeer": true
+      },
+      "sameDatabase": true,
+      "originalClientPreview": {
+        "anonymousGet": true,
+        "S256": true,
+        "promptNone": "login_required",
+        "callbackStateIssuerExact": true,
+        "followed": false,
+        "zip": false
+      },
+      "cleanup": {
+        "services": [
+          {
+            "role": "issuer-first",
+            "exit": 0,
+            "groupGone": true
+          },
+          {
+            "role": "issuer-restart",
+            "exit": 0,
+            "groupGone": true
+          },
+          {
+            "role": "mcp",
+            "exit": 0,
+            "groupGone": true
+          }
+        ],
+        "portsRebound": 2
+      }
+    },
+    "nativeCLI": {
+      "doctor": true,
+      "nativeCallback": true,
+      "signedFreshMember": true,
+      "S256": true,
+      "businessScopes": [
+        "devices:read"
+      ],
+      "registrationDisabled": true,
+      "http": {
+        "initialize": 200,
+        "notifications/initialized": 202,
+        "tools/list": 200,
+        "tools/call": 200,
+        "server/discover": 200
+      },
+      "tools": [
+        "get_device_info",
+        "list_devices",
+        "server_info"
+      ],
+      "sameBuildInstanceProcess": true,
+      "revoke": true,
+      "afterRevoke": 401,
+      "beforeIntrospectedExpiry": true,
+      "cleanup": {
+        "services": [
+          {
+            "role": "mcp",
+            "exit": 0,
+            "groupGone": true
+          },
+          {
+            "role": "issuer",
+            "exit": 0,
+            "groupGone": true
+          }
+        ],
+        "portsRebound": 2
+      }
+    },
+    "plaintextToNativeIssuer": {
+      "verifiedTLS": "TLSv1.3",
+      "plaintext": "closed without HTTP response",
+      "exit": 0,
+      "groupGone": true,
+      "portRebound": true
+    }
+  },
+  "firstErrors": [
+    {
+      "where": "input enumeration",
+      "observed": "AssertionError: root .git worktree pointer counted as extra",
+      "resolution": "Excluded only root .git metadata, reran all 168 content/mode/path checks."
+    },
+    {
+      "where": "source location lookup",
+      "observed": "Two guessed module filenames did not exist.",
+      "resolution": "Inspected actual server package; commands.py, config.py, protocol.py and httpd.py own the paths."
+    },
+    {
+      "where": "wheel RECORD count",
+      "observed": "AssertionError: directory entries counted alongside RECORD files (47 vs 43).",
+      "resolution": "Compared all 43 non-directory members to all RECORD rows and checked every stored digest/length. No rebuild."
+    }
+  ],
+  "cleanup": {
+    "serviceExitsZero": 8,
+    "serviceGroupsGone": 8,
+    "httpRegistrationNativePortPairsRebound": 3,
+    "extraPlaintextCheckPortRebound": true,
+    "ownedWorkDirectoryRemoved": true,
+    "remaining": [
+      "manifest.json",
+      "meadeo_mcp-0.2.0a3-py3-none-any.whl",
+      "meadeo_mcp-0.2.0a3.tar.gz"
+    ],
+    "keychainModified": false
+  },
+  "boundary": "Native Mac and isolated real loopback only, explicit temporary CA trust in client processes. No external DNS or public tunnel, official ChatGPT authorization, device actions, multi-conversation isolation, terminal, AWS, real accounts, release or independent Review. Deferred: M11/M16/M19/M12. No new tests or acceptance scripts, no Git writes."
+}

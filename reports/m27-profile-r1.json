@@ -1,0 +1,76 @@
+{
+  "requirement": "req_900754ecfe465cf9",
+  "revision": 1,
+  "stage": "do",
+  "status": "blocked",
+  "fixedInput": "25d27b82ef5ee50f6644873121e1b3fefcdd2b4b",
+  "m25Source": "9710de34531e40475c15f475e4c406961e9a86fb",
+  "inputTree": "4955699fb8fab286ca9a69fc817498b425adcc64",
+  "upstreamReceiptResolved": true,
+  "inputPathsVerified": 164,
+  "inputExtraPaths": 0,
+  "inputIndexMatches": true,
+  "m25ReportSha256": "328bc5f688be824e9e9d9ab576bc5d4c487ac04aa6ddcada9262b3be1ab86dab",
+  "sourceChangesSha256": {
+    "deploy/m3-issuer/provision.py": "1421af287a495eea4c71e5f5e0e242ed5eae833348e1c6fca1ab3c6b5cb37749",
+    "docs/M3-oauth.md": "b25d8200a6feeb66c3c0b4f7bf9208ed5d284c74f906b07a00196a0cf40cbf59",
+    "meadeo_mcp/server/protocol.py": "3e59917b2c2f62069e96539ff4cac3442ccd9df7dab9999cfc68dff4c76a16d2",
+    "meadeo_mcp/server/resources.py": "0950c53439463db1ea6fc768e4b32fdd0d9471ff98e274eaf14ce0ec55233b48",
+    "meadeo_mcp/server/state.py": "57a65725eeb3da71a97aeffa8c72df6326b2807ee70129d1e0fa3b5c36d5e200"
+  },
+  "sourceChecks": {
+    "pythonSyntax": true,
+    "diffCheck": true,
+    "provisionHelpOptionsPresent": true,
+    "legacyAndModernShareDispatch": "source audit only",
+    "sourceOnlyBuildSha256": "d12ff49dc8fad533cb0be06e4759cd682f28f45fa5626ea971e50ebfe0d86e61",
+    "packagedPythonSourceCount": 37,
+    "runningBuildVerified": null
+  },
+  "offlineDependencies": {
+    "python": "3.13.18",
+    "uv": "0.12.7",
+    "node": "26.15.0",
+    "pythonWheelManifestAndLocks": 29,
+    "pythonInstalled": 29,
+    "uvPipCheck": "passed",
+    "nodeProductionCacheIndexAndIntegrity": 40,
+    "npmCi": "failed before configuration resolved; node_modules absent"
+  },
+  "firstError": {
+    "stepIndex": 3,
+    "operation": "offline npm ci",
+    "exitCode": 1,
+    "reason": "npm userconfig and globalconfig both referenced /dev/null; duplicate configuration source rejected. No retry."
+  },
+  "runtime": {
+    "provisionInvocations": 0,
+    "issuerServiceProcesses": 0,
+    "mcpServiceProcesses": 0,
+    "loginAuthorizations": 0,
+    "revocations": 0,
+    "httpRpcObservations": [],
+    "observedProtocolVersions": [],
+    "verifiedProfileMetadata": null,
+    "distinctMembers": null,
+    "interleavedIdentityStable": null,
+    "refreshStable": null,
+    "reconnectStable": null,
+    "revokedBeforeExpiryRejected": null,
+    "otherMemberSurvived": null
+  },
+  "cleanup": {
+    "privateRunDirectoryRemoved": true,
+    "dedicatedRootEmpty": true,
+    "runtimeBusinessCredentialsCreated": false,
+    "serviceExitCodes": [],
+    "portRebind": "not applicable; no listener started"
+  },
+  "notVerified": [
+    "runtime provisioning and all OAuth/RPC acceptance",
+    "migration and interrupted publication branches",
+    "ChatGPT account selection or conversation binding",
+    "device and private resource access"
+  ],
+  "scope": "local source integration only; no release, Git submission or independent approval"
+}

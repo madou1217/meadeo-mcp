@@ -1,0 +1,1558 @@
+{
+  "requirement": "req_fbab22fc774a44cc",
+  "revision": 1,
+  "phase": "do",
+  "status": "blocked",
+  "baseline": {
+    "publishedM13": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+    "publishedTree": "99ea6ad41dba1d06a2af76b61e6f6349a1709f9d",
+    "input": "33f643e59e2e433eb014a4af4c123369a2cecfd3",
+    "inputTree": "f4c947a3bedad67865dbb4e5a136a790af732afa",
+    "directParentVerified": true,
+    "inputFileCount": 152,
+    "contentAndGitModeMatch": true,
+    "extraPathsAtEntry": [],
+    "delta": [
+      {
+        "change": "M",
+        "path": ".github/workflows/acceptance.yml"
+      },
+      {
+        "change": "M",
+        "path": "README.md"
+      },
+      {
+        "change": "M",
+        "path": "SECURITY.md"
+      },
+      {
+        "change": "M",
+        "path": "meadeo_mcp/__init__.py"
+      },
+      {
+        "change": "M",
+        "path": "meadeo_mcp/cli.py"
+      },
+      {
+        "change": "A",
+        "path": "meadeo_mcp/doctor.py"
+      },
+      {
+        "change": "M",
+        "path": "meadeo_mcp/server/config.py"
+      },
+      {
+        "change": "M",
+        "path": "pyproject.toml"
+      }
+    ]
+  },
+  "provenance": {
+    "manifestPath": "m22-allowlist.json",
+    "manifestSha256": "bda09772672fec929a02b0d5a068d88dd4f187bd01cca60013000120361a3d15",
+    "verifiedSha256ByRelativePath": {
+      ".github/workflows/acceptance.yml": "a76c6a68bf3862e9ff7e1f8efa0683300bbc4927f4ef611c9e4686ce19233260",
+      "README.md": "ae4977361041f717d7ecaef35873c9972b0b76d50bd8cba0a057a7e981f47c9b",
+      "SECURITY.md": "737ed8239a8253563787de99dec5df2d99d93e4f6d6093c8843ea6925a3e6e17",
+      "meadeo_mcp/__init__.py": "e73488ee3a1580fd6561891c22968022720525c7ec2db1de56c7e40bc42eba77",
+      "meadeo_mcp/cli.py": "9a19aaf75c6b7aa179cfb41667089b19ea99b12310a788006f7adfe2767eb727",
+      "meadeo_mcp/doctor.py": "346ca3f64823b7ebac763f183d7c945e46106a45b414b88331e8617ec5e1e1a7",
+      "meadeo_mcp/server/config.py": "11474534f55522e6efd99d83cfc175623b57a88abaa9cc7fc0da6dfa9a6a7890",
+      "pyproject.toml": "217152fbf56f86e459ba6fcbb06420ee24770c4cb1efe4cbdbcd7b6f2577f048",
+      "m22-native/meadeo_mcp-0.2.0a1-py3-none-any.whl": "58faa9dcd19e00d22f14cd249452ad65ee4f3abd2d2459a3e17681483bbecdf5",
+      "m22-native/meadeo_mcp-0.2.0a1.tar.gz": "020fac21587194c4afef66ebe21352f22fb96299598fe3765444d6c0c590e48e",
+      "m22-wheel-run.log": "95dd794fd3d5b077eb348066e49d044d2a7e802ceea7178b1da5fe12aa806da9",
+      "m22-inspect.log": "6532a8c5964aea9836e156fefd46287425dc14194eabc1a003ad3c573baef15c"
+    },
+    "lockSha256": {
+      "locks/m0/sdk.txt": "4124f01d2135004efb647fa7e488731f5baf05a7cc6b7598fea0c086719ea0ab",
+      "locks/m4/websockets.txt": "7121c777d4260672f95a481a48c43211bd6fa6f5a76c9e4155b987ee73b08f7c",
+      "deploy/m3-issuer/package-lock.json": "ea2089945cc4d1267cef4e2d44e3b77c9fd742c90a045adeddd58c78eda61471"
+    },
+    "historicalLogsAreNotIndependentRun": true
+  },
+  "distribution": {
+    "version": "0.2.0a1",
+    "wheelFiles": 42,
+    "recordEntriesChecked": 42,
+    "sdistFiles": 52,
+    "packagePythonFilesCompared": 37,
+    "sourceAndArchivePythonSha256": "ae1103fa770fd55ad7cfaa0eff059f39f27489b6f96b884f2670d6ff5ee75fec",
+    "buildShaType": "python-source-sha256",
+    "installedBuildSha": null,
+    "installedModulePath": null,
+    "nativeEntry": "meadeo_mcp.cli:main",
+    "sdkLock": "mcp==2.3.0",
+    "transportLock": "websockets==17.4",
+    "issuerLock": "oidc-provider==9.16.0",
+    "defaultCI": "statically inspected, not executed"
+  },
+  "offlineRun": {
+    "python": "3.13.18",
+    "uv": "0.12.7",
+    "node": "26.15.0",
+    "temporaryEnvironmentOutsideSource": true,
+    "venvExit": 0,
+    "resolverExit": 1,
+    "conditions": [
+      "network denied by OS sandbox",
+      "private empty cache",
+      "no index",
+      "no Python downloads",
+      "offline",
+      "only binary",
+      "require hashes"
+    ],
+    "dependencyLocks": [
+      "locks/m0/sdk.txt",
+      "locks/m4/websockets.txt"
+    ],
+    "lockedRequirementCount": 31,
+    "authorizedFindLinks": "m22-native/",
+    "availableWheels": 1,
+    "diagnosis": "No solution found: annotated-types not found in supplied package locations. No other dependency cache used.",
+    "candidateInstalled": false,
+    "issuerDependenciesInstalled": false,
+    "cleanup": {
+      "temporaryEnvironmentRemoved": true,
+      "roleProcessesStarted": 0,
+      "servicePortsBound": 0,
+      "temporaryGrantsCreated": 0
+    }
+  },
+  "steps": [
+    {
+      "stepIndex": 0,
+      "status": "done"
+    },
+    {
+      "stepIndex": 1,
+      "status": "blocked",
+      "gate": "authorized offline dependency supply"
+    },
+    {
+      "stepIndex": 2,
+      "status": "not_run",
+      "dependsOn": 1
+    },
+    {
+      "stepIndex": 3,
+      "status": "not_complete",
+      "deliverable": "partial evidence only"
+    }
+  ],
+  "notVerified": [
+    "installed module path and build-info",
+    "pip check",
+    "migration and doctor",
+    "OAuth and PKCE exchange",
+    "MCP device pairing, file RPC, search, reconnect and revocation",
+    "independent retry of 2025-03-26 compatibility; known gap not fixed",
+    "multi-session isolation",
+    "ChatGPT, public network and production"
+  ],
+  "handoff": "Not ready for M18 acceptance or release. Independent Review and approval outstanding.",
+  "latestExecutionRevision": 6,
+  "revision2": {
+    "revision": 2,
+    "phase": "do",
+    "status": "blocked",
+    "firstIncompleteStepIndex": 2,
+    "date": "2026-12-16",
+    "historicalReport": {
+      "inputPath": "reports/m22-native.json",
+      "inputSha256": "1eed3ea50bacd0e9634086a575ff256667f4c44105ef6a25230796550c6fdd7d",
+      "preservation": "Original revision 1 fields retained at document root. revision2 contains only this run. Prior resolver failure is not a current installation failure."
+    },
+    "baseline": {
+      "publishedM13": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+      "publishedTree": "99ea6ad41dba1d06a2af76b61e6f6349a1709f9d",
+      "input": "e0baa6b144247415294d0d5d09a539c96b60f1bc",
+      "inputTree": "09dd0edd82659360ea4ac377ca8b347d573f6c1f",
+      "directParentVerified": true,
+      "inputFilesVerifiedByContentAndMode": 153,
+      "extraPathsAtEntry": [],
+      "candidateDelta": [
+        {
+          "change": "M",
+          "path": ".github/workflows/acceptance.yml"
+        },
+        {
+          "change": "M",
+          "path": "README.md"
+        },
+        {
+          "change": "M",
+          "path": "SECURITY.md"
+        },
+        {
+          "change": "M",
+          "path": "meadeo_mcp/__init__.py"
+        },
+        {
+          "change": "M",
+          "path": "meadeo_mcp/cli.py"
+        },
+        {
+          "change": "A",
+          "path": "meadeo_mcp/doctor.py"
+        },
+        {
+          "change": "M",
+          "path": "meadeo_mcp/server/config.py"
+        },
+        {
+          "change": "M",
+          "path": "pyproject.toml"
+        }
+      ],
+      "separateHistoricalReportDelta": {
+        "change": "A",
+        "path": "reports/m22-native.json"
+      },
+      "sharedHeadUsedAsInput": false
+    },
+    "provenance": {
+      "manifestPath": "m22-allowlist.json",
+      "manifestSha256": "bda09772672fec929a02b0d5a068d88dd4f187bd01cca60013000120361a3d15",
+      "verifiedSha256ByRelativePath": {
+        ".github/workflows/acceptance.yml": "a76c6a68bf3862e9ff7e1f8efa0683300bbc4927f4ef611c9e4686ce19233260",
+        "README.md": "ae4977361041f717d7ecaef35873c9972b0b76d50bd8cba0a057a7e981f47c9b",
+        "SECURITY.md": "737ed8239a8253563787de99dec5df2d99d93e4f6d6093c8843ea6925a3e6e17",
+        "meadeo_mcp/__init__.py": "e73488ee3a1580fd6561891c22968022720525c7ec2db1de56c7e40bc42eba77",
+        "meadeo_mcp/cli.py": "9a19aaf75c6b7aa179cfb41667089b19ea99b12310a788006f7adfe2767eb727",
+        "meadeo_mcp/doctor.py": "346ca3f64823b7ebac763f183d7c945e46106a45b414b88331e8617ec5e1e1a7",
+        "meadeo_mcp/server/config.py": "11474534f55522e6efd99d83cfc175623b57a88abaa9cc7fc0da6dfa9a6a7890",
+        "pyproject.toml": "217152fbf56f86e459ba6fcbb06420ee24770c4cb1efe4cbdbcd7b6f2577f048",
+        "m22-native/meadeo_mcp-0.2.0a1-py3-none-any.whl": "58faa9dcd19e00d22f14cd249452ad65ee4f3abd2d2459a3e17681483bbecdf5",
+        "m22-native/meadeo_mcp-0.2.0a1.tar.gz": "020fac21587194c4afef66ebe21352f22fb96299598fe3765444d6c0c590e48e",
+        "m22-wheel-run.log": "95dd794fd3d5b077eb348066e49d044d2a7e802ceea7178b1da5fe12aa806da9",
+        "m22-inspect.log": "6532a8c5964aea9836e156fefd46287425dc14194eabc1a003ad3c573baef15c"
+      },
+      "lockSha256": {
+        "locks/m0/sdk.txt": "4124f01d2135004efb647fa7e488731f5baf05a7cc6b7598fea0c086719ea0ab",
+        "locks/m4/websockets.txt": "7121c777d4260672f95a481a48c43211bd6fa6f5a76c9e4155b987ee73b08f7c",
+        "deploy/m3-issuer/package-lock.json": "ea2089945cc4d1267cef4e2d44e3b77c9fd742c90a045adeddd58c78eda61471"
+      },
+      "issuerSourceSha256": {
+        "deploy/m3-issuer/issuer.mjs": "ba253665f6c9300b21a2bfa90b6e7a4359d01b000f4a0116b0e37b44b3e346c2",
+        "deploy/m3-issuer/package-lock.json": "ea2089945cc4d1267cef4e2d44e3b77c9fd742c90a045adeddd58c78eda61471",
+        "deploy/m3-issuer/package.json": "f37578bd6bbde6731b3967603f30ac71baaba78c5f8704e6f554299f98e91ea0",
+        "deploy/m3-issuer/provision.py": "e38f3740b35d041114ce8a86333545978530641827a9a7b70f2033663ec83269",
+        "deploy/m3-issuer/storage.py": "5a45cbdeb9da070dba04fb6ed909b58ded46ae17289af51d3f7b3a4d3e4070a3"
+      },
+      "operationEntry": {
+        "path": "m22-wheel-ops",
+        "sha256": "8e027081b6406abbe19f27fdc3c67d77169089c16bad442be7c404dbbe5efcc5"
+      },
+      "offlineMediaManifest": {
+        "path": "wheels.sha256",
+        "sha256": "1b8d5a2954e126535d2e2784f5ab6ab360425a2d0430ecccf1e9896a2131e510",
+        "applicableWheels": 29,
+        "allHashesPresentInSourceLocks": true
+      },
+      "historyNotUsedAsRuntimeEvidence": true
+    },
+    "archiveAudit": {
+      "wheelFiles": 42,
+      "wheelDirectoryEntries": 4,
+      "recordVerified": 42,
+      "pythonSourceMappings": 37,
+      "sdistFiles": 52,
+      "directSdistSourceMappings": 49,
+      "originalPyprojectMatches": true,
+      "generatedMetadata": [
+        "PKG-INFO",
+        "pyproject.toml"
+      ],
+      "generatedPyprojectProjectTableMatches": true,
+      "sourceBuildSha": "ae1103fa770fd55ad7cfaa0eff059f39f27489b6f96b884f2670d6ff5ee75fec",
+      "ci": "static inspection only",
+      "verifierNotes": [
+        "Initial counting included four ZIP directories; verified RECORD against files only.",
+        "The sdist original pyproject maps to source; backend-generated pyproject is not a raw source copy."
+      ]
+    },
+    "offlineInstall": {
+      "python": "3.13.18",
+      "installer": "uv 0.9.8",
+      "node": "26.15.0",
+      "buildPerformed": false,
+      "candidateVersion": "0.2.0a1",
+      "wheelPath": "m22-native/meadeo_mcp-0.2.0a1-py3-none-any.whl",
+      "sdistReferenceOnly": "m22-native/meadeo_mcp-0.2.0a1.tar.gz",
+      "freshEnvironment": true,
+      "networkDeniedDuringInstall": true,
+      "uvFlags": [
+        "--offline",
+        "--no-config",
+        "--no-cache",
+        "--no-index"
+      ],
+      "dependencyFlags": [
+        "--find-links wheels/",
+        "--only-binary :all:",
+        "--require-hashes"
+      ],
+      "wheelFlags": [
+        "--no-deps"
+      ],
+      "exitCodes": {
+        "venv": 0,
+        "dualLockInstall": 0,
+        "candidateInstall": 0,
+        "uvPipCheck": 0,
+        "isolatedModuleInspection": 0,
+        "installedBuildInfo": 0
+      },
+      "lockedMediaVersions": {
+        "annotated-types": "0.8.0",
+        "anyio": "4.16.0",
+        "attrs": "26.1.0",
+        "cffi": "2.1.1",
+        "click": "8.5.1",
+        "cryptography": "51.0.0",
+        "h11": "0.16.0",
+        "httpcore2": "2.17.0",
+        "httpx2": "2.17.0",
+        "idna": "3.20",
+        "jsonschema": "4.26.0",
+        "jsonschema-specifications": "2025.9.1",
+        "mcp": "2.3.0",
+        "mcp-types": "2.3.0",
+        "opentelemetry-api": "1.45.3",
+        "pycparser": "3.12",
+        "pydantic": "2.14.4",
+        "pydantic_core": "2.50.5",
+        "PyJWT": "2.15.1",
+        "python-multipart": "0.0.34",
+        "referencing": "0.37.0",
+        "rpds-py": "2026.9.1",
+        "sse-starlette": "3.7.1",
+        "starlette": "1.10.0",
+        "truststore": "0.10.5",
+        "typing_extensions": "4.16.0",
+        "typing-inspection": "0.4.5",
+        "uvicorn": "0.55.0",
+        "websockets": "17.4"
+      },
+      "importedDistributionCount": 30,
+      "installedVersionsChecked": {
+        "meadeo-mcp": "0.2.0a1",
+        "mcp": "2.3.0",
+        "websockets": "17.4",
+        "annotated-types": "0.8.0"
+      },
+      "issuerDependencyCheck": {
+        "lockedPackageCount": 41,
+        "installedPackageVersionsMatch": true,
+        "installedLockIntegrityFieldsMatch": true,
+        "oidc-provider": "9.16.0",
+        "nodePackagePayloadsRehashed": false
+      },
+      "workingDirectory": "run/ (outside source)",
+      "logicalPathsRelativeToFreshEnvironment": {
+        "python": "bin/python",
+        "cli": "bin/meadeo-mcp",
+        "cliModule": "lib/python3.13/site-packages/meadeo_mcp/cli.py",
+        "doctorModule": "lib/python3.13/site-packages/meadeo_mcp/doctor.py"
+      },
+      "installedBuildSha": "ae1103fa770fd55ad7cfaa0eff059f39f27489b6f96b884f2670d6ff5ee75fec",
+      "buildShaType": "python-source-sha256"
+    },
+    "identity": {
+      "migrationSchema": 9,
+      "doctorExit": 0,
+      "service": "meadeo-server",
+      "version": "0.2.0a1",
+      "schema": 9,
+      "ready": true,
+      "live": true,
+      "installedBuildMatches": true,
+      "resourceMatches": true,
+      "independentIssuerMatches": true,
+      "pkce": "S256",
+      "instanceUuidValidated": true,
+      "scope": "local-discovery-only"
+    },
+    "operation": {
+      "entryExit": 0,
+      "nonInteractive": true,
+      "sourceOutsidePrimaryAcceptanceCwd": true,
+      "temporaryRoleHomes": 7,
+      "umask": "077",
+      "coreDumpLimit": 0,
+      "emptyInheritedEnvironment": true,
+      "networkScope": "loopback only",
+      "oauth": {
+        "authorizationCodePKCE": "S256",
+        "disposableAdminAndClientSucceeded": true
+      },
+      "serverInfo": {
+        "processAndBuildMatch": true,
+        "reportedProtocol": "2026-07-28",
+        "listedTools": 17
+      },
+      "legacyInitialize": {
+        "requested": "2025-03-26",
+        "authenticated": true,
+        "httpStatus": 400,
+        "jsonRpcError": -32602,
+        "compatible": false
+      },
+      "pairing": {
+        "sameInstance": true,
+        "deviceOS": "Darwin",
+        "online": true
+      },
+      "workspace": {
+        "privateTemporaryRootConfirmed": true,
+        "permissions": [
+          "read",
+          "write"
+        ],
+        "directoryListed": true,
+        "relativeFile": "release.md",
+        "writeEditReadAndPhysicalReadback": true,
+        "afterSha256": "14331cf4a10205ae697e71131ca22d2f52d9b514505ea6338dbec5bd44fbe500"
+      },
+      "search": {
+        "tool": "start_search",
+        "state": "completed",
+        "firstPageMatches": 1,
+        "match": {
+          "path": "release.md",
+          "line": 1
+        },
+        "getMoreSearchResultsCalls": 0,
+        "cursorContinuationVerified": false,
+        "reason": "One matching line; completed on the first page. No cursor continuation RPC was issued."
+      },
+      "reconnect": {
+        "epochBefore": 1,
+        "epochAfter": 2,
+        "pendingDrainReceiptObservedAtDisconnect": true,
+        "fileContentAndEditReceiptUnchanged": true
+      },
+      "revocation": {
+        "workspaceStatus": "revoked",
+        "deviceRevoked": true,
+        "clientRevokedLocally": true,
+        "adminRevokedLocally": true,
+        "scope": "Successful CLI receipts. The implemented OAuth revoke path requires issuer HTTP 200 for both token types before marking the local role revoked.",
+        "postRevokeDenialProbed": false
+      },
+      "launcherNote": {
+        "firstSandboxProfileExit": 65,
+        "operationStartedOnThatAttempt": false,
+        "correction": "Validated a corrected local sandbox path matcher before launching the unmodified operation entry."
+      }
+    },
+    "cleanup": {
+      "operationExit": 0,
+      "processExitCodes": {
+        "agentFirst": 0,
+        "agentReconnect": 0,
+        "server": 0,
+        "issuer": 0
+      },
+      "observedProcessesAbsentAfterExit": 4,
+      "loopbackPortsRebindable": 2,
+      "temporaryRolesDirectoryRemoved": true,
+      "temporaryVenvHomeAndInstallScratchRemoved": true,
+      "sourceHeadUnchanged": true
+    },
+    "steps": [
+      {
+        "stepIndex": 0,
+        "status": "done"
+      },
+      {
+        "stepIndex": 1,
+        "status": "done"
+      },
+      {
+        "stepIndex": 2,
+        "status": "blocked",
+        "gate": "Need real cursor continuation under an authorized operational entry or explicit acceptance-scope clarification."
+      },
+      {
+        "stepIndex": 3,
+        "status": "blocked",
+        "gate": "Partial evidence available only; do not mark M18 handoff accepted while step 2 is blocked."
+      }
+    ],
+    "boundaries": [
+      "No post-revocation denial claim.",
+      "Legacy handshake incompatibility remains; no M20 changes.",
+      "No public network, ChatGPT, production or cross-session isolation acceptance.",
+      "No added test, package change, Git write, remote publish, AWS action or rollback.",
+      "Independent Review and explicit release approval outstanding."
+    ]
+  },
+  "revision3": {
+    "revision": 3,
+    "phase": "do",
+    "date": "2026-12-16",
+    "status": "local execution complete; awaiting independent read-only review",
+    "authority": "R3 is the current local execution section. Earlier top-level and revision2 fields are retained as historical, not rewritten.",
+    "baseline": {
+      "publishedM13": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+      "publishedTree": "99ea6ad41dba1d06a2af76b61e6f6349a1709f9d",
+      "fixedInput": "e66f552d373fb8f4a6e7efa81b9b6f7db2fd15f2",
+      "inputTree": "66077cb75f7d530eea056be264ec9a7e5c1fd475",
+      "directParentVerified": true,
+      "entryFilesContentAndModeMatched": 153,
+      "unexpectedEntryPaths": [],
+      "candidateDelta": {
+        ".github/workflows/acceptance.yml": "M",
+        "README.md": "M",
+        "SECURITY.md": "M",
+        "meadeo_mcp/__init__.py": "M",
+        "meadeo_mcp/cli.py": "M",
+        "meadeo_mcp/doctor.py": "A",
+        "meadeo_mcp/server/config.py": "M",
+        "pyproject.toml": "M"
+      },
+      "separateHistoricalReport": {
+        "path": "reports/m22-native.json",
+        "inputSha256": "ce3cc7f8434155e07737bb179c734c724e333c0f4122e028dc1a990f4d65ce3e"
+      },
+      "authorizedWorktreeOutput": [
+        "reports/m22-native.json"
+      ]
+    },
+    "provenance": {
+      "manifest": {
+        "path": "m22-allowlist.json",
+        "sha256": "bda09772672fec929a02b0d5a068d88dd4f187bd01cca60013000120361a3d15"
+      },
+      "matchedSourcePackageAndLogDigests": {
+        ".github/workflows/acceptance.yml": "a76c6a68bf3862e9ff7e1f8efa0683300bbc4927f4ef611c9e4686ce19233260",
+        "README.md": "ae4977361041f717d7ecaef35873c9972b0b76d50bd8cba0a057a7e981f47c9b",
+        "SECURITY.md": "737ed8239a8253563787de99dec5df2d99d93e4f6d6093c8843ea6925a3e6e17",
+        "meadeo_mcp/__init__.py": "e73488ee3a1580fd6561891c22968022720525c7ec2db1de56c7e40bc42eba77",
+        "meadeo_mcp/cli.py": "9a19aaf75c6b7aa179cfb41667089b19ea99b12310a788006f7adfe2767eb727",
+        "meadeo_mcp/doctor.py": "346ca3f64823b7ebac763f183d7c945e46106a45b414b88331e8617ec5e1e1a7",
+        "meadeo_mcp/server/config.py": "11474534f55522e6efd99d83cfc175623b57a88abaa9cc7fc0da6dfa9a6a7890",
+        "pyproject.toml": "217152fbf56f86e459ba6fcbb06420ee24770c4cb1efe4cbdbcd7b6f2577f048",
+        "m22-native/meadeo_mcp-0.2.0a1-py3-none-any.whl": "58faa9dcd19e00d22f14cd249452ad65ee4f3abd2d2459a3e17681483bbecdf5",
+        "m22-native/meadeo_mcp-0.2.0a1.tar.gz": "020fac21587194c4afef66ebe21352f22fb96299598fe3765444d6c0c590e48e",
+        "m22-wheel-run.log": "95dd794fd3d5b077eb348066e49d044d2a7e802ceea7178b1da5fe12aa806da9",
+        "m22-inspect.log": "6532a8c5964aea9836e156fefd46287425dc14194eabc1a003ad3c573baef15c"
+      },
+      "dependencyLockSha256": {
+        "locks/m0/sdk.txt": "4124f01d2135004efb647fa7e488731f5baf05a7cc6b7598fea0c086719ea0ab",
+        "locks/m4/websockets.txt": "7121c777d4260672f95a481a48c43211bd6fa6f5a76c9e4155b987ee73b08f7c",
+        "deploy/m3-issuer/package-lock.json": "ea2089945cc4d1267cef4e2d44e3b77c9fd742c90a045adeddd58c78eda61471"
+      },
+      "releaseInputs": {
+        "m22-release-ops": "2c9b9223f44a7dd068e1eff3ccee359fa7733bfa28adb884e174d22d449b1546",
+        "context-releases.ndjson": "9ee00eb15d74a92e172f685d6ca4d82274ebb4c6dd1c6ead4ea658c82f4a7c56",
+        "m22-release.log": "6ec87ee8568d400c48b760f3ae79db31e6f34bad7fc271f2f8cc8b018bd24120"
+      },
+      "offlineWheelMedia": {
+        "path": "wheels.sha256",
+        "sha256": "1b8d5a2954e126535d2e2784f5ab6ab360425a2d0430ecccf1e9896a2131e510",
+        "hashesMatchedToBothLockFilesAsASet": 29
+      },
+      "issuer": {
+        "authorizedSourceFilesCompared": 5,
+        "lockedInstalledVersionsAndIntegrityMetadataCompared": 41,
+        "individualInstalledPayloadsRehashed": false
+      },
+      "releaseLogIsOwnerEvidenceOnly": true,
+      "businessInput": "Three sanitized ChatGPT Live records supplied by owner; not a connectivity test of this installation."
+    },
+    "distribution": {
+      "archiveFiles": {
+        "wheel": 42,
+        "wheelRecordEntriesVerified": 42,
+        "sdist": 52,
+        "directSdistSourceMatches": 49
+      },
+      "sdistPyproject": "original matches source, generated project table matches; PKG-INFO is generated",
+      "pythonFilesComparedAcrossSourceWheelSdist": 37,
+      "recomputedPythonSourceSha256": "ae1103fa770fd55ad7cfaa0eff059f39f27489b6f96b884f2670d6ff5ee75fec",
+      "nativeEntry": "meadeo_mcp.cli:main",
+      "legacyTopLevelEntrypointsAndInternalReportsNotShipped": true,
+      "defaultCI": "static inspection only; not run"
+    },
+    "execution": {
+      "receipt": {
+        "path": "m22-r3-receipt.log",
+        "sha256": "d28c64aae4004ba1cbed10991a176033ed9947da4c1efc9197c2efa984e3248b",
+        "bytes": 4476,
+        "mode": "0600",
+        "encoding": "two consecutive JSON objects, first attempt followed by retry",
+        "firstObjectIncludingTrailingLF_SHA256": "be528e7950b46b4d9ed3cf665dc539942672159a461fb44172f6ee9f89e159c1"
+      },
+      "entry": "m22-release-ops",
+      "environment": "new private venv per attempt; no inherited environment, no TTY, umask 077, core limit 0; no network during install, operation restricted to loopback IP",
+      "install": "original wheel only, no rebuild, outside source; dual-lock --require-hashes --only-binary :all:, --offline --no-config --no-cache --no-index; candidate --no-deps",
+      "versions": {
+        "python": "3.13.18",
+        "uv": "0.12.7",
+        "node": "26.15.0",
+        "candidate": "0.2.0a1",
+        "standardSDK": "2.3.0",
+        "transport": "17.4",
+        "oidc-provider": "9.16.0"
+      },
+      "installed": {
+        "outsideSource": true,
+        "lockedDependencyCount": 29,
+        "relativeModules": [
+          "lib/python3.13/site-packages/meadeo_mcp/cli.py",
+          "lib/python3.13/site-packages/meadeo_mcp/doctor.py"
+        ],
+        "buildSha": "ae1103fa770fd55ad7cfaa0eff059f39f27489b6f96b884f2670d6ff5ee75fec"
+      },
+      "firstAttempt": {
+        "entryExit": 1,
+        "failure": "provision assertion before service start; extra launcher safe-path option suppressed sibling storage import in a separate read-only diagnostic",
+        "exitCodes": {
+          "venv": 0,
+          "dualLockInstall": 0,
+          "candidateInstall": 0,
+          "dependencyCheck": 0,
+          "installedMetadata": 0,
+          "installedBuild": 0,
+          "releaseOps": 1
+        },
+        "observedProcessStarts": 0,
+        "releasedPorts": 2,
+        "privateEnvironmentRemoved": true,
+        "entryDidNotPrintRoleRemovalMarker": true,
+        "noMatchingRoleDirectoriesBeforeRetry": true
+      },
+      "retryExitCodes": {
+        "venv": 0,
+        "dualLockInstall": 0,
+        "candidateInstall": 0,
+        "dependencyCheck": 0,
+        "installedMetadata": 0,
+        "installedBuild": 0,
+        "provisionHelp": 0,
+        "releaseOps": 0
+      },
+      "doctor": {
+        "schema": 9,
+        "ready": true,
+        "buildMatches": true,
+        "resourceMatches": true,
+        "independentIssuerMatches": true,
+        "pkce": "S256"
+      },
+      "oauthAndPair": {
+        "temporaryCodePkceGrants": 2,
+        "sameInstance": true,
+        "serverProcessAndBuildMatch": true
+      },
+      "mcpFiles": {
+        "name": "live-receipts.ndjson",
+        "writtenAndReadBackLines": 3,
+        "exactLabelEditCount": 1,
+        "diskAndEditResultSha256": "4fba57d75747adfac604ac660930819e58d6771e63500804aff380de93f246cf",
+        "snippetsMatchedEditedLines": true,
+        "exactLabelChange": "B -> ChatGPT-B"
+      },
+      "search": {
+        "term": "public-status",
+        "pageSize": 1,
+        "pages": [
+          {
+            "matches": 1,
+            "hasMore": true,
+            "state": "running"
+          },
+          {
+            "matches": 1,
+            "hasMore": true,
+            "state": "completed"
+          },
+          {
+            "matches": 1,
+            "hasMore": false,
+            "state": "completed"
+          }
+        ],
+        "returnedCursorUsedInSameSearch": true,
+        "continuationRpcCount": 2,
+        "orderedLineNumbers": [
+          1,
+          2,
+          3
+        ],
+        "completed": true,
+        "hasMore": false,
+        "truncated": false
+      },
+      "reconnectAndRevoke": {
+        "sameDeviceHigherEpoch": true,
+        "fileAndEditReceiptMatch": true,
+        "workspaceRevoked": true,
+        "deviceRevoked": true,
+        "localGrantRevokeReceipts": 2,
+        "postRevokeDenialVerified": false
+      },
+      "cleanup": {
+        "temporaryRolesRemaining": 0,
+        "rolesRemovedAndBaseUnchangedFromEntry": true,
+        "processExits": [
+          {
+            "role": "agent",
+            "exit": 0
+          },
+          {
+            "role": "agent",
+            "exit": 0
+          },
+          {
+            "role": "server",
+            "exit": 0
+          },
+          {
+            "role": "issuer",
+            "exit": 0
+          }
+        ],
+        "noLongerRunning": 4,
+        "observedProcesses": 4,
+        "loopbackPortsRebindable": 2,
+        "freshVenvHomeScratchRemoved": true
+      }
+    },
+    "steps": [
+      {
+        "stepIndex": 0,
+        "status": "done",
+        "basis": "carried forward; candidate and distribution independently cross-checked against fixed input and M13"
+      },
+      {
+        "stepIndex": 1,
+        "status": "done",
+        "basis": "R2 accepted; independent new R3 install and doctor agree"
+      },
+      {
+        "stepIndex": 2,
+        "status": "done",
+        "basis": "independent R3 retry exit 0; two actual cursor RPCs, reconnect and revoke receipts, local cleanup"
+      },
+      {
+        "stepIndex": 3,
+        "status": "done",
+        "basis": "executor source, distribution and receipt reconciliation; not independent Review approval"
+      }
+    ],
+    "limits": {
+      "retainedHistory": [
+        "R1 missing annotated-types, resolver exit 1",
+        "R2 first and only match; no continuation RPC",
+        "R3 first attempt exit 1, retained in receipt"
+      ],
+      "legacyInitialize": {
+        "protocol": "2025-03-26",
+        "http": 400,
+        "rpc": -32602,
+        "owner": "M20; unresolved"
+      },
+      "postRevocationRejectionTested": false,
+      "localCandidateConnectedToChatGPTVerified": false,
+      "crossSessionIsolationVerified": false,
+      "productionVerified": false,
+      "notRun": [
+        "default CI",
+        "external network, AWS, production or other sessions"
+      ]
+    },
+    "handoff": "M18 only. Candidate is not a formal release. Independent read-only Review and explicit release approval are still required; no Git write, publication, deployment or superseding other cards."
+  },
+  "revision4": {
+    "revision": 4,
+    "phase": "do",
+    "status": "local execution complete; independent Review and release approval pending",
+    "authority": "This section records the current R4 run. All earlier fields, including earlier latest/status labels, describe historical runs only.",
+    "baseline": {
+      "publishedM13": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+      "publishedTree": "99ea6ad41dba1d06a2af76b61e6f6349a1709f9d",
+      "priorReviewCandidate": "0c5a1b75df7b7847f6fa3888c118e07f958b50ef",
+      "fixedInput": "1e5fcd1092ebeb6a12ac88e915f109ecd917dc42",
+      "sameTree": "6f955973760187821fddfc09c46ffeb12fb5ca64",
+      "entryPathsAndGitModesVerified": 153,
+      "extraEntryPaths": [],
+      "m13ToFixedInput": [
+        "M\t.github/workflows/acceptance.yml",
+        "M\tREADME.md",
+        "M\tSECURITY.md",
+        "M\tmeadeo_mcp/__init__.py",
+        "M\tmeadeo_mcp/cli.py",
+        "A\tmeadeo_mcp/doctor.py",
+        "M\tmeadeo_mcp/server/config.py",
+        "M\tpyproject.toml",
+        "A\treports/m22-native.json"
+      ],
+      "priorReportSha256": "4a9ac612be9823d82192a94d05299237a58dd0d52f907d0aa4c885ac3463f050",
+      "previousReviewBasis": "Dispatch identifies release documentation as the R3 rejection. No standalone Review original examined.",
+      "r3Receipt": "d28c64aae4004ba1cbed10991a176033ed9947da4c1efc9197c2efa984e3248b",
+      "legacyAllowlistSha256": "bda09772672fec929a02b0d5a068d88dd4f187bd01cca60013000120361a3d15",
+      "legacyTwelveEntriesVerifiedAgainstOriginalInputOnly": true
+    },
+    "executionNotes": [
+      "Prior R4 read-only probes used a nonexistent path and an unrelated torchaudio import (exit 1); not a product failure. No unrelated software installed.",
+      "Read-only comparisons in the resumed run corrected a directory-versus-file RECORD count and a production-only filter on the supplied issuer lock. All 41 entries match, including one development entry; individual Node payloads were not rehashed.",
+      "An initial build invocation was rejected by the command runner before it started; the actual offline build used an exclusive output directory and private temporary scratch."
+    ],
+    "changedSourceDocuments": {
+      "README.md": "2759ee07ffc5c8f370d8751b80030baf6bd161321e1e1aa902055ba637c60d73",
+      "docs/M3-oauth.md": "476976162e65ede334cd9ec9ad09257f13db5d1305e39eed0fd24e0df0f15e59",
+      "docs/M4-agent.md": "4968061667059a826ad243f11891caf9fb8c215ffef2a9db1130d1b793e64202"
+    },
+    "outputReport": "reports/m22-native.json",
+    "artifacts": {
+      "m22-r4/manifest.json": {
+        "sha256": "b4ea60bcc9096cecad7a90864d17ca4e11d5a805898d0fad6d7ac0ef8e6be1c6",
+        "bytes": 4924
+      },
+      "m22-r4/meadeo_mcp-0.2.0a1-py3-none-any.whl": {
+        "sha256": "58faa9dcd19e00d22f14cd249452ad65ee4f3abd2d2459a3e17681483bbecdf5",
+        "bytes": 110639
+      },
+      "m22-r4/meadeo_mcp-0.2.0a1.tar.gz": {
+        "sha256": "6ee3f99012ff589891e3ba27a949e8a5989e11af5a3259e085f7693686e61804",
+        "bytes": 141059
+      },
+      "m22-r4/r4-receipt.json": {
+        "sha256": "98aef6a208635e0d59d0df904f998af16cc38b6fce0d5c3f4d8a8834c41b8fa2",
+        "bytes": 3399
+      }
+    },
+    "distribution": {
+      "archiveMembersCheckedWithoutExtraction": true,
+      "changedSdistMembers": [
+        "README.md",
+        "docs/M3-oauth.md",
+        "docs/M4-agent.md"
+      ],
+      "sdistFiles": 52,
+      "verifiedRECORD": 42,
+      "wheelFiles": 42,
+      "wheelMembersSameAsOld": true,
+      "buildBackend": "uv_build 0.12.7 native offline",
+      "pythonBuildSha": "ae1103fa770fd55ad7cfaa0eff059f39f27489b6f96b884f2670d6ff5ee75fec",
+      "unchangedPackagedPythonCount": 37,
+      "wheelByteIdenticalToOldAfterFreshBuild": true,
+      "shellBlocksSyntaxChecked": 9,
+      "defaultCI": "source reviewed only, not executed"
+    },
+    "media": {
+      "dualLockSha256": {
+        "locks/m0/sdk.txt": "4124f01d2135004efb647fa7e488731f5baf05a7cc6b7598fea0c086719ea0ab",
+        "locks/m4/websockets.txt": "7121c777d4260672f95a481a48c43211bd6fa6f5a76c9e4155b987ee73b08f7c"
+      },
+      "wheelMediaManifestSha256": "1b8d5a2954e126535d2e2784f5ab6ab360425a2d0430ecccf1e9896a2131e510",
+      "opsEntry": {
+        "path": "m22-release-ops",
+        "sha256": "2c9b9223f44a7dd068e1eff3ccee359fa7733bfa28adb884e174d22d449b1546"
+      },
+      "businessMaterialSha256": "9ee00eb15d74a92e172f685d6ca4d82274ebb4c6dd1c6ead4ea658c82f4a7c56"
+    },
+    "run": {
+      "versions": {
+        "native": "0.2.0a1",
+        "node": "26.15.0",
+        "oidc-provider": "9.16.0",
+        "python": "3.13.18",
+        "sdk": "2.3.0",
+        "uv": "0.12.7",
+        "websockets": "17.4"
+      },
+      "install": {
+        "directUrlResolvedToFreshWheel": true,
+        "installedBuildSha": "ae1103fa770fd55ad7cfaa0eff059f39f27489b6f96b884f2670d6ff5ee75fec",
+        "isolatedOutsideSource": true,
+        "issuerFiles": 5,
+        "issuerLockedVersionsAndIntegrities": 41,
+        "matchingWheelFilesExcludingRecord": 41,
+        "modulePathsRelativeToVenv": [
+          "lib/python3.13/site-packages/meadeo_mcp/cli.py",
+          "lib/python3.13/site-packages/meadeo_mcp/doctor.py"
+        ],
+        "verifiedDependencyWheels": 29
+      },
+      "exitCodes": {
+        "build": 0,
+        "candidateInstall": 0,
+        "installedBuild": 0,
+        "installedIdentity": 0,
+        "lockedInstall": 0,
+        "pipCheck": 0,
+        "releaseOps": 0,
+        "venv": 0
+      },
+      "doctor": {
+        "buildMatches": true,
+        "independentIssuerMatches": true,
+        "pkce": "S256",
+        "ready": true,
+        "resourceMatches": true,
+        "schema": 9,
+        "scope": "discovery only",
+        "serviceMatches": true
+      },
+      "oauthPair": {
+        "authenticatedServerProcessAndBuild": true,
+        "confirmedPrivateWorkspace": true,
+        "deviceReportedDarwin": true,
+        "pairedWithExpectedInstance": true,
+        "verifiedS256Logins": 2
+      },
+      "files": {
+        "diskReadbackAndEditSha256": "4fba57d75747adfac604ac660930819e58d6771e63500804aff380de93f246cf",
+        "editReceiptMatched": true,
+        "recordCount": 3,
+        "singleExactLabelEdit": true
+      },
+      "search": {
+        "completedNoMoreNotTruncated": true,
+        "continuations": 2,
+        "lineNumbers": [
+          1,
+          2,
+          3
+        ],
+        "pageSize": 1,
+        "pages": [
+          {
+            "count": 1,
+            "hasMore": true,
+            "state": "running"
+          },
+          {
+            "count": 1,
+            "hasMore": true,
+            "state": "completed"
+          },
+          {
+            "count": 1,
+            "hasMore": false,
+            "state": "completed"
+          }
+        ],
+        "returnedCursorsUsed": true,
+        "snippetsMatchEditedLines": true,
+        "term": "public-status"
+      },
+      "reconnectAndRevoke": {
+        "deviceRevoked": true,
+        "localGrantRevokeReceipts": 2,
+        "postRevokeDenialTested": false,
+        "sameDeviceHigherEpoch": true,
+        "sameFileAndEditReceipt": true,
+        "workspaceRevoked": true
+      },
+      "legacyInitialize": {
+        "http": 400,
+        "requested": "2025-03-26",
+        "rpc": -32602
+      },
+      "cleanup": {
+        "loopbackPortsRebindable": 2,
+        "observedProcessCount": 4,
+        "privateInstallHomeAndScratchRemoved": true,
+        "processesNoLongerRunning": 4,
+        "rolesRemovedAndSourceHeadUnchanged": true,
+        "serviceExits": [
+          {
+            "exit": 0,
+            "role": "agent"
+          },
+          {
+            "exit": 0,
+            "role": "agent"
+          },
+          {
+            "exit": 0,
+            "role": "server"
+          },
+          {
+            "exit": 0,
+            "role": "issuer"
+          }
+        ]
+      }
+    },
+    "steps": [
+      {
+        "stepIndex": 0,
+        "status": "done",
+        "scope": "release documentation and archive contents"
+      },
+      {
+        "stepIndex": 1,
+        "status": "done",
+        "scope": "offline wheel identity and loopback discovery"
+      },
+      {
+        "stepIndex": 2,
+        "status": "done",
+        "scope": "authenticated loopback operations and cleanup"
+      },
+      {
+        "stepIndex": 3,
+        "status": "done",
+        "scope": "Do evidence handoff; not independent Review"
+      }
+    ],
+    "limits": [
+      "Grant operations returned receipts; access denial after revocation was not exercised.",
+      "Old initialization protocol 2025-03-26 still returns HTTP 400 / RPC -32602; stays with M20.",
+      "The three supplied records were local inputs, not a ChatGPT connectivity check. No trusted cross-session isolation, private ingress availability or production acceptance established.",
+      "No external network, AWS, deployment, rollback, new tests, Git submission or release."
+    ],
+    "handoff": "For M18 after independent read-only Review. No publication without explicit approval."
+  },
+  "revision5": {
+    "revision": 5,
+    "phase": "do",
+    "status": "Do complete; awaiting independent read-only Review. Not a release approval.",
+    "baseline": {
+      "publishedM13": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+      "publishedTree": "99ea6ad41dba1d06a2af76b61e6f6349a1709f9d",
+      "originalCandidate": "33f643e59e2e433eb014a4af4c123369a2cecfd3",
+      "originalEightChanges": [
+        "M\t.github/workflows/acceptance.yml",
+        "M\tREADME.md",
+        "M\tSECURITY.md",
+        "M\tmeadeo_mcp/__init__.py",
+        "M\tmeadeo_mcp/cli.py",
+        "A\tmeadeo_mcp/doctor.py",
+        "M\tmeadeo_mcp/server/config.py",
+        "M\tpyproject.toml"
+      ],
+      "publishedToResumeInput": [
+        "M\t.github/workflows/acceptance.yml",
+        "M\tREADME.md",
+        "M\tSECURITY.md",
+        "M\tdocs/M3-oauth.md",
+        "M\tdocs/M4-agent.md",
+        "M\tmeadeo_mcp/__init__.py",
+        "M\tmeadeo_mcp/cli.py",
+        "A\tmeadeo_mcp/doctor.py",
+        "M\tmeadeo_mcp/server/config.py",
+        "M\tpyproject.toml",
+        "A\treports/m22-native.json"
+      ],
+      "r5RunInput": "41da8ebcf000bca7790202a0c8abe13f87808bdd",
+      "resumeInput": "b66026dedd16aba22698b9ba3d6381af40758138",
+      "resumeInputTree": "2f9c005ea5d9612823cddf1b1d7b294322c43468",
+      "runInputToResumeInput": [
+        "M\tdocs/M3-oauth.md",
+        "M\tdocs/M4-agent.md"
+      ],
+      "resumeInputFilesAndGitModesMatched": 153,
+      "extraWorkspacePathsAtResume": 0,
+      "priorReportSha256": "35b44701aaf34ab8f2dabb90cc1890f8b906d1f4fecd139d24aaaa92463e2901",
+      "originalManifest": {
+        "path": "m22-allowlist.json",
+        "sha256": "bda09772672fec929a02b0d5a068d88dd4f187bd01cca60013000120361a3d15",
+        "entriesVerified": 12
+      },
+      "r4ReceiptForComparisonOnly": "98aef6a208635e0d59d0df904f998af16cc38b6fce0d5c3f4d8a8834c41b8fa2"
+    },
+    "documents": {
+      "docs/M3-oauth.md": "0c5154a390e3296f27c01fa2a52ce52701f62bf2bf09dfe249cfca9352832b25",
+      "docs/M4-agent.md": "d6550f12ab7b72c54678cc5e0d665f3a2baf075bec8d8a9f36d90a1043f96559"
+    },
+    "artifacts": {
+      "m22-r5/manifest.json": {
+        "bytes": 14519,
+        "sha256": "6d7bc18ffd7b2f37c6b11d7eed9f126cc79ae1499fd8b8d1cc0effc2033bfaf0"
+      },
+      "m22-r5/meadeo_mcp-0.2.0a1-py3-none-any.whl": {
+        "bytes": 110639,
+        "sha256": "58faa9dcd19e00d22f14cd249452ad65ee4f3abd2d2459a3e17681483bbecdf5"
+      },
+      "m22-r5/meadeo_mcp-0.2.0a1.tar.gz": {
+        "bytes": 142958,
+        "sha256": "b2ad66796720f17b2dd1eb379d4b333b04ae4e72c57e27ebc47c634af57d1cb0"
+      },
+      "m22-r5/r5-receipt.json": {
+        "bytes": 3722,
+        "sha256": "fc0b3f709652b429a00ab7f290d17c434466c6b9b6f08e60a376e64bbc769dc8"
+      }
+    },
+    "buildAncillary": {
+      "path": "m22-r5/.gitignore",
+      "bytes": 1,
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
+      "mode": "0600",
+      "disposition": "Previously blocked on extra path. Owner confirmed build marker and authorized read-only verification and retention. Verified single byte 0x2a; left in place, not a release artifact."
+    },
+    "distribution": {
+      "wheelIdenticalToR4": true,
+      "sdistMembers": 52,
+      "sdistChangesFromR4": [
+        "docs/M3-oauth.md",
+        "docs/M4-agent.md"
+      ],
+      "wheelRECORDEntriesVerified": 42,
+      "pythonSourcesVerifiedAgainstCheckpointAndBothArchives": 37,
+      "pythonBuildSha": "ae1103fa770fd55ad7cfaa0eff059f39f27489b6f96b884f2670d6ff5ee75fec",
+      "sourceLockSha256": {
+        "locks/m0/sdk.txt": "4124f01d2135004efb647fa7e488731f5baf05a7cc6b7598fea0c086719ea0ab",
+        "locks/m4/websockets.txt": "7121c777d4260672f95a481a48c43211bd6fa6f5a76c9e4155b987ee73b08f7c"
+      },
+      "dependencyWheelManifestSha256AtInstall": "1b8d5a2954e126535d2e2784f5ab6ab360425a2d0430ecccf1e9896a2131e510"
+    },
+    "evidenceBasis": "Steps 0-2 are from the completed R5 execution. Step 3 checked the preserved archives and receipt against the resumed source checkpoint without rebuilding, reinstalling or starting roles.",
+    "execution": {
+      "cleanup": {
+        "loopbackPortsRebindable": 2,
+        "observedProcessCount": 4,
+        "privateInstallHomeAndScratchRemoved": true,
+        "processesNoLongerRunning": 4,
+        "rolesRemovedAndSourceHeadUnchanged": true,
+        "serviceExits": [
+          {
+            "exit": 0,
+            "role": "agent"
+          },
+          {
+            "exit": 0,
+            "role": "agent"
+          },
+          {
+            "exit": 0,
+            "role": "server"
+          },
+          {
+            "exit": 0,
+            "role": "issuer"
+          }
+        ]
+      },
+      "doctor": {
+        "buildMatches": true,
+        "independentIssuerMatches": true,
+        "pkce": "S256",
+        "ready": true,
+        "resourceMatches": true,
+        "schema": 9,
+        "scope": "discovery only",
+        "serviceMatches": true
+      },
+      "elapsedSeconds": 8.47,
+      "entry": {
+        "path": "m22-release-ops",
+        "sha256": "2c9b9223f44a7dd068e1eff3ccee359fa7733bfa28adb884e174d22d449b1546"
+      },
+      "exitCodes": {
+        "build": 0,
+        "candidateInstall": 0,
+        "installedIdentity": 0,
+        "lockedInstall": 0,
+        "pipCheck": 0,
+        "releaseOps": 0,
+        "venv": 0
+      },
+      "failureSignals": [],
+      "files": {
+        "diskReadbackAndEditMatch": true,
+        "expectedEditedSha256": "4fba57d75747adfac604ac660930819e58d6771e63500804aff380de93f246cf",
+        "recordCount": 3,
+        "singleExactLabelEdit": true
+      },
+      "input": "41da8ebcf000bca7790202a0c8abe13f87808bdd",
+      "inputMaterialSha256": "9ee00eb15d74a92e172f685d6ca4d82274ebb4c6dd1c6ead4ea658c82f4a7c56",
+      "install": {
+        "directUrlResolvedToFreshWheel": true,
+        "installedBuildSha": "ae1103fa770fd55ad7cfaa0eff059f39f27489b6f96b884f2670d6ff5ee75fec",
+        "isolatedOutsideSource": true,
+        "issuerFiles": 5,
+        "issuerInstalledLockRecords": 41,
+        "matchingWheelFilesExcludingRecord": 41,
+        "modulePathsRelativeToVenv": [
+          "lib/python3.13/site-packages/meadeo_mcp/cli.py",
+          "lib/python3.13/site-packages/meadeo_mcp/doctor.py",
+          "lib/python3.13/site-packages/meadeo_mcp/oauth_client.py"
+        ],
+        "pipCheckPackages": 30,
+        "verifiedDependencyWheels": 29
+      },
+      "legacyInitialize": {
+        "http": 400,
+        "requested": "2025-03-26",
+        "rpc": -32602
+      },
+      "localChecksComplete": true,
+      "manifestSha256": "6d7bc18ffd7b2f37c6b11d7eed9f126cc79ae1499fd8b8d1cc0effc2033bfaf0",
+      "oauthPair": {
+        "authenticatedServerProcessAndBuild": true,
+        "confirmedPrivateWorkspace": true,
+        "deviceReportedDarwin": true,
+        "pairedWithExpectedInstance": true,
+        "verifiedS256Logins": [
+          {
+            "role": "admin",
+            "scope": [
+              "admin:manage",
+              "calls:read"
+            ]
+          },
+          {
+            "role": "client",
+            "scope": [
+              "calls:read",
+              "devices:read",
+              "files:read",
+              "files:write"
+            ]
+          }
+        ]
+      },
+      "reconnectAndRevoke": {
+        "deviceRevoked": true,
+        "localGrantRevokeReceipts": 2,
+        "postRevokeDenialTested": false,
+        "sameDeviceHigherEpoch": true,
+        "sameFileAndEditReceipt": true,
+        "workspaceRevoked": true
+      },
+      "revision": 5,
+      "scope": "local Do; one loopback operation",
+      "search": {
+        "completedNoMoreNotTruncated": true,
+        "continuations": 2,
+        "orderedThreeSnippetsMatchEditedLines": true,
+        "pageSize": 1,
+        "pages": [
+          {
+            "count": 1,
+            "hasMore": true,
+            "state": "running"
+          },
+          {
+            "count": 1,
+            "hasMore": true,
+            "state": "completed"
+          },
+          {
+            "count": 1,
+            "hasMore": false,
+            "state": "completed"
+          }
+        ],
+        "returnedCursorsAndSameSearchId": true,
+        "term": "public-status"
+      },
+      "versions": {
+        "native": "0.2.0a1",
+        "node": "26.15.0",
+        "oidcProvider": "9.16.0",
+        "python": "3.13.18",
+        "sdk": "2.3.0",
+        "uv": "0.12.7",
+        "websockets": "17.4"
+      }
+    },
+    "steps": [
+      {
+        "index": 0,
+        "result": "Checked native CLI, dependency locks, build scope, default CI source and original eight changes. Corrected two manuals; seven shell blocks and the pairing snippet syntax checked. CI was not run."
+      },
+      {
+        "index": 1,
+        "result": "Fresh offline wheel installation outside the checkout. Direct wheel origin, module paths, Python build and dependency compatibility checked. Anonymous doctor confirmed schema 9, resource, independent issuer and S256."
+      },
+      {
+        "index": 2,
+        "result": "One local release-ops execution using the new installation: two S256 logins, pairing, private workspace, file edit/readback, three search pages, reconnect, revoke receipts, process and directory cleanup."
+      },
+      {
+        "index": 3,
+        "result": "Verified resume checkpoint, original manifest, archive member content and modes against the prior sdist, wheel RECORD, source digest, installation evidence and runtime receipt. Four unchanged release artifacts plus one authorized ancillary marker. Only the handoff report changed on resume."
+      }
+    ],
+    "coverageLimits": [
+      "Doctor is discovery only; authenticated server_info and pairing receipts, not the device list alone, supply service and instance evidence. Manual owner selection and issuer-policy checks, status/config output shapes and individual scope/audience cases were inspected in source, not all executed separately.",
+      "Installed module and direct wheel origin checks were outside the checkout. The existing entry also compared source-context build-info; it does not substitute for installed identity verification. Node installation checks compared lock metadata, not hashes of each installed payload.",
+      "Workspace, device and two local grant revocation receipts were observed; post-revocation denial was not tested.",
+      "Authenticated initialize for 2025-03-26 still returned HTTP 400 / RPC -32602. Compatibility remains with M20. No ChatGPT connection, cross-session isolation, public release or production validation is claimed."
+    ],
+    "history": "All prior revision records and failed attempts remain unchanged. In R5 a read-only shell lookup option and an initial verbatim-source comparison for generated pyproject metadata were corrected without changing the product. The four-only directory check initially stopped on the build marker before any report write.",
+    "handoff": "For M18 via independent read-only Review of source, archives, manuals and receipt. Formal release requires separate explicit approval. No Git write, push, deployment or rollback."
+  },
+  "revision6": {
+    "revision": 6,
+    "phase": "do",
+    "status": "local_checks_complete_pending_independent_review",
+    "baseline": {
+      "publishedM13": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+      "publishedTree": "99ea6ad41dba1d06a2af76b61e6f6349a1709f9d",
+      "originalCandidate": "33f643e59e2e433eb014a4af4c123369a2cecfd3",
+      "originalEightChanges": [
+        "M\t.github/workflows/acceptance.yml",
+        "M\tREADME.md",
+        "M\tSECURITY.md",
+        "M\tmeadeo_mcp/__init__.py",
+        "M\tmeadeo_mcp/cli.py",
+        "A\tmeadeo_mcp/doctor.py",
+        "M\tmeadeo_mcp/server/config.py",
+        "M\tpyproject.toml"
+      ],
+      "fixedInput": "7aa983c1894c4bcda65283d205c077a9f3b33e3d",
+      "fixedInputTree": "fe5a2679844cd7d842885665a97041d644097383",
+      "publishedToFixedInput": [
+        "M\t.github/workflows/acceptance.yml",
+        "M\tREADME.md",
+        "M\tSECURITY.md",
+        "M\tdocs/M3-oauth.md",
+        "M\tdocs/M4-agent.md",
+        "M\tmeadeo_mcp/__init__.py",
+        "M\tmeadeo_mcp/cli.py",
+        "A\tmeadeo_mcp/doctor.py",
+        "M\tmeadeo_mcp/server/config.py",
+        "M\tpyproject.toml",
+        "A\treports/m22-native.json"
+      ],
+      "inputContentAndModesVerified": 153,
+      "extraPathsAtEntry": 0,
+      "priorReportSha256": "2ce9dc17494c63e7bf3525f3c7959b2c593a672c776a7fb1d0807d691d5a4fa5",
+      "originalManifest": {
+        "path": "m22-allowlist.json",
+        "bytes": 1156,
+        "sha256": "bda09772672fec929a02b0d5a068d88dd4f187bd01cca60013000120361a3d15",
+        "entriesVerified": 12
+      },
+      "priorReceipt": {
+        "path": "m22-r5/r5-receipt.json",
+        "bytes": 3722,
+        "sha256": "fc0b3f709652b429a00ab7f290d17c434466c6b9b6f08e60a376e64bbc769dc8"
+      }
+    },
+    "documents": {
+      "README.md": {
+        "bytes": 4788,
+        "sha256": "214f10b81e4530c60a623bfcfe385fe4ce7ef4996ed2fc41e1b7fc1cc57b21bf"
+      },
+      "docs/M3-oauth.md": {
+        "bytes": 12042,
+        "sha256": "90e163fa8fff5a0a25ed27b260a68c6c67ab9e3e41667996bc24df2ebed7b25f"
+      },
+      "docs/M4-agent.md": {
+        "bytes": 10374,
+        "sha256": "5dc5b49272b4e805efaf3149dd9509132ed5a96a327d9b32902b0f35ecd8c7bf"
+      }
+    },
+    "artifacts": {
+      "m22-r6/manifest.json": {
+        "bytes": 14537,
+        "sha256": "37caa396749776dcc774400c60b4ceb60236d8c7862f0af2f79eed8346b4ee3d"
+      },
+      "m22-r6/meadeo_mcp-0.2.0a1-py3-none-any.whl": {
+        "bytes": 110639,
+        "sha256": "58faa9dcd19e00d22f14cd249452ad65ee4f3abd2d2459a3e17681483bbecdf5"
+      },
+      "m22-r6/meadeo_mcp-0.2.0a1.tar.gz": {
+        "bytes": 144108,
+        "sha256": "39d2c9582fdeaf2a7dd25ba864a58ce2d459927a21afb4aa428ba8b47a9aa598"
+      },
+      "m22-r6/r6-receipt.json": {
+        "bytes": 3654,
+        "sha256": "aaeb79d99b477636c44f6a7346711059f0fba58e335420b4917f43c9a984ae8c"
+      }
+    },
+    "buildAncillary": {
+      "path": "m22-r6/.gitignore",
+      "bytes": 1,
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
+      "mode": "0600",
+      "releaseArtifact": false
+    },
+    "inputLocks": {
+      "locks/m0/sdk.txt": "4124f01d2135004efb647fa7e488731f5baf05a7cc6b7598fea0c086719ea0ab",
+      "locks/m4/websockets.txt": "7121c777d4260672f95a481a48c43211bd6fa6f5a76c9e4155b987ee73b08f7c",
+      "deploy/m3-issuer/package-lock.json": "ea2089945cc4d1267cef4e2d44e3b77c9fd742c90a045adeddd58c78eda61471"
+    },
+    "offlineMediaManifest": {
+      "path": "wheels.sha256",
+      "sha256": "1b8d5a2954e126535d2e2784f5ab6ab360425a2d0430ecccf1e9896a2131e510"
+    },
+    "execution": {
+      "base": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+      "checks": {
+        "adminRevokeReceipt": true,
+        "authenticatedServerProcessAndBuild": true,
+        "cleanup": true,
+        "clientRevokeReceipt": true,
+        "confirmedWorkspace": true,
+        "darwin": true,
+        "deviceRevoke": true,
+        "doctor": true,
+        "exactEditAndReadback": true,
+        "fileAndReceiptAfterReconnect": true,
+        "inputMaterial": true,
+        "legacyGap": true,
+        "loginScopes": true,
+        "pairedWithExpectedInstance": true,
+        "receiptMatched": true,
+        "sameDeviceHigherEpoch": true,
+        "threeOrderedRealCursorPages": true,
+        "workspaceRevoke": true
+      },
+      "cleanup": {
+        "portsRebindable": 2,
+        "privateInstallAndScratchRemoved": true,
+        "processesNoLongerRunning": 4,
+        "roleDirectoryAbsentAndSourceHeadUnchanged": true,
+        "serviceExits": [
+          {
+            "exit": 0,
+            "role": "agent"
+          },
+          {
+            "exit": 0,
+            "role": "agent"
+          },
+          {
+            "exit": 0,
+            "role": "server"
+          },
+          {
+            "exit": 0,
+            "role": "issuer"
+          }
+        ]
+      },
+      "doctor": {
+        "buildMatches": true,
+        "independentIssuerMatches": true,
+        "pkce": "S256",
+        "ready": true,
+        "resourceMatches": true,
+        "schema": 9,
+        "scope": "local-discovery-only",
+        "serviceMatches": true
+      },
+      "editedSha256": "4fba57d75747adfac604ac660930819e58d6771e63500804aff380de93f246cf",
+      "elapsedSeconds": 8.86,
+      "entry": {
+        "path": "m22-release-ops",
+        "sha256": "2c9b9223f44a7dd068e1eff3ccee359fa7733bfa28adb884e174d22d449b1546"
+      },
+      "exitCodes": {
+        "build": 0,
+        "candidateInstall": 0,
+        "installedIdentity": 0,
+        "lockedInstall": 0,
+        "pipCheck": 0,
+        "releaseOps": 0,
+        "venv": 0
+      },
+      "input": "7aa983c1894c4bcda65283d205c077a9f3b33e3d",
+      "inputMaterial": {
+        "path": "context-releases.ndjson",
+        "sha256": "9ee00eb15d74a92e172f685d6ca4d82274ebb4c6dd1c6ead4ea658c82f4a7c56"
+      },
+      "install": {
+        "buildSha": "ae1103fa770fd55ad7cfaa0eff059f39f27489b6f96b884f2670d6ff5ee75fec",
+        "directUrlMatchedR6Wheel": true,
+        "issuerFiles": 5,
+        "issuerInstalledLockRecords": 41,
+        "matchedInstalledMembersExcludingRecord": 41,
+        "modulePathsRelativeToVenv": [
+          "lib/python3.13/site-packages/meadeo_mcp/cli.py",
+          "lib/python3.13/site-packages/meadeo_mcp/doctor.py",
+          "lib/python3.13/site-packages/meadeo_mcp/oauth_client.py"
+        ],
+        "pipCheckPackages": 30,
+        "verifiedLockedWheels": 29
+      },
+      "legacyInitialize": {
+        "http": 400,
+        "requested": "2025-03-26",
+        "rpc": -32602
+      },
+      "limits": [
+        "loopback only",
+        "not every documented grant variant exercised",
+        "post-revocation denial not tested",
+        "not production, cross-session isolation or external client acceptance"
+      ],
+      "localChecksComplete": true,
+      "manifestSha256": "37caa396749776dcc774400c60b4ceb60236d8c7862f0af2f79eed8346b4ee3d",
+      "pages": [
+        {
+          "count": 1,
+          "hasMore": true,
+          "state": "running"
+        },
+        {
+          "count": 1,
+          "hasMore": true,
+          "state": "completed"
+        },
+        {
+          "count": 1,
+          "hasMore": false,
+          "state": "completed"
+        }
+      ],
+      "recordCount": 3,
+      "revision": 6,
+      "verifiedS256Logins": [
+        {
+          "role": "admin",
+          "scope": [
+            "admin:manage",
+            "calls:read"
+          ]
+        },
+        {
+          "role": "client",
+          "scope": [
+            "calls:read",
+            "devices:read",
+            "files:read",
+            "files:write"
+          ]
+        }
+      ],
+      "versions": {
+        "native": "0.2.0a1",
+        "node": "26.15.0",
+        "oidcProvider": "9.16.0",
+        "python": "3.13.18",
+        "sdk": "2.3.0",
+        "uv": "0.12.7",
+        "websockets": "17.4"
+      }
+    },
+    "steps": [
+      {
+        "stepIndex": 0,
+        "result": "README and device registration refer to one initial grant choice per role. Changing permissions requires confirmed revocation at the original issuer; no overwrite on failure or local-only evidence. Offline rebuild: 52 sdist files with only the three manuals changed; member names, types and modes match R5. Identical wheel, all 42 RECORD rows verified; 37 unchanged Python sources."
+      },
+      {
+        "stepIndex": 1,
+        "result": "New private venv, offline hash-locked install then no-deps R6 wheel; pip check and isolated imports outside source. Verified installed wheel origin, relative module paths, CLI options, versions and build. Five issuer files and all 41 installed version/integrity lock records matched. Doctor passed before login."
+      },
+      {
+        "stepIndex": 2,
+        "result": "One fixed entry run: each role logged in once, private device and workspace, three-record write, one exact edit and readback, two actual cursor continuations, reconnect, revoke receipts and cleanup. See execution for measured results."
+      },
+      {
+        "stepIndex": 3,
+        "result": "Reconciled original eight paths, prior releases, fixed Git objects, archive content/modes, RECORD, install evidence and runtime receipt. Four release artifacts plus the allowed one-byte build marker."
+      }
+    ],
+    "coverageLimits": [
+      "The fixed entry exercised only the full user and management grant combinations. Other scope alternatives, owner selection instructions and failed/no-op revocation safeguards were inspected, not separately replayed. No post-revocation denial test.",
+      "Doctor was discovery only. Authenticated server process/build and pairing instance checks, not the device list alone, supplied runtime identity evidence. Installation was verified outside source independently of the entry source-context comparison. Node verification covers installed lock records, not every payload byte.",
+      "Authenticated 2025-03-26 initialize remains HTTP 400 / RPC -32602 (M20). No ChatGPT connectivity, production readiness or cross-session isolation claim."
+    ],
+    "history": "Historical R1-R5 sections and failures preserved. The inherited revision pointer was 2 despite existing R3-R5 sections. Read-only checks corrected for generated archive metadata/directory entries, this historical pointer, and shared-index diff semantics (the physical tree was compared with fixed objects instead). One command with an unsupported cleanup form was rejected before it could execute; no repeated install or role run.",
+    "handoff": "M18 after independent read-only Review. Explicit approval required for publication. No Git write, push, deployment or rollback."
+  }
+}

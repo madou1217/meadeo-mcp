@@ -1,0 +1,153 @@
+{
+  "requirement": "req_8c60dafc464bd34b",
+  "revision": 3,
+  "stage": "do",
+  "localDate": "2026-12-17",
+  "platform": "Darwin arm64",
+  "candidate": "0.2.0a2",
+  "input": "122d402de0d7e1f34c40443f63d2bbb7fe1ba622",
+  "inputFiles": 162,
+  "parentM22": "b4006d657c34799f33fca0a535ade8c3633be9c6",
+  "commonM13": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+  "reviewedSources": {
+    "M20": {
+      "source": "a15be6e8f41cdfd4aeceb04eb875c48481aca0f0",
+      "localReceipt": "1d9f0d81f0c030f228aa06d8a3594138e6fa49d0"
+    },
+    "M21": {
+      "source": "1d0efcef2a260e15db212f9e62c3e03d0e312b9b",
+      "localReceipt": "e0010a770a4f144370205ac412c0b2430fc150c7"
+    },
+    "M22": {
+      "source": "b4006d657c34799f33fca0a535ade8c3633be9c6",
+      "localReceipt": "d76530fa47cda8014541203f6d5e8501e6d58cd0"
+    },
+    "M23": {
+      "source": "d5d8ba89b0bc77b082782e74fee088cee550232d",
+      "localReceipt": "dc4e789a45da1ca6812e52ea4257719fae70612f"
+    }
+  },
+  "sourceAudit": "Four local receipt objects point to the reviewed commits. M20/M21 two product files each exact; M23 base manifest, skill and icon hash locks unchanged. No sibling reports imported. Parent M22; R1 to R3 input differs only by the preserved R2 report.",
+  "changedProductSha256": {
+    "deploy/chatgpt/README.md": "6e24d86f19aa5fbdd45bf8422622f9e491df0dfdd46130fd5ab84faa82ad00ee",
+    "deploy/chatgpt/package_plugin.py": "1629ca15e85b6c27fd3614ecf45d7d581eaa4c953c3759bb70bee56b4fb61388"
+  },
+  "release": {
+    "directoryName": "m25-r3-release",
+    "archiveSha256": {
+      "meadeo_mcp-0.2.0a2-py3-none-any.whl": "5098a5ed620d2b1ad68c5b3e05c27ad6afcb026b9f929a87b94fc15dc2c325ba",
+      "meadeo_mcp-0.2.0a2.tar.gz": "0c7d88a1553739f54b14fc97bcb063d6ba42a9e61bb86814d8a7acdd85345a92"
+    },
+    "manifestSha256": "f80ed4f4d924308241093448f8490595c3aee0daf5e0513864760556fc3104f4",
+    "pythonBuildSha": "9bf636f94d38a6885b39f491fd3a514ee1c99ff1aa2fbc408d27d4639abf35cb",
+    "tools": {
+      "python": "3.13.18",
+      "uv": "0.12.7",
+      "node": "26.15.0"
+    },
+    "sdistFiles": 58,
+    "wheelRecordRows": 42,
+    "installedPythonSourcesCompared": 37,
+    "pythonDependencyWheels": 29,
+    "pythonLockFiles": 2,
+    "pipCheck": true,
+    "issuerDeployFiles": 6,
+    "pluginDeployFiles": 5,
+    "nodeProductionDependencies": 40,
+    "explicitEncoderVersion": "2.0.3",
+    "installation": "New wheel direct installation URL matched this release file; installed source bytes, sole console entry and independent build digest verified. Node installed offline from integrity-verified production cache objects; dev dependency absent."
+  },
+  "observations": {
+    "missingInput": {
+      "preview-localMissing": {
+        "exit": 1,
+        "connections": 0,
+        "outputBytes": 0
+      },
+      "candidate-httpsMissing": {
+        "exit": 1,
+        "connections": 0,
+        "outputBytes": 0
+      }
+    },
+    "runtime": {
+      "defaultRegistrationHttp": 404,
+      "defaultIssuerExit": 0,
+      "registrationHttp": 201,
+      "registrationIssuerExit": 0,
+      "doctor": true,
+      "preflightHttp": [
+        303
+      ],
+      "preview": {
+        "sameDatabase": true,
+        "exactCallbackStateIssuer": true,
+        "connections": 5,
+        "members": 4,
+        "onDisk": false
+      },
+      "mismatchedCallback": {
+        "exit": 1,
+        "http": [
+          400
+        ],
+        "outputBytes": 0,
+        "connections": 5
+      },
+      "unregisteredClient": {
+        "exit": 1,
+        "http": [
+          400
+        ],
+        "outputBytes": 0,
+        "connections": 5
+      },
+      "nativeLogin": {
+        "signedSubjectMatched": true,
+        "distinctFromSlot": true,
+        "applicationScopes": [
+          "devices:read"
+        ],
+        "realCallbackValidated": true
+      },
+      "initializeHttp": 200,
+      "notifications/initializedHttp": 202,
+      "tools/listHttp": 200,
+      "readOnlyTools": 3,
+      "tools/callHttp": 200,
+      "serverInfoMatched": true,
+      "revoked": true,
+      "afterRevocationHttp": 401,
+      "mcpExit": 0,
+      "restartedIssuerExit": 0,
+      "portsRebound": 3,
+      "groupsGone": 4,
+      "forbiddenDestinationAttempts": 0
+    },
+    "handshakeVersion": "2025-03-26",
+    "directory": [
+      "server_info",
+      "list_devices",
+      "get_device_info"
+    ],
+    "pluginBoundary": "Anonymous GET, exact reserved callback and echoed state and issuer; no redirect followed or login on this route. Wrong and unknown pairs rejected before bundling.",
+    "nativeBoundary": "Separate new temporary subject; installed native client with real code exchange and S256 through a process-local user agent. Signed subject, audience binding, read-only application scope, listener process and deployment verified. One new post-revocation request before expiry.",
+    "networkEvidence": "Client and plugin socket observers allowed only the assigned loopback destinations. Server and issuer listener addresses checked by owning PID; no system browser or external deployment contacted. Not a host-wide packet capture."
+  },
+  "executionNotes": [
+    "Direct wheel build from sdist could not import the separate backend module. Used the permitted matching uv built-in backend on the verified extracted sdist.",
+    "Verified normalized pyproject metadata and exact original separately. Wheelhouse was compared for the Darwin target, not other-platform lock entries.",
+    "First npm configuration was rejected before installation for duplicate config locations; distinct private paths used for the sole installation.",
+    "Initial provisioning invocation suppressed its sibling module path and stopped before provisioning. Roles were checked empty apart from server settings. Used the documented invocation with separate sdist deployment files and the installed wheel. No registration or authorization repeated."
+  ],
+  "cleanup": {
+    "temporaryRolesAndInstallRemoved": true,
+    "onlyThreeReleaseFiles": true,
+    "originalInputPathsMatchedExceptAllowedProducts": true,
+    "preexistingReportsUnchanged": true
+  },
+  "limits": [
+    "Unpublished local candidate only. No HTTPS candidate produced; no official ChatGPT authorization, public deployment, conversation isolation, device or terminal acceptance.",
+    "Existing M6/M14/M16 and later gates unchanged. No Git write, push or approval."
+  ]
+}

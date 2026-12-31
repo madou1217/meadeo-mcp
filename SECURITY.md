@@ -1,29 +1,11 @@
-# Security model
+# Meadeo MCP security boundaries
 
-This repository supplies an onboarding/transport/verification layer. It does not replace OS access controls and is not a sandbox.
+The native server, Mac agent and clients run as their OS users. They are not an OS sandbox. Use a dedicated unprivileged user and explicitly authorized workspaces. Do not expose the local listener, issuer, or bootstrap endpoints to a network. The issuer in `deploy/m3-issuer` is for a private Mac instance, not a production identity service.
 
-## Boundaries
+Keep separate, owner-only directories for the server, issuer, administrator, device and each client identity. Pair only with an independently verified instance and owner, using a private one-time handoff file. Never give an MCP client an administrator token, password or pairing credential. Request only necessary file permissions. Do not share write access between independent conversations until trusted conversation binding and isolation have been verified.
 
-AgentDock executes as its OS user. The default workspace is a convenience, not a filesystem allowlist. Use a dedicated unprivileged OS account or a container with explicitly selected mounts for stronger isolation. Browser automation and delegated coding agents are disabled in the generated node configuration.
+`doctor` compares self-reported local discovery data with the installed Python sources. It is not cryptographic attestation, does not submit credentials and does not exercise tools. Check release provenance separately, install dependencies from matching hash locks, and confirm the actual authenticated instance and device before granting access. A tool list, a successful login or a prior deployment is not proof of current device access.
 
-Production NexusDock remains authenticated and behind HTTPS. The loopback HTTP exception in the disposable CI fixture is not applied to production. Tests create fresh credentials and temporary devices rather than importing real accounts.
+If a device or grant is compromised, stop the affected process, revoke the workspace/device and the relevant authorization, and check denial on the server. Removing local credentials alone is not revocation. Keep configuration, credentials, private handoffs, database files and raw logs out of version control.
 
-Administrator passwords, management tokens, MCP access tokens and device credentials have different purposes. Never give an AI client the administrator password or management token. The CLI asks the owner for a one-time pairing code or an MCP-only token; it does not read browser sessions or sign in as the owner.
-
-## Handling secrets
-
-State is written atomically with private POSIX permissions or current-user Windows ACLs. Do not commit state, credentials, archives of production state, or raw process logs. The Git ignore rules are a convenience, not a secret scanner.
-
-Downloads use pinned hashes and bounded extraction; path traversal, special entries, archive links and duplicates are refused. Authenticated HTTP requests never follow redirects to another origin. HTTPS verification remains enabled. The client identifies itself truthfully as MeadeoMCP.
-
-## Known limits
-
-The stdio adapter handles ordinary request/response MCP and JSON/SSE responses. It does not claim support for all bidirectional MCP extensions. User-service registration depends on normal OS permissions and has not been validated on every desktop configuration.
-
-Production authenticated end-to-end verification and the native ChatGPT connector are not yet signed off. Passing isolated CI is not equivalent to production acceptance. Mobile controller access is not unrestricted mobile-device execution.
-
-For an incident, disable affected nodes or stop the public tunnel, then rotate relevant credentials. Removing a client configuration alone is not proof of server-side token revocation.
-
-## Third-party licenses
-
-MIT covers this repository's original code only. AgentDock and NexusDock retain their own terms. NexusDock's standalone license status needs verification before source redistribution or derivative distribution.
+MIT covers original repository code only. Protocol, WebSocket and authorization libraries retain their own licenses. The Python distribution does not ship a third-party fleet gateway or device binary.

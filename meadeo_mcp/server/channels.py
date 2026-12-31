@@ -17,7 +17,7 @@ from starlette.websockets import WebSocketState, WebSocket, WebSocketDisconnect,
 
 from ..agent_protocol import (CHANNEL, CORRELATION, RECEIPT_HEADER, RECEIPT_VERSION, DRAIN_HEADER, EVENT_TIME_HEADER, FILE_HEADER, FILE_FRAME_LIMIT, M16_HEADER, M16_VERSION, STALE, WORKSPACE_CONFIRM_HEADER, audit, correlation, matches,
                               parse_frame, valid_info, valid_confirmation, valid_root_identity, identifier)
-from .. import execution_lease, info_receipts, search_protocol, process_protocol, m9_protocol
+from .. import execution_lease, info_receipts, redaction, search_protocol, process_protocol, m9_protocol
 from ..workspace_tools import observation_validator, valid_result, WRITE_TOOLS, permission as needed
 from ..security import SafetyError
 from . import calls, dispositions, drains, info_history, leases, m16, m9, offline, workspace_roots, process_effects, dispatch as delivery
@@ -858,6 +858,8 @@ class Channels:
 
     def _m16_claim(self, online, capable, grant_verdicts=None):
         with self.service.session(write=True) as (db, _):
+            if db.execute('SELECT draining FROM lifecycle_control WHERE singleton=1').fetchone()[0]:
+                return None
             for q in m16.fairness_order(db):
                 cid = q["call_id"]
                 meta = db.execute("""SELECT d.*,c.context_id AS m_context_id,c.target_version AS m_target_version,
@@ -1101,7 +1103,8 @@ class Channels:
                 file_task = {"tool": item["tool"], "arguments": args, "workspaceId": item["workspace_id"],
                              "workspaceRevision": item["workspace_revision"], "subject": grant.actor.subject,
                              "m16": {"namespace": item["private_namespace"], "mode": item["execution_mode"],
-                                     "sharedTarget": item["shared_target"], "writable": writable}}
+                                     "sharedTarget": item["shared_target"], "writable": writable,
+                                     "sharedPaths": json.loads(item["target"]["shared_paths"] or "[]")}}
                 if item["tool"] in execution_lease.TOOLS:
                     if not execution_lease.valid(grant.actor.expires_at):
                         raise DeviceError("execution_lease_unavailable")
@@ -2970,6 +2973,8 @@ class Channels:
             ack = matches(frame, bind, "ack", CORRELATION)
             registration_reply = matches(frame, bind, "workspace_result", CORRELATION | {"confirmation"})
             file_reply = peer.files and matches(frame, bind, "file_result", CORRELATION | {"tool", "workspaceId", "workspaceRevision", "result"})
+            if file_reply and isinstance(frame.get("tool"), str) and isinstance(frame.get("result"), dict):
+                frame["result"] = redaction.redact_result(frame["tool"], frame["result"])
             if not ack and not file_reply and not registration_reply and not matches(frame, bind, "result", CORRELATION | {"info"}):
                 raise SafetyError("Invalid device reply")
             ids = correlation(frame)

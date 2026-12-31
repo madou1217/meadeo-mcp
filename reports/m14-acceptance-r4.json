@@ -1,0 +1,2904 @@
+{
+  "requirement": "req_ebd35998de4d44c2",
+  "revision": 4,
+  "stage": "do",
+  "input": "97f5543301ab55875c01f83d18600c4d20b40b51",
+  "inputTree": "99ea6ad41dba1d06a2af76b61e6f6349a1709f9d",
+  "verifiedInputFiles": 151,
+  "previousAccepted": "db7d8aa3c3948a053afa955d379abfdaf7105515",
+  "thread": "01a2803e-4156-7092-8ba9-8da301a31d06",
+  "turn": "01a2803e-4182-7c90-9ecf-dc40210aa120",
+  "accountNumber": 41,
+  "turnModel": "gpt-6.2-astra",
+  "effort": "xhigh",
+  "observedTier": "priority",
+  "runtime": {
+    "mcp": "2.3.0",
+    "websockets": "17.4",
+    "python": "3.13.18",
+    "node": "26.15.0",
+    "protocol": "2026-07-28"
+  },
+  "roles": {
+    "instance": "185a183e-0064-453b-a249-3392a76ee090",
+    "agent": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+    "control": "3278437a-7722-4cdf-961e-d10698059056"
+  },
+  "actions": [
+    {
+      "stepIndex": 0,
+      "input": "V9 instance; M4/M8 refs and M13 checkpoint",
+      "actual": [
+        "server migrate (create V9; V10 upgrade and verify), agent pair/run/status, ctl devices show --include-leases",
+        "SIGSTOP/SIGCONT of own agent, MCP get_device_info and get_tool_result"
+      ],
+      "result": "Same instance; deadline closed epoch 1, next lease epoch 2. Offline call got no wire binding.",
+      "next": "Reconnect backoff and identity."
+    },
+    {
+      "stepIndex": 1,
+      "input": "Same server store and two original agent identities",
+      "actual": [
+        "Private agent restart; server stop and restart at same origin",
+        "Observe retry timestamps; route a new MCP call after reconnection."
+      ],
+      "result": "Epochs 3 and 4, correct Darwin response; control did not receive call.",
+      "next": "Durable agent receipts."
+    },
+    {
+      "stepIndex": 2,
+      "input": "Accepted M8 ledger and receipt-capable peer",
+      "actual": [
+        "MCP async get_device_info; get_tool_result; management call events after=1",
+        "Pause agent until dispatched, pause server, resume agent; kill and restart private server."
+      ],
+      "result": "Before ACK: dispatched. After execution: local receipt executed; restarted server reconciling without result. Normal call separately reached confirmed.",
+      "next": "Receipt lookup, TTL, authority and manual decision."
+    },
+    {
+      "stepIndex": 3,
+      "input": "Original dispatch correlation, paired manager and owner; V10 store upgraded to V11",
+      "actual": [
+        "ctl calls reconcile (fresh authorization), grant refresh and device revoke",
+        "MCP offline admission, resume_call_id after server restart and fresh authorization, natural expiry, 16+1 admissions",
+        "Close MCP progress stream and product SSE before resuming device; probe advertised/cancel API."
+      ],
+      "result": "One original result recovered without redispatch; absent receipt kept reconciling. TTL/capacity, revoked device and original token recheck observed. Explicit durable-call cancel not implemented.",
+      "next": "Real overlapping server contexts."
+    },
+    {
+      "stepIndex": 4,
+      "input": "Same locked agent home and original instance, two consecutive foreground agents",
+      "actual": [
+        "Pause A; MCP dispatch; pause private issuer; resume A; observe result validation; terminate A and run same home; await new heartbeat then resume issuer.",
+        "Read result before reconciliation, separately dispatch new call, reconcile original twice, confirm durable receipt. Repeat overlap on final code."
+      ],
+      "result": "Epoch pairs 11/12 and 13/14. Old result fenced; later authenticated receipt (not old frame) recovered one execution. Both control-device counts zero.",
+      "next": "Independent review of a requirement-management frozen candidate."
+    }
+  ],
+  "observations": {
+    "v9-migrate.json": {
+      "schemaVersion": 9,
+      "instanceId": "185a183e-0064-453b-a249-3392a76ee090",
+      "origin": "http://127.0.0.1:53416",
+      "migration": "created"
+    },
+    "upgrade.json": {
+      "schemaVersion": 10,
+      "instanceId": "185a183e-0064-453b-a249-3392a76ee090",
+      "origin": "http://127.0.0.1:53416",
+      "migration": "upgraded"
+    },
+    "verify.json": {
+      "schemaVersion": 10,
+      "instanceId": "185a183e-0064-453b-a249-3392a76ee090",
+      "origin": "http://127.0.0.1:53416",
+      "migration": "verified"
+    },
+    "agent-initial.json": {
+      "paired": true,
+      "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "origin": "http://127.0.0.1:53416",
+      "instanceId": "185a183e-0064-453b-a249-3392a76ee090",
+      "epoch": 1,
+      "status": "online",
+      "lastHeartbeat": "2026-12-16T19:09:25.254057+00:00"
+    },
+    "timeout.json": {
+      "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "name": "M14-agent",
+      "epoch": 1,
+      "status": "offline",
+      "leases": [
+        {
+          "epoch": 1,
+          "connectedAt": "2026-12-16T19:09:25.241428+00:00",
+          "lastHeartbeat": "2026-12-16T19:09:43.260767+00:00",
+          "endedAt": "2026-12-16T19:09:49.263504+00:00",
+          "reason": "timeout"
+        }
+      ]
+    },
+    "reconnected.json": {
+      "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "name": "M14-agent",
+      "epoch": 2,
+      "status": "online",
+      "leases": [
+        {
+          "epoch": 2,
+          "connectedAt": "2026-12-16T19:09:51.364138+00:00",
+          "lastHeartbeat": "2026-12-16T19:09:51.381045+00:00",
+          "endedAt": null,
+          "reason": null
+        },
+        {
+          "epoch": 1,
+          "connectedAt": "2026-12-16T19:09:25.241428+00:00",
+          "lastHeartbeat": "2026-12-16T19:09:43.260767+00:00",
+          "endedAt": "2026-12-16T19:09:49.263504+00:00",
+          "reason": "timeout"
+        }
+      ]
+    },
+    "server-restart.json": {
+      "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "name": "M14-agent",
+      "epoch": 4,
+      "status": "online",
+      "leases": [
+        {
+          "epoch": 4,
+          "connectedAt": "2026-12-16T19:11:09.409031+00:00",
+          "lastHeartbeat": "2026-12-16T19:11:27.433481+00:00",
+          "endedAt": null,
+          "reason": null
+        },
+        {
+          "epoch": 3,
+          "connectedAt": "2026-12-16T19:11:00.440501+00:00",
+          "lastHeartbeat": "2026-12-16T19:11:00.450960+00:00",
+          "endedAt": "2026-12-16T19:11:01.534906+00:00",
+          "reason": "disconnect"
+        },
+        {
+          "epoch": 2,
+          "connectedAt": "2026-12-16T19:09:51.364138+00:00",
+          "lastHeartbeat": "2026-12-16T19:10:57.417611+00:00",
+          "endedAt": "2026-12-16T19:10:59.182370+00:00",
+          "reason": "disconnect"
+        },
+        {
+          "epoch": 1,
+          "connectedAt": "2026-12-16T19:09:25.241428+00:00",
+          "lastHeartbeat": "2026-12-16T19:09:43.260767+00:00",
+          "endedAt": "2026-12-16T19:09:49.263504+00:00",
+          "reason": "timeout"
+        }
+      ]
+    },
+    "post-restart-call.json": {
+      "call_id": "ae75f94df9e7433cbd7b8c4169c74052",
+      "state": "succeeded",
+      "requestId": "54d06b4400474d4ca01ded47305deb4c",
+      "messageId": "31e273b980c64310b3827bb70179faca",
+      "os": "Darwin",
+      "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "epoch": 4
+    },
+    "step2-obs.json": {
+      "agent": [
+        "agent.receive",
+        "agent.ack",
+        "agent.result"
+      ],
+      "actualIntervals": [
+        0.252,
+        0.443,
+        0.985,
+        1.129,
+        2.291
+      ],
+      "agentB": [],
+      "server": [
+        "call.accepted",
+        "call.dispatch",
+        "call.result",
+        "call.released"
+      ]
+    },
+    "unsent-confirmation.json": {
+      "dispatch": {
+        "instanceId": "185a183e-0064-453b-a249-3392a76ee090",
+        "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+        "epoch": 5,
+        "requestId": "bddfc9ba68f248aab3e02c62e469b985",
+        "call_id": "90d8965b52b44d2d9c29fa7ed495fb00",
+        "messageId": "c3c9b8f8e5704ed5a46f10cc4ce6d368",
+        "revision": 1,
+        "taskSha256": "407e70210727f03277e60b2e62ddee1c55d8a2ce0c19fc1138a911cc8b8e861f"
+      },
+      "state": "executed",
+      "executedAt": "2026-12-16T19:13:09.092617+00:00",
+      "events": [
+        "agent.receive",
+        "agent.ack",
+        "agent.executed",
+        "agent.result"
+      ]
+    },
+    "resume-call.json": {
+      "call_id": "aca33812071e4ff4ab95365777677f22",
+      "tool": "get_device_info",
+      "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "requestId": "9e9189bf3de9487c85ad03ca50e252f5",
+      "rpcId": "257c8be71bb045a0bac2569f9e8b4bac",
+      "state": "queued",
+      "revision": 1,
+      "messageId": null,
+      "epoch": null,
+      "result": null,
+      "resultSha256": null,
+      "error": null,
+      "offlineExpiresAt": 1797448644.251149
+    },
+    "resumed-same-call.json": {
+      "call_id": "aca33812071e4ff4ab95365777677f22",
+      "tool": "get_device_info",
+      "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "requestId": "9e9189bf3de9487c85ad03ca50e252f5",
+      "rpcId": "257c8be71bb045a0bac2569f9e8b4bac",
+      "state": "queued",
+      "revision": 1,
+      "messageId": null,
+      "epoch": null,
+      "result": null,
+      "resultSha256": null,
+      "error": null,
+      "offlineExpiresAt": 1797448644.251149
+    },
+    "capacity.json": [
+      {
+        "call_id": "06cb4405fb82408aa068333ceb7656c3",
+        "code": null,
+        "offlineExpiresAt": 1797448766.650881,
+        "rc": 0
+      },
+      {
+        "call_id": "043677db023448cdb5f390012a80131c",
+        "code": null,
+        "offlineExpiresAt": 1797448766.8532171,
+        "rc": 0
+      },
+      {
+        "call_id": "595f3ac8022a4fd19b5b54b257a963ae",
+        "code": null,
+        "offlineExpiresAt": 1797448767.126838,
+        "rc": 0
+      },
+      {
+        "call_id": "2adb79d45f624e41a52bffd4d3fa85af",
+        "code": null,
+        "offlineExpiresAt": 1797448767.760433,
+        "rc": 0
+      },
+      {
+        "call_id": "13ab67aa99154c5f9ac6ab572c974149",
+        "code": null,
+        "offlineExpiresAt": 1797448768.041717,
+        "rc": 0
+      },
+      {
+        "call_id": "7e17179e1f7743159e157f0eec6e3263",
+        "code": null,
+        "offlineExpiresAt": 1797448768.269196,
+        "rc": 0
+      },
+      {
+        "call_id": "94b3206fc79b4901851df2610f73a1c9",
+        "code": null,
+        "offlineExpiresAt": 1797448768.54096,
+        "rc": 0
+      },
+      {
+        "call_id": "da9107633c3e4685b52bc35534f5271c",
+        "code": null,
+        "offlineExpiresAt": 1797448768.804637,
+        "rc": 0
+      },
+      {
+        "call_id": "ab23b9cc6fbc4e2f8835a41c38a05e9a",
+        "code": null,
+        "offlineExpiresAt": 1797448769.046402,
+        "rc": 0
+      },
+      {
+        "call_id": "3bbe77ac58d44e17a68a58d86dc588a9",
+        "code": null,
+        "offlineExpiresAt": 1797448769.261716,
+        "rc": 0
+      },
+      {
+        "call_id": "f67c0e82f55c49ebabc1497516680250",
+        "code": null,
+        "offlineExpiresAt": 1797448769.4845922,
+        "rc": 0
+      },
+      {
+        "call_id": "7d853799d1df4a62888332a49cc61752",
+        "code": null,
+        "offlineExpiresAt": 1797448769.715001,
+        "rc": 0
+      },
+      {
+        "call_id": "8c63f7a1778c4f8faf9f90bfcd561875",
+        "code": null,
+        "offlineExpiresAt": 1797448769.971796,
+        "rc": 0
+      },
+      {
+        "call_id": "7f2de08a898544d783a3581f8b97d70e",
+        "code": null,
+        "offlineExpiresAt": 1797448770.231479,
+        "rc": 0
+      },
+      {
+        "call_id": "868e2367db4d41f1af217dd129f2f39b",
+        "code": null,
+        "offlineExpiresAt": 1797448770.51788,
+        "rc": 0
+      },
+      {
+        "call_id": "b89ccc43a30e4b339b7d57009eadd88f",
+        "code": null,
+        "offlineExpiresAt": 1797448770.775517,
+        "rc": 0
+      },
+      {
+        "call_id": null,
+        "code": "offline_queue_full",
+        "offlineExpiresAt": null,
+        "rc": 1
+      }
+    ],
+    "inconclusive.json": {
+      "call_id": "56ece72fbe9e46c2888422e00a21ce2c",
+      "epoch": 8,
+      "state": "reconciling",
+      "error": "device_disconnected",
+      "nextAction": "manual_review_no_replay",
+      "reconciliation": "receipt_missing_or_inconclusive",
+      "resultSha256": null
+    },
+    "reconcile-ok-1.json": {
+      "call_id": "90d8965b52b44d2d9c29fa7ed495fb00",
+      "state": "succeeded",
+      "resultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518",
+      "epoch": 5,
+      "reconciliation": "matched_original_receipt",
+      "nextAction": null
+    },
+    "reconcile-ok-2.json": {
+      "call_id": "90d8965b52b44d2d9c29fa7ed495fb00",
+      "state": "succeeded",
+      "resultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518",
+      "epoch": 5,
+      "reconciliation": "no_pending_receipt",
+      "nextAction": null
+    },
+    "grant-recheck.json": {
+      "call_id": "ee088a54a7ea435e8dd1f4dc3fbe5c66",
+      "state": "failed",
+      "error": "invalid_access_token",
+      "epoch": null,
+      "messageId": null
+    },
+    "explicit-cancel-boundary.json": {
+      "call_id": "56ece72fbe9e46c2888422e00a21ce2c",
+      "status": 404,
+      "error": "Unknown endpoint"
+    },
+    "two-stream-closures.json": {
+      "protocol": "2026-07-28",
+      "call_id": "7d5b6c2dab2e4d2cba68214283dea8f6",
+      "requestId": "0b88478b6b3a4e1f9123ee59c8e082f3",
+      "requestStreamClosed": 1797448647.0167942,
+      "observerLastSeq": 1,
+      "observerClosed": 1797448647.025873,
+      "agentEvents": [
+        [
+          "agent.receive",
+          1797448647.026075
+        ],
+        [
+          "agent.ack",
+          1797448647.02667
+        ],
+        [
+          "agent.executed",
+          1797448647.027391
+        ],
+        [
+          "agent.result",
+          1797448647.028301
+        ],
+        [
+          "agent.result_confirmed",
+          1797448647.034986
+        ]
+      ]
+    },
+    "dual-window.json": {
+      "oldPid": 80300,
+      "serverPid": 81339,
+      "dispatch": {
+        "event": "call.dispatch",
+        "pid": 81339,
+        "at": 1797448785.8909922,
+        "epoch": 11,
+        "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+        "messageId": "fca06cb0639d410fb690d349772021e3",
+        "call_id": "ee261fc907714f3c84c5ca44711c52fe",
+        "requestId": "06ef1dd1db2a49f4866d53c1e1f00a9b",
+        "revision": 1
+      },
+      "validation": {
+        "event": "call.result_validation",
+        "pid": 81339,
+        "at": 1797448785.946659,
+        "epoch": 11,
+        "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+        "messageId": "fca06cb0639d410fb690d349772021e3",
+        "call_id": "ee261fc907714f3c84c5ca44711c52fe",
+        "requestId": "06ef1dd1db2a49f4866d53c1e1f00a9b",
+        "revision": 1
+      },
+      "newPid": 82453,
+      "newConnected": {
+        "event": "device.connected",
+        "pid": 81339,
+        "at": 1797448786.588259,
+        "epoch": 12,
+        "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+        "requestId": "e5ce35cb48cd48898ab2eba7738ecc98"
+      },
+      "newHeartbeat": {
+        "event": "device.heartbeat",
+        "pid": 81339,
+        "at": 1797448786.6283698,
+        "epoch": 12,
+        "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3"
+      },
+      "discard": {
+        "event": "call.discarded",
+        "pid": 81339,
+        "at": 1797448786.63596,
+        "epoch": 11,
+        "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+        "reason": "lease_fenced",
+        "messageId": "fca06cb0639d410fb690d349772021e3",
+        "call_id": "ee261fc907714f3c84c5ca44711c52fe",
+        "requestId": "06ef1dd1db2a49f4866d53c1e1f00a9b",
+        "revision": 1
+      }
+    },
+    "dual-outcome.json": {
+      "afterFence": {
+        "call_id": "ee261fc907714f3c84c5ca44711c52fe",
+        "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+        "epoch": 11,
+        "state": "reconciling",
+        "revision": 1,
+        "messageId": "fca06cb0639d410fb690d349772021e3",
+        "requestId": "06ef1dd1db2a49f4866d53c1e1f00a9b",
+        "resultSha256": null,
+        "error": "device_disconnected",
+        "nextAction": "manual_review_no_replay"
+      },
+      "newCall": {
+        "call_id": "04c96e5be1cd498bbd368e10bd6c5b07",
+        "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+        "epoch": 12,
+        "state": "succeeded",
+        "revision": 1,
+        "messageId": "58995d8828d345c18955d3fe35bcc241",
+        "requestId": "238bfc210963445ca81c9e19b8cb0415",
+        "os": "Darwin"
+      },
+      "reconcile1": {
+        "call_id": "ee261fc907714f3c84c5ca44711c52fe",
+        "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+        "epoch": 11,
+        "state": "succeeded",
+        "revision": 1,
+        "messageId": "fca06cb0639d410fb690d349772021e3",
+        "requestId": "06ef1dd1db2a49f4866d53c1e1f00a9b",
+        "resultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518",
+        "reconciliation": "matched_original_receipt",
+        "error": null
+      },
+      "reconcile2": {
+        "call_id": "ee261fc907714f3c84c5ca44711c52fe",
+        "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+        "epoch": 11,
+        "state": "succeeded",
+        "revision": 1,
+        "messageId": "fca06cb0639d410fb690d349772021e3",
+        "requestId": "06ef1dd1db2a49f4866d53c1e1f00a9b",
+        "resultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518",
+        "reconciliation": "no_pending_receipt",
+        "error": null
+      },
+      "readback": {
+        "call_id": "ee261fc907714f3c84c5ca44711c52fe",
+        "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+        "epoch": 11,
+        "state": "succeeded",
+        "revision": 1,
+        "messageId": "fca06cb0639d410fb690d349772021e3",
+        "requestId": "06ef1dd1db2a49f4866d53c1e1f00a9b",
+        "resultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518",
+        "error": null
+      },
+      "agentStatus": {
+        "paired": true,
+        "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+        "origin": "http://127.0.0.1:53416",
+        "instanceId": "185a183e-0064-453b-a249-3392a76ee090",
+        "epoch": 12,
+        "status": "online",
+        "lastHeartbeat": "2026-12-16T19:20:10.636448+00:00"
+      },
+      "leases": {
+        "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+        "name": "M14-agent",
+        "epoch": 12,
+        "status": "online",
+        "leases": [
+          {
+            "epoch": 12,
+            "connectedAt": "2026-12-16T19:19:46.580474+00:00",
+            "lastHeartbeat": "2026-12-16T19:20:10.635492+00:00",
+            "endedAt": null,
+            "reason": null
+          },
+          {
+            "epoch": 11,
+            "connectedAt": "2026-12-16T19:19:14.484638+00:00",
+            "lastHeartbeat": "2026-12-16T19:19:44.598842+00:00",
+            "endedAt": "2026-12-16T19:19:46.578688+00:00",
+            "reason": "replaced"
+          },
+          {
+            "epoch": 10,
+            "connectedAt": "2026-12-16T19:18:31.360604+00:00",
+            "lastHeartbeat": "2026-12-16T19:19:11.398572+00:00",
+            "endedAt": "2026-12-16T19:19:13.198616+00:00",
+            "reason": "disconnect"
+          },
+          {
+            "epoch": 9,
+            "connectedAt": "2026-12-16T19:18:05.609792+00:00",
+            "lastHeartbeat": "2026-12-16T19:18:25.634838+00:00",
+            "endedAt": "2026-12-16T19:18:26.055554+00:00",
+            "reason": "disconnect"
+          },
+          {
+            "epoch": 8,
+            "connectedAt": "2026-12-16T19:16:25.954929+00:00",
+            "lastHeartbeat": "2026-12-16T19:18:04.073443+00:00",
+            "endedAt": "2026-12-16T19:18:04.901113+00:00",
+            "reason": "disconnect"
+          },
+          {
+            "epoch": 7,
+            "connectedAt": "2026-12-16T19:15:21.267030+00:00",
+            "lastHeartbeat": "2026-12-16T19:16:23.312449+00:00",
+            "endedAt": "2026-12-16T19:16:23.685649+00:00",
+            "reason": "disconnect"
+          },
+          {
+            "epoch": 6,
+            "connectedAt": "2026-12-16T19:13:11.043816+00:00",
+            "lastHeartbeat": "2026-12-16T19:15:17.110680+00:00",
+            "endedAt": "2026-12-16T19:15:18.705546+00:00",
+            "reason": "disconnect"
+          },
+          {
+            "epoch": 5,
+            "connectedAt": "2026-12-16T19:12:39.687882+00:00",
+            "lastHeartbeat": "2026-12-16T19:13:07.724552+00:00",
+            "endedAt": "2026-12-16T19:13:10.424702+00:00",
+            "reason": "server_restart"
+          },
+          {
+            "epoch": 4,
+            "connectedAt": "2026-12-16T19:11:09.409031+00:00",
+            "lastHeartbeat": "2026-12-16T19:12:35.585800+00:00",
+            "endedAt": "2026-12-16T19:12:37.449008+00:00",
+            "reason": "disconnect"
+          },
+          {
+            "epoch": 3,
+            "connectedAt": "2026-12-16T19:11:00.440501+00:00",
+            "lastHeartbeat": "2026-12-16T19:11:00.450960+00:00",
+            "endedAt": "2026-12-16T19:11:01.534906+00:00",
+            "reason": "disconnect"
+          },
+          {
+            "epoch": 2,
+            "connectedAt": "2026-12-16T19:09:51.364138+00:00",
+            "lastHeartbeat": "2026-12-16T19:10:57.417611+00:00",
+            "endedAt": "2026-12-16T19:10:59.182370+00:00",
+            "reason": "disconnect"
+          },
+          {
+            "epoch": 1,
+            "connectedAt": "2026-12-16T19:09:25.241428+00:00",
+            "lastHeartbeat": "2026-12-16T19:09:43.260767+00:00",
+            "endedAt": "2026-12-16T19:09:49.263504+00:00",
+            "reason": "timeout"
+          }
+        ]
+      },
+      "events": [
+        {
+          "call_id": "ee261fc907714f3c84c5ca44711c52fe",
+          "seq": 1,
+          "revision": 1,
+          "type": "queued",
+          "state": "queued",
+          "serverTime": "2026-12-16T19:19:45.836404+00:00",
+          "detail": {
+            "requestId": "06ef1dd1db2a49f4866d53c1e1f00a9b"
+          },
+          "source": "server"
+        },
+        {
+          "call_id": "ee261fc907714f3c84c5ca44711c52fe",
+          "seq": 2,
+          "revision": 1,
+          "type": "dispatching",
+          "state": "dispatching",
+          "serverTime": "2026-12-16T19:19:45.884793+00:00",
+          "detail": {
+            "epoch": 11,
+            "messageId": "fca06cb0639d410fb690d349772021e3"
+          },
+          "source": "server"
+        },
+        {
+          "call_id": "ee261fc907714f3c84c5ca44711c52fe",
+          "seq": 3,
+          "revision": 1,
+          "type": "dispatched",
+          "state": "dispatched",
+          "serverTime": "2026-12-16T19:19:45.889392+00:00",
+          "detail": {
+            "epoch": 11,
+            "messageId": "fca06cb0639d410fb690d349772021e3"
+          },
+          "source": "server"
+        },
+        {
+          "call_id": "ee261fc907714f3c84c5ca44711c52fe",
+          "seq": 4,
+          "revision": 1,
+          "type": "acknowledged",
+          "state": "acknowledged",
+          "serverTime": "2026-12-16T19:19:45.942806+00:00",
+          "detail": {
+            "agentTime": "2026-12-16T19:19:45.916554+00:00",
+            "epoch": 11,
+            "messageId": "fca06cb0639d410fb690d349772021e3"
+          },
+          "source": "agent"
+        },
+        {
+          "call_id": "ee261fc907714f3c84c5ca44711c52fe",
+          "seq": 5,
+          "revision": 1,
+          "type": "reconciling",
+          "state": "reconciling",
+          "serverTime": "2026-12-16T19:19:46.586880+00:00",
+          "detail": {
+            "error": "device_disconnected"
+          },
+          "source": "server"
+        },
+        {
+          "call_id": "ee261fc907714f3c84c5ca44711c52fe",
+          "seq": 6,
+          "revision": 1,
+          "type": "succeeded",
+          "state": "succeeded",
+          "serverTime": "2026-12-16T19:20:10.851601+00:00",
+          "detail": {
+            "agentTime": "2026-12-16T19:19:45.919890+00:00",
+            "epoch": 11,
+            "messageId": "fca06cb0639d410fb690d349772021e3",
+            "reconciliation": {
+              "lookupEpoch": 12,
+              "receiptSha256": "851c5fa98f46ec941e35d4f7eb1a5066466daa8e64381c816c19a8cac0e3afa2",
+              "receivedAt": "2026-12-16T19:19:45.916554+00:00"
+            },
+            "resultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518"
+          },
+          "source": "agent"
+        }
+      ],
+      "serverEvents": [
+        {
+          "event": "call.accepted",
+          "at": 1797448785.837426,
+          "pid": 81339,
+          "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+          "call_id": "ee261fc907714f3c84c5ca44711c52fe",
+          "revision": 1,
+          "requestId": "06ef1dd1db2a49f4866d53c1e1f00a9b"
+        },
+        {
+          "event": "call.dispatch",
+          "at": 1797448785.8909922,
+          "pid": 81339,
+          "epoch": 11,
+          "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+          "call_id": "ee261fc907714f3c84c5ca44711c52fe",
+          "revision": 1,
+          "messageId": "fca06cb0639d410fb690d349772021e3",
+          "requestId": "06ef1dd1db2a49f4866d53c1e1f00a9b"
+        },
+        {
+          "event": "call.result_validation",
+          "at": 1797448785.946659,
+          "pid": 81339,
+          "epoch": 11,
+          "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+          "call_id": "ee261fc907714f3c84c5ca44711c52fe",
+          "revision": 1,
+          "messageId": "fca06cb0639d410fb690d349772021e3",
+          "requestId": "06ef1dd1db2a49f4866d53c1e1f00a9b"
+        },
+        {
+          "event": "call.invalidated",
+          "at": 1797448786.582516,
+          "pid": 81339,
+          "epoch": 11,
+          "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+          "call_id": "ee261fc907714f3c84c5ca44711c52fe",
+          "revision": 1,
+          "messageId": "fca06cb0639d410fb690d349772021e3",
+          "requestId": "06ef1dd1db2a49f4866d53c1e1f00a9b",
+          "reason": "replaced"
+        },
+        {
+          "event": "call.released",
+          "at": 1797448786.5856462,
+          "pid": 81339,
+          "epoch": 11,
+          "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+          "call_id": "ee261fc907714f3c84c5ca44711c52fe",
+          "revision": 1,
+          "messageId": "fca06cb0639d410fb690d349772021e3",
+          "requestId": "06ef1dd1db2a49f4866d53c1e1f00a9b"
+        },
+        {
+          "event": "call.discarded",
+          "at": 1797448786.63596,
+          "pid": 81339,
+          "epoch": 11,
+          "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+          "call_id": "ee261fc907714f3c84c5ca44711c52fe",
+          "revision": 1,
+          "messageId": "fca06cb0639d410fb690d349772021e3",
+          "requestId": "06ef1dd1db2a49f4866d53c1e1f00a9b",
+          "reason": "lease_fenced"
+        }
+      ],
+      "agentEvents": [
+        {
+          "event": "agent.receive",
+          "at": 1797448785.9160872,
+          "pid": 80300,
+          "epoch": 11,
+          "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+          "call_id": "ee261fc907714f3c84c5ca44711c52fe",
+          "revision": 1,
+          "messageId": "fca06cb0639d410fb690d349772021e3",
+          "requestId": "06ef1dd1db2a49f4866d53c1e1f00a9b"
+        },
+        {
+          "event": "agent.ack",
+          "at": 1797448785.917875,
+          "pid": 80300,
+          "epoch": 11,
+          "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+          "call_id": "ee261fc907714f3c84c5ca44711c52fe",
+          "revision": 1,
+          "messageId": "fca06cb0639d410fb690d349772021e3",
+          "requestId": "06ef1dd1db2a49f4866d53c1e1f00a9b"
+        },
+        {
+          "event": "agent.executed",
+          "at": 1797448785.919729,
+          "pid": 80300,
+          "epoch": 11,
+          "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+          "call_id": "ee261fc907714f3c84c5ca44711c52fe",
+          "revision": 1,
+          "messageId": "fca06cb0639d410fb690d349772021e3",
+          "requestId": "06ef1dd1db2a49f4866d53c1e1f00a9b"
+        },
+        {
+          "event": "agent.result",
+          "at": 1797448785.9352589,
+          "pid": 80300,
+          "epoch": 11,
+          "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+          "call_id": "ee261fc907714f3c84c5ca44711c52fe",
+          "revision": 1,
+          "messageId": "fca06cb0639d410fb690d349772021e3",
+          "requestId": "06ef1dd1db2a49f4866d53c1e1f00a9b"
+        },
+        {
+          "event": "agent.receipt_lookup",
+          "at": 1797448810.848206,
+          "pid": 82453,
+          "epoch": 12,
+          "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+          "call_id": "ee261fc907714f3c84c5ca44711c52fe",
+          "revision": 1,
+          "messageId": "fca06cb0639d410fb690d349772021e3",
+          "requestId": "06ef1dd1db2a49f4866d53c1e1f00a9b"
+        }
+      ],
+      "agentBEvents": []
+    },
+    "confirm-after-restart.json": {
+      "storedState": "confirmed",
+      "original": {
+        "instanceId": "185a183e-0064-453b-a249-3392a76ee090",
+        "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+        "epoch": 11,
+        "revision": 1,
+        "call_id": "ee261fc907714f3c84c5ca44711c52fe",
+        "requestId": "06ef1dd1db2a49f4866d53c1e1f00a9b",
+        "messageId": "fca06cb0639d410fb690d349772021e3",
+        "taskSha256": "407e70210727f03277e60b2e62ddee1c55d8a2ce0c19fc1138a911cc8b8e861f"
+      },
+      "confirmation": {
+        "event": "agent.receipt_confirmed",
+        "pid": 84356,
+        "at": 1797448884.099224,
+        "originalEpoch": 11,
+        "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+        "schemaVersion": 1,
+        "epoch": 13,
+        "requestId": "06ef1dd1db2a49f4866d53c1e1f00a9b",
+        "messageId": "fca06cb0639d410fb690d349772021e3",
+        "revision": 1,
+        "call_id": "ee261fc907714f3c84c5ca44711c52fe"
+      },
+      "executions": 1
+    },
+    "final-dual-window.json": {
+      "oldPid": 84356,
+      "dispatch": {
+        "event": "call.dispatch",
+        "pid": 84342,
+        "at": 1797448907.744575,
+        "operation": "get_device_info",
+        "schemaVersion": 1,
+        "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+        "epoch": 13,
+        "call_id": "ec7c6760fe85409cb946b59556bb8777",
+        "requestId": "1cbd527ea6324d74bc67d8f5d999b6c1",
+        "revision": 1,
+        "messageId": "ee37d7ded4bf49b39b8582c45d3ab439"
+      },
+      "validation": {
+        "event": "call.result_validation",
+        "pid": 84342,
+        "at": 1797448907.76048,
+        "schemaVersion": 1,
+        "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+        "epoch": 13,
+        "messageId": "ee37d7ded4bf49b39b8582c45d3ab439",
+        "requestId": "1cbd527ea6324d74bc67d8f5d999b6c1",
+        "call_id": "ec7c6760fe85409cb946b59556bb8777",
+        "revision": 1
+      },
+      "newPid": 84771,
+      "heartbeat": {
+        "event": "device.heartbeat",
+        "pid": 84342,
+        "at": 1797448908.179637,
+        "schemaVersion": 1,
+        "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+        "epoch": 14
+      },
+      "discard": {
+        "event": "call.discarded",
+        "pid": 84342,
+        "at": 1797448908.18986,
+        "reason": "lease_fenced",
+        "schemaVersion": 1,
+        "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+        "epoch": 13,
+        "messageId": "ee37d7ded4bf49b39b8582c45d3ab439",
+        "requestId": "1cbd527ea6324d74bc67d8f5d999b6c1",
+        "call_id": "ec7c6760fe85409cb946b59556bb8777",
+        "revision": 1
+      }
+    },
+    "final-dual-outcome.json": {
+      "get_tool_result": {
+        "call_id": "ec7c6760fe85409cb946b59556bb8777",
+        "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+        "requestId": "1cbd527ea6324d74bc67d8f5d999b6c1",
+        "messageId": "ee37d7ded4bf49b39b8582c45d3ab439",
+        "epoch": 13,
+        "revision": 1,
+        "state": "succeeded",
+        "resultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518",
+        "os": null
+      },
+      "get_device_info": {
+        "call_id": "38d29eb3590140c0b74b96b7c80ae53a",
+        "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+        "requestId": "80049bb4ac0a4ca0873cfd1585cac17d",
+        "messageId": "cab8d61c96be4e3b9b0c2a0ad952c200",
+        "epoch": 14,
+        "revision": 1,
+        "state": "succeeded",
+        "resultSha256": null,
+        "os": "Darwin"
+      },
+      "events": [
+        {
+          "call_id": "ec7c6760fe85409cb946b59556bb8777",
+          "seq": 1,
+          "revision": 1,
+          "type": "queued",
+          "state": "queued",
+          "serverTime": "2026-12-16T19:21:47.735816+00:00",
+          "detail": {
+            "requestId": "1cbd527ea6324d74bc67d8f5d999b6c1"
+          },
+          "source": "server"
+        },
+        {
+          "call_id": "ec7c6760fe85409cb946b59556bb8777",
+          "seq": 2,
+          "revision": 1,
+          "type": "dispatching",
+          "state": "dispatching",
+          "serverTime": "2026-12-16T19:21:47.742376+00:00",
+          "detail": {
+            "epoch": 13,
+            "messageId": "ee37d7ded4bf49b39b8582c45d3ab439"
+          },
+          "source": "server"
+        },
+        {
+          "call_id": "ec7c6760fe85409cb946b59556bb8777",
+          "seq": 3,
+          "revision": 1,
+          "type": "dispatched",
+          "state": "dispatched",
+          "serverTime": "2026-12-16T19:21:47.744077+00:00",
+          "detail": {
+            "epoch": 13,
+            "messageId": "ee37d7ded4bf49b39b8582c45d3ab439"
+          },
+          "source": "server"
+        },
+        {
+          "call_id": "ec7c6760fe85409cb946b59556bb8777",
+          "seq": 4,
+          "revision": 1,
+          "type": "acknowledged",
+          "state": "acknowledged",
+          "serverTime": "2026-12-16T19:21:47.758860+00:00",
+          "detail": {
+            "agentTime": "2026-12-16T19:21:47.755319+00:00",
+            "epoch": 13,
+            "messageId": "ee37d7ded4bf49b39b8582c45d3ab439"
+          },
+          "source": "agent"
+        },
+        {
+          "call_id": "ec7c6760fe85409cb946b59556bb8777",
+          "seq": 5,
+          "revision": 1,
+          "type": "reconciling",
+          "state": "reconciling",
+          "serverTime": "2026-12-16T19:21:48.170770+00:00",
+          "detail": {
+            "error": "device_disconnected"
+          },
+          "source": "server"
+        },
+        {
+          "call_id": "ec7c6760fe85409cb946b59556bb8777",
+          "seq": 6,
+          "revision": 1,
+          "type": "succeeded",
+          "state": "succeeded",
+          "serverTime": "2026-12-16T19:21:48.306657+00:00",
+          "detail": {
+            "agentTime": "2026-12-16T19:21:47.756444+00:00",
+            "epoch": 13,
+            "messageId": "ee37d7ded4bf49b39b8582c45d3ab439",
+            "reconciliation": {
+              "lookupEpoch": 14,
+              "receiptSha256": "ad3566982cb14eb46fd5b43ac788e764c679fa2706a47eb01876f8cf880027ba",
+              "receivedAt": "2026-12-16T19:21:47.755319+00:00"
+            },
+            "resultSha256": "6ddf7f577d1b4416f34f820c889a9bc0d6bd7a08e979a42be68b58e24c376518"
+          },
+          "source": "agent"
+        }
+      ],
+      "agent": [
+        {
+          "event": "agent.receive",
+          "pid": 84356,
+          "at": 1797448907.755229,
+          "operation": "get_device_info",
+          "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+          "schemaVersion": 1,
+          "epoch": 13,
+          "requestId": "1cbd527ea6324d74bc67d8f5d999b6c1",
+          "messageId": "ee37d7ded4bf49b39b8582c45d3ab439",
+          "revision": 1,
+          "call_id": "ec7c6760fe85409cb946b59556bb8777"
+        },
+        {
+          "event": "agent.ack",
+          "pid": 84356,
+          "at": 1797448907.75602,
+          "agentTime": "2026-12-16T19:21:47.755319+00:00",
+          "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+          "schemaVersion": 1,
+          "epoch": 13,
+          "requestId": "1cbd527ea6324d74bc67d8f5d999b6c1",
+          "messageId": "ee37d7ded4bf49b39b8582c45d3ab439",
+          "revision": 1,
+          "call_id": "ec7c6760fe85409cb946b59556bb8777"
+        },
+        {
+          "event": "agent.executed",
+          "pid": 84356,
+          "at": 1797448907.7564301,
+          "operation": "get_device_info",
+          "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+          "schemaVersion": 1,
+          "epoch": 13,
+          "requestId": "1cbd527ea6324d74bc67d8f5d999b6c1",
+          "messageId": "ee37d7ded4bf49b39b8582c45d3ab439",
+          "revision": 1,
+          "call_id": "ec7c6760fe85409cb946b59556bb8777"
+        },
+        {
+          "event": "agent.result",
+          "pid": 84356,
+          "at": 1797448907.757131,
+          "agentTime": "2026-12-16T19:21:47.756444+00:00",
+          "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+          "schemaVersion": 1,
+          "epoch": 13,
+          "requestId": "1cbd527ea6324d74bc67d8f5d999b6c1",
+          "messageId": "ee37d7ded4bf49b39b8582c45d3ab439",
+          "revision": 1,
+          "call_id": "ec7c6760fe85409cb946b59556bb8777"
+        },
+        {
+          "event": "agent.receipt_lookup",
+          "pid": 84771,
+          "at": 1797448908.303846,
+          "originalEpoch": 13,
+          "epoch": 14,
+          "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+          "schemaVersion": 1,
+          "revision": 1,
+          "requestId": "1cbd527ea6324d74bc67d8f5d999b6c1",
+          "messageId": "ee37d7ded4bf49b39b8582c45d3ab439",
+          "call_id": "ec7c6760fe85409cb946b59556bb8777"
+        },
+        {
+          "event": "agent.receipt_confirmed",
+          "pid": 84771,
+          "at": 1797448908.3091998,
+          "originalEpoch": 13,
+          "epoch": 14,
+          "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+          "schemaVersion": 1,
+          "revision": 1,
+          "requestId": "1cbd527ea6324d74bc67d8f5d999b6c1",
+          "messageId": "ee37d7ded4bf49b39b8582c45d3ab439",
+          "call_id": "ec7c6760fe85409cb946b59556bb8777"
+        },
+        {
+          "event": "agent.receipt_confirmed",
+          "pid": 84771,
+          "at": 1797448908.4427788,
+          "originalEpoch": 13,
+          "epoch": 14,
+          "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+          "schemaVersion": 1,
+          "revision": 1,
+          "requestId": "1cbd527ea6324d74bc67d8f5d999b6c1",
+          "messageId": "ee37d7ded4bf49b39b8582c45d3ab439",
+          "call_id": "ec7c6760fe85409cb946b59556bb8777"
+        }
+      ],
+      "agentB": [],
+      "server": [
+        {
+          "event": "call.accepted",
+          "pid": 84342,
+          "at": 1797448907.7364411,
+          "call_id": "ec7c6760fe85409cb946b59556bb8777",
+          "requestId": "1cbd527ea6324d74bc67d8f5d999b6c1",
+          "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+          "revision": 1,
+          "acceptanceMs": 1.9717079121619463
+        },
+        {
+          "event": "call.dispatch",
+          "pid": 84342,
+          "at": 1797448907.744575,
+          "operation": "get_device_info",
+          "schemaVersion": 1,
+          "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+          "epoch": 13,
+          "call_id": "ec7c6760fe85409cb946b59556bb8777",
+          "requestId": "1cbd527ea6324d74bc67d8f5d999b6c1",
+          "revision": 1,
+          "messageId": "ee37d7ded4bf49b39b8582c45d3ab439"
+        },
+        {
+          "event": "call.result_validation",
+          "pid": 84342,
+          "at": 1797448907.76048,
+          "schemaVersion": 1,
+          "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+          "epoch": 13,
+          "messageId": "ee37d7ded4bf49b39b8582c45d3ab439",
+          "requestId": "1cbd527ea6324d74bc67d8f5d999b6c1",
+          "call_id": "ec7c6760fe85409cb946b59556bb8777",
+          "revision": 1
+        },
+        {
+          "event": "call.invalidated",
+          "pid": 84342,
+          "at": 1797448908.1693382,
+          "reason": "replaced",
+          "schemaVersion": 1,
+          "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+          "epoch": 13,
+          "call_id": "ec7c6760fe85409cb946b59556bb8777",
+          "requestId": "1cbd527ea6324d74bc67d8f5d999b6c1",
+          "revision": 1,
+          "messageId": "ee37d7ded4bf49b39b8582c45d3ab439"
+        },
+        {
+          "event": "call.released",
+          "pid": 84342,
+          "at": 1797448908.170332,
+          "schemaVersion": 1,
+          "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+          "epoch": 13,
+          "call_id": "ec7c6760fe85409cb946b59556bb8777",
+          "requestId": "1cbd527ea6324d74bc67d8f5d999b6c1",
+          "revision": 1,
+          "messageId": "ee37d7ded4bf49b39b8582c45d3ab439",
+          "pending": 0
+        },
+        {
+          "event": "call.discarded",
+          "pid": 84342,
+          "at": 1797448908.18986,
+          "reason": "lease_fenced",
+          "schemaVersion": 1,
+          "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+          "epoch": 13,
+          "messageId": "ee37d7ded4bf49b39b8582c45d3ab439",
+          "requestId": "1cbd527ea6324d74bc67d8f5d999b6c1",
+          "call_id": "ec7c6760fe85409cb946b59556bb8777",
+          "revision": 1
+        }
+      ],
+      "storedState": "confirmed"
+    }
+  },
+  "independentReadOnlyLedger": {
+    "32d176b6e7fa4c0498b6b41e1787518f": {
+      "device_id": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "revision": 1,
+      "request_id": "53601e5b966140c49fbe87c8dfb9c2d1",
+      "message_id": "86e64a8246f04329adccc85ea21611b7",
+      "epoch": 1,
+      "state": "succeeded",
+      "error": null,
+      "events": [
+        {
+          "seq": 1,
+          "type": "queued",
+          "server_time": "2026-12-16T19:09:43.551549+00:00"
+        },
+        {
+          "seq": 2,
+          "type": "dispatching",
+          "server_time": "2026-12-16T19:09:43.561220+00:00"
+        },
+        {
+          "seq": 3,
+          "type": "dispatched",
+          "server_time": "2026-12-16T19:09:43.563307+00:00"
+        },
+        {
+          "seq": 4,
+          "type": "acknowledged",
+          "server_time": "2026-12-16T19:09:43.567084+00:00"
+        },
+        {
+          "seq": 5,
+          "type": "succeeded",
+          "server_time": "2026-12-16T19:09:43.574515+00:00"
+        }
+      ],
+      "wireCounts": {
+        "server": {
+          "call.dispatch": 1,
+          "call.result": 1,
+          "call.discarded": 0
+        },
+        "agent": {
+          "agent.receive": 1,
+          "agent.executed": 0,
+          "agent.result": 1,
+          "agent.receipt_lookup": 0
+        },
+        "agentB": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        }
+      }
+    },
+    "c309803f599846ce8b787103a1b1b5d2": {
+      "device_id": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "revision": 1,
+      "request_id": "5b944dd198cc4ab491401bc9364d498c",
+      "message_id": null,
+      "epoch": null,
+      "state": "failed",
+      "error": "device_offline",
+      "events": [
+        {
+          "seq": 1,
+          "type": "queued",
+          "server_time": "2026-12-16T19:09:51.055664+00:00"
+        },
+        {
+          "seq": 2,
+          "type": "failed",
+          "server_time": "2026-12-16T19:09:51.058183+00:00"
+        }
+      ],
+      "wireCounts": {
+        "server": {
+          "call.dispatch": 0,
+          "call.result": 0,
+          "call.discarded": 0
+        },
+        "agent": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        },
+        "agentB": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        }
+      }
+    },
+    "ae75f94df9e7433cbd7b8c4169c74052": {
+      "device_id": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "revision": 1,
+      "request_id": "54d06b4400474d4ca01ded47305deb4c",
+      "message_id": "31e273b980c64310b3827bb70179faca",
+      "epoch": 4,
+      "state": "succeeded",
+      "error": null,
+      "events": [
+        {
+          "seq": 1,
+          "type": "queued",
+          "server_time": "2026-12-16T19:11:28.673825+00:00"
+        },
+        {
+          "seq": 2,
+          "type": "dispatching",
+          "server_time": "2026-12-16T19:11:28.680174+00:00"
+        },
+        {
+          "seq": 3,
+          "type": "dispatched",
+          "server_time": "2026-12-16T19:11:28.682358+00:00"
+        },
+        {
+          "seq": 4,
+          "type": "acknowledged",
+          "server_time": "2026-12-16T19:11:28.684566+00:00"
+        },
+        {
+          "seq": 5,
+          "type": "succeeded",
+          "server_time": "2026-12-16T19:11:28.687355+00:00"
+        }
+      ],
+      "wireCounts": {
+        "server": {
+          "call.dispatch": 1,
+          "call.result": 1,
+          "call.discarded": 0
+        },
+        "agent": {
+          "agent.receive": 1,
+          "agent.executed": 0,
+          "agent.result": 1,
+          "agent.receipt_lookup": 0
+        },
+        "agentB": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        }
+      }
+    },
+    "5222f7da816c49fa9b0d7dd567b443e0": {
+      "device_id": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "revision": 1,
+      "request_id": "ec0e94ba4154438aac2ccf1abebf4fd6",
+      "message_id": "944489cfbabb4d838d0e65612bfb54ce",
+      "epoch": 5,
+      "state": "succeeded",
+      "error": null,
+      "events": [
+        {
+          "seq": 1,
+          "type": "queued",
+          "server_time": "2026-12-16T19:12:40.491472+00:00"
+        },
+        {
+          "seq": 2,
+          "type": "dispatching",
+          "server_time": "2026-12-16T19:12:40.501765+00:00"
+        },
+        {
+          "seq": 3,
+          "type": "dispatched",
+          "server_time": "2026-12-16T19:12:40.503842+00:00"
+        },
+        {
+          "seq": 4,
+          "type": "acknowledged",
+          "server_time": "2026-12-16T19:12:40.505703+00:00"
+        },
+        {
+          "seq": 5,
+          "type": "succeeded",
+          "server_time": "2026-12-16T19:12:40.510807+00:00"
+        }
+      ],
+      "wireCounts": {
+        "server": {
+          "call.dispatch": 1,
+          "call.result": 1,
+          "call.discarded": 0
+        },
+        "agent": {
+          "agent.receive": 1,
+          "agent.executed": 1,
+          "agent.result": 1,
+          "agent.receipt_lookup": 0
+        },
+        "agentB": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        }
+      }
+    },
+    "90d8965b52b44d2d9c29fa7ed495fb00": {
+      "device_id": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "revision": 1,
+      "request_id": "bddfc9ba68f248aab3e02c62e469b985",
+      "message_id": "c3c9b8f8e5704ed5a46f10cc4ce6d368",
+      "epoch": 5,
+      "state": "succeeded",
+      "error": null,
+      "events": [
+        {
+          "seq": 1,
+          "type": "queued",
+          "server_time": "2026-12-16T19:13:09.037775+00:00"
+        },
+        {
+          "seq": 2,
+          "type": "dispatching",
+          "server_time": "2026-12-16T19:13:09.044677+00:00"
+        },
+        {
+          "seq": 3,
+          "type": "dispatched",
+          "server_time": "2026-12-16T19:13:09.045925+00:00"
+        },
+        {
+          "seq": 4,
+          "type": "reconciling",
+          "server_time": "2026-12-16T19:13:10.425264+00:00"
+        },
+        {
+          "seq": 5,
+          "type": "succeeded",
+          "server_time": "2026-12-16T19:15:45.380605+00:00"
+        }
+      ],
+      "wireCounts": {
+        "server": {
+          "call.dispatch": 1,
+          "call.result": 0,
+          "call.discarded": 0
+        },
+        "agent": {
+          "agent.receive": 1,
+          "agent.executed": 1,
+          "agent.result": 1,
+          "agent.receipt_lookup": 1
+        },
+        "agentB": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        }
+      }
+    },
+    "aca33812071e4ff4ab95365777677f22": {
+      "device_id": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "revision": 1,
+      "request_id": "9e9189bf3de9487c85ad03ca50e252f5",
+      "message_id": "91defc5cf6024d12b69dc1883afaafa7",
+      "epoch": 8,
+      "state": "succeeded",
+      "error": null,
+      "events": [
+        {
+          "seq": 1,
+          "type": "queued",
+          "server_time": "2026-12-16T19:16:24.250712+00:00"
+        },
+        {
+          "seq": 2,
+          "type": "dispatching",
+          "server_time": "2026-12-16T19:16:26.915125+00:00"
+        },
+        {
+          "seq": 3,
+          "type": "dispatched",
+          "server_time": "2026-12-16T19:16:26.916297+00:00"
+        },
+        {
+          "seq": 4,
+          "type": "acknowledged",
+          "server_time": "2026-12-16T19:16:26.919784+00:00"
+        },
+        {
+          "seq": 5,
+          "type": "succeeded",
+          "server_time": "2026-12-16T19:16:26.924484+00:00"
+        }
+      ],
+      "wireCounts": {
+        "server": {
+          "call.dispatch": 1,
+          "call.result": 1,
+          "call.discarded": 0
+        },
+        "agent": {
+          "agent.receive": 1,
+          "agent.executed": 1,
+          "agent.result": 1,
+          "agent.receipt_lookup": 0
+        },
+        "agentB": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        }
+      }
+    },
+    "2f6b7c4429c24ffbbeb775b0af987962": {
+      "device_id": "3278437a-7722-4cdf-961e-d10698059056",
+      "revision": 1,
+      "request_id": "8f2b0c0f133f47f7850b346e22d9d168",
+      "message_id": null,
+      "epoch": null,
+      "state": "failed",
+      "error": "offline_expired",
+      "events": [
+        {
+          "seq": 1,
+          "type": "queued",
+          "server_time": "2026-12-16T19:15:46.090397+00:00"
+        },
+        {
+          "seq": 2,
+          "type": "failed",
+          "server_time": "2026-12-16T19:16:46.568759+00:00"
+        }
+      ],
+      "wireCounts": {
+        "server": {
+          "call.dispatch": 0,
+          "call.result": 0,
+          "call.discarded": 0
+        },
+        "agent": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        },
+        "agentB": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        }
+      }
+    },
+    "b161660815f7495a94d4eff27a68b844": {
+      "device_id": "3278437a-7722-4cdf-961e-d10698059056",
+      "revision": 1,
+      "request_id": "d5f28e7101c74ed1ae95359952c80121",
+      "message_id": null,
+      "epoch": null,
+      "state": "failed",
+      "error": "device_revoked",
+      "events": [
+        {
+          "seq": 1,
+          "type": "queued",
+          "server_time": "2026-12-16T19:17:26.489265+00:00"
+        },
+        {
+          "seq": 2,
+          "type": "failed",
+          "server_time": "2026-12-16T19:17:26.676277+00:00"
+        }
+      ],
+      "wireCounts": {
+        "server": {
+          "call.dispatch": 0,
+          "call.result": 0,
+          "call.discarded": 0
+        },
+        "agent": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        },
+        "agentB": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        }
+      }
+    },
+    "7d5b6c2dab2e4d2cba68214283dea8f6": {
+      "device_id": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "revision": 1,
+      "request_id": "0b88478b6b3a4e1f9123ee59c8e082f3",
+      "message_id": "0e03158d2387480cbf23467f9af75c23",
+      "epoch": 8,
+      "state": "succeeded",
+      "error": null,
+      "events": [
+        {
+          "seq": 1,
+          "type": "queued",
+          "server_time": "2026-12-16T19:17:27.014607+00:00"
+        },
+        {
+          "seq": 2,
+          "type": "dispatching",
+          "server_time": "2026-12-16T19:17:27.021045+00:00"
+        },
+        {
+          "seq": 3,
+          "type": "dispatched",
+          "server_time": "2026-12-16T19:17:27.024728+00:00"
+        },
+        {
+          "seq": 4,
+          "type": "acknowledged",
+          "server_time": "2026-12-16T19:17:27.029605+00:00"
+        },
+        {
+          "seq": 5,
+          "type": "succeeded",
+          "server_time": "2026-12-16T19:17:27.033691+00:00"
+        }
+      ],
+      "wireCounts": {
+        "server": {
+          "call.dispatch": 1,
+          "call.result": 1,
+          "call.discarded": 0
+        },
+        "agent": {
+          "agent.receive": 1,
+          "agent.executed": 1,
+          "agent.result": 1,
+          "agent.receipt_lookup": 0
+        },
+        "agentB": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        }
+      }
+    },
+    "56ece72fbe9e46c2888422e00a21ce2c": {
+      "device_id": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "revision": 1,
+      "request_id": "ca5c4501b10e4615aca92cd6dfbf6bd0",
+      "message_id": "018033f455964a75b1f496ed7255032f",
+      "epoch": 8,
+      "state": "reconciling",
+      "error": "device_disconnected",
+      "events": [
+        {
+          "seq": 1,
+          "type": "queued",
+          "server_time": "2026-12-16T19:18:04.754465+00:00"
+        },
+        {
+          "seq": 2,
+          "type": "dispatching",
+          "server_time": "2026-12-16T19:18:04.761696+00:00"
+        },
+        {
+          "seq": 3,
+          "type": "dispatched",
+          "server_time": "2026-12-16T19:18:04.762908+00:00"
+        },
+        {
+          "seq": 4,
+          "type": "reconciling",
+          "server_time": "2026-12-16T19:18:04.903952+00:00"
+        }
+      ],
+      "wireCounts": {
+        "server": {
+          "call.dispatch": 1,
+          "call.result": 0,
+          "call.discarded": 0
+        },
+        "agent": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 1
+        },
+        "agentB": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        }
+      }
+    },
+    "ee261fc907714f3c84c5ca44711c52fe": {
+      "device_id": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "revision": 1,
+      "request_id": "06ef1dd1db2a49f4866d53c1e1f00a9b",
+      "message_id": "fca06cb0639d410fb690d349772021e3",
+      "epoch": 11,
+      "state": "succeeded",
+      "error": null,
+      "events": [
+        {
+          "seq": 1,
+          "type": "queued",
+          "server_time": "2026-12-16T19:19:45.836404+00:00"
+        },
+        {
+          "seq": 2,
+          "type": "dispatching",
+          "server_time": "2026-12-16T19:19:45.884793+00:00"
+        },
+        {
+          "seq": 3,
+          "type": "dispatched",
+          "server_time": "2026-12-16T19:19:45.889392+00:00"
+        },
+        {
+          "seq": 4,
+          "type": "acknowledged",
+          "server_time": "2026-12-16T19:19:45.942806+00:00"
+        },
+        {
+          "seq": 5,
+          "type": "reconciling",
+          "server_time": "2026-12-16T19:19:46.586880+00:00"
+        },
+        {
+          "seq": 6,
+          "type": "succeeded",
+          "server_time": "2026-12-16T19:20:10.851601+00:00"
+        }
+      ],
+      "wireCounts": {
+        "server": {
+          "call.dispatch": 1,
+          "call.result": 0,
+          "call.discarded": 1
+        },
+        "agent": {
+          "agent.receive": 1,
+          "agent.executed": 1,
+          "agent.result": 1,
+          "agent.receipt_lookup": 1
+        },
+        "agentB": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        }
+      }
+    },
+    "ec7c6760fe85409cb946b59556bb8777": {
+      "device_id": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "revision": 1,
+      "request_id": "1cbd527ea6324d74bc67d8f5d999b6c1",
+      "message_id": "ee37d7ded4bf49b39b8582c45d3ab439",
+      "epoch": 13,
+      "state": "succeeded",
+      "error": null,
+      "events": [
+        {
+          "seq": 1,
+          "type": "queued",
+          "server_time": "2026-12-16T19:21:47.735816+00:00"
+        },
+        {
+          "seq": 2,
+          "type": "dispatching",
+          "server_time": "2026-12-16T19:21:47.742376+00:00"
+        },
+        {
+          "seq": 3,
+          "type": "dispatched",
+          "server_time": "2026-12-16T19:21:47.744077+00:00"
+        },
+        {
+          "seq": 4,
+          "type": "acknowledged",
+          "server_time": "2026-12-16T19:21:47.758860+00:00"
+        },
+        {
+          "seq": 5,
+          "type": "reconciling",
+          "server_time": "2026-12-16T19:21:48.170770+00:00"
+        },
+        {
+          "seq": 6,
+          "type": "succeeded",
+          "server_time": "2026-12-16T19:21:48.306657+00:00"
+        }
+      ],
+      "wireCounts": {
+        "server": {
+          "call.dispatch": 1,
+          "call.result": 0,
+          "call.discarded": 1
+        },
+        "agent": {
+          "agent.receive": 1,
+          "agent.executed": 1,
+          "agent.result": 1,
+          "agent.receipt_lookup": 1
+        },
+        "agentB": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        }
+      }
+    },
+    "38d29eb3590140c0b74b96b7c80ae53a": {
+      "device_id": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "revision": 1,
+      "request_id": "80049bb4ac0a4ca0873cfd1585cac17d",
+      "message_id": "cab8d61c96be4e3b9b0c2a0ad952c200",
+      "epoch": 14,
+      "state": "succeeded",
+      "error": null,
+      "events": [
+        {
+          "seq": 1,
+          "type": "queued",
+          "server_time": "2026-12-16T19:22:11.726934+00:00"
+        },
+        {
+          "seq": 2,
+          "type": "dispatching",
+          "server_time": "2026-12-16T19:22:11.730625+00:00"
+        },
+        {
+          "seq": 3,
+          "type": "dispatched",
+          "server_time": "2026-12-16T19:22:11.732988+00:00"
+        },
+        {
+          "seq": 4,
+          "type": "acknowledged",
+          "server_time": "2026-12-16T19:22:11.735803+00:00"
+        },
+        {
+          "seq": 5,
+          "type": "succeeded",
+          "server_time": "2026-12-16T19:22:11.738794+00:00"
+        }
+      ],
+      "wireCounts": {
+        "server": {
+          "call.dispatch": 1,
+          "call.result": 1,
+          "call.discarded": 0
+        },
+        "agent": {
+          "agent.receive": 1,
+          "agent.executed": 1,
+          "agent.result": 1,
+          "agent.receipt_lookup": 0
+        },
+        "agentB": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        }
+      }
+    },
+    "ee088a54a7ea435e8dd1f4dc3fbe5c66": {
+      "device_id": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "revision": 1,
+      "request_id": "f8d52f3621484dcc827d527309847dd2",
+      "message_id": null,
+      "epoch": null,
+      "state": "failed",
+      "error": "invalid_access_token",
+      "events": [
+        {
+          "seq": 1,
+          "type": "queued",
+          "server_time": "2026-12-16T19:22:12.340921+00:00"
+        },
+        {
+          "seq": 2,
+          "type": "failed",
+          "server_time": "2026-12-16T19:22:12.749100+00:00"
+        }
+      ],
+      "wireCounts": {
+        "server": {
+          "call.dispatch": 0,
+          "call.result": 0,
+          "call.discarded": 0
+        },
+        "agent": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        },
+        "agentB": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        }
+      }
+    },
+    "06cb4405fb82408aa068333ceb7656c3": {
+      "device_id": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "revision": 1,
+      "request_id": "4924e5f9bddf456c8a6bedfd0fafc57b",
+      "message_id": "8f2d8bd3b3ad444c8c8d897e609fd7d4",
+      "epoch": 10,
+      "state": "succeeded",
+      "error": null,
+      "events": [
+        {
+          "seq": 1,
+          "type": "queued",
+          "server_time": "2026-12-16T19:18:26.650744+00:00"
+        },
+        {
+          "seq": 2,
+          "type": "dispatching",
+          "server_time": "2026-12-16T19:18:31.648801+00:00"
+        },
+        {
+          "seq": 3,
+          "type": "dispatched",
+          "server_time": "2026-12-16T19:18:31.651720+00:00"
+        },
+        {
+          "seq": 4,
+          "type": "acknowledged",
+          "server_time": "2026-12-16T19:18:31.787084+00:00"
+        },
+        {
+          "seq": 5,
+          "type": "succeeded",
+          "server_time": "2026-12-16T19:18:31.793910+00:00"
+        }
+      ],
+      "wireCounts": {
+        "server": {
+          "call.dispatch": 1,
+          "call.result": 1,
+          "call.discarded": 0
+        },
+        "agent": {
+          "agent.receive": 1,
+          "agent.executed": 1,
+          "agent.result": 1,
+          "agent.receipt_lookup": 0
+        },
+        "agentB": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        }
+      }
+    },
+    "043677db023448cdb5f390012a80131c": {
+      "device_id": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "revision": 1,
+      "request_id": "67d173eb6a564f9db89497dd25452313",
+      "message_id": "591e1da3f4cf495da884eab1d25c98c4",
+      "epoch": 10,
+      "state": "succeeded",
+      "error": null,
+      "events": [
+        {
+          "seq": 1,
+          "type": "queued",
+          "server_time": "2026-12-16T19:18:26.852933+00:00"
+        },
+        {
+          "seq": 2,
+          "type": "dispatching",
+          "server_time": "2026-12-16T19:18:31.639493+00:00"
+        },
+        {
+          "seq": 3,
+          "type": "dispatched",
+          "server_time": "2026-12-16T19:18:31.641124+00:00"
+        },
+        {
+          "seq": 4,
+          "type": "acknowledged",
+          "server_time": "2026-12-16T19:18:31.772260+00:00"
+        },
+        {
+          "seq": 5,
+          "type": "succeeded",
+          "server_time": "2026-12-16T19:18:31.781091+00:00"
+        }
+      ],
+      "wireCounts": {
+        "server": {
+          "call.dispatch": 1,
+          "call.result": 1,
+          "call.discarded": 0
+        },
+        "agent": {
+          "agent.receive": 1,
+          "agent.executed": 1,
+          "agent.result": 1,
+          "agent.receipt_lookup": 0
+        },
+        "agentB": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        }
+      }
+    },
+    "595f3ac8022a4fd19b5b54b257a963ae": {
+      "device_id": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "revision": 1,
+      "request_id": "1af9a09008c840038605c5570490781d",
+      "message_id": "6bbd473dab494c5092915a48c59cd41b",
+      "epoch": 10,
+      "state": "succeeded",
+      "error": null,
+      "events": [
+        {
+          "seq": 1,
+          "type": "queued",
+          "server_time": "2026-12-16T19:18:27.125441+00:00"
+        },
+        {
+          "seq": 2,
+          "type": "dispatching",
+          "server_time": "2026-12-16T19:18:31.502074+00:00"
+        },
+        {
+          "seq": 3,
+          "type": "dispatched",
+          "server_time": "2026-12-16T19:18:31.505567+00:00"
+        },
+        {
+          "seq": 4,
+          "type": "acknowledged",
+          "server_time": "2026-12-16T19:18:31.576155+00:00"
+        },
+        {
+          "seq": 5,
+          "type": "succeeded",
+          "server_time": "2026-12-16T19:18:31.585708+00:00"
+        }
+      ],
+      "wireCounts": {
+        "server": {
+          "call.dispatch": 1,
+          "call.result": 1,
+          "call.discarded": 0
+        },
+        "agent": {
+          "agent.receive": 1,
+          "agent.executed": 1,
+          "agent.result": 1,
+          "agent.receipt_lookup": 0
+        },
+        "agentB": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        }
+      }
+    },
+    "2adb79d45f624e41a52bffd4d3fa85af": {
+      "device_id": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "revision": 1,
+      "request_id": "70b30d1a374b45b8aa256e47928c49e1",
+      "message_id": "0898373c6805423ca397d40269568270",
+      "epoch": 10,
+      "state": "succeeded",
+      "error": null,
+      "events": [
+        {
+          "seq": 1,
+          "type": "queued",
+          "server_time": "2026-12-16T19:18:27.760140+00:00"
+        },
+        {
+          "seq": 2,
+          "type": "dispatching",
+          "server_time": "2026-12-16T19:18:31.429583+00:00"
+        },
+        {
+          "seq": 3,
+          "type": "dispatched",
+          "server_time": "2026-12-16T19:18:31.431867+00:00"
+        },
+        {
+          "seq": 4,
+          "type": "acknowledged",
+          "server_time": "2026-12-16T19:18:31.450969+00:00"
+        },
+        {
+          "seq": 5,
+          "type": "succeeded",
+          "server_time": "2026-12-16T19:18:31.469101+00:00"
+        }
+      ],
+      "wireCounts": {
+        "server": {
+          "call.dispatch": 1,
+          "call.result": 1,
+          "call.discarded": 0
+        },
+        "agent": {
+          "agent.receive": 1,
+          "agent.executed": 1,
+          "agent.result": 1,
+          "agent.receipt_lookup": 0
+        },
+        "agentB": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        }
+      }
+    },
+    "13ab67aa99154c5f9ac6ab572c974149": {
+      "device_id": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "revision": 1,
+      "request_id": "394c585ca1ef4c2ea440c7a918be9b06",
+      "message_id": "ec5f1c9b435246f0aa971982531d9f7d",
+      "epoch": 10,
+      "state": "succeeded",
+      "error": null,
+      "events": [
+        {
+          "seq": 1,
+          "type": "queued",
+          "server_time": "2026-12-16T19:18:28.041341+00:00"
+        },
+        {
+          "seq": 2,
+          "type": "dispatching",
+          "server_time": "2026-12-16T19:18:31.601376+00:00"
+        },
+        {
+          "seq": 3,
+          "type": "dispatched",
+          "server_time": "2026-12-16T19:18:31.603771+00:00"
+        },
+        {
+          "seq": 4,
+          "type": "acknowledged",
+          "server_time": "2026-12-16T19:18:31.715621+00:00"
+        },
+        {
+          "seq": 5,
+          "type": "succeeded",
+          "server_time": "2026-12-16T19:18:31.723667+00:00"
+        }
+      ],
+      "wireCounts": {
+        "server": {
+          "call.dispatch": 1,
+          "call.result": 1,
+          "call.discarded": 0
+        },
+        "agent": {
+          "agent.receive": 1,
+          "agent.executed": 1,
+          "agent.result": 1,
+          "agent.receipt_lookup": 0
+        },
+        "agentB": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        }
+      }
+    },
+    "7e17179e1f7743159e157f0eec6e3263": {
+      "device_id": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "revision": 1,
+      "request_id": "df621effe91a4a7692a51467246ca59d",
+      "message_id": "7276217b4ad94cba9a65d94c62bae805",
+      "epoch": 10,
+      "state": "succeeded",
+      "error": null,
+      "events": [
+        {
+          "seq": 1,
+          "type": "queued",
+          "server_time": "2026-12-16T19:18:28.268962+00:00"
+        },
+        {
+          "seq": 2,
+          "type": "dispatching",
+          "server_time": "2026-12-16T19:18:31.619779+00:00"
+        },
+        {
+          "seq": 3,
+          "type": "dispatched",
+          "server_time": "2026-12-16T19:18:31.622706+00:00"
+        },
+        {
+          "seq": 4,
+          "type": "acknowledged",
+          "server_time": "2026-12-16T19:18:31.742255+00:00"
+        },
+        {
+          "seq": 5,
+          "type": "succeeded",
+          "server_time": "2026-12-16T19:18:31.750481+00:00"
+        }
+      ],
+      "wireCounts": {
+        "server": {
+          "call.dispatch": 1,
+          "call.result": 1,
+          "call.discarded": 0
+        },
+        "agent": {
+          "agent.receive": 1,
+          "agent.executed": 1,
+          "agent.result": 1,
+          "agent.receipt_lookup": 0
+        },
+        "agentB": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        }
+      }
+    },
+    "94b3206fc79b4901851df2610f73a1c9": {
+      "device_id": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "revision": 1,
+      "request_id": "7594eb60a2d2418cbf71d6ed5a1066eb",
+      "message_id": "ac9d9b5ca2b74eaf8c698998ae4ac5b6",
+      "epoch": 10,
+      "state": "succeeded",
+      "error": null,
+      "events": [
+        {
+          "seq": 1,
+          "type": "queued",
+          "server_time": "2026-12-16T19:18:28.540837+00:00"
+        },
+        {
+          "seq": 2,
+          "type": "dispatching",
+          "server_time": "2026-12-16T19:18:31.681414+00:00"
+        },
+        {
+          "seq": 3,
+          "type": "dispatched",
+          "server_time": "2026-12-16T19:18:31.683497+00:00"
+        },
+        {
+          "seq": 4,
+          "type": "acknowledged",
+          "server_time": "2026-12-16T19:18:31.809253+00:00"
+        },
+        {
+          "seq": 5,
+          "type": "succeeded",
+          "server_time": "2026-12-16T19:18:31.819186+00:00"
+        }
+      ],
+      "wireCounts": {
+        "server": {
+          "call.dispatch": 1,
+          "call.result": 1,
+          "call.discarded": 0
+        },
+        "agent": {
+          "agent.receive": 1,
+          "agent.executed": 1,
+          "agent.result": 1,
+          "agent.receipt_lookup": 0
+        },
+        "agentB": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        }
+      }
+    },
+    "da9107633c3e4685b52bc35534f5271c": {
+      "device_id": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "revision": 1,
+      "request_id": "b5c5c76f598549ee845602070a38af39",
+      "message_id": "8dd8cd266fe94fb1a873c6fa2d612d2f",
+      "epoch": 10,
+      "state": "succeeded",
+      "error": null,
+      "events": [
+        {
+          "seq": 1,
+          "type": "queued",
+          "server_time": "2026-12-16T19:18:28.804231+00:00"
+        },
+        {
+          "seq": 2,
+          "type": "dispatching",
+          "server_time": "2026-12-16T19:18:31.473373+00:00"
+        },
+        {
+          "seq": 3,
+          "type": "dispatched",
+          "server_time": "2026-12-16T19:18:31.476385+00:00"
+        },
+        {
+          "seq": 4,
+          "type": "acknowledged",
+          "server_time": "2026-12-16T19:18:31.491458+00:00"
+        },
+        {
+          "seq": 5,
+          "type": "succeeded",
+          "server_time": "2026-12-16T19:18:31.527346+00:00"
+        }
+      ],
+      "wireCounts": {
+        "server": {
+          "call.dispatch": 1,
+          "call.result": 1,
+          "call.discarded": 0
+        },
+        "agent": {
+          "agent.receive": 1,
+          "agent.executed": 1,
+          "agent.result": 1,
+          "agent.receipt_lookup": 0
+        },
+        "agentB": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        }
+      }
+    },
+    "ab23b9cc6fbc4e2f8835a41c38a05e9a": {
+      "device_id": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "revision": 1,
+      "request_id": "43ea558a1ba1428e9697560103a6b3c3",
+      "message_id": "685972323d3a48fda92f129116791cd7",
+      "epoch": 10,
+      "state": "succeeded",
+      "error": null,
+      "events": [
+        {
+          "seq": 1,
+          "type": "queued",
+          "server_time": "2026-12-16T19:18:29.046276+00:00"
+        },
+        {
+          "seq": 2,
+          "type": "dispatching",
+          "server_time": "2026-12-16T19:18:31.561115+00:00"
+        },
+        {
+          "seq": 3,
+          "type": "dispatched",
+          "server_time": "2026-12-16T19:18:31.565069+00:00"
+        },
+        {
+          "seq": 4,
+          "type": "acknowledged",
+          "server_time": "2026-12-16T19:18:31.688388+00:00"
+        },
+        {
+          "seq": 5,
+          "type": "succeeded",
+          "server_time": "2026-12-16T19:18:31.696460+00:00"
+        }
+      ],
+      "wireCounts": {
+        "server": {
+          "call.dispatch": 1,
+          "call.result": 1,
+          "call.discarded": 0
+        },
+        "agent": {
+          "agent.receive": 1,
+          "agent.executed": 1,
+          "agent.result": 1,
+          "agent.receipt_lookup": 0
+        },
+        "agentB": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        }
+      }
+    },
+    "3bbe77ac58d44e17a68a58d86dc588a9": {
+      "device_id": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "revision": 1,
+      "request_id": "2a93818cc0404fa2b905115a5aacfa29",
+      "message_id": "31d6be08865942ea8d5086212c4d2de2",
+      "epoch": 10,
+      "state": "succeeded",
+      "error": null,
+      "events": [
+        {
+          "seq": 1,
+          "type": "queued",
+          "server_time": "2026-12-16T19:18:29.261542+00:00"
+        },
+        {
+          "seq": 2,
+          "type": "dispatching",
+          "server_time": "2026-12-16T19:18:31.592137+00:00"
+        },
+        {
+          "seq": 3,
+          "type": "dispatched",
+          "server_time": "2026-12-16T19:18:31.594002+00:00"
+        },
+        {
+          "seq": 4,
+          "type": "acknowledged",
+          "server_time": "2026-12-16T19:18:31.701601+00:00"
+        },
+        {
+          "seq": 5,
+          "type": "succeeded",
+          "server_time": "2026-12-16T19:18:31.709854+00:00"
+        }
+      ],
+      "wireCounts": {
+        "server": {
+          "call.dispatch": 1,
+          "call.result": 1,
+          "call.discarded": 0
+        },
+        "agent": {
+          "agent.receive": 1,
+          "agent.executed": 1,
+          "agent.result": 1,
+          "agent.receipt_lookup": 0
+        },
+        "agentB": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        }
+      }
+    },
+    "f67c0e82f55c49ebabc1497516680250": {
+      "device_id": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "revision": 1,
+      "request_id": "7741111e867a43b3ae12da099ab4c470",
+      "message_id": "2576f1c1f2a841a1b2e281cf0d950b84",
+      "epoch": 10,
+      "state": "succeeded",
+      "error": null,
+      "events": [
+        {
+          "seq": 1,
+          "type": "queued",
+          "server_time": "2026-12-16T19:18:29.484329+00:00"
+        },
+        {
+          "seq": 2,
+          "type": "dispatching",
+          "server_time": "2026-12-16T19:18:31.610291+00:00"
+        },
+        {
+          "seq": 3,
+          "type": "dispatched",
+          "server_time": "2026-12-16T19:18:31.612696+00:00"
+        },
+        {
+          "seq": 4,
+          "type": "acknowledged",
+          "server_time": "2026-12-16T19:18:31.728475+00:00"
+        },
+        {
+          "seq": 5,
+          "type": "succeeded",
+          "server_time": "2026-12-16T19:18:31.736623+00:00"
+        }
+      ],
+      "wireCounts": {
+        "server": {
+          "call.dispatch": 1,
+          "call.result": 1,
+          "call.discarded": 0
+        },
+        "agent": {
+          "agent.receive": 1,
+          "agent.executed": 1,
+          "agent.result": 1,
+          "agent.receipt_lookup": 0
+        },
+        "agentB": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        }
+      }
+    },
+    "7d853799d1df4a62888332a49cc61752": {
+      "device_id": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "revision": 1,
+      "request_id": "7c10084763094417ab5f564f586c44f9",
+      "message_id": "3044b9c7c42147849299feb772b37a67",
+      "epoch": 10,
+      "state": "succeeded",
+      "error": null,
+      "events": [
+        {
+          "seq": 1,
+          "type": "queued",
+          "server_time": "2026-12-16T19:18:29.714744+00:00"
+        },
+        {
+          "seq": 2,
+          "type": "dispatching",
+          "server_time": "2026-12-16T19:18:31.657775+00:00"
+        },
+        {
+          "seq": 3,
+          "type": "dispatched",
+          "server_time": "2026-12-16T19:18:31.660700+00:00"
+        },
+        {
+          "seq": 4,
+          "type": "acknowledged",
+          "server_time": "2026-12-16T19:18:31.796596+00:00"
+        },
+        {
+          "seq": 5,
+          "type": "succeeded",
+          "server_time": "2026-12-16T19:18:31.804090+00:00"
+        }
+      ],
+      "wireCounts": {
+        "server": {
+          "call.dispatch": 1,
+          "call.result": 1,
+          "call.discarded": 0
+        },
+        "agent": {
+          "agent.receive": 1,
+          "agent.executed": 1,
+          "agent.result": 1,
+          "agent.receipt_lookup": 0
+        },
+        "agentB": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        }
+      }
+    },
+    "8c63f7a1778c4f8faf9f90bfcd561875": {
+      "device_id": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "revision": 1,
+      "request_id": "117373044d0a4088906a9eb5083b0d34",
+      "message_id": "62e74d9a4248414093e7cf92ab8f341c",
+      "epoch": 10,
+      "state": "succeeded",
+      "error": null,
+      "events": [
+        {
+          "seq": 1,
+          "type": "queued",
+          "server_time": "2026-12-16T19:18:29.971642+00:00"
+        },
+        {
+          "seq": 2,
+          "type": "dispatching",
+          "server_time": "2026-12-16T19:18:31.412274+00:00"
+        },
+        {
+          "seq": 3,
+          "type": "dispatched",
+          "server_time": "2026-12-16T19:18:31.415102+00:00"
+        },
+        {
+          "seq": 4,
+          "type": "acknowledged",
+          "server_time": "2026-12-16T19:18:31.438494+00:00"
+        },
+        {
+          "seq": 5,
+          "type": "succeeded",
+          "server_time": "2026-12-16T19:18:31.446208+00:00"
+        }
+      ],
+      "wireCounts": {
+        "server": {
+          "call.dispatch": 1,
+          "call.result": 1,
+          "call.discarded": 0
+        },
+        "agent": {
+          "agent.receive": 1,
+          "agent.executed": 1,
+          "agent.result": 1,
+          "agent.receipt_lookup": 0
+        },
+        "agentB": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        }
+      }
+    },
+    "7f2de08a898544d783a3581f8b97d70e": {
+      "device_id": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "revision": 1,
+      "request_id": "dd54527563a54623bfde77f181c5fd9e",
+      "message_id": "dafbc45a567c4338aa4ab9d9edc2b425",
+      "epoch": 10,
+      "state": "succeeded",
+      "error": null,
+      "events": [
+        {
+          "seq": 1,
+          "type": "queued",
+          "server_time": "2026-12-16T19:18:30.230919+00:00"
+        },
+        {
+          "seq": 2,
+          "type": "dispatching",
+          "server_time": "2026-12-16T19:18:31.534393+00:00"
+        },
+        {
+          "seq": 3,
+          "type": "dispatched",
+          "server_time": "2026-12-16T19:18:31.537418+00:00"
+        },
+        {
+          "seq": 4,
+          "type": "acknowledged",
+          "server_time": "2026-12-16T19:18:31.666377+00:00"
+        },
+        {
+          "seq": 5,
+          "type": "succeeded",
+          "server_time": "2026-12-16T19:18:31.674494+00:00"
+        }
+      ],
+      "wireCounts": {
+        "server": {
+          "call.dispatch": 1,
+          "call.result": 1,
+          "call.discarded": 0
+        },
+        "agent": {
+          "agent.receive": 1,
+          "agent.executed": 1,
+          "agent.result": 1,
+          "agent.receipt_lookup": 0
+        },
+        "agentB": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        }
+      }
+    },
+    "868e2367db4d41f1af217dd129f2f39b": {
+      "device_id": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "revision": 1,
+      "request_id": "c6bfe70a76b84ca2bc1bab3d619fb9bd",
+      "message_id": "383e8cb79a7742cf8594d188174083e3",
+      "epoch": 10,
+      "state": "succeeded",
+      "error": null,
+      "events": [
+        {
+          "seq": 1,
+          "type": "queued",
+          "server_time": "2026-12-16T19:18:30.517575+00:00"
+        },
+        {
+          "seq": 2,
+          "type": "dispatching",
+          "server_time": "2026-12-16T19:18:31.629377+00:00"
+        },
+        {
+          "seq": 3,
+          "type": "dispatched",
+          "server_time": "2026-12-16T19:18:31.632777+00:00"
+        },
+        {
+          "seq": 4,
+          "type": "acknowledged",
+          "server_time": "2026-12-16T19:18:31.757906+00:00"
+        },
+        {
+          "seq": 5,
+          "type": "succeeded",
+          "server_time": "2026-12-16T19:18:31.767341+00:00"
+        }
+      ],
+      "wireCounts": {
+        "server": {
+          "call.dispatch": 1,
+          "call.result": 1,
+          "call.discarded": 0
+        },
+        "agent": {
+          "agent.receive": 1,
+          "agent.executed": 1,
+          "agent.result": 1,
+          "agent.receipt_lookup": 0
+        },
+        "agentB": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        }
+      }
+    },
+    "b89ccc43a30e4b339b7d57009eadd88f": {
+      "device_id": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "revision": 1,
+      "request_id": "f1ce417685d44a4ebeb1cf507c063d66",
+      "message_id": "2025bdb7e51c4e54ad22cf886c70c029",
+      "epoch": 10,
+      "state": "succeeded",
+      "error": null,
+      "events": [
+        {
+          "seq": 1,
+          "type": "queued",
+          "server_time": "2026-12-16T19:18:30.775224+00:00"
+        },
+        {
+          "seq": 2,
+          "type": "dispatching",
+          "server_time": "2026-12-16T19:18:31.400647+00:00"
+        },
+        {
+          "seq": 3,
+          "type": "dispatched",
+          "server_time": "2026-12-16T19:18:31.403311+00:00"
+        },
+        {
+          "seq": 4,
+          "type": "acknowledged",
+          "server_time": "2026-12-16T19:18:31.410253+00:00"
+        },
+        {
+          "seq": 5,
+          "type": "succeeded",
+          "server_time": "2026-12-16T19:18:31.426402+00:00"
+        }
+      ],
+      "wireCounts": {
+        "server": {
+          "call.dispatch": 1,
+          "call.result": 1,
+          "call.discarded": 0
+        },
+        "agent": {
+          "agent.receive": 1,
+          "agent.executed": 1,
+          "agent.result": 1,
+          "agent.receipt_lookup": 0
+        },
+        "agentB": {
+          "agent.receive": 0,
+          "agent.executed": 0,
+          "agent.result": 0,
+          "agent.receipt_lookup": 0
+        }
+      }
+    }
+  },
+  "agentBackoff": [
+    {
+      "event": "agent.disconnected",
+      "pid": 69412,
+      "at": 1797448261.5361202,
+      "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "reason": "transport_closed",
+      "retrySeconds": 0.25
+    },
+    {
+      "event": "agent.disconnected",
+      "pid": 69412,
+      "at": 1797448261.788008,
+      "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "reason": "receipt_delivery_pending",
+      "retrySeconds": 0.4402801857021327
+    },
+    {
+      "event": "agent.disconnected",
+      "pid": 69412,
+      "at": 1797448262.230623,
+      "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "reason": "receipt_delivery_pending",
+      "retrySeconds": 0.982896240946906
+    },
+    {
+      "event": "agent.disconnected",
+      "pid": 69412,
+      "at": 1797448263.2157838,
+      "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "reason": "receipt_delivery_pending",
+      "retrySeconds": 1.127315105979933
+    },
+    {
+      "event": "agent.disconnected",
+      "pid": 69412,
+      "at": 1797448264.345121,
+      "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "reason": "receipt_delivery_pending",
+      "retrySeconds": 2.289308645336301
+    },
+    {
+      "event": "agent.disconnected",
+      "pid": 69412,
+      "at": 1797448266.635888,
+      "deviceId": "492d4d32-49c1-4478-b511-d6f4080c6ca3",
+      "reason": "receipt_delivery_pending",
+      "retrySeconds": 2.761649006989649
+    }
+  ],
+  "evidenceSha256": {
+    "v9-migrate.json": "3b2a04ae22410073028ca6713bf62d94322ae37e2a69d4b9e5249ed014272af8",
+    "upgrade.json": "fed565354a331875ce7529224ebbef722a7aeb8f5a970cf3a708b0678967fa7a",
+    "verify.json": "9fa609c44748430f840f3242e2fd339c50d838fc6c69b44e526891ebf6938f27",
+    "agent-initial.json": "41741f545be0fa5968502d0e4322a23f17c7b1b26811629524eb5635be2be3dc",
+    "timeout.json": "2ee765a6c29a4a81a7c91a7e644137dcd71dcfd4810bdc0385202ebdebcd7ffd",
+    "reconnected.json": "5f4f265745495bb3698a33998b19c56e714b9f21ec16650084f611b2271c96b9",
+    "server-restart.json": "356bc12edd41eda3705926e461576d887b0d2c60a5099b171192a9f9bbdba5cf",
+    "post-restart-call.json": "df036393b6d3cd66d597e5fd856366d67d6a63755b21bae4de81e2788fd90b27",
+    "step2-obs.json": "d3c318ac3d96d218add1f4e0c97af81ec95ac48a63ec137e2cb00116f291e47f",
+    "unsent-confirmation.json": "e8e67c5304dafc182df4ed66c000408d8000dd3b5077bf60e5b6facf0749401b",
+    "resume-call.json": "2b9639ca450ed5ff12f922dd24ef86800e77f762b53d46e6b0922e6a67d66f8e",
+    "resumed-same-call.json": "04cf39b84f2b2be490a330c7e5255dac59c859055a91e57a0324cc71341ebbc5",
+    "capacity.json": "038743e43d1a9d27209429272cef36d3c1df22e8c44999e6df14382974a22b7f",
+    "inconclusive.json": "1c2f7da5f57b8e3fcd2418a9566d95d5c1c446bc985a63c9459504fde3cb3e18",
+    "reconcile-ok-1.json": "6c369391a78e4cf0005b38079c19298b58f1df25a3a4f94c5445e409d59ca740",
+    "reconcile-ok-2.json": "b1d42eb727117f1ed45ca743d33eb8a45e77a5ee16de8be2ddc9be9328671f5e",
+    "grant-recheck.json": "8960103dff61025593bc52c451ccbd8976decaffe5a21bd7083c25762ad3e6ef",
+    "explicit-cancel-boundary.json": "76333d17e8bce49af139438129bfffcbdc226b3c282303bf299ea0f445fe1b31",
+    "two-stream-closures.json": "7e1561000d32a161a2a302b109ec95c5b1d5bfe2c961dce21a9293811873ead9",
+    "dual-window.json": "ed3baf707b2461cc16d051fb6943b008450aa49f6139ed5177c1faea60bd6bf4",
+    "dual-outcome.json": "da26bf89433a16af0a2335265eadaf9a8320eda201ec762912c3fb2a9a31b038",
+    "confirm-after-restart.json": "217eee1afbe93e48c04310754cf21612ae50281a98f3377e42d0360b1f387f9e",
+    "final-dual-window.json": "96fdb857a37092534e1ba5939ed1d24862172a13b0f3ce9328b3ad9d5ecb57c2",
+    "final-dual-outcome.json": "faea2721919789b286fa124e499c2d86d57f35e616b6d6b5878068f4d76b214a"
+  },
+  "schemaAtShutdown": 11,
+  "integrityAtShutdown": "ok",
+  "firstErrors": [
+    "During initial runtime process-argument projection: TypeError; corrected read-only projection, no role mutation.",
+    "Step 1 offline observation summary: SyntaxError, corrected without redispatch.",
+    "First reconcile invocation: expired OAuth credential (CLI 1, empty downstream JSON). Explicit same-role auth refresh succeeded."
+  ],
+  "boundaries": [
+    "Only fresh local loopback roles at ports 53416 and 53417; no remote target. No credentials or raw login data archived.",
+    "No protocol frame simulation, fixture negative or test case; control used real processes and the project MCP. SQLite, logs and agent journal are independent read-only observations, not device operations.",
+    "get_device_info is read-only. No separately granted file fixture used, file/process side effects not proven here; M16 requires its own gate.",
+    "Instance-wide 256 admission guard in code; only device 16+1 filled live. No M13 search re-execution or full historical suite; explicit durable business cancellation returned 404, not claimed.",
+    "No commit, push, publication, candidate approval or deployment."
+  ]
+}

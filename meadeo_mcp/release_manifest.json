@@ -1,0 +1,1 @@
+{"format":1,"version":"0.2.0a5","serverSchema":22,"readableSchemas":[22],"migrationFrom":[21],"downMigration":false,"lifecycleCommands":["install","enable-service","backup","upgrade","rollback","service"],"admissionControl":"lifecycle_control","restore":"atomic-new-homes-with-persistent-call-quarantine-and-revocation-tombstones"}

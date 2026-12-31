@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "meadeo-mcp",
+  "version": "0.2.0-alpha.1",
+  "description": "Check the Meadeo service and inspect an authorized Mac's connection without running commands or changing files.",
+  "author": {"name": "Meadeo"},
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Meadeo MCP",
+        "developerName": "Meadeo",
+        "shortDescription": "Check your Meadeo service and Mac connection",
+        "category": "Productivity",
+        "capabilities": ["Read"],
+        "brandColor": "#10243C",
+        "composerIcon": "./assets/meadeo.png",
+        "logo": "./assets/meadeo.png",
+        "defaultPrompt": ["检查我的 Meadeo 服务是否可用。", "确认当前对话绑定的 Mac 是否在线。"]
+      }
+    }
+  }
+}

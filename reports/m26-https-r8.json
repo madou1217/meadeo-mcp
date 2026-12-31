@@ -1,0 +1,221 @@
+{
+  "requirement": "req_c6e9bc8a7adcefc0",
+  "revision": 8,
+  "stage": "do",
+  "completedUTC": "2026-12-17T05:12:24.785994+00:00",
+  "version": "0.2.0a3",
+  "release": "Local unpublished Darwin arm64 candidate. Pending independent review.",
+  "source": {
+    "fixedInput": "e782ecafb193cb0e98f04da3c8b3e393ea72ceba",
+    "tree": "764a2dc556c84f2bf72dbf3619716f6f7c9fb403",
+    "onlyParentM25": "9710de34531e40475c15f475e4c406961e9a86fb",
+    "m25Receipt": "55dca4fcab9b196c57030de2868db70d5ec91fbc",
+    "publishedRefAndPeeledReceiptMatch": true,
+    "entryPathsAndModesVerified": 172,
+    "extraPathsAtEntry": [],
+    "m25DeltaAtEntry": 24,
+    "identity": "Current native dispatch retained. Local account reference present; no independent model, effort or tier claim. No settings changed.",
+    "historicalRelease": "M25 report and three locks unchanged from parent; historical archives not reopened."
+  },
+  "changedInputSha256": {
+    "deploy/m3-issuer/direct-tls.mjs": "f0b106c4d5db8d72c795ec3742d6c6d1c534d90f0429146c2f40cdbbf08380a1",
+    "deploy/m3-issuer/issuer.mjs": "ef879b0f31ab3436f17f3ec430e302133df6225335c5c5812a97a7b1cc7c4acb",
+    "deploy/m3-issuer/provision.py": "5eb5f7f0f7ed962f2f54c2c92fb3e93c7a919d948e06080a961b703cea252d27",
+    "deploy/m3-issuer/registration.mjs": "00f1eb0516417e270762c0667f34e4e69e9192b18073dc5780637ac3549fbf11",
+    "docs/M3-oauth.md": "97e9c3164c001d55eeac5e56f836ddf82e938b666faf9a16db14ff3b3a0d2b9d",
+    "meadeo_mcp/server/state.py": "21335abdb3c1ee082b790baf2f97adfd8d1f1a62d4b5b58d44c85bb7e0a83a91",
+    "scripts/accept_m3.py": "e00cec98c5fc82fbd9825ce2889bfa091bb46ded3ac9252eae598e20bf31c220",
+    "scripts/accept_m4.py": "94d1610e6fc81ee7f5bd8c034df7f73059ab67345b9fc8157a510609740dcdf4"
+  },
+  "staticReview": {
+    "configuration": "Same bounded UTF-8 input model for both consumers: unique decoded keys, scalar Unicode, finite safe magnitude numbers and 64 containers; validate disabled subtrees. JS handles original positive integer syntax for TTL and bind ports. Python keeps exact int type; existing credentials compared before any publication.",
+    "projection": "Before create, reuse or upgrade publication verify original resource policy, optional module/dependencies and real exported delegation check when enabled. Only origin, port, URI and delegated scopes leave Python. No complete cfg, subject, callback, secret, approval or fingerprint in projection. Pure upgrade API unchanged.",
+    "resourceBinding": "TLS resourceOrigin + /mcp; HTTP uses independent mcpResource. No slot or rule-order inference. Verify against server settings in provision, and against explicit deployment binding at startup. Missing legacy HTTP binding on opt-in: stop and independently confirm before manual offline migration. Disabled extra rules remain legal.",
+    "deployment": "Both isolated copy lists now include unconditional direct-tls.mjs; M3 includes both source and deployed hashes. No changes to assertions. All actual product modules already in sdist include list. Inspected, did not run isolation scripts.",
+    "negativeBoundary": "Malformed private policies, absent optional modules, conflicting URI and DNS binding cases were assessed by source, not fault-injected. No public DNS, tunnel or real-user login."
+  },
+  "build": {
+    "python": "3.13.18",
+    "uv": "0.12.7 bundled backend, offline/no-config/no-cache",
+    "node": "26.15.0",
+    "openssl": "3.5.10",
+    "wheelFromExtractedFinalSdist": true,
+    "lockSha256": {
+      "locks/m0/sdk.txt": "4124f01d2135004efb647fa7e488731f5baf05a7cc6b7598fea0c086719ea0ab",
+      "locks/m4/websockets.txt": "7121c777d4260672f95a481a48c43211bd6fa6f5a76c9e4155b987ee73b08f7c",
+      "deploy/m3-issuer/package-lock.json": "c2b333cc6aa80aa37e2a2173c716a4507c7acfa6abe4e287cd8cf5c74dd022df"
+    },
+    "lockedWheelMediaVerified": 29,
+    "offlineProductionNpmPackages": 40,
+    "pipCheck": true,
+    "wheelRecordDigestsAndLengthsVerified": 43,
+    "pythonFilesIdenticalInTreeSdistWheelAndInstall": 38,
+    "onlyEntry": "meadeo-mcp = meadeo_mcp.cli:main",
+    "pythonBuildSha": "a57273151364c16131664badd3869ba16826ea20137aa806d7e15fa9458cb456",
+    "archives": {
+      "meadeo_mcp-0.2.0a3-py3-none-any.whl": {
+        "bytes": 117871,
+        "files": 43,
+        "sha256": "8c293d777b2193b229acb78cc68b17b25a2bbc4246cfd36074e9d823da43924b"
+      },
+      "meadeo_mcp-0.2.0a3.tar.gz": {
+        "bytes": 179206,
+        "files": 60,
+        "sha256": "2e7d6527f03b4770c7bc8f2b2346446e4dc4277bf85f5625ddaeec044f7e584c"
+      }
+    },
+    "manifestLocation": "tls/r8/manifest.json",
+    "manifestSha256": "601fe3969f158d2495bcee86ce522ad36e19bde790337707a24b866cda80dc59",
+    "members": "Regular members by relative path with bytes and SHA-256; sdist paths relative to archive root. Original pyproject bytes and normalized TOML semantics verified."
+  },
+  "live": {
+    "http": {
+      "exits": [
+        [
+          0,
+          true
+        ],
+        [
+          0,
+          true
+        ]
+      ],
+      "issuerDiscovery": 200,
+      "ready": 200,
+      "adminChallenge": 401,
+      "exactTrailingSlashMetadata": 200,
+      "unslashedMetadata": 404,
+      "portsRebound": 2
+    },
+    "registration": {
+      "exits": [
+        [
+          0,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          0,
+          true
+        ]
+      ],
+      "issuerDiscovery": 200,
+      "ready": 200,
+      "tls": [
+        "TLSv1.3",
+        "TLSv1.3"
+      ],
+      "untrustedChain": "refused",
+      "wrongHost": 403,
+      "forwarded": 403,
+      "anonymousMCP": 401,
+      "resourceMetadata": 200,
+      "register": 201,
+      "sameDatabase": true,
+      "promptNoneExactCallback": "login_required; issuer and state checked, not followed",
+      "previewArchive": false,
+      "enabledPolicyReuse": true,
+      "portsRebound": 2
+    },
+    "native": {
+      "exits": [
+        [
+          0,
+          true
+        ],
+        [
+          0,
+          true
+        ]
+      ],
+      "http": {
+        "initialize": 200,
+        "notifications/initialized": 202,
+        "tools/list": 200,
+        "tools/call": 200,
+        "server/discover": 200
+      },
+      "doctor": true,
+      "registrationDisabled": true,
+      "pkce": "S256",
+      "formalLogin": true,
+      "subjectMatched": true,
+      "businessScopes": [
+        "devices:read"
+      ],
+      "handshakeVersion": "2025-11-25",
+      "tools": [
+        "get_device_info",
+        "list_devices",
+        "server_info"
+      ],
+      "serviceIdentityMatched": true,
+      "formalRevoke": true,
+      "newRequestBeforeExpiry": 401,
+      "portsRebound": 2
+    },
+    "transport": {
+      "restartTLS": "TLSv1.3",
+      "plaintext": "closed without HTTP response",
+      "exits": [
+        [
+          0,
+          true
+        ]
+      ],
+      "portReboundAgain": true
+    },
+    "wrongSAN": {
+      "provisionExit": 1,
+      "specificMismatch": true,
+      "issuerConfig": false,
+      "serverPrivateBinding": false,
+      "issuerDatabase": false
+    }
+  },
+  "firstErrors": [
+    {
+      "where": "lock summary",
+      "observed": "First shasum named two directories, not their files.",
+      "resolution": "Recomputed three concrete files; matched M25, fixed input and offline installation locks."
+    },
+    {
+      "where": "archive provenance",
+      "observed": "First member comparison assumed sdist pyproject.toml was byte-identical; assertion stopped before manifest creation.",
+      "resolution": "uv normalizes TOML formatting and ships pyproject.toml.orig. Checked original bytes and normalized TOML equality, RECORD, all source members and installed Python files on unchanged archives."
+    }
+  ],
+  "cleanup": {
+    "serviceExits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "groupsGone": 8,
+    "distinctPortsRebound": 6,
+    "issuerPortReboundAgainAfterPlaintextObservation": true,
+    "ownedScratchRemoved": true,
+    "remaining": [
+      "manifest.json",
+      "meadeo_mcp-0.2.0a3-py3-none-any.whl",
+      "meadeo_mcp-0.2.0a3.tar.gz"
+    ],
+    "keychainModified": false
+  },
+  "finalComparison": {
+    "unchangedInputFiles": 164,
+    "changedInputFiles": 8,
+    "allGitModesUnchanged": true,
+    "onlyAddedPath": "reports/m26-https-r8.json",
+    "packagedProductChangesMatchFinalSdist": true
+  },
+  "boundary": "Local loopback only. No private tool or device operation, public DNS or TLS edge, external callback visit, ChatGPT authorization, real account, browser, frontend, conversation or terminal acceptance, AWS, Git write, submission, publication or approval. M11/M16/M19/M12 remain separate."
+}

@@ -3,6 +3,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 import fcntl
 import json
+import math
 import os
 from pathlib import Path
 import secrets
@@ -60,18 +61,56 @@ def object_pairs(pairs):
     return obj
 
 
+def configuration_json(raw):
+    """Bound the shared Python/Node configuration data model, even unused fields."""
+    data = json.loads(raw.decode("utf-8"), object_pairs_hook=object_pairs)
+
+    def check(value, depth):
+        if isinstance(value, (dict, list)):
+            if depth >= 64:
+                raise ValueError
+            if isinstance(value, dict):
+                for key, child in value.items():
+                    key.encode("utf-8", "strict")
+                    check(child, depth + 1)
+            else:
+                for child in value:
+                    check(child, depth + 1)
+        elif isinstance(value, str):
+            value.encode("utf-8", "strict")  # reject unpaired escaped surrogates
+        elif type(value) in (float, int):
+            if not math.isfinite(value) or abs(value) > 2**53 - 1:
+                raise ValueError
+
+    check(data, 0)
+    return data
+
+
 def read_json(parent, name, *, strict=False, limit=16384):
     with os.fdopen(checked_file(parent, name, strict=strict), "rb") as f:
         raw = f.read(limit + 1)
     if len(raw) > limit:
         raise SafetyError("Private JSON exceeds size limit")
     try:
+        if name in ("issuer-v1.json", "server.json", "introspection.json"):
+            return configuration_json(raw)
         return json.loads(raw.decode("utf-8"), object_pairs_hook=object_pairs)
-    except (ValueError, RecursionError):
+    except (ValueError, RecursionError, OverflowError):
         raise SafetyError("Invalid private JSON") from None
 
 
-def publish(parent, name, data, *, replace=False, strict=False):
+def _undo_publication(parent, name, identity):
+    try:
+        current = os.stat(name, dir_fd=parent, follow_symlinks=False)
+    except FileNotFoundError:
+        return
+    if not os.path.samestat(current, identity):
+        raise SafetyError("Published file changed during rollback")
+    os.unlink(name, dir_fd=parent)
+    os.fsync(parent)
+
+
+def publish(parent, name, data, *, replace=False, strict=False, rollback=None):
     # link() atomically publishes a fully written inode and fails on any
     # pre-existing target. The role lock serializes writers.
     temp = ".publish-" + secrets.token_hex(12)
@@ -86,7 +125,10 @@ def publish(parent, name, data, *, replace=False, strict=False):
             os.replace(temp, name, src_dir_fd=parent, dst_dir_fd=parent)
             temp = None
         else:
+            identity = os.stat(temp, dir_fd=parent, follow_symlinks=False) if rollback is not None else None
             os.link(temp, name, src_dir_fd=parent, dst_dir_fd=parent, follow_symlinks=False)
+            if rollback is not None:
+                rollback.callback(_undo_publication, parent, name, identity)
     finally:
         if temp is not None:
             os.unlink(temp, dir_fd=parent)

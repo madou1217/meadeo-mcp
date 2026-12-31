@@ -41,7 +41,7 @@ def import_profile(path, source, origin):
             raise
 
 
-def admin_request(home, origin, method, path, payload=None, *, workspace=False, response_limit=4096):
+def admin_request(home, origin, method, path, payload=None, *, workspace=False, response_limit=4096, host_home=None):
     saved = read_json(home.fd, PROFILE)
     from ..oauth import connection
     if saved.get("authMode") == "oauth":
@@ -59,6 +59,10 @@ def admin_request(home, origin, method, path, payload=None, *, workspace=False, 
     try:
         headers = {"Host": url.netloc, "Authorization": "Bearer " + token}
         body = None
+        if host_home is not None:
+            from ..host_adapter import sign_headers
+            with open_home(host_home,"client") as host:
+                headers.update(sign_headers(host,method,path.split('?')[0],b'',origin=origin))
         if payload is not None:
             headers["Content-Type"] = "application/json"
             body = json.dumps(payload)

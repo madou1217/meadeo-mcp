@@ -13,9 +13,9 @@ from .identity import digest, match_handoff
 from .state import (CREDENTIAL, DATABASE, checked_file, exists, publish, read_json,
                     validate)
 
-from . import drains, leases, m16, m9, offline, workspace_roots
+from . import drains, leases, m16, m9, offline, workspace_roots, observability, maintenance
 
-SCHEMA = 20
+SCHEMA = 22
 BUSY_MS = 500
 
 
@@ -241,9 +241,11 @@ def _schema_maps():
     v18 = _apply_alters({**v17, **{_table_name(sql): sql for sql in m16.V18_TABLES}}, m16.V18_ALTERS)
     v19 = _apply_alters({**v18, **{_table_name(sql): sql for sql in m16.V19_TABLES}}, m16.V19_ALTERS)
     v20 = {**v19, **{_table_name(sql): sql for sql in m9.TABLES}}
+    v21 = {**v20, **{_table_name(sql):sql for sql in observability.TABLES}}
+    v22 = {**v21, _table_name(maintenance.TABLE): maintenance.TABLE}
     return {"v9": base, "m6v10": m6v10, "m6v12": m6v12, "m14v11": m14v11,
             "v13": v13, "v14": v14, "v15": v15, "v16": v16, "v16": v16, "v17": v17, "v18": v18,
-            "v19": v19, "v20": v20}
+            "v19": v19, "v20": v20, "v21": v21, "v22": v22}
 
 
 def _actual_tables(db):
@@ -421,11 +423,11 @@ def _validate_sidecars(home):
             sidecar = os.stat(DATABASE + suffix, dir_fd=home.fd, follow_symlinks=False)
         except FileNotFoundError:
             continue
-        validate(sidecar, links=(0, 1) if suffix == "-journal" else 1)
+        validate(sidecar, links=(0, 1))
 
 
 @contextmanager
-def database(home, create=False):
+def database(home, create=False, *, anchor=False):
     home.check()
     if create and not exists(home.fd, DATABASE):
         os.close(checked_file(home.fd, DATABASE, os.O_RDWR | os.O_CREAT | os.O_EXCL))
@@ -433,7 +435,8 @@ def database(home, create=False):
     validate(file_id)
     _validate_sidecars(home)
     with closing(sqlite3.connect((home.path / DATABASE).as_uri() + "?mode=rw", uri=True,
-                                 timeout=BUSY_MS / 1000, isolation_level=None)) as db:
+                                 timeout=BUSY_MS / 1000, isolation_level=None,
+                                 check_same_thread=not anchor)) as db:
         home.check()
         if not os.path.samestat(file_id, os.stat(DATABASE, dir_fd=home.fd, follow_symlinks=False)):
             raise SafetyError("Database changed during open")
@@ -471,7 +474,7 @@ def log_level(db):
 def identity(db, origin):
     if db.execute("PRAGMA user_version").fetchone()[0] != SCHEMA:
         raise SafetyError("Unsupported or unmigrated database schema")
-    expected = _schema_maps()["v20"]
+    expected = _schema_maps()["v22"]
     actual = _actual_tables(db)
     if set(actual) != set(expected) or any(actual[name] != sql for name, sql in expected.items()):
         raise SafetyError("Incomplete database schema")
@@ -479,7 +482,7 @@ def identity(db, origin):
     m16_indexes = {ddl.split(" ON ")[0].split()[-1] for ddl in
                    (*m16.INDEXES, *m16.V15_INDEXES, *m16.V17_INDEXES, *m16.V18_INDEXES, *m16.V19_INDEXES)}
     m9_indexes = {ddl.split(" ON ")[0].split()[-1] for ddl in m9.INDEXES}
-    required = {"active_device_lease", "offline_expiration"} | m16_indexes | m9_indexes
+    required = {"active_device_lease", "offline_expiration"} | m16_indexes | m9_indexes | {ddl.split(" ON ")[0].split()[-1] for ddl in observability.INDEXES}
     if not required <= indexes:
         raise SafetyError("Incomplete database indexes")
     row = db.execute("SELECT instance_id, origin, digest, status FROM instance WHERE singleton=1").fetchone()
@@ -506,7 +509,17 @@ def migrate(home):
                     raise SafetyError("Existing handoff has no server configuration")
         publish(home.fd, "server.json", DEFAULT_STATIC)
     settings = Settings.parse(read_json(home.fd, "server.json"))
-    with home.private(create=True) as private:
+    if settings.issuer:
+        from .oauth import read_introspection
+        resource_cert = None
+        if settings.transport:
+            from .direct_tls import material
+            if Settings.parse(read_json(home.fd, "server.json", strict=True)) != settings:
+                raise SafetyError("TLS configuration changed during migration")
+            _, resource_cert, _ = material(home, settings.origin)
+        with home.private() as private:
+            read_introspection(private, settings, resource_cert)
+    with home.private(create=not settings.issuer) as private:
         if exists(private, CREDENTIAL) and not exists(home.fd, DATABASE):
             raise SafetyError("Existing handoff is missing its database")
         return migrate_store(home, private, settings)
@@ -667,10 +680,20 @@ def migrate_store(home, private, settings):
             elif version == 20:
                 _verify_exact(db, maps["v20"], "V20")
                 m9.verify_schema(db)
+            elif version == 21:
+                _verify_exact(db, maps["v21"], "V21")
+            elif version == 22:
+                _verify_exact(db, maps["v22"], "V22")
             else:
                 raise SafetyError("Unknown database schema version")
             if db.execute("PRAGMA user_version").fetchone()[0] == 19:
                 _migrate_v20(db)
+            if db.execute("PRAGMA user_version").fetchone()[0] == 20:
+                observability.migrate(db)
+                _verify_exact(db, maps["v21"], "V21")
+            if db.execute("PRAGMA user_version").fetchone()[0] == 21:
+                maintenance.migrate(db)
+                _verify_exact(db, maps["v22"], "V22")
             _verify_integrity(db)
             if settings.issuer:
                 # An M1/M2 database names its old listen origin. Change that binding
