@@ -85,7 +85,13 @@ def identity(home):
 
 def device_info():
     return {"hostname": socket.gethostname(), "os": platform.system(), "architecture": platform.machine(),
-            "agentVersion": __version__, "capabilities": ["get_device_info"]}
+            "agentVersion": __version__, "capabilities": [
+                "get_device_info", "list_devices", "list_workspaces",
+                "list_directory", "get_file_info", "read_file", "read_multiple_files",
+                "create_directory", "write_file", "move_file", "edit_block",
+                "start_search", "list_searches", "get_more_search_results", "stop_search",
+                "start_process", "read_process_output", "interact_with_process",
+                "list_sessions", "list_processes", "kill_process"]}
 
 
 def confirm_workspace(registration, files=False):

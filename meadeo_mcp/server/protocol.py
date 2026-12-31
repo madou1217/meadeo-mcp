@@ -55,6 +55,10 @@ GET_PROFILE = types.Tool(
 
 LIST_DEVICES = types.Tool(name="list_devices", description="List devices owned by the authenticated subject.",
                           input_schema=SERVER_INFO.input_schema)
+LIST_WORKSPACES = types.Tool(
+    name="list_workspaces",
+    description="List authorized workspaces (workspaceId, path, label, permissions, root status) for the confirmed device.",
+    input_schema=SERVER_INFO.input_schema)
 DEVICE_INFO = types.Tool(name="get_device_info", description="Read platform information from a connected device.",
                          input_schema={"type": "object", "properties": {"deviceId": {"type": "string", "maxLength": 128},
                                                              "resume_call_id": {"type":"string","pattern":"^[0-9a-f]{32}$","maxLength":32},
@@ -159,15 +163,39 @@ class ModernEndpoint:
         self.service = service
         tools = [(SERVER_INFO, Scope.NONE)]
         if getattr(service.settings, "issuer", None):
-            tools.extend([(GET_PROFILE, Scope.PROFILE), (LIST_DEVICES, Scope.OWNED_DEVICES), (DEVICE_INFO, Scope.DEVICE),
+            tools.extend([(GET_PROFILE, Scope.PROFILE), (LIST_DEVICES, Scope.OWNED_DEVICES),
+                          (LIST_WORKSPACES, Scope.OWNED_DEVICES), (DEVICE_INFO, Scope.DEVICE),
                           (GET_RESULT, Scope.CALLS), (LIST_CALLS, Scope.CALLS)])
+            hints = {
+                'list_directory': 'List entries in a workspace directory. Path is relative to the workspace root; use "." for the workspace root.',
+                'get_file_info': 'Get metadata for a file or directory at a workspace-relative path.',
+                'read_file': 'Read a UTF-8 text file at a workspace-relative path.',
+                'read_multiple_files': 'Read multiple workspace-relative files in one call.',
+                'create_directory': 'Create a directory at a workspace-relative path.',
+                'write_file': 'Write or append a file at a workspace-relative path with mode rewrite or append.',
+                'move_file': 'Move or rename a workspace-relative file or directory.',
+                'edit_block': 'Replace one exact text block in a workspace-relative file.',
+                'start_search': 'Start a filename or content search inside a workspace-relative path; poll with get_more_search_results.',
+                'list_searches': 'List search sessions for this workspace.',
+                'get_more_search_results': 'Fetch the next page of a search using search_id and cursor.',
+                'stop_search': 'Stop a running search session.',
+                'start_process': 'Run a shell command on the device in a workspace-relative cwd and return a process session.',
+                'read_process_output': 'Read stdout/stderr pages for a process session.',
+                'interact_with_process': 'Send stdin to or signal a running process session.',
+                'list_sessions': 'List live process sessions for this workspace.',
+                'list_processes': 'List processes owned by the live process sessions.',
+                'kill_process': 'Terminate a process session.',
+            }
             for name, spec in SCHEMAS.items():
                 inputs = {**spec, "properties": {**spec["properties"], "deviceId": {"type": "string", "maxLength": 128},
                           "workspaceId": {"type": "string", "maxLength": 128}, "async": {"type": "boolean"}},
                           "required": [*spec["required"], "deviceId", "workspaceId"]}
                 if name in search_protocol.HANDLES:
                     inputs = spec
-                tools.append((types.Tool(name=name, description=f"{name} on the authorized device workspace.", input_schema=inputs), Scope.WORKSPACE))
+                hint = hints.get(name, f"{name} on the authorized device workspace.")
+                description = ("Use list_devices and list_workspaces first to get deviceId and workspaceId. "
+                               + hint) if name != 'list_searches' else hint
+                tools.append((types.Tool(name=name, description=description, input_schema=inputs), Scope.WORKSPACE))
         self.tools = {tool.name: tool for tool, _ in tools}
         self.scopes = {tool.name: scope for tool, scope in tools}
         self.validators = {name: Draft202012Validator(tool.input_schema) for name, tool in self.tools.items()}
@@ -333,9 +361,20 @@ class ModernEndpoint:
                     raise m16.ContextError("trusted_context_required", 401)
                 target = await self.verified_target(m16_ctx, actor, None)
                 if resource_scope == Scope.OWNED_DEVICES:
-                    result = {**(await self.service.channels.list_devices(actor, authenticate)), "requestId": rid}
-                    result["devices"] = [d for d in result.get("devices", [])
-                                         if d.get("deviceId") == target["device_id"]]
+                    if params.name == LIST_WORKSPACES.name:
+                        def list_workspaces():
+                            from . import workspaces as workspace_module
+                            with self.service.session(no_wait=True) as (db, _):
+                                rows = db.execute('SELECT * FROM workspaces WHERE device_id=? AND owner=? AND issuer=? ORDER BY requested_path',
+                                                  (target["device_id"], actor.subject, actor.issuer)).fetchall()
+                                return [workspace_module.view(db, row) for row in rows
+                                        if row["status"] == "active" and row["workspace_id"] == target["workspace_id"]]
+                        rows = await anyio.to_thread.run_sync(list_workspaces)
+                        result = {"deviceId": target["device_id"], "workspaces": rows, "requestId": rid}
+                    else:
+                        result = {**(await self.service.channels.list_devices(actor, authenticate)), "requestId": rid}
+                        result["devices"] = [d for d in result.get("devices", [])
+                                             if d.get("deviceId") == target["device_id"]]
                 elif resource_scope == Scope.CALLS:
                     context = (m16_ctx, target)
                     def lookup(actor, *, blocked, depend):

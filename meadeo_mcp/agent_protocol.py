@@ -153,8 +153,11 @@ def correlation(data):
 
 
 def valid_info(data):
+    caps = data.get("capabilities") if isinstance(data, dict) else None
     return (isinstance(data, dict) and set(data) == INFO_FIELDS
-            and data["capabilities"] == ["get_device_info"]
+            and isinstance(caps, list) and 1 <= len(caps) <= 32
+            and all(isinstance(x, str) and 0 < len(x) <= 64 and x.isprintable() for x in caps)
+            and "get_device_info" in caps
             and all(isinstance(data[k], str) and 0 < len(data[k]) <= 255 and data[k].isprintable()
                     for k in INFO_FIELDS - {"capabilities"}))
 
