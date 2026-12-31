@@ -2,6 +2,7 @@
 from contextlib import ExitStack
 from datetime import datetime, timezone
 import os
+import pwd
 import select
 import signal
 import selectors
@@ -78,7 +79,7 @@ class Session:
                                    if self.start_binding is not None and process_observer.available()
                                    else "unsupported")
         self.started = datetime.now(timezone.utc).isoformat()
-        self.deadline = time.monotonic() + task['arguments'].get('run_timeout_ms',60000)/1000
+        self.deadline = time.monotonic() + task['arguments'].get('run_timeout_ms',300000)/1000
         self.done, self.stop = threading.Event(), threading.Event()
         self.lock = threading.RLock()
         self.reason = self.rc = self.finished = None
@@ -125,7 +126,13 @@ class Session:
                             env = os_sandbox.minimal_env(self.m16['base'])
                         else:
                             argv = [sys.executable, *python_args]
-                            env = {'PATH':'/usr/bin:/bin:/usr/local/bin','LANG':'C','LC_ALL':'C'}
+                            home = os.environ.get('HOME') or pwd.getpwuid(os.geteuid()).pw_dir
+                            path = ':'.join(dict.fromkeys(filter(None, [
+                                os.environ.get('PATH'), '/opt/homebrew/bin', '/opt/homebrew/sbin',
+                                '/usr/local/bin', '/usr/bin', '/bin', '/usr/sbin', '/sbin',
+                                home + '/.local/bin', home + '/go/bin'])))
+                            env = {'PATH': path, 'HOME': home, 'USER': pwd.getpwuid(os.geteuid()).pw_name,
+                                   'LANG': 'en_US.UTF-8', 'LC_ALL': 'en_US.UTF-8'}
                         self.p = subprocess.Popen(argv,
                             env=env,
                             stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,bufsize=0,

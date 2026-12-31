@@ -179,12 +179,12 @@ class ModernEndpoint:
                 'list_searches': 'List search sessions for this workspace.',
                 'get_more_search_results': 'Fetch the next page of a search using search_id and cursor.',
                 'stop_search': 'Stop a running search session.',
-                'start_process': 'Run a shell command on the device in a workspace-relative cwd and return a process session.',
-                'read_process_output': 'Read stdout/stderr pages for a process session.',
-                'interact_with_process': 'Send stdin to or signal a running process session.',
+                'start_process': 'Run a shell command (bash) in a workspace-relative cwd, e.g. git/go/npm/tests or rm to delete files. Returns session_id/process_state; pass async=true for long-running commands.',
+                'read_process_output': 'Read stdout/stderr pages by session_id; repeat with offset/line_offset until eof, then inspect process_state/exit_code.',
+                'interact_with_process': 'Send stdin text to a running process session or set close_stdin=true.',
                 'list_sessions': 'List live process sessions for this workspace.',
                 'list_processes': 'List processes owned by the live process sessions.',
-                'kill_process': 'Terminate a process session.',
+                'kill_process': 'Terminate a process session by session_id.',
             }
             for name, spec in SCHEMAS.items():
                 inputs = {**spec, "properties": {**spec["properties"], "deviceId": {"type": "string", "maxLength": 128},
@@ -205,6 +205,17 @@ class ModernEndpoint:
             description="Meadeo MCP server: device, workspace file, search and process tools.",
             website_url="https://mcp.meadeo.com",
             icons=[types.Icon(src="https://mcp.meadeo.com/logo.svg", mime_type="image/svg+xml", sizes=["any"])],
+            instructions=(
+                "Meadeo MCP provides complete developer tooling for the confirmed device workspace. "
+                "First call list_devices and list_workspaces; pass the returned deviceId and workspaceId to every workspace tool. "
+                "All file paths are relative to the workspace root ('.' for root). "
+                "Inspect: list_directory, get_file_info, read_file, read_multiple_files. "
+                "Modify: create_directory, write_file(mode rewrite|append; if the file exists pass expected_sha256 from a prior read), edit_block(exact old_string match once), move_file. "
+                "Search: start_search(path, pattern, searchType=filename|content), then poll get_more_search_results(search_id, cursor) until completed, stop_search to cancel. "
+                "Run shell/git/tests/builds: start_process(command, cwd) returns a process session; poll read_process_output(session_id) for stdout/stderr and exit status, use interact_with_process for stdin and kill_process to stop. "
+                "Shell commands can delete files/directories (rm/rm -rf), run git, go test, npm, cargo, make, etc. "
+                "Use get_tool_result(call_id) for durable results and list_remote_tool_calls for call history."
+            ),
             on_ping=None, on_list_tools=self.list_tools, on_call_tool=self.call_tool,
             get_tool_input_schema=lambda name: self.tools[name].input_schema if name in self.tools else None)
         self.server.middleware = [self.check_scope]

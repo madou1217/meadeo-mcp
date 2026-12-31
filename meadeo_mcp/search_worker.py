@@ -7,6 +7,7 @@ from functools import lru_cache
 import itertools
 import json
 import os
+import re
 from pathlib import Path
 import signal
 import stat
@@ -127,41 +128,51 @@ class Scan:
                 p.kill()
             p.wait()
 
-    def matches(self, stream, rel, filename, publish):
+    def compile_pattern(self):
+        raw = self.args["pattern"].encode("utf-8")
+        if not self.args.get("regex"):
+            return lambda value: raw in value
+        try:
+            rx = re.compile(raw)
+        except re.error:
+            raise FileError("invalid_regex") from None
+        return lambda value: rx.search(value) is not None
+
+    def matches(self, rel, filename, name, chunks, publish):
         rows = []
         cap = self.limit - self.results
-        with self.matcher(stream, cap) as p:
-            while True:
+        if filename:
+            lines = [(None, name.encode())]
+        else:
+            data = b"".join(chunks)
+            lines = data.split(b"\n")
+            if lines and lines[-1] == b"":
+                lines.pop()
+            lines = [(index + 1, line[:-1] if line.endswith(b"\r") else line)
+                     for index, line in enumerate(lines)]
+        for index, (number, data) in enumerate(lines):
+            if index % 1024 == 0:
                 self.check()
-                line = p.stdout.readline(CHUNK)
-                if not line:
-                    break
-                number, data = line.split(b":", 1)
-                long = not line.endswith(b"\n") and len(line) == CHUNK
-                if long:
-                    while line and not line.endswith(b"\n"):
-                        self.check()
-                        line = p.stdout.readline(CHUNK)
-                data = data.rstrip(b"\r\n") if not long else data
-                snippet = redaction.redact_bytes(data)[:512].decode("utf8", "ignore")
-                row = dict(path=rel, snippet=snippet, truncated=long or len(data)>512)
-                if not filename:
-                    row["lineNumber"] = int(number)
-                cost = len(json.dumps(row).encode())
-                if self.retained + cost > limits.MAX_RETAINED:
-                    publish(rows)
-                    raise FileError("result_bytes_limit")
-                rows.append(row)
-                self.retained += cost
-                if len(rows) == BATCH_ROWS:
-                    publish(rows)
-                    rows.clear()
-            rc = p.wait()
+            if not self.matches_fn(data):
+                continue
             self.check()
-            if rc not in (0, 1):
-                raise FileError("search_unavailable")
+            snippet = redaction.redact_bytes(data)[:512].decode("utf8", "ignore")
+            row = dict(path=rel, snippet=snippet, truncated=len(data)>512)
+            if number is not None:
+                row["lineNumber"] = number
+            cost = len(json.dumps(row).encode())
+            if self.retained + cost > limits.MAX_RETAINED:
+                publish(rows)
+                raise FileError("result_bytes_limit")
+            rows.append(row)
+            self.retained += cost
+            if len(rows) == BATCH_ROWS:
+                publish(rows)
+                rows.clear()
+            if len(rows) + self.results >= self.limit:
+                break
         publish(rows)
-        if self.results == self.limit:
+        if self.results >= self.limit:
             raise FileError("max_results")
 
     def file(self, parent, names, name, st):
@@ -177,40 +188,37 @@ class Scan:
             return
         self.verify(names,parent)
         filename = self.args["searchType"] == "filename"
-        with tempfile.TemporaryFile() as source:
-            if filename:
-                source.write(name.encode() + b"\n")
-            else:
-                if st.st_size > limits.MAX_READ-self.read:
-                    raise FileError("read_limit")
-                with os.fdopen(os.open(name, READ_FLAGS, dir_fd=parent), "rb", buffering=0) as fd:
-                    if identity(os.fstat(fd.fileno())) != identity(st):
+        chunks = []
+        if not filename:
+            if st.st_size > limits.MAX_READ-self.read:
+                raise FileError("read_limit")
+            with os.fdopen(os.open(name, READ_FLAGS, dir_fd=parent), "rb", buffering=0) as fd:
+                if identity(os.fstat(fd.fileno())) != identity(st):
+                    raise FileError("directory_changed")
+                left = st.st_size
+                decode = codecs.getincrementaldecoder("utf8")()
+                while left:
+                    self.check()
+                    chunk = fd.read(min(CHUNK,left))
+                    self.read += len(chunk)
+                    left -= len(chunk)
+                    if not chunk:
                         raise FileError("directory_changed")
-                    left = st.st_size
-                    decode = codecs.getincrementaldecoder("utf8")()
-                    while left:
-                        self.check()
-                        chunk = fd.read(min(CHUNK,left))
-                        self.read += len(chunk)
-                        left -= len(chunk)
-                        if not chunk:
-                            raise FileError("directory_changed")
-                        try:
-                            decode.decode(chunk, final=not left)
-                        except UnicodeDecodeError:
-                            self.skip("binary")
-                            return
-                        if b"\0" in chunk:
-                            self.skip("binary")
-                            return
-                        source.write(chunk)
-                    if identity(os.fstat(fd.fileno())) != identity(st):
-                        raise FileError("directory_changed")
-            source.seek(0)
-            def publish(batch):
-                self.publish(parent, names, name, st, batch)
+                    try:
+                        decode.decode(chunk, final=not left)
+                    except UnicodeDecodeError:
+                        self.skip("binary")
+                        return
+                    if b"\0" in chunk:
+                        self.skip("binary")
+                        return
+                    chunks.append(chunk)
+                if identity(os.fstat(fd.fileno())) != identity(st):
+                    raise FileError("directory_changed")
+        def publish(batch):
+            self.publish(parent, names, name, st, batch)
 
-            self.matches(source, rel, filename, publish)
+        self.matches(rel, filename, name, chunks, publish)
 
     def publish(self, parent, names, name, st, rows):
         # Re-open the registered path for each bounded batch, including EOF.
@@ -247,7 +255,8 @@ class Scan:
                 self.skip("unsafe")
             elif stat.S_ISDIR(st.st_mode):
                 if depth >= limits.MAX_DEPTH:
-                    raise FileError("depth_limit")
+                    self.skip("excluded")
+                    continue
                 with descend(fd,[name],before.st_dev) as sub:
                     if not os.path.samestat(st,os.fstat(sub)):
                         raise FileError("directory_changed")
@@ -277,12 +286,7 @@ class Scan:
                 if self.root_parent_fd is None or not self.root_name:
                     raise FileError("search_unavailable")
                 self.verify([], root)
-            # Compile even when every candidate is excluded.
-            with open(os.devnull, "rb") as empty, self.matcher(empty,1) as p:
-                rc = p.wait()
-                self.check()
-                if rc not in (0,1):
-                    raise FileError("invalid_regex" if self.args.get("regex") else "search_unavailable")
+            self.matches_fn = self.compile_pattern()
             # Apply client excludes to explicit subdirectory roots as well.
             for i in range(1,len(names)+1):
                 prefix = "/".join(names[:i])

@@ -1441,9 +1441,9 @@ class Channels:
             if tool == "read_process_output":
                 wait = 30.0
             elif ref.permission == "exec":
-                wait = min(1.0, max(0.0, float(args.get("timeout_ms", 1000)) / 1000))
+                wait = 5.0
             else:
-                wait = 1.0
+                wait = 5.0
             deadline = time.monotonic() + wait
             while time.monotonic() < deadline:
                 await asyncio.sleep(0.025)
@@ -1770,7 +1770,7 @@ class Channels:
         if not self.available(peer,receipt["epoch"]):
             return
         sid = receipt["search_id"]
-        until = time.monotonic() + arguments.get("timeout_ms",5000)/1000
+        until = time.monotonic() + arguments.get("timeout_ms",30000)/1000
         peer.active_searches.add(sid)
         try:
             while not peer.closed and sid in peer.active_searches and time.monotonic()<until:

@@ -3,13 +3,13 @@ from .agent_protocol import identifier
 from .file_tools import FileError, PATH, parts, schema, valid_args as validate
 
 MAX_RESULTS = 1000
-MAX_DEPTH = 8
-MAX_ENTRIES = 4096
-MAX_READ = 32 * 1024 * 1024
+MAX_DEPTH = 64
+MAX_ENTRIES = 100000
+MAX_READ = 256 * 1024 * 1024
 MAX_RETAINED = 2 * 1024 * 1024
 MAX_PAGE_BYTES = 48 * 1024
 RETENTION = 120
-DIRECTORIES = frozenset((".git", "node_modules", "cache", ".cache", "caches", "__pycache__", "snapshots"))
+DIRECTORIES = frozenset((".git", "node_modules", "cache", ".cache", "caches", "__pycache__", "snapshots", ".test-artifacts"))
 EXTENSIONS = (".bin", ".img", ".iso", ".dmg", ".sparseimage", ".sparsebundle", ".qcow2", ".vmdk",
               ".exe", ".dll", ".dylib", ".so", ".zip", ".gz", ".pdf", ".png", ".jpg", ".mp4")
 HEADER = "X-Meadeo-Search"
@@ -29,7 +29,7 @@ SCHEMAS = {
         pattern={"type": "string", "minLength": 1, "maxLength": 512},
         searchType={"enum": ["filename", "content"]}, regex={"type": "boolean", "default": False},
         include=GLOBS, exclude=GLOBS, maxFileSize=bounded(1048576, 1048576),
-        maxResults=bounded(MAX_RESULTS, MAX_RESULTS), timeout_ms=bounded(30000, 5000), pageSize=bounded(16, 8)),
+        maxResults=bounded(MAX_RESULTS, MAX_RESULTS), timeout_ms=bounded(300000, 30000), pageSize=bounded(16, 8)),
     "list_searches": schema([]),
     "get_more_search_results": schema(["search_id", "cursor"], search_id=ID, cursor=CURSOR, length=bounded(16, 8)),
     "stop_search": schema(["search_id"], search_id=ID),

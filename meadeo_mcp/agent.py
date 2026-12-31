@@ -378,7 +378,8 @@ class WorkspaceBindings:
                 return {"code": str(exc)}
         active_root = m16_context["root"] if m16_context else reply["canonicalRoot"]
         active_identity = m16_context["rootIdentity"] if m16_context else reply["rootIdentity"]
-        namespace = m16_context["namespace"] if m16_context else None
+        namespace = (m16_context["namespace"]
+                     if m16_context is not None and m16_context.get("base") is not None else None)
         private_mode = m16_context is not None and m16_context["mode"] == "private"
 
         def lost_root():

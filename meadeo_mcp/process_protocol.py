@@ -21,7 +21,7 @@ def number(lo, hi):
 WAIT = number(0, 3000)
 ID = {'type': 'string', 'maxLength': 36, 'minLength': 36}
 SCHEMAS = {'start_process': schema(['command'], command={'type':'string','minLength':1,'maxLength':8192},
-                                   cwd=PATH, timeout_ms=WAIT, run_timeout_ms=number(1,120000),
+                                   cwd=PATH, timeout_ms=WAIT, run_timeout_ms={'type':'integer','minimum':1,'maximum':3600000,'default':300000},
                                    pty={'type':'boolean'})}
 SCHEMAS['read_process_output'] = schema(['session_id'], session_id=ID,
     stream={'enum':['stdout','stderr','both']}, mode={'enum':['lines','bytes']},

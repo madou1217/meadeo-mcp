@@ -62,7 +62,7 @@ class Session:
         self.owner = (task["subject"],task["workspaceId"],task["workspaceRevision"],namespace)
         self.cid = cid
         self.deadline = deadline
-        self.lease = time.monotonic()+2.5
+        self.lease = time.monotonic()+10.0
         self.exclusive = self.started = self.spawned = False
         self.start_error = None
         self.process = None
@@ -112,7 +112,7 @@ class SearchManager:
         if m16 is not None and (m16.get("mode") != "private" or not m16.get("profile")
                                 or not m16.get("base") or not m16.get("namespace")):
             raise FileError("m16_private_unavailable")
-        end = min(time.monotonic()+args.get("timeout_ms",5000)/1000,
+        end = min(time.monotonic()+args.get("timeout_ms",30000)/1000,
                   time.monotonic()+task["leaseExpiresAt"]-time.time())
         if end <= time.monotonic():
             raise FileError("workspace_registration_changed")
@@ -486,7 +486,7 @@ class SearchManager:
                 s.purge = True
                 self.interrupt(s,"permission_denied")
             elif s.finished is None and not s.stopping_at and time.monotonic() < s.lease:
-                s.lease = time.monotonic()+2.5
+                s.lease = time.monotonic()+10.0
             return s.finished is None
 
     def stop_generation(self, wid, revision, subject, namespace=None):
