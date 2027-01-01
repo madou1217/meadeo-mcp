@@ -8,6 +8,12 @@ import {
   renderCodeHtml,
   createPreviewSession
 } from '/preview-core.mjs';
+import {
+  workspacePath,
+  workspaceLabel,
+  workspaceOptionText,
+  resolveWorkspaceSelection
+} from '/workspace-core.mjs';
 
 const app = document.getElementById('app');
 const toastStack = document.getElementById('toasts');
@@ -42,16 +48,29 @@ const ICON = {
   wrap: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h13a3 3 0 0 1 0 6h-4"/><path d="m15 16-2 2 2 2M4 18h5"/></svg>',
   expand: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>',
   collapse: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3M16 3v3a2 2 0 0 0 2 2h3M8 21v-3a2 2 0 0 0-2-2H3M16 21v-3a2 2 0 0 1 2-2h3"/></svg>'
+,
+  chevronDown: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>'
 };
 
 const VIEW_META = {
   overview: { eyebrow: 'OVERVIEW', title: '概览', sub: '查看设备、工作区与连接状态' },
   devices: { eyebrow: 'DEVICES', title: '设备', sub: '已连接到 Meadeo 网络的设备' },
   workspaces: { eyebrow: 'WORKSPACES', title: '工作区', sub: '已授权给当前会话的目录与权限' },
-  files: { eyebrow: 'FILES', title: '文件', sub: '浏览并预览工作区中的文件' },
+  files: { eyebrow: 'FILES', title: '文件', sub: '在已授权的工作区中浏览与预览文件' },
   tools: { eyebrow: 'TOOLS', title: '工具', sub: '当前账号可用的 MCP 工具' },
   account: { eyebrow: 'ACCOUNT', title: '账户', sub: '登录身份、会话与端点信息' }
 };
+
+function readStoredWorkspaceId() {
+  try { return window.localStorage.getItem('meadeo_selected_workspace') || null; } catch (e) { return null; }
+}
+
+function storeWorkspaceId(id) {
+  try {
+    if (id) window.localStorage.setItem('meadeo_selected_workspace', id);
+    else window.localStorage.removeItem('meadeo_selected_workspace');
+  } catch (e) {}
+}
 
 const state = {
   session: null,
@@ -60,10 +79,59 @@ const state = {
   errors: {},
   devices: [],
   workspaces: [],
+  selectedWorkspaceId: readStoredWorkspaceId(),
   tools: [],
   toolQuery: '',
   files: { path: '.', entries: [], loading: false, error: null, preview: null, loaded: false, ui: { wrap: true, expanded: false } }
 };
+
+function currentWorkspace() {
+  const resolved = resolveWorkspaceSelection(state.workspaces, state.selectedWorkspaceId);
+  if (state.selectedWorkspaceId !== resolved.selectedId) {
+    state.selectedWorkspaceId = resolved.selectedId;
+    storeWorkspaceId(resolved.selectedId);
+  }
+  return resolved.workspace;
+}
+
+function resetFilesForWorkspace() {
+  previewSession.invalidate();
+  const f = state.files;
+  f.path = '.';
+  f.entries = [];
+  f.loading = false;
+  f.error = null;
+  f.preview = null;
+  f.loaded = false;
+  f.ui.expanded = false;
+}
+
+function syncWorkspaceSelection() {
+  const resolved = resolveWorkspaceSelection(state.workspaces, state.selectedWorkspaceId);
+  if (state.selectedWorkspaceId !== resolved.selectedId) {
+    state.selectedWorkspaceId = resolved.selectedId;
+    storeWorkspaceId(resolved.selectedId);
+    resetFilesForWorkspace();
+  }
+  return resolved.workspace;
+}
+
+function openWorkspaceFiles(workspaceId, resetToRoot) {
+  const ws = (state.workspaces || []).find(function (w) { return w && w.workspaceId === workspaceId; });
+  if (!ws) return;
+  const changed = state.selectedWorkspaceId !== workspaceId;
+  if (changed || resetToRoot) {
+    state.selectedWorkspaceId = workspaceId;
+    storeWorkspaceId(workspaceId);
+    resetFilesForWorkspace();
+  }
+  if (state.view === 'files') {
+    if (!state.files.loaded) openDir('.');
+    else renderCurrentView();
+  } else {
+    switchView('files');
+  }
+}
 
 function esc(v) {
   return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
@@ -214,10 +282,15 @@ function unwrapTool(result) {
 const WORKSPACE_TOOLS = new Set(['list_directory', 'get_file_info', 'read_file', 'read_multiple_files', 'create_directory', 'write_file', 'move_file', 'edit_block', 'start_search', 'list_searches', 'get_more_search_results', 'stop_search', 'start_process', 'read_process_output', 'interact_with_process', 'list_sessions', 'list_processes', 'kill_process']);
 
 async function ensureTarget() {
-  if (state.workspaces && state.workspaces.length) return state.workspaces[0];
+  let ws = currentWorkspace();
+  if (ws) return ws;
   try {
     const d = await callTool('list_workspaces', {});
-    if (d && Array.isArray(d.workspaces) && d.workspaces.length) { state.workspaces = d.workspaces; return d.workspaces[0]; }
+    if (d && Array.isArray(d.workspaces) && d.workspaces.length) {
+      state.workspaces = d.workspaces;
+      ws = currentWorkspace();
+      if (ws) return ws;
+    }
   } catch (e) {}
   return null;
 }
@@ -386,7 +459,7 @@ function switchView(view, initial) {
   }
   if (ts) ts.textContent = meta.sub || '';
   renderCurrentView();
-  if (view === 'files' && !state.files.loaded) openDir('.');
+  if (view === 'files' && !state.files.loaded && currentWorkspace()) openDir('.');
 }
 
 function renderCurrentView() {
@@ -462,10 +535,11 @@ function deviceCard(d, i, base) {
 function workspaceCard(w, i, base) {
   base = base || 0;
   const perms = Array.isArray(w.permissions) ? w.permissions : String(w.permissions || '').split(',').filter(Boolean);
-  const path = w.requestedPath || w.path || w.canonicalRoot || '—';
+  const path = workspacePath(w) || '—';
   const confirmed = w.rootStatus === 'confirmed';
+  const canBrowse = confirmed && !!w.workspaceId;
   return '<article class="card hover workspace-card stagger" style="--i:' + (base + i) + '">' +
-    '<div class="ws-label">' + ICON.folder + '<span>' + esc(w.label || '工作区') + '</span>' +
+    '<div class="ws-label">' + ICON.folder + '<span>' + esc(workspaceLabel(w)) + '</span>' +
       '<span class="badge ' + (confirmed ? 'badge-green' : 'badge-amber') + '" style="margin-left:auto">' + (confirmed ? '已确认' : esc(w.rootStatus || w.status || '待确认')) + '</span>' +
     '</div>' +
     '<div class="ws-path">' + esc(path) + '</div>' +
@@ -477,6 +551,9 @@ function workspaceCard(w, i, base) {
       '<div class="device-row"><span>设备</span><span class="val"><span class="mono">' + esc(shortId(w.deviceId)) + '</span></span></div>' +
       '<div class="device-row"><span>更新时间</span><span class="val">' + formatRelative(w.updatedAt || w.registeredAt) + '</span></div>' +
     '</div>' +
+    '<button class="btn-secondary ws-open-btn" data-open-workspace="' + esc(w.workspaceId || '') + '"' +
+      (canBrowse ? '' : ' disabled title="工作区尚未确认或缺少 ID"') +
+      '>' + ICON.folder + '<span>浏览文件</span>' + ICON.chevronRight + '</button>' +
   '</article>';
 }
 
@@ -686,17 +763,28 @@ function previewInnerHtml() {
 }
 
 function renderFiles() {
+  const ws = currentWorkspace();
+  if (!ws) {
+    const body = state.loading.workspaces
+      ? '<div class="file-list-skeleton"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>'
+      : emptyState('还没有可用的工作区', '先在设备上登记并确认工作区，然后就可以在这里浏览文件。') +
+        '<button class="btn-secondary" data-goto="workspaces" style="width:100%;margin-bottom:10px">查看工作区</button>';
+    return '<section class="card files-panel stagger" style="--i:0">' + body + '</section>';
+  }
   const f = state.files;
+  const wsLabel = workspaceLabel(ws);
+  const wsPath = workspacePath(ws);
+  const rootTitle = '当前工作区根目录：' + wsPath;
   const crumbs = [];
   if (f.path === '.') {
-    crumbs.push({ label: '工作区根目录', path: '.', current: true });
+    crumbs.push({ label: wsLabel, path: '.', current: true, root: true, title: rootTitle });
   } else {
-    crumbs.push({ label: '根目录', path: '.', current: false });
+    crumbs.push({ label: wsLabel, path: '.', current: false, root: true, title: rootTitle });
     const parts = f.path.split('/');
     let acc = '';
     parts.forEach(function (p, idx) {
       acc = acc ? acc + '/' + p : p;
-      crumbs.push({ label: p, path: acc, current: idx === parts.length - 1 });
+      crumbs.push({ label: p, path: acc, current: idx === parts.length - 1, title: wsPath + '/' + acc });
     });
   }
   const entries = f.entries.slice().sort(function (a, b) {
@@ -727,15 +815,33 @@ function renderFiles() {
       '</button>';
     }).join('') + '</div>';
   }
+  const wsOptions = (state.workspaces || []).map(function (w) {
+    return '<option value="' + esc(w.workspaceId) + '"' + (w.workspaceId === ws.workspaceId ? ' selected' : '') + '>' + esc(workspaceOptionText(w)) + '</option>';
+  }).join('');
+  const wsControl = (state.workspaces || []).length > 1
+    ? '<div class="ws-select-wrap"><select id="files-workspace-select" class="ws-select" aria-label="切换工作区">' + wsOptions + '</select><span class="ws-select-chev" aria-hidden="true">' + ICON.chevronDown + '</span></div>'
+    : '<span class="files-ws-name">' + esc(wsLabel) + '</span>';
+  const scopeBadge = ws.rootStatus && ws.rootStatus !== 'confirmed'
+    ? '<span class="badge badge-amber files-ws-scope">' + esc(ws.rootStatus || '待确认') + '</span>'
+    : '<span class="badge badge-green files-ws-scope">' + ICON.lock + '<span>已授权工作区</span></span>';
+  const wsContext = '<div class="files-context">' +
+    '<span class="files-context-icon" aria-hidden="true">' + ICON.folder + '</span>' +
+    '<div class="files-context-body">' +
+      '<div class="files-context-row">' + wsControl + scopeBadge + '</div>' +
+      '<div class="files-context-path" title="' + esc(wsPath) + '">' + esc(wsPath) + '</div>' +
+    '</div>' +
+  '</div>';
   const previewHtml = previewInnerHtml();
   return '<div class="files-layout' + (f.ui.expanded && f.preview ? ' expanded' : '') + '">' +
     '<section class="card files-panel stagger" style="--i:0">' +
+      wsContext +
       '<div class="files-toolbar">' +
         '<button class="files-back" id="files-back" title="返回上级目录" aria-label="返回上级目录"' + (f.path === '.' ? ' disabled' : '') + '>' + ICON.chevronLeft + '</button>' +
         '<div class="breadcrumbs">' +
           crumbs.map(function (c, i) {
             return (i ? '<span class="crumb-sep">' + ICON.chevronRight + '</span>' : '') +
-              '<button class="crumb' + (c.current ? ' current' : '') + '" data-crumb="' + esc(c.path) + '">' + esc(c.label) + '</button>';
+              '<button class="crumb' + (c.current ? ' current' : '') + (c.root ? ' crumb-root' : '') + '" data-crumb="' + esc(c.path) + '" title="' + esc(c.title || c.path) + '">' +
+                (c.root ? ICON.folder : '') + '<span>' + esc(c.label) + '</span></button>';
           }).join('') +
         '</div>' +
       '</div>' +
@@ -794,6 +900,8 @@ function bindFiles() {
   });
   const retry = document.getElementById('files-retry');
   if (retry) retry.addEventListener('click', function () { openDir(state.files.path); });
+  const wsSelect = document.getElementById('files-workspace-select');
+  if (wsSelect) wsSelect.addEventListener('change', function () { openWorkspaceFiles(wsSelect.value); });
   bindPreviewActions();
 }
 
@@ -1036,7 +1144,9 @@ async function loadData(isRefresh) {
   ];
   await Promise.allSettled(tasks);
   if (!state.session || !state.session.authenticated) return;
+  const workspace = syncWorkspaceSelection();
   renderCurrentView();
+  if (state.view === 'files' && workspace && !state.files.loaded && !state.files.loading) openDir('.');
   if (isRefresh) {
     const err = state.errors.devices || state.errors.workspaces || state.errors.tools;
     if (err) toast('刷新失败：' + err, 'error');
@@ -1057,6 +1167,12 @@ app.addEventListener('click', function (e) {
   if (copyEl) {
     e.preventDefault();
     copyText(copyEl.getAttribute('data-copy') || '', copyEl);
+    return;
+  }
+  const openWsEl = e.target.closest('[data-open-workspace]');
+  if (openWsEl) {
+    e.preventDefault();
+    openWorkspaceFiles(openWsEl.getAttribute('data-open-workspace'), true);
     return;
   }
   const goEl = e.target.closest('[data-goto]');

@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: '22'
       - name: Run client file-preview regression tests
-        run: node --test tests/client-preview.test.mjs
+        run: node --test tests/client-preview.test.mjs tests/workspace-core.test.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'

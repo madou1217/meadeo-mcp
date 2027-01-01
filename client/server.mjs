@@ -440,6 +440,7 @@ const STATIC = {
   '/index.html': { file: 'index.html', type: 'text/html; charset=utf-8' },
   '/app.js': { file: 'app.js', type: 'text/javascript; charset=utf-8' },
   '/preview-core.mjs': { file: 'preview-core.mjs', type: 'text/javascript; charset=utf-8' },
+  '/workspace-core.mjs': { file: 'workspace-core.mjs', type: 'text/javascript; charset=utf-8' },
   '/styles.css': { file: 'styles.css', type: 'text/css; charset=utf-8' },
   '/logo.svg': { file: 'logo.svg', type: 'image/svg+xml' },
 };
