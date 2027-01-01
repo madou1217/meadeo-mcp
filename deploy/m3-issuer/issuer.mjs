@@ -300,7 +300,7 @@ button.busy::before{content:"";display:inline-block;width:14px;height:14px;margi
 const guardScript = `(function(){document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){if(f.dataset.busy==='1'){e.preventDefault();return;}f.dataset.busy='1';var buttons=f.querySelectorAll('button');var btn=e.submitter||f.querySelector('button[type="submit"]')||buttons[0];if(btn&&btn.name&&!f.querySelector('input[data-submit-compat]')){var h=document.createElement('input');h.type='hidden';h.name=btn.name;h.value=btn.value;h.setAttribute('data-submit-compat','1');f.appendChild(h);}buttons.forEach(function(b){b.disabled=true;});if(btn){btn.classList.add('busy');if(btn.dataset.wait){btn.textContent=btn.dataset.wait;}}});});})();`;
 function htmlPage({title, error=false, body, nonce=null, wide=false, extraScript=''}) {
   const script = nonce ? `<script nonce="${htmlSafe(nonce)}">${guardScript}${extraScript}</script>` : '';
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="https://issuer.mcp.meadeo.com/logo.svg"><title>${htmlSafe(title)}</title><style>${pageCss}</style></head><body><div class="bg" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="grid"></span></div><div class="shell${wide ? ' wide' : ''}"><div class="brand"><span class="logo"><img src="https://issuer.mcp.meadeo.com/logo.svg" alt="Meadeo Remote"></span><b>Meadeo <span>MCP</span></b></div><main class="card${error ? ' error' : ''}${wide ? ' wide' : ''}">${body}</main><p class="page-foot">OAuth 2.1 · PKCE S256 · Meadeo Remote</p></div>${script}</body></html>`;
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="https://issuer.mcp.meadeo.com/logo.svg"><title>${htmlSafe(title)}</title><style>${pageCss}</style></head><body><div class="bg" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="grid"></span></div><div class="shell${wide ? ' wide' : ''}"><div class="brand"><span class="logo"><img src="https://issuer.mcp.meadeo.com/logo.svg" alt="Meadeo Remote"></span><b>Meadeo <span>Remote</span></b></div><main class="card${error ? ' error' : ''}${wide ? ' wide' : ''}">${body}</main><p class="page-foot">OAuth 2.1 · PKCE S256 · Meadeo Remote</p></div>${script}</body></html>`;
 }
 const scopeDetails = {
   'devices:read': ['View devices', 'List paired devices and read device information'],
@@ -319,8 +319,40 @@ function providerIcon(provider) {
   if (name === 'linuxdo') return `<span class="provider-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></span>`;
   return `<span class="provider-icon">${htmlSafe((provider.label || provider.name || '?').slice(0, 1).toUpperCase())}</span>`;
 }
-function loginPage(clientLabel, nonce, uid = '', providers = [], errorCode = '') {
-  const buttons = providers.map((p, i) => `<a class="provider stagger" style="--i:${i + 2}" href="/auth/federation/start/${encodeURIComponent(p.name)}?uid=${encodeURIComponent(uid)}">${providerIcon(p)}<span>Continue with ${htmlSafe(p.label)}</span></a>`).join('');
+function authorizeRestartUrl(params) {
+  if (!params) return null;
+  let plain = params;
+  try { if (typeof params.toPlainObject === 'function') plain = params.toPlainObject(); } catch {}
+  if (!plain || typeof plain !== 'object') return null;
+  const keys = ['client_id', 'redirect_uri', 'response_type', 'scope', 'state', 'resource',
+    'code_challenge', 'code_challenge_method', 'prompt', 'response_mode'];
+  const q = new URLSearchParams();
+  for (const key of keys) {
+    const value = plain[key];
+    if (value === undefined || value === null) continue;
+    if (Array.isArray(value)) value.forEach(v => q.append(key, String(v)));
+    else q.set(key, String(value));
+  }
+  if (!q.get('client_id') || !q.get('redirect_uri') || !q.get('response_type')) return null;
+  return '/auth?' + q.toString();
+}
+function validRestartUrl(raw) {
+  if (typeof raw !== 'string' || !raw || raw.length > 4096 || !raw.startsWith('/auth?')) return null;
+  try {
+    const parsed = new URL(raw, 'https://issuer.invalid');
+    if (parsed.origin !== 'https://issuer.invalid' || parsed.pathname !== '/auth') return null;
+  } catch { return null; }
+  return raw;
+}
+function restartQueryPart(restart) {
+  const safe = validRestartUrl(restart);
+  return safe ? 'restart=' + encodeURIComponent(safe) : '';
+}
+function loginPage(clientLabel, nonce, uid = '', providers = [], errorCode = '', restart = '') {
+  const restartPart = restartQueryPart(restart);
+  const linkRestart = restartPart ? '&' + restartPart : '';
+  const formAction = '/interaction/' + encodeURIComponent(uid) + (restartPart ? '?' + restartPart : '');
+  const buttons = providers.map((p, i) => `<a class="provider stagger" style="--i:${i + 2}" href="${htmlSafe('/auth/federation/start/' + encodeURIComponent(p.name) + '?uid=' + encodeURIComponent(uid) + linkRestart)}">${providerIcon(p)}<span>Continue with ${htmlSafe(p.label)}</span></a>`).join('');
   const providerBlock = providers.length
     ? `<div class="providers">${buttons}</div><div class="divider stagger" style="--i:${providers.length + 2}"><span>or sign in with username</span></div>` : '';
   const errorLine = errorCode ? `<p class="error-line" role="alert"><span>⚠</span><span>${htmlSafe(federationErrorText(errorCode))}</span></p>` : '';
@@ -330,14 +362,16 @@ function loginPage(clientLabel, nonce, uid = '', providers = [], errorCode = '')
     <p class="sub stagger" style="--i:1">${htmlSafe(clientLabel)} is requesting access to your Meadeo Remote server.</p>
     ${errorLine}
     ${providerBlock}
-    <form method="post" class="stagger" style="--i:${formIndex}">
+    <form method="post" action="${htmlSafe(formAction)}" class="stagger" style="--i:${formIndex}">
       <label>Username<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus></label>
       <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
       <button type="submit" data-wait="Signing in…">Sign in</button>
     </form>
     <p class="foot">Sign in with a linked provider or a local Meadeo account.</p>`, nonce});
 }
-function consentPage(clientLabel, resource, scope, nonce, account = null) {
+function consentPage(clientLabel, resource, scope, nonce, account = null, uid = '', restart = '') {
+  const restartPart = restartQueryPart(restart);
+  const consentAction = '/interaction/' + encodeURIComponent(uid) + (restartPart ? '?' + restartPart : '');
   const items = (scope || '').split(' ').filter(Boolean).map((s, i) => {
     const d = scopeDetails[s] || [s, 'Allow this permission'];
     return `<div class="scope" style="--i:${i + 2}"><span class="tick">✓</span><div><b>${htmlSafe(d[0])}</b><span>${htmlSafe(d[1])}</span></div></div>`;
@@ -349,7 +383,7 @@ function consentPage(clientLabel, resource, scope, nonce, account = null) {
     ${account ? `<p class="signed-in stagger" style="--i:2">Signed in as <strong>${htmlSafe(account.displayName || account.username)}</strong>${account.username && account.username !== account.displayName ? ` (${htmlSafe(account.username)})` : ''}</p>` : ''}
     <div class="scopes">${items}</div>
     <p class="note stagger" style="--i:${approveIndex - 1}">Device actions still require a trusted conversation context. You can disconnect this app at any time to revoke access.</p>
-    <form method="post" class="stagger" style="--i:${approveIndex}"><button type="submit" name="approve" value="yes" data-wait="Allowing…">Allow</button></form>
+    <form method="post" action="${htmlSafe(consentAction)}" class="stagger" style="--i:${approveIndex}"><button type="submit" name="approve" value="yes" data-wait="Allowing…">Allow</button></form>
     <p class="foot">You will return to the application after approval.</p>`, nonce});
 }
 function errorPage(out) {
@@ -438,7 +472,7 @@ const ttl = {
   DeviceCode: () => 10 * 60,
   Grant: () => 14 * 24 * 60 * 60,
   IdToken: () => 60 * 60,
-  Interaction: () => 60 * 60,
+  Interaction: () => 24 * 60 * 60,
   PreAuthorizedCode: () => 10 * 60,
   RefreshToken: (ctx, token, client) => {
     const rotated = ctx?.oidc?.entities.RotatedRefreshToken;
@@ -618,6 +652,20 @@ async function handleRequest(req, res) {
     if (action === 'start') {
       const uid = requestUrl.searchParams.get('uid') || '';
       if (!/^[A-Za-z0-9_-]{4,128}$/.test(uid)) { res.writeHead(400).end(); return; }
+      const restart = validRestartUrl(requestUrl.searchParams.get('restart'));
+      let interactionExists = null;
+      try { interactionExists = await op.Interaction.find(uid); } catch {}
+      if (!interactionExists) {
+        if (restart) {
+          res.writeHead(302, {Location: restart, 'Cache-Control': 'no-store'});
+          res.end();
+          return;
+        }
+        const body = errorPage({error: 'invalid_request', error_description: 'interaction session not found'});
+        res.writeHead(400, {'Content-Type': 'text/html; charset=utf-8', 'Content-Length': Buffer.byteLength(body), 'Cache-Control': 'no-store'});
+        res.end(body);
+        return;
+      }
       try {
         const {location, state} = await startFederation(federation, providerName, uid, accountStore);
         res.writeHead(302, {Location: location, 'Cache-Control': 'no-store',
@@ -666,7 +714,22 @@ async function handleRequest(req, res) {
   try {
     const requestUrl = new URL(req.url, url.origin);
     const requestPath = requestUrl.pathname;
-    const {uid, prompt, params, session, grantId} = await op.interactionDetails(req, res);
+    const restart = validRestartUrl(requestUrl.searchParams.get('restart'));
+    let interaction;
+    try {
+      interaction = await op.interactionDetails(req, res);
+    } catch (err) {
+      const missing = err instanceof errors.SessionNotFound || /interaction session/i.test(String(err?.message || ''));
+      if (missing && restart) {
+        if (req.method === 'POST') req.resume();
+        res.writeHead(302, {Location: restart, 'Cache-Control': 'no-store'});
+        res.end();
+        return;
+      }
+      throw err;
+    }
+    const {uid, prompt, params, session, grantId} = interaction;
+    const restartUrl = authorizeRestartUrl(params);
     const slot = registration?.binding(params.client_id);
     const client = clientFor(params.client_id);
     const eligible = account => accountEligible(account, client?.id || params.client_id);
@@ -709,11 +772,11 @@ async function handleRequest(req, res) {
           if (account && eligible(account)) {
             return await op.interactionFinished(req, res, {login: {accountId: account.subject}}, {mergeWithLastSubmission: false});
           }
-          return res.end(loginPage(label, nonce, uid, federation.list, 'state_expired'));
+          return res.end(loginPage(label, nonce, uid, federation.list, 'state_expired', restartUrl));
         }
-        return res.end(loginPage(label, nonce, uid, federation.list, requestUrl.searchParams.get('federation_error') || ''));
+        return res.end(loginPage(label, nonce, uid, federation.list, requestUrl.searchParams.get('federation_error') || '', restartUrl));
       }
-      return res.end(consentPage(label, params.resource, params.scope, nonce, accountStore.get(session?.accountId)));
+      return res.end(consentPage(label, params.resource, params.scope, nonce, accountStore.get(session?.accountId), uid, restartUrl));
     }
     phase = 'form-origin-or-type';
     if (req.method !== 'POST' || req.headersDistinct.origin?.length !== 1 || req.headers.origin !== url.origin ||
@@ -767,10 +830,16 @@ const cleanup = setInterval(() => { db.prepare('DELETE FROM objects WHERE expiry
 cleanup.unref();
 function stop() {
   clearInterval(cleanup);
-  server.close(() => {
-    db.close();
-    closeSync(directoryFd);
-  });
+  let closed = false;
+  const finish = () => {
+    if (closed) return;
+    closed = true;
+    try { db.close(); closeSync(directoryFd); } catch {}
+    process.exit(0);
+  };
+  server.close(finish);
+  server.closeAllConnections?.();
+  setTimeout(finish, 1500).unref();
 }
 process.once('SIGTERM', stop);
 process.once('SIGINT', stop);
