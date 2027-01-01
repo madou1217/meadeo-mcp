@@ -53,7 +53,7 @@ MEADEO_CLIENT_HOME=/home/ubuntu/.local/share/meadeo-prod/roles/client
 - **概览**：问候语、在线设备 / 工作区 / 工具数量、设备与工作区卡片、快速入口。
 - **设备**：设备在线状态、epoch、设备 ID 复制、事件上报能力。
 - **工作区**：工作区路径、权限、root 确认状态、更新时间。
-- **文件**：调用 `list_directory` 浏览工作区目录，调用 `read_file` 预览文本文件（前 8 KB），支持面包屑、返回上级与复制内容。
+- **文件**：调用 `list_directory` 浏览工作区目录，调用 `read_file` 分段预览文本文件：支持行号、自动换行切换、放大/还原预览（Esc 还原）、进度条与按需加载更多（每批 32 KB，≤ 256 KB 可一键全部加载，单文件上限 1 MB），并可复制已加载内容。
 - **工具**：列出当前账号可用的 MCP 工具并支持名称/描述搜索。
 - **账户**：账号资料、issuer / MCP 端点、Client ID、scope 与令牌到期时间。
 

@@ -27,7 +27,10 @@ const ICON = {
   wifi: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg>',
   clock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   lock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
-  info: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>'
+  info: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
+  wrap: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h13a3 3 0 0 1 0 6h-4"/><path d="m15 16-2 2 2 2M4 18h5"/></svg>',
+  expand: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>',
+  collapse: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3M16 3v3a2 2 0 0 0 2 2h3M8 21v-3a2 2 0 0 0-2-2H3M16 21v-3a2 2 0 0 1 2-2h3"/></svg>'
 };
 
 const VIEW_META = {
@@ -48,7 +51,7 @@ const state = {
   workspaces: [],
   tools: [],
   toolQuery: '',
-  files: { path: '.', entries: [], loading: false, error: null, preview: null, loaded: false }
+  files: { path: '.', entries: [], loading: false, error: null, preview: null, loaded: false, ui: { wrap: true, expanded: false } }
 };
 
 function esc(v) {
@@ -148,10 +151,18 @@ async function copyText(text, btn) {
       ta.remove();
     }
     if (btn) {
-      const old = btn.innerHTML;
+      const original = btn.dataset.copyOriginal || btn.innerHTML;
+      btn.dataset.copyOriginal = original;
+      const hadLabel = btn.hasAttribute('data-label');
+      clearTimeout(Number(btn.dataset.copyTimer) || 0);
       btn.classList.add('copied');
-      btn.innerHTML = ICON.check + '<span>已复制</span>';
-      setTimeout(function () { btn.classList.remove('copied'); btn.innerHTML = old; }, 1500);
+      btn.innerHTML = ICON.check + (hadLabel ? '<span>已复制</span>' : '');
+      btn.dataset.copyTimer = String(setTimeout(function () {
+        btn.classList.remove('copied');
+        btn.innerHTML = original;
+        delete btn.dataset.copyOriginal;
+        delete btn.dataset.copyTimer;
+      }, 1500));
     }
   } catch (e) {
     toast('复制失败，请手动复制', 'error');
@@ -577,6 +588,132 @@ function parentPath(p) {
   return idx < 0 ? '.' : p.slice(0, idx);
 }
 
+const READ_PAGE = 8192;
+const READ_CHUNK_PAGES = 4;
+const READ_ALL_LIMIT = 256 * 1024;
+let previewSeq = 0;
+
+const PREVIEW_ERRORS = {
+  file_too_large: '文件超过 1 MB，无法在线预览（read_file 工具单文件上限）。',
+  unsafe_file: '这个文件不支持预览（可能是符号链接或硬链接文件）。',
+  permission_denied: '没有读取这个文件的权限。',
+  not_found: '文件不存在或已被移除。',
+  file_changed: '文件在读取过程中发生了变化，请重试。',
+  invalid_utf8: '文件编码不是有效的 UTF-8，暂不支持预览。',
+  not_text: '这不是文本文件，暂不支持预览。',
+  workspace_boundary: '文件不在当前授权工作区内。',
+  execution_lease_expired: '设备连接已过期，请稍后重试。'
+};
+
+function previewErrorText(e) {
+  if (e && e.code && PREVIEW_ERRORS[e.code]) return PREVIEW_ERRORS[e.code];
+  if (e && typeof e.message === 'string' && PREVIEW_ERRORS[e.message]) return PREVIEW_ERRORS[e.message];
+  return (e && (e.message || e.code)) || '读取文件失败';
+}
+
+function updatePreviewProgress() {
+  const p = state.files.preview;
+  if (!p) return;
+  const total = Number(p.size) || 0;
+  const loaded = Number(p.loadedBytes) || 0;
+  const pct = total > 0 ? Math.min(100, Math.round((loaded / total) * 1000) / 10) : 0;
+  const bar = app.querySelector('.preview-progress span');
+  if (bar) bar.style.width = Math.max(pct, 1.5) + '%';
+  const prog = app.querySelector('.preview-progress');
+  if (prog) prog.setAttribute('aria-valuenow', String(pct));
+  const info = app.querySelector('.preview-footinfo');
+  if (info) info.innerHTML = '已加载 <b>' + esc(formatBytes(loaded)) + '</b> / ' + esc(formatBytes(total)) + ' · ' + pct + '%';
+}
+
+function previewFileName(path) {
+  return String(path || '').split('/').pop() || String(path || '');
+}
+
+function previewLineCount(text) {
+  if (!text) return 0;
+  const n = String(text).split('\n').length;
+  return text.charAt(text.length - 1) === '\n' ? n - 1 : n;
+}
+
+function renderCodeHtml(text) {
+  if (!text) return '';
+  const lines = String(text).split('\n');
+  if (lines.length > 1 && lines[lines.length - 1] === '') lines.pop();
+  const width = Math.max(2, String(lines.length).length) + 2;
+  return '<div class="code-lines" style="--ln-w:' + width + 'ch">' + lines.map(function (line, i) {
+    return '<div class="code-line"><span class="ln" aria-hidden="true">' + (i + 1) + '</span><span class="lc">' + (line === '' ? ' ' : esc(line)) + '</span></div>';
+  }).join('') + '</div>';
+}
+
+function previewHeadHtml(p, actions) {
+  return '<div class="preview-head">' +
+    '<span class="preview-fileicon" aria-hidden="true">' + ICON.file + '</span>' +
+    '<div class="preview-headtext">' +
+      '<div class="preview-title" title="' + esc(p.path || '') + '">' + esc(previewFileName(p.path)) + '</div>' +
+      (p.path ? '<div class="preview-subpath" title="' + esc(p.path) + '">' + esc(p.path) + '</div>' : '') +
+    '</div>' +
+    '<div class="preview-actions">' + (actions || '') + '</div>' +
+  '</div>';
+}
+
+function previewInnerHtml() {
+  const p = state.files.preview;
+  const ui = state.files.ui;
+  if (!p) {
+    return '<div class="preview-empty">' + ICON.file + '<div><div style="font-weight:650;color:var(--muted);margin-bottom:3px">文件预览</div><div>从左侧选择一个文件查看内容</div></div></div>';
+  }
+  const closeBtn = '<button class="preview-close" id="preview-close" aria-label="关闭预览" title="关闭预览">' + ICON.x + '</button>';
+  if (p.loading) {
+    return previewHeadHtml(p, closeBtn) + '<div class="preview-loading"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>';
+  }
+  if (p.error) {
+    return previewHeadHtml(p, closeBtn) + '<div class="preview-error">' + errorBox(p.error) + '<button class="btn-secondary" id="preview-retry">重新加载</button></div>';
+  }
+  const isText = p.encoding === 'utf-8' || p.contentType === 'text';
+  if (!isText) {
+    return previewHeadHtml(p, closeBtn) +
+      '<div class="preview-empty">' + ICON.file + '<div><div style="font-weight:650;color:var(--muted);margin-bottom:3px">二进制文件</div><div>暂不支持预览此类型的文件' + (p.size != null ? ' · ' + esc(formatBytes(p.size)) : '') + '</div></div></div>';
+  }
+  const content = typeof p.content === 'string' ? p.content : '';
+  const total = Number(p.size) || 0;
+  const loaded = Number(p.loadedBytes != null ? p.loadedBytes : (p.returnedBytes || 0)) || 0;
+  const hasMore = !!p.hasMore;
+  const lines = previewLineCount(content);
+  const pct = total > 0 ? Math.min(100, Math.round((loaded / total) * 1000) / 10) : 0;
+  const copyBtn = '<button class="preview-tool" id="preview-copy" data-label="1" title="复制已加载的内容" aria-label="复制内容">' + ICON.copy + '<span>复制</span></button>';
+  const wrapBtn = '<button class="preview-tool toggle' + (ui.wrap ? ' on' : '') + '" id="preview-wrap" aria-pressed="' + (ui.wrap ? 'true' : 'false') + '" title="' + (ui.wrap ? '关闭自动换行' : '开启自动换行') + '">' + ICON.wrap + '<span>换行</span></button>';
+  const expandBtn = '<button class="preview-tool icon' + (ui.expanded ? ' on' : '') + '" id="preview-expand" aria-pressed="' + (ui.expanded ? 'true' : 'false') + '" title="' + (ui.expanded ? '还原分栏（Esc）' : '放大预览') + '" aria-label="' + (ui.expanded ? '还原分栏' : '放大预览') + '">' + (ui.expanded ? ICON.collapse : ICON.expand) + '</button>';
+  const actions = (content ? copyBtn : '') + wrapBtn + expandBtn + closeBtn;
+  const body = content
+    ? '<div class="preview-body code-scroll ' + (ui.wrap ? 'wrap' : 'nowrap') + '">' + renderCodeHtml(content) + '</div>'
+    : '<div class="preview-empty">' + ICON.file + '<div><div style="font-weight:650;color:var(--muted);margin-bottom:3px">文件为空</div><div>这个文件里还没有内容</div></div></div>';
+  let foot = '';
+  if (hasMore) {
+    const remain = total > loaded ? total - loaded : 0;
+    const chunk = Math.min(remain || READ_PAGE * READ_CHUNK_PAGES, READ_PAGE * READ_CHUNK_PAGES);
+    const canLoadAll = total > 0 && total <= READ_ALL_LIMIT && remain > chunk;
+    foot = '<div class="preview-foot">' +
+      '<div class="preview-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="已加载比例"><span style="width:' + Math.max(pct, 1.5) + '%"></span></div>' +
+      '<div class="preview-footrow">' +
+        '<span class="preview-footinfo">已加载 <b>' + esc(formatBytes(loaded)) + '</b> / ' + esc(formatBytes(total)) + ' · ' + pct + '%</span>' +
+        '<div class="preview-footbtns">' +
+          (canLoadAll ? '<button class="preview-linkbtn" id="preview-loadall"' + (p.loadingMore ? ' disabled' : '') + '>全部加载</button>' : '') +
+          '<button class="preview-more" id="preview-more"' + (p.loadingMore ? ' disabled' : '') + '>' + (p.loadingMore ? '<span class="spinner" aria-hidden="true"></span>加载中…' : '加载更多 <small>+' + esc(formatBytes(chunk)) + '</small>') + '</button>' +
+        '</div>' +
+      '</div>' +
+      (p.moreError ? '<div class="preview-moreerr">' + ICON.alert + '<span>' + esc(p.moreError) + '</span><button class="preview-linkbtn" id="preview-moreretry">重试</button></div>' : '') +
+    '</div>';
+  }
+  return previewHeadHtml(p, actions) +
+    '<div class="preview-meta">' +
+      '<span class="badge badge-accent">TEXT</span>' +
+      '<span class="chip">' + esc(formatBytes(total)) + '</span>' +
+      (p.mode != null ? '<span class="chip mono">' + Number(p.mode).toString(8).padStart(3, '0') + '</span>' : '') +
+      '<span class="preview-stats">' + (lines ? lines.toLocaleString('zh-CN') + ' 行' : '无内容') + (hasMore ? ' · 分段加载' : (content ? ' · 已全部加载' : '')) + '</span>' +
+    '</div>' +
+    body + foot;
+}
+
 function renderFiles() {
   const f = state.files;
   const crumbs = [];
@@ -619,47 +756,57 @@ function renderFiles() {
       '</button>';
     }).join('') + '</div>';
   }
-  let previewHtml = '';
-  const p = f.preview;
-  if (!p) {
-    previewHtml = '<div class="preview-empty">' + ICON.file + '<div><div style="font-weight:650;color:var(--muted);margin-bottom:3px">文件预览</div><div>从左侧选择一个文件查看内容</div></div></div>';
-  } else if (p.loading) {
-    previewHtml = '<div class="preview-head"><span class="preview-title">' + esc(String(p.path).split('/').pop()) + '</span></div><div class="preview-loading"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>';
-  } else if (p.error) {
-    previewHtml = '<div class="preview-head"><span class="preview-title">' + esc(String(p.path).split('/').pop()) + '</span><button class="preview-close" id="preview-close" aria-label="关闭预览">' + ICON.x + '</button></div><div style="padding-top:14px">' + errorBox(p.error) + '</div>';
-  } else {
-    const isText = p.encoding === 'utf-8' || p.contentType === 'text';
-    const body = isText
-      ? '<pre class="preview-pre">' + esc(p.content || '') + '</pre>'
-      : '<div class="preview-empty">' + ICON.file + '<div><div style="font-weight:650;color:var(--muted);margin-bottom:3px">二进制文件</div><div>暂不支持预览此类型的文件</div></div></div>';
-    previewHtml = '<div class="preview-head">' +
-        '<span class="preview-title">' + esc(String(p.path).split('/').pop()) + '</span>' +
-        (isText && p.content ? '<button class="copy-btn" id="preview-copy" title="复制内容">' + ICON.copy + '<span>复制</span></button>' : '') +
-        '<button class="preview-close" id="preview-close" aria-label="关闭预览">' + ICON.x + '</button>' +
+  const previewHtml = previewInnerHtml();
+  return '<div class="files-layout' + (f.ui.expanded && f.preview ? ' expanded' : '') + '">' +
+    '<section class="card files-panel stagger" style="--i:0">' +
+      '<div class="files-toolbar">' +
+        '<button class="files-back" id="files-back" title="返回上级目录" aria-label="返回上级目录"' + (f.path === '.' ? ' disabled' : '') + '>' + ICON.chevronLeft + '</button>' +
+        '<div class="breadcrumbs">' +
+          crumbs.map(function (c, i) {
+            return (i ? '<span class="crumb-sep">' + ICON.chevronRight + '</span>' : '') +
+              '<button class="crumb' + (c.current ? ' current' : '') + '" data-crumb="' + esc(c.path) + '">' + esc(c.label) + '</button>';
+          }).join('') +
+        '</div>' +
       '</div>' +
-      '<div class="preview-meta">' +
-        '<span class="badge badge-accent">' + (isText ? 'TEXT' : 'BINARY') + '</span>' +
-        '<span class="chip">' + esc(formatBytes(p.size)) + '</span>' +
-        (p.mode != null ? '<span class="chip mono">' + Number(p.mode).toString(8).padStart(3, '0') + '</span>' : '') +
-        (p.hasMore ? '<span class="badge badge-amber">已截取前 ' + esc(formatBytes(p.returnedBytes || 8192)) + '</span>' : '') +
-      '</div>' +
-      '<div class="preview-body">' + body + '</div>';
-  }
-  return `
-  <div class="files-layout">
-    <section class="card files-panel stagger" style="--i:0">
-      <div class="files-toolbar">
-        <button class="files-back" id="files-back" title="返回上级目录" aria-label="返回上级目录" ${f.path === '.' ? 'disabled' : ''}>${ICON.chevronLeft}</button>
-        <div class="breadcrumbs">
-          ${crumbs.map(function (c, i) { return (i ? '<span class="crumb-sep">' + ICON.chevronRight + '</span>' : '') + '<button class="crumb' + (c.current ? ' current' : '') + '" data-crumb="' + esc(c.path) + '">' + esc(c.label) + '</button>'; }).join('')}
-        </div>
-      </div>
-      ${listHtml}
-    </section>
-    <section class="card preview-panel stagger" style="--i:1">
-      ${previewHtml}
-    </section>
-  </div>`;
+      listHtml +
+    '</section>' +
+    '<section class="card preview-panel stagger" style="--i:1">' +
+      previewHtml +
+    '</section>' +
+  '</div>';
+}
+
+function bindPreviewActions() {
+  const close = document.getElementById('preview-close');
+  if (close) close.addEventListener('click', function () {
+    previewSeq++;
+    state.files.preview = null;
+    state.files.ui.expanded = false;
+    renderCurrentView();
+  });
+  const pcopy = document.getElementById('preview-copy');
+  if (pcopy) pcopy.addEventListener('click', function () {
+    const p = state.files.preview;
+    if (p && typeof p.content === 'string') copyText(p.content, pcopy);
+  });
+  const wrap = document.getElementById('preview-wrap');
+  if (wrap) wrap.addEventListener('click', function () {
+    state.files.ui.wrap = !state.files.ui.wrap;
+    refreshPreviewPanel({ keepScroll: true, resetLeft: true });
+  });
+  const expand = document.getElementById('preview-expand');
+  if (expand) expand.addEventListener('click', togglePreviewExpanded);
+  const more = document.getElementById('preview-more');
+  if (more) more.addEventListener('click', function () { loadPreviewPages(READ_CHUNK_PAGES); });
+  const loadAll = document.getElementById('preview-loadall');
+  if (loadAll) loadAll.addEventListener('click', function () { loadPreviewPages(Infinity); });
+  const retryMore = document.getElementById('preview-moreretry');
+  if (retryMore) retryMore.addEventListener('click', function () { loadPreviewPages(READ_CHUNK_PAGES); });
+  const retryPreview = document.getElementById('preview-retry');
+  if (retryPreview) retryPreview.addEventListener('click', function () {
+    const p = state.files.preview;
+    if (p && p.path) openFile(p.path);
+  });
 }
 
 function bindFiles() {
@@ -674,25 +821,55 @@ function bindFiles() {
       else openFile(row.getAttribute('data-file'));
     });
   });
-  const close = document.getElementById('preview-close');
-  if (close) close.addEventListener('click', function () { state.files.preview = null; renderCurrentView(); });
   const retry = document.getElementById('files-retry');
   if (retry) retry.addEventListener('click', function () { openDir(state.files.path); });
-  const pcopy = document.getElementById('preview-copy');
-  if (pcopy) pcopy.addEventListener('click', function () {
-    const p = state.files.preview;
-    if (p && typeof p.content === 'string') copyText(p.content, pcopy);
-  });
+  bindPreviewActions();
 }
+
+function refreshPreviewPanel(opts) {
+  opts = opts || {};
+  const panel = app.querySelector('.preview-panel');
+  const p = state.files.preview;
+  if (!panel || !p) return;
+  const oldBody = panel.querySelector('.preview-body');
+  const top = opts.keepScroll && oldBody ? oldBody.scrollTop : 0;
+  const left = opts.keepScroll && oldBody && !opts.resetLeft ? oldBody.scrollLeft : 0;
+  panel.innerHTML = previewInnerHtml();
+  bindPreviewActions();
+  const body = panel.querySelector('.preview-body');
+  if (body && opts.keepScroll) {
+    body.scrollTop = top;
+    body.scrollLeft = left;
+  }
+}
+
+function togglePreviewExpanded() {
+  const p = state.files.preview;
+  if (!p || p.loading || p.error) return;
+  state.files.ui.expanded = !state.files.ui.expanded;
+  const layout = app.querySelector('.files-layout');
+  if (layout) layout.classList.toggle('expanded', state.files.ui.expanded);
+  refreshPreviewPanel({ keepScroll: true });
+  const btn = document.getElementById('preview-expand');
+  if (btn) btn.focus({ preventScroll: true });
+}
+
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  if (state.view !== 'files' || !state.files.ui.expanded || !state.files.preview) return;
+  togglePreviewExpanded();
+});
 
 async function openDir(path) {
   const f = state.files;
+  previewSeq++;
   f.path = path;
   f.loading = true;
   f.error = null;
   f.entries = [];
   f.preview = null;
   f.loaded = true;
+  f.ui.expanded = false;
   if (state.view === 'files') renderCurrentView();
   try {
     const data = await callTool('list_directory', { path: path });
@@ -706,15 +883,61 @@ async function openDir(path) {
 
 async function openFile(path) {
   const f = state.files;
+  const seq = ++previewSeq;
+  f.ui.expanded = false;
   f.preview = { path: path, loading: true };
   if (state.view === 'files') renderCurrentView();
   try {
-    const data = await callTool('read_file', { path: path, length: 8192 });
-    f.preview = Object.assign({ path: (data && data.path) || path, loading: false }, data || {});
+    const data = await callTool('read_file', { path: path, offset: 0, length: READ_PAGE });
+    if (seq !== previewSeq) return;
+    const p = Object.assign({ path: (data && data.path) || path, loading: false, loadingMore: false, moreError: null }, data || {});
+    p.content = typeof p.content === 'string' ? p.content : '';
+    const next = Number(p.nextOffset);
+    const ret = Number(p.returnedBytes);
+    p.loadedBytes = Number.isFinite(next) ? next : (Number.isFinite(ret) ? ret : 0);
+    p.nextOffset = p.loadedBytes;
+    p.hasMore = !!p.hasMore;
+    f.preview = p;
   } catch (e) {
-    f.preview = { path: path, loading: false, error: e.message || '读取文件失败' };
+    if (seq !== previewSeq) return;
+    f.preview = { path: path, loading: false, error: previewErrorText(e) };
   }
   if (state.view === 'files' && state.session && state.session.authenticated) renderCurrentView();
+}
+
+async function loadPreviewPages(maxPages) {
+  const f = state.files;
+  const p = f.preview;
+  if (!p || p.loading || p.loadingMore || !p.hasMore) return;
+  const seq = previewSeq;
+  p.loadingMore = true;
+  p.moreError = null;
+  refreshPreviewPanel({ keepScroll: true });
+  let pages = 0;
+  try {
+    while (p.hasMore && pages < maxPages) {
+      if (seq !== previewSeq || f.preview !== p) return;
+      const data = await callTool('read_file', { path: p.path, offset: p.nextOffset, length: READ_PAGE });
+      if (seq !== previewSeq || f.preview !== p) return;
+      if (!data || Number(data.offset) !== p.nextOffset) {
+        throw new Error('文件内容在加载过程中发生变化，请重新打开文件');
+      }
+      p.content += typeof data.content === 'string' ? data.content : '';
+      const next = Number(data.nextOffset);
+      p.nextOffset = Number.isFinite(next) ? next : p.nextOffset + (Number(data.returnedBytes) || 0);
+      p.loadedBytes = p.nextOffset;
+      p.hasMore = !!data.hasMore;
+      if (data.size != null) p.size = data.size;
+      if (data.mode != null) p.mode = data.mode;
+      pages++;
+      updatePreviewProgress();
+    }
+  } catch (e) {
+    if (seq !== previewSeq || f.preview !== p) return;
+    p.moreError = previewErrorText(e);
+  }
+  p.loadingMore = false;
+  refreshPreviewPanel({ keepScroll: true });
 }
 
 function toolCategory(name) {
