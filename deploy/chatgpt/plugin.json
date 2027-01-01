@@ -8,7 +8,7 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Meadeo MCP",
+        "displayName": "Meadeo Remote",
         "developerName": "Meadeo",
         "shortDescription": "Check your Meadeo service and Mac connection",
         "category": "Productivity",

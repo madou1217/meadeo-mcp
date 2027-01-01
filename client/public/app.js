@@ -228,7 +228,7 @@ async function callTool(name, args) {
 }
 
 function renderLogin() {
-  document.title = '登录 · Meadeo';
+  document.title = '登录 · Meadeo Remote';
   app.innerHTML = `
   <div class="bg-stage" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
   <div class="login-screen">
@@ -236,7 +236,7 @@ function renderLogin() {
       <div class="login-copy">
         <div class="login-brand">
           <span class="brand-mark"><img src="/logo.svg" alt="Meadeo"></span>
-          <span class="brand-text">Meadeo <em>Client</em></span>
+          <span class="brand-text">Meadeo <em>Remote</em></span>
         </div>
         <div class="eyebrow">Local control center</div>
         <h1 class="login-title">让每一台设备，<br><em>随时触手可及。</em></h1>
@@ -285,7 +285,7 @@ function renderShell() {
     <aside class="sidebar">
       <div class="side-brand">
         <span class="brand-mark"><img src="/logo.svg" alt="Meadeo"></span>
-        <span class="brand-text">Meadeo <em>Client</em></span>
+        <span class="brand-text">Meadeo <em>Remote</em></span>
       </div>
       <nav class="nav" id="nav" aria-label="主导航">
         <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
@@ -314,7 +314,7 @@ function renderShell() {
           <p class="top-sub" id="page-sub"></p>
         </div>
         <div class="top-actions">
-          <span class="conn-pill" title="已连接到 Meadeo MCP"><span class="dot online"></span><span>已连接</span></span>
+          <span class="conn-pill" title="已连接到 Meadeo Remote"><span class="dot online"></span><span>已连接</span></span>
           <button class="icon-btn" id="refresh-btn" title="刷新数据" aria-label="刷新数据">${ICON.refresh}</button>
         </div>
       </header>
@@ -353,7 +353,7 @@ function switchView(view, initial) {
   });
   updateNavIndicator();
   const meta = VIEW_META[view] || VIEW_META.overview;
-  document.title = meta.title + ' · Meadeo';
+  document.title = meta.title + ' · Meadeo Remote';
   const te = document.getElementById('page-eyebrow');
   const tt = document.getElementById('page-title');
   const ts = document.getElementById('page-sub');
@@ -842,7 +842,7 @@ function openLogoutModal() {
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-icon">${ICON.logout}</div>
     <h3 class="modal-title" id="modal-title">退出登录？</h3>
-    <p class="modal-text">将清除本机保存的 Meadeo 会话令牌。你可以随时重新登录，设备与工作区不会受到影响。</p>
+    <p class="modal-text">将清除本机保存的 Meadeo Remote 会话令牌。你可以随时重新登录，设备与工作区不会受到影响。</p>
     <div class="modal-actions">
       <button class="btn-secondary" id="modal-cancel">取消</button>
       <button class="btn-danger" id="modal-confirm">退出登录</button>

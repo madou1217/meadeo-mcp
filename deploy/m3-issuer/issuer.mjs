@@ -300,7 +300,7 @@ button.busy::before{content:"";display:inline-block;width:14px;height:14px;margi
 const guardScript = `(function(){document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){if(f.dataset.busy==='1'){e.preventDefault();return;}f.dataset.busy='1';var buttons=f.querySelectorAll('button');var btn=e.submitter||f.querySelector('button[type="submit"]')||buttons[0];if(btn&&btn.name&&!f.querySelector('input[data-submit-compat]')){var h=document.createElement('input');h.type='hidden';h.name=btn.name;h.value=btn.value;h.setAttribute('data-submit-compat','1');f.appendChild(h);}buttons.forEach(function(b){b.disabled=true;});if(btn){btn.classList.add('busy');if(btn.dataset.wait){btn.textContent=btn.dataset.wait;}}});});})();`;
 function htmlPage({title, error=false, body, nonce=null, wide=false, extraScript=''}) {
   const script = nonce ? `<script nonce="${htmlSafe(nonce)}">${guardScript}${extraScript}</script>` : '';
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="https://issuer.mcp.meadeo.com/logo.svg"><title>${htmlSafe(title)}</title><style>${pageCss}</style></head><body><div class="bg" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="grid"></span></div><div class="shell${wide ? ' wide' : ''}"><div class="brand"><span class="logo"><img src="https://issuer.mcp.meadeo.com/logo.svg" alt="Meadeo MCP"></span><b>Meadeo <span>MCP</span></b></div><main class="card${error ? ' error' : ''}${wide ? ' wide' : ''}">${body}</main><p class="page-foot">OAuth 2.1 · PKCE S256 · Meadeo MCP</p></div>${script}</body></html>`;
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="https://issuer.mcp.meadeo.com/logo.svg"><title>${htmlSafe(title)}</title><style>${pageCss}</style></head><body><div class="bg" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="grid"></span></div><div class="shell${wide ? ' wide' : ''}"><div class="brand"><span class="logo"><img src="https://issuer.mcp.meadeo.com/logo.svg" alt="Meadeo Remote"></span><b>Meadeo <span>MCP</span></b></div><main class="card${error ? ' error' : ''}${wide ? ' wide' : ''}">${body}</main><p class="page-foot">OAuth 2.1 · PKCE S256 · Meadeo Remote</p></div>${script}</body></html>`;
 }
 const scopeDetails = {
   'devices:read': ['View devices', 'List paired devices and read device information'],
@@ -325,9 +325,9 @@ function loginPage(clientLabel, nonce, uid = '', providers = [], errorCode = '')
     ? `<div class="providers">${buttons}</div><div class="divider stagger" style="--i:${providers.length + 2}"><span>or sign in with username</span></div>` : '';
   const errorLine = errorCode ? `<p class="error-line" role="alert"><span>⚠</span><span>${htmlSafe(federationErrorText(errorCode))}</span></p>` : '';
   const formIndex = providers.length + 3;
-  return htmlPage({title: 'Sign in · Meadeo MCP', body: `
+  return htmlPage({title: 'Sign in · Meadeo Remote', body: `
     <h1 class="stagger" style="--i:0">Sign in to continue</h1>
-    <p class="sub stagger" style="--i:1">${htmlSafe(clientLabel)} is requesting access to your Meadeo MCP server.</p>
+    <p class="sub stagger" style="--i:1">${htmlSafe(clientLabel)} is requesting access to your Meadeo Remote server.</p>
     ${errorLine}
     ${providerBlock}
     <form method="post" class="stagger" style="--i:${formIndex}">
@@ -343,7 +343,7 @@ function consentPage(clientLabel, resource, scope, nonce, account = null) {
     return `<div class="scope" style="--i:${i + 2}"><span class="tick">✓</span><div><b>${htmlSafe(d[0])}</b><span>${htmlSafe(d[1])}</span></div></div>`;
   }).join('');
   const approveIndex = (scope || '').split(' ').filter(Boolean).length + 3;
-  return htmlPage({title: 'Authorize access · Meadeo MCP', body: `
+  return htmlPage({title: 'Authorize access · Meadeo Remote', body: `
     <h1 class="stagger" style="--i:0">Authorize access</h1>
     <p class="sub stagger" style="--i:1">${htmlSafe(clientLabel)} wants to connect to <code>${htmlSafe(resource)}</code> with the following permissions:</p>
     ${account ? `<p class="signed-in stagger" style="--i:2">Signed in as <strong>${htmlSafe(account.displayName || account.username)}</strong>${account.username && account.username !== account.displayName ? ` (${htmlSafe(account.username)})` : ''}</p>` : ''}
@@ -360,14 +360,14 @@ function errorPage(out) {
     ? 'This authorization link was already used or has expired. Close this page and click Connect again from the application.'
     : 'The authorization request could not be completed. Close this page and try again from the application.';
   const details = Object.entries(out).map(([key, value]) => `<div><strong>${htmlSafe(key)}</strong>: ${htmlSafe(value)}</div>`).join('');
-  return htmlPage({title: heading + ' · Meadeo MCP', error: true, body: `
+  return htmlPage({title: heading + ' · Meadeo Remote', error: true, body: `
     <h1 class="stagger" style="--i:0">${htmlSafe(heading)}</h1>
     <p class="sub stagger" style="--i:1">${htmlSafe(message)}</p>
     <p class="note stagger" style="--i:2">授权会话已失效或已使用。请关闭此页面，回到发起连接的应用（ChatGPT / Gemini 等）重新点击连接，并只点一次「Allow」。<br>Do not use browser Back or refresh the approval page after submitting.</p>
     <div class="errbox stagger" style="--i:3">${details}</div>`});
 }
 function refusedPage() {
-  return htmlPage({title: 'Request refused · Meadeo MCP', error: true, body: `
+  return htmlPage({title: 'Request refused · Meadeo Remote', error: true, body: `
     <h1 class="stagger" style="--i:0">Request could not be verified</h1>
     <p class="sub stagger" style="--i:1">The sign-in or consent request was invalid or expired.</p>
     <p class="note stagger" style="--i:2">请关闭此页面，回到发起连接的应用（ChatGPT / Gemini 等）重新发起连接。<br>Close this page and start the connection again from the application.</p>`});
@@ -573,9 +573,9 @@ function sendUnexpected(res) {
 function connectPage(nonce) {
   const copyScript = `(function(){document.querySelectorAll('.copy-btn').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-copy')||'';var done=function(){var old=b.textContent;b.textContent='Copied';b.classList.add('copied');setTimeout(function(){b.textContent=old;b.classList.remove('copied');},1600);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){});}});});})();`;
   const row = (i, tick, title, value, copy) => `<div class="scope" style="--i:${i}"><span class="tick">${tick}</span><div><b>${title}</b><span>${value}</span></div>${copy ? `<button class="copy-btn" type="button" data-copy="${copy}">Copy</button>` : ''}</div>`;
-  return htmlPage({title: 'Connect AI apps · Meadeo MCP', wide: true, nonce, extraScript: copyScript, body: `
+  return htmlPage({title: 'Connect AI apps · Meadeo Remote', wide: true, nonce, extraScript: copyScript, body: `
     <span class="eyebrow stagger" style="--i:0">Universal remote MCP</span>
-    <h1 class="hero stagger" style="--i:1">Connect <em>Meadeo MCP</em></h1>
+    <h1 class="hero stagger" style="--i:1">Connect <em>Meadeo Remote</em></h1>
     <p class="sub stagger" style="--i:2">One remote MCP endpoint for any AI client that supports OAuth 2.1. With Dynamic Client Registration, no callback or Client ID setup is required on the server.</p>
     <div class="section-title stagger" style="--i:3">Endpoints</div>
     <div class="scopes">
@@ -685,7 +685,7 @@ async function handleRequest(req, res) {
         const names = [['chatgpt.com', 'ChatGPT'], ['googleusercontent.com', 'Gemini'], ['claude.ai', 'Claude'],
           ['perplexity.ai', 'Perplexity'], ['kimi.ai', 'Kimi'], ['moonshot.cn', 'Kimi'],
           ['doubao.com', 'Doubao'], ['feishu.cn', 'Doubao'], ['mistral.ai', 'Le Chat'],
-          ['client.mcp.meadeo.com', 'Meadeo Client']];
+          ['client.mcp.meadeo.com', 'Meadeo Remote']];
         const match = names.find(([host]) => callback.hostname === host || callback.hostname.endsWith('.' + host));
         const base = match ? match[1] : callback.hostname;
         let clientName = '';
@@ -695,6 +695,7 @@ async function handleRequest(req, res) {
           if (typeof data.client_name === 'string') clientName = data.client_name.trim().slice(0, 80);
         } catch {}
         const loopback = ['127.0.0.1', 'localhost', '::1', '[::1]'].includes(callback.hostname);
+        if (loopback && clientName === 'Meadeo Client') clientName = 'Meadeo Remote';
         label = loopback ? (clientName || 'Local app')
           : clientName && clientName.toLowerCase() !== base.toLowerCase() && clientName !== callback.hostname
             ? `${base} (${callback.hostname}) · ${clientName}` : `${base} (custom app)`;

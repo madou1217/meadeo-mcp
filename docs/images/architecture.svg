@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 520" width="1160" height="520" role="img" aria-label="Meadeo Remote 架构示意图">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2563eb"/>
+      <stop offset="0.55" stop-color="#4f46e5"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7f9ff"/>
+      <stop offset="1" stop-color="#eef2ff"/>
+    </linearGradient>
+    <linearGradient id="server" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f2f5ff"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#2e3e8c" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#6b76f6"/>
+    </marker>
+    <marker id="arrowg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#0fae7a"/>
+    </marker>
+  </defs>
+  <style>
+    .t { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; }
+    .h { font-size: 17px; font-weight: 700; fill: #0a1026; }
+    .m { font-size: 19px; font-weight: 700; fill: #0a1026; }
+    .s { font-size: 13px; fill: #5b6789; }
+    .mono { font-family: 'SFMono-Regular', Consolas, Menlo, monospace; font-size: 12.5px; fill: #4f5bd5; }
+    .lbl { font-size: 12px; font-weight: 600; fill: #5b6789; }
+    .lbl-a { font-size: 12px; font-weight: 600; fill: #4f5bd5; }
+  </style>
+
+  <rect x="0" y="0" width="1160" height="520" rx="26" fill="url(#panel)"/>
+  <circle cx="1080" cy="52" r="120" fill="#8b5cf6" opacity="0.06"/>
+  <circle cx="70" cy="480" r="120" fill="#0ea5e9" opacity="0.07"/>
+
+  <text class="t lbl" x="48" y="38" letter-spacing="1.2">MEADEO REMOTE · 工作方式</text>
+
+  <!-- AI clients -->
+  <g filter="url(#shadow)">
+    <rect x="48" y="70" width="250" height="140" rx="18" fill="#ffffff" stroke="#dbe2fb" stroke-width="1.5"/>
+  </g>
+  <rect x="72" y="92" width="30" height="30" rx="9" fill="#eef1ff" stroke="#d7ddff"/>
+  <path d="M80 109.5 L87 102.5 L94 109.5" fill="none" stroke="#5661f5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M80 115.5 L87 108.5 L94 115.5" fill="none" stroke="#8b5cf6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+  <text class="t h" x="112" y="113">AI 客户端</text>
+  <text class="t s" x="72" y="150">ChatGPT · Claude</text>
+  <text class="t s" x="72" y="172">Gemini · Codex CLI</text>
+  <text class="t s" x="72" y="194">任意支持 MCP 的客户端</text>
+
+  <!-- Web client -->
+  <g filter="url(#shadow)">
+    <rect x="862" y="70" width="250" height="140" rx="18" fill="#ffffff" stroke="#dbe2fb" stroke-width="1.5"/>
+  </g>
+  <rect x="886" y="92" width="30" height="30" rx="9" fill="#f1ecff" stroke="#e2d9ff"/>
+  <rect x="893" y="99" width="16" height="12" rx="3" fill="none" stroke="#7c3aed" stroke-width="2"/>
+  <path d="M893 115 H909" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+  <text class="t h" x="926" y="113" style="font-size:16px">Meadeo Remote 客户端</text>
+  <text class="t s" x="886" y="150">在线：client.mcp.meadeo.com</text>
+  <text class="t s" x="886" y="172">本机：127.0.0.1:9610</text>
+  <text class="t s" x="886" y="194">设备 · 工作区 · 文件 · 工具</text>
+
+  <!-- Issuer -->
+  <g filter="url(#shadow)">
+    <rect x="48" y="320" width="250" height="150" rx="18" fill="#ffffff" stroke="#dbe2fb" stroke-width="1.5"/>
+  </g>
+  <rect x="72" y="342" width="30" height="30" rx="9" fill="#eef1ff" stroke="#d7ddff"/>
+  <rect x="80" y="352" width="14" height="11" rx="2.5" fill="none" stroke="#5661f5" stroke-width="2"/>
+  <path d="M83.5 352 V349.5 a3.5 3.5 0 0 1 7 0 V352" fill="none" stroke="#5661f5" stroke-width="2"/>
+  <text class="t h" x="112" y="363">登录与授权</text>
+  <text class="t mono" x="72" y="400">issuer.mcp.meadeo.com</text>
+  <text class="t s" x="72" y="424">Google · GitHub</text>
+  <text class="t s" x="72" y="446">Linux.do · Telegram</text>
+
+  <!-- Device -->
+  <g filter="url(#shadow)">
+    <rect x="862" y="320" width="250" height="150" rx="18" fill="#ffffff" stroke="#dbe2fb" stroke-width="1.5"/>
+  </g>
+  <rect x="886" y="342" width="30" height="30" rx="9" fill="#e8f7f1" stroke="#cdeee0"/>
+  <rect x="893" y="349" width="16" height="11" rx="2" fill="none" stroke="#0fae7a" stroke-width="2"/>
+  <path d="M897 365 H905" stroke="#0fae7a" stroke-width="2" stroke-linecap="round"/>
+  <text class="t h" x="926" y="363">你的电脑</text>
+  <text class="t s" x="886" y="400">设备端主动出站连接</text>
+  <text class="t s" x="886" y="424">文件读写 · 目录浏览 · 命令</text>
+  <text class="t s" x="886" y="446">仅在授权工作区内操作</text>
+
+  <!-- Server -->
+  <g filter="url(#shadow)">
+    <rect x="430" y="110" width="300" height="310" rx="24" fill="url(#server)" stroke="#c7d2fe" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(554 142) scale(0.45)">
+    <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#g)"/>
+    <path d="M34 90V44c0-2.8 3.3-4.2 5.4-2.3L64 65.5 88.6 41.7C90.7 39.8 94 41.2 94 44v46" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="34" cy="90" r="5.6" fill="#ffffff"/>
+    <circle cx="94" cy="90" r="5.6" fill="#ffffff"/>
+    <circle cx="64" cy="65.5" r="5.2" fill="#e0e7ff"/>
+  </g>
+  <text class="t m" x="580" y="232" text-anchor="middle">Meadeo 服务端</text>
+  <text class="t mono" x="580" y="256" text-anchor="middle">mcp.meadeo.com/mcp</text>
+  <line x1="486" y1="278" x2="674" y2="278" stroke="#e1e7fb" stroke-width="1.5"/>
+  <circle cx="500" cy="306" r="3.5" fill="#5661f5"/>
+  <text class="t s" x="514" y="310">OAuth 2.1 鉴权与令牌校验</text>
+  <circle cx="500" cy="336" r="3.5" fill="#7c3aed"/>
+  <text class="t s" x="514" y="340">按设备与工作区派发请求</text>
+  <circle cx="500" cy="366" r="3.5" fill="#0ea5e9"/>
+  <text class="t s" x="514" y="370">撤销授权即刻生效</text>
+  <rect x="500" y="388" width="160" height="22" rx="11" fill="#eef1ff"/>
+  <text class="t mono" x="580" y="403" text-anchor="middle" style="font-size:11px">MCP · Streamable HTTP</text>
+
+  <!-- Arrows -->
+  <line x1="298" y1="140" x2="420" y2="140" stroke="#6b76f6" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <text class="t lbl-a" x="362" y="128" text-anchor="middle">MCP 请求</text>
+
+  <line x1="862" y1="140" x2="740" y2="140" stroke="#6b76f6" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <text class="t lbl-a" x="798" y="128" text-anchor="middle">登录后查看</text>
+
+  <line x1="298" y1="395" x2="420" y2="395" stroke="#6b76f6" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <text class="t lbl" x="362" y="383" text-anchor="middle">授权 / 令牌</text>
+
+  <line x1="862" y1="395" x2="740" y2="395" stroke="#0fae7a" stroke-width="2" stroke-linecap="round" marker-end="url(#arrowg)" marker-start="url(#arrowg)"/>
+  <text class="t lbl" x="798" y="383" text-anchor="middle">出站连接 · 下发调用</text>
+</svg>

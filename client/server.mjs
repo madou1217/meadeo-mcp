@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Meadeo client server: OAuth 2.1 (PKCE) login against the Meadeo issuer and a
-// small authenticated proxy to the Meadeo MCP endpoint. Zero dependencies.
+// small authenticated proxy to the Meadeo Remote endpoint. Zero dependencies.
 import { createServer } from 'node:http';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { promises as fs } from 'node:fs';
@@ -27,7 +27,7 @@ const COOKIE_NAME = 'meadeo_client_sid';
 const SCOPE = 'openid offline_access devices:read calls:read files:read files:write process:exec';
 const PROTOCOL = '2026-07-28';
 const CLIENT_VERSION = '0.1.0';
-const CLIENT_NAME = 'Meadeo Client';
+const CLIENT_NAME = 'Meadeo Remote';
 
 const pending = new Map();
 const refreshInFlight = new Map();
@@ -580,7 +580,7 @@ const server = createServer(async function (req, res) {
 });
 
 server.listen(PORT, HOST, function () {
-  console.log('Meadeo Client running at http://' + HOST + ':' + PORT);
+  console.log('Meadeo Remote running at http://' + HOST + ':' + PORT);
   console.log('Data dir: ' + DATA_DIR);
   console.log('Redirect URI: ' + REDIRECT_URI);
 });

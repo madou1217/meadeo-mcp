@@ -5,7 +5,7 @@ build-backend = "uv_build"
 [project]
 name = "meadeo-mcp"
 version = "0.2.0a5"
-description = "Native Meadeo MCP server, Mac agent and OAuth clients"
+description = "Meadeo Remote: secure AI access to your computer files and terminal"
 requires-python = ">=3.13,<3.14"
 license = "MIT"
 license-files = ["LICENSE"]
