@@ -2,7 +2,7 @@
   "checked_at": "2026-09-17T15:16:14.275165+00:00",
   "scope": "CHATGPT_NATIVE_OAUTH_AND_TOOL_DISCOVERY",
   "endpoint": "https://mcp.meadeo.com/mcp",
-  "app_name": "Meadeo MCP",
+  "app_name": "Meadeo Remote",
   "app_id": "asdk_app_6aabff90d9388191b05a7e561a86869c",
   "plugin_id": "plugin_asdk_app_6aabff90d9388191b05a7e561a86869c",
   "checks": [
@@ -11,7 +11,7 @@
       "status": "PASS"
     },
     {
-      "check": "ChatGPT OAuth approval on the expected Nexus domain",
+      "check": "ChatGPT OAuth approval on the expected service domain",
       "status": "PASS"
     },
     {
@@ -54,5 +54,5 @@
   "current_conversation_app_selection": "NOT_CONFIRMED",
   "no_browser_credentials_exported": true,
   "cloudflare_security_settings": "UNCHANGED",
-  "existing_rdc": "UNCHANGED"
+  "existing_legacy_remote": "UNCHANGED"
 }

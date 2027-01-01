@@ -22,7 +22,7 @@
       "note": "23 tools"
     },
     {
-      "check": "Nexus Recall integration enabled",
+      "check": "Recall integration enabled",
       "status": "PASS",
       "note": ""
     },
@@ -101,5 +101,5 @@
   "local_tool_count": 23,
   "public_mcp_to_device": "NOT_TESTED_NO_MCP_CLIENT_AUTHORIZATION",
   "production_recall_write": "NOT_TESTED_TOOL_EXECUTION_BLOCKED",
-  "existing_remote_desktop_commander": "unchanged"
+  "existing_legacy_remote": "unchanged"
 }

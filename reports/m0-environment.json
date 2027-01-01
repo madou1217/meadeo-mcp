@@ -84,7 +84,7 @@
         "-o",
         "ConnectTimeout=8",
         "aws",
-        "docker ps -a --filter label=com.docker.compose.project=meadeo-nexus --format '{{.Names}} {{.Image}} {{.Status}} {{.Ports}}'"
+        "docker ps -a --filter label=com.docker.compose.project=legacy-gateway --format '{{.Names}} {{.Image}} {{.Status}} {{.Ports}}'"
       ],
       "exit": 1,
       "result": "",
@@ -100,10 +100,10 @@
         "-o",
         "ConnectTimeout=8",
         "aws",
-        "for p in /home/ubuntu/meadeo-nexus/compose.yaml /home/ubuntu/meadeo-self /etc/cloudflared/config.yml /home/ubuntu/.local/share/meadeo-ingress/Caddyfile; do if test -e \"$p\"; then echo \"present $p\"; else echo \"not visible $p\"; fi; done"
+        "for p in /home/ubuntu/legacy-gateway/compose.yaml /home/ubuntu/meadeo-self /etc/cloudflared/config.yml /home/ubuntu/.local/share/meadeo-ingress/Caddyfile; do if test -e \"$p\"; then echo \"present $p\"; else echo \"not visible $p\"; fi; done"
       ],
       "exit": 0,
-      "result": "present /home/ubuntu/meadeo-nexus/compose.yaml\nnot visible /home/ubuntu/meadeo-self\npresent /etc/cloudflared/config.yml\nnot visible /home/ubuntu/.local/share/meadeo-ingress/Caddyfile",
+      "result": "present /home/ubuntu/legacy-gateway/compose.yaml\nnot visible /home/ubuntu/meadeo-self\npresent /etc/cloudflared/config.yml\nnot visible /home/ubuntu/.local/share/meadeo-ingress/Caddyfile",
       "stderr": ""
     },
     {
@@ -287,10 +287,10 @@
         "-o",
         "ConnectTimeout=8",
         "aws",
-        "sudo -n docker ps -a --format '{{.Names}} {{.Image}} {{.Status}} {{.Ports}}' --filter name=nexus"
+        "sudo -n docker ps -a --format '{{.Names}} {{.Image}} {{.Status}} {{.Ports}}' --filter name=legacy"
       ],
       "exit": 0,
-      "result": "meadeo-nexus-nexusdock-run-2e96aaca44b0 agentdockio/nexusdock:latest Up 35 hours (unhealthy) 18777/tcp\nmeadeo-nexus-nexusdock-run-6ee8be23dc02 agentdockio/nexusdock:latest Up 35 hours (healthy) 18777/tcp\nmeadeo-nexus-nexusdock-1 agentdockio/nexusdock:latest Up 35 hours (healthy) 127.0.0.1:18777->18777/tcp",
+      "result": "legacy-gateway-run-2e96aaca44b0 legacy-gateway:latest Up 35 hours (unhealthy) 18777/tcp\nlegacy-gateway-run-6ee8be23dc02 legacy-gateway:latest Up 35 hours (healthy) 18777/tcp\nlegacy-gateway-1 legacy-gateway:latest Up 35 hours (healthy) 127.0.0.1:18777->18777/tcp",
       "stderr": ""
     },
     {

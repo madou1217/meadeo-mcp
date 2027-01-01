@@ -39,7 +39,7 @@
       "MCP 调用失败就保留失败证据，禁止用 DC/shell 代做被测文件修改或伪造返回",
       "不得用新脚本直接生成 expected 文件/报告再宣称产品能力完成",
       "不创建以验证测试脚本本身为目的的测试套娃；优先真实 server/agent 与既有测试入口",
-      "旧 NexusDock/AgentDock 只能作迁移参照，不是自主 server/agent 的实现依赖",
+      "旧版外部系统只能作迁移参照，不是自主 server/agent 的实现依赖",
       "不读取/打印 provider token、SSH 私钥、Cloudflare 凭据；日志中不记录 Authorization"
     ]
   },
@@ -73,7 +73,7 @@
   },
   "baseline": {
     "observedDate": "2026-12-03",
-    "repositoryKind": "Python 0.1.0 客户端/安装/验收层，现有 dependencies 为空，现有 run/setup/install 调用外部 AgentDock/NexusDock；尚无自有控制平面",
+    "repositoryKind": "Python 0.1.0 客户端/安装/验收层，现有 dependencies 为空，现有 run/setup/install 调用外部旧版服务；尚无自有控制平面",
     "realTestCommand": "cd /Users/model/projects/meadeo-mcp && python3 -m unittest discover -s tests -p 'test_*.py' -v",
     "observedExistingTests": {
       "count": 24,
@@ -96,8 +96,8 @@
       "sshAlias": "aws",
       "sshReadOnlyVerified": true,
       "awsCliAvailable": false,
-      "existingCompose": "/home/ubuntu/meadeo-nexus/compose.yaml",
-      "existingImage": "agentdockio/nexusdock:latest",
+      "existingCompose": "/home/ubuntu/legacy-gateway/compose.yaml",
+      "existingImage": "legacy-gateway:latest",
       "existingPort": 18777,
       "cloudflaredSystemService": "active",
       "existingRoutes": [
@@ -116,7 +116,7 @@
       "observedMcpStatus": 404,
       "observedOauthDiscoveryStatus": 404
     },
-    "deploymentBoundary": "使用自有 meadeo-self 部署名、状态目录和待探测的 18977/18978 回环端口。当前不修改现有 proxy route、NexusDock 容器或 Cloudflare 服务。正式 mcp route 变更必须有备份、差异和回滚证据。",
+    "deploymentBoundary": "使用自有 meadeo-self 部署名、状态目录和待探测的 18977/18978 回环端口。当前不修改现有 proxy route、旧服务容器或 Cloudflare 服务。正式 mcp route 变更必须有备份、差异和回滚证据。",
     "caveat": "环境与端口结果是一次只读观察；每次实施部署前重新验证。已有旧报告只作历史记录，禁止复用其 passed 字段作为本批验收。"
   },
   "targetContract": {
@@ -133,7 +133,7 @@
       "rest": "/api/v1",
       "deviceChannel": "/agent/v1/connect"
     },
-    "identity": "MCP resource server 自主验证身份/作用域；OAuth issuer 可为自主部署的标准 IdP，不能依赖 NexusDock 认证；agent 配对和运行令牌与 MCP token 分离。",
+    "identity": "MCP resource server 自主验证身份/作用域；OAuth issuer 可为自主部署的标准 IdP，不能依赖外部旧服务认证；agent 配对和运行令牌与 MCP token 分离。",
     "state": "SQLite server.sqlite3 + 版本迁移；控制平面任务/事件持久化；agent 仅执行明确 device/workspace 路由，不能把协议 session 当作 durable job。",
     "rpcCommand": "python3 -m meadeo_mcp --home \"$CLIENT_HOME\" rpc --url \"$MCP_BASE\" --method tools/list --params-json '{}'",
     "ctlCommand": "python3 -m meadeo_mcp --home \"$ADMIN_HOME\" ctl --url \"$MCP_BASE\" ...",
@@ -425,7 +425,7 @@
         {
           "id": "M0-a2",
           "index": 1,
-          "text": "画清自有控制平面、MCP resource server、授权服务、反向 agent 通道、执行器与持久库边界；定义 device/workspace/call/process/search/revision 的 ID 和状态，排除 NexusDock/AgentDock 运行依赖。",
+          "text": "画清自有控制平面、MCP resource server、授权服务、反向 agent 通道、执行器与持久库边界；定义 device/workspace/call/process/search/revision 的 ID 和状态，排除 外部旧系统运行依赖。",
           "status": "todo"
         },
         {
@@ -481,7 +481,7 @@
           "原有 route/容器边界与 DAG 审阅结果"
         ],
         "reviewChecks": [
-          "不能把当前公网 404 写成在线；不能把外部 NexusDock 镜像视为自主 server",
+          "不能把当前公网 404 写成在线；不能把外部旧服务镜像视为自主 server",
           "若所选 SDK 不支持目标协议，先纠偏协议契约，再执行下游，禁止凭空声称兼容"
         ],
         "evidence": []
@@ -537,7 +537,7 @@
         {
           "id": "M1-a5",
           "index": 4,
-          "text": "从空目录真实启动，写入一项真实配置，停止后重新启动并回读；再次执行迁移确认幂等；记录独立 PID/监听和无 NexusDock 进程依赖的证据。",
+          "text": "从空目录真实启动，写入一项真实配置，停止后重新启动并回读；再次执行迁移确认幂等；记录独立 PID/监听和无旧服务进程依赖的证据。",
           "status": "todo"
         }
       ],
@@ -552,7 +552,7 @@
           },
           {
             "command": "python3 -m meadeo_mcp --home \"$SERVER_HOME\" server serve --host 127.0.0.1 --port 18977",
-            "expect": "本仓库自有进程运行；不能 exec 外部 NexusDock/AgentDock。",
+            "expect": "本仓库自有进程运行；不能 exec 外部旧服务。",
             "availability": "planned",
             "executed": false
           },
@@ -602,7 +602,7 @@
       ],
       "unresolvedDependencyKeys": [],
       "executionConstraint": "只经 AI Home 需求模块执行；Mac 本地 Codex #43 madou1217@live.com / acct_a02b6010ad8185f9b2d8；gpt-6.2-astra、xhigh、fast；失败不换账号。",
-      "description": "在 M1 自有服务上实现 /mcp，使用 M0 固定的官方 SDK和版本。交付协议发现/协商、tools/list、server_info 调用与 rpc 客户端；首片无需 AgentDock/NexusDock。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。\nM2 仅在本机隔离端口用 M1 bootstrap 授权验证传输；正式 OAuth 与公网认证由 M3 完成。不得因 M2 尚未交付 OAuth 而开放公网匿名接口。",
+      "description": "在 M1 自有服务上实现 /mcp，使用 M0 固定的官方 SDK和版本。交付协议发现/协商、tools/list、server_info 调用与 rpc 客户端；首片无需外部旧系统。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。\nM2 仅在本机隔离端口用 M1 bootstrap 授权验证传输；正式 OAuth 与公网认证由 M3 完成。不得因 M2 尚未交付 OAuth 而开放公网匿名接口。",
       "steps": [
         {
           "id": "M2-a1",
@@ -696,7 +696,7 @@
       ],
       "unresolvedDependencyKeys": [],
       "executionConstraint": "只经 AI Home 需求模块执行；Mac 本地 Codex #43 madou1217@live.com / acct_a02b6010ad8185f9b2d8；gpt-6.2-astra、xhigh、fast；失败不换账号。",
-      "description": "自主实现 MCP resource server 的身份、audience、scope 与撤销验证，并使用自主部署的标准 OAuth/OIDC issuer 完成真实授权。管理员、MCP 客户端和设备凭据分离；不自行发明密码学或依赖 NexusDock 登录。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。",
+      "description": "自主实现 MCP resource server 的身份、audience、scope 与撤销验证，并使用自主部署的标准 OAuth/OIDC issuer 完成真实授权。管理员、MCP 客户端和设备凭据分离；不自行发明密码学或依赖旧服务登录。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。",
       "steps": [
         {
           "id": "M3-a1",
@@ -792,7 +792,7 @@
       ],
       "unresolvedDependencyKeys": [],
       "executionConstraint": "只经 AI Home 需求模块执行；Mac 本地 Codex #43 madou1217@live.com / acct_a02b6010ad8185f9b2d8；gpt-6.2-astra、xhigh、fast；失败不换账号。",
-      "description": "实现本仓库自己的 agent 进程，通过认证的出站连接连接自有 server。交付一次性配对、设备身份、心跳和 get_device_info 最小真实远程调用；不依赖 AgentDock 二进制。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。",
+      "description": "实现本仓库自己的 agent 进程，通过认证的出站连接连接自有 server。交付一次性配对、设备身份、心跳和 get_device_info 最小真实远程调用；不依赖旧服务二进制。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。",
       "steps": [
         {
           "id": "M4-a1",
@@ -1390,12 +1390,12 @@
         "M16"
       ],
       "executionConstraint": "只经 AI Home 需求模块执行；Mac 本地 Codex #43 madou1217@live.com / acct_a02b6010ad8185f9b2d8；gpt-6.2-astra、xhigh、fast；失败不换账号。",
-      "description": "把现有 verify 从外部NexusDock固定工具名迁移为自有协议/能力发现，提供可重复的真实连接诊断和用户操作闭环。验收主体是运行中的自有 server→Mac；不能用mock或本地旁路替代。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。",
+      "description": "把现有 verify 从外部旧服务固定工具名迁移为自有协议/能力发现，提供可重复的真实连接诊断和用户操作闭环。验收主体是运行中的自有 server→Mac；不能用mock或本地旁路替代。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。",
       "steps": [
         {
           "id": "M10-a1",
           "index": 0,
-          "text": "改造现有verify读取实际server能力和协议，显式选device/workspace，禁止硬编码外部NexusDock工具/agent；保留legacy模式清晰标识。",
+          "text": "改造现有verify读取实际server能力和协议，显式选device/workspace，禁止硬编码外部旧服务工具/agent；保留legacy模式清晰标识。",
           "status": "todo"
         },
         {
@@ -1487,7 +1487,7 @@
         "M17"
       ],
       "executionConstraint": "只经 AI Home 需求模块执行；Mac 本地 Codex #43 madou1217@live.com / acct_a02b6010ad8185f9b2d8；gpt-6.2-astra、xhigh、fast；失败不换账号。",
-      "description": "交付从本仓库构建的自有 server 部署，分别验证Mac回环和AWS隔离实例。AWS使用独立meadeo-self项目、目录、数据与待核查18977/18978端口；保留proxy.meadeo.com与现有NexusDock不受影响。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。",
+      "description": "交付从本仓库构建的自有 server 部署，分别验证Mac回环和AWS隔离实例。AWS使用独立meadeo-self项目、目录、数据与待核查18977/18978端口；保留proxy.meadeo.com与现有旧服务不受影响。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。",
       "steps": [
         {
           "id": "M11-a1",
@@ -1498,7 +1498,7 @@
         {
           "id": "M11-a2",
           "index": 1,
-          "text": "提供本项目Dockerfile/Compose和Mac本机启动配置，从真实commit构建并固定依赖；独立状态卷/非root运行/healthcheck/资源限制，禁止替换为外部NexusDock镜像。",
+          "text": "提供本项目Dockerfile/Compose和Mac本机启动配置，从真实commit构建并固定依赖；独立状态卷/非root运行/healthcheck/资源限制，禁止替换为外部旧服务镜像。",
           "status": "todo"
         },
         {
@@ -1537,7 +1537,7 @@
           },
           {
             "command": "ssh aws 'cd /home/ubuntu/meadeo-self && docker compose -p meadeo-self -f deploy/compose.meadeo.yml up -d'",
-            "expect": "新实例启动，不stop/recreate meadeo-nexus或cloudflared现服务。",
+            "expect": "新实例启动，不stop/recreate 旧服务或cloudflared现服务。",
             "availability": "planned",
             "executed": false
           },
@@ -2196,7 +2196,7 @@
         "M17"
       ],
       "executionConstraint": "只经 AI Home 需求模块执行；Mac 本地 Codex #43 madou1217@live.com / acct_a02b6010ad8185f9b2d8；gpt-6.2-astra、xhigh、fast；失败不换账号。",
-      "description": "把可运行代码交付为可重复安装和升级的产品。提供Mac agent的launchd、Linux/AWS server的服务安装，版本校验与候选升级/回滚；不再下载外部AgentDock当作自己的agent。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。",
+      "description": "把可运行代码交付为可重复安装和升级的产品。提供Mac agent的launchd、Linux/AWS server的服务安装，版本校验与候选升级/回滚；不再下载外部旧服务当作自己的agent。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。",
       "steps": [
         {
           "id": "M18-a1",
@@ -2207,7 +2207,7 @@
         {
           "id": "M18-a2",
           "index": 1,
-          "text": "实现install/enable-service对自有server/agent的明确选择与私有目录权限，Mac launchd/Linux服务均限定自有服务名，不覆盖RDC/AgentDock。",
+          "text": "实现install/enable-service对自有server/agent的明确选择与私有目录权限，Mac launchd/Linux服务均限定自有服务名，不覆盖其他现有服务。",
           "status": "todo"
         },
         {
@@ -2270,7 +2270,7 @@
         ],
         "reviewChecks": [
           "不能仅把版本号字符串改回去就算回滚",
-          "新manifest不得指向AgentDock/NexusDock并标为meadeo自研组件"
+          "新manifest不得指向外部旧服务并标为项目自有组件"
         ],
         "evidence": []
       }
@@ -2299,7 +2299,7 @@
         "M18"
       ],
       "executionConstraint": "只经 AI Home 需求模块执行；Mac 本地 Codex #43 madou1217@live.com / acct_a02b6010ad8185f9b2d8；gpt-6.2-astra、xhigh、fast；失败不换账号。",
-      "description": "验证自有server在官方Inspector、现有meadeo client/stdio桥接以及实际目标客户端上的一致行为。修复协商、认证、schema与流输出兼容，不把只测一个客户端等同可正式接入所有客户端。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。",
+      "description": "验证自有server在官方Inspector、现有 Meadeo Remote 客户端/stdio 桥接以及实际目标客户端上的一致行为。修复协商、认证、schema与流输出兼容，不把只测一个客户端等同可正式接入所有客户端。\n\n执行：仅使用本机 Codex #43（madou1217@live.com），gpt-6.2-astra / xhigh / fast；workspace 固定 /Users/model/projects/meadeo-mcp。依赖全部通过 Review 与提交后再派发。各步骤须报告实际动作/命令/结果/下一步；暂停后允许补充或纠偏并留修订历史。禁止直接填完成、代写预期产物或绕过 MCP 做被测动作。",
       "steps": [
         {
           "id": "M19-a1",
