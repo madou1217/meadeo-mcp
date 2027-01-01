@@ -93,6 +93,12 @@ test('line counting and code rendering handle blank lines, trailing newlines and
   const hundredLines = Array.from({ length: 100 }, function (_, i) { return 'line-' + i; }).join('\n');
   assert.match(renderCodeHtml(hundredLines), /--ln-w:5ch/);
   assert.equal(renderCodeHtml(''), '');
+
+  const crlf = renderCodeHtml('one\r\ntwo\r\n');
+  assert.equal((crlf.match(/class="code-line"/g) || []).length, 2);
+  assert.ok(crlf.includes('<span class="lc">one</span>'));
+  assert.ok(crlf.includes('<span class="lc">two</span>'));
+  assert.ok(!crlf.includes('\r'));
 });
 
 test('chunk info offers 32 KB batches and load-all only up to 256 KB', () => {

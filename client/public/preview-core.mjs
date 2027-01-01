@@ -64,7 +64,8 @@ export function renderCodeHtml(text) {
   if (lines.length > 1 && lines[lines.length - 1] === '') lines.pop();
   const width = Math.max(2, String(lines.length).length) + 2;
   return '<div class="code-lines" style="--ln-w:' + width + 'ch">' + lines.map(function (line, i) {
-    return '<div class="code-line"><span class="ln" aria-hidden="true">' + (i + 1) + '</span><span class="lc">' + (line === '' ? ' ' : escapeHtml(line)) + '</span></div>';
+    const visible = line.charAt(line.length - 1) === '\r' ? line.slice(0, -1) : line;
+    return '<div class="code-line"><span class="ln" aria-hidden="true">' + (i + 1) + '</span><span class="lc">' + (visible === '' ? ' ' : escapeHtml(visible)) + '</span></div>';
   }).join('') + '</div>';
 }
 
