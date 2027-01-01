@@ -56,6 +56,8 @@ Windows 设备端当前通过 WSL2 Linux 运行，一键安装脚本与说明见
 
 账号体系与外部登录（Google / GitHub / Linux.do / Telegram 及自定义 OIDC/OAuth2）见[账号与外部登录](docs/accounts-and-federation.md)。
 
+本机图形客户端（OAuth 登录 + 设备 / 工作区 / 文件 / 工具界面）见[本机客户端](docs/local-client.md)，启动：`./client/start.sh`（默认 http://127.0.0.1:9610）。
+
 启用 OAuth 的独立回环实例可处理 `2025-03-26` 和 `2025-11-25` 握手，原生 CLI 使用 `2026-07-28`。不同版本使用各自的请求格式。协议不匹配应停止排查，不通过改头重试或降级。默认只启动本机原生授权；如需核对受控预登记的客户端，见[授权部署](docs/M3-oauth.md#受控预登记)和[只读插件](deploy/chatgpt/README.md)。不要把已启动的本机实例暴露到公网。
 
 ## 交付边界

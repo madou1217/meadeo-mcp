@@ -1,0 +1,43 @@
+# Meadeo Client（本机客户端）
+
+本机运行的 Meadeo 图形客户端：通过 OAuth 2.1 + PKCE 登录 Meadeo issuer，登录后可查看在线设备、工作区、工作区文件与 MCP 工具。
+
+## 启动
+
+```bash
+cd meadeo-mcp
+./client/start.sh
+# 打开 http://127.0.0.1:9610
+```
+
+默认监听 `127.0.0.1:9610`（避免与本机 aih-server 的 9527/9528 冲突），会话与动态注册信息保存在 `~/.meadeo-client/`（0600）。
+
+环境变量：
+
+- `MEADEO_CLIENT_PORT`：监听端口，默认 `9610`
+- `MEADEO_CLIENT_HOME`：数据目录，默认 `~/.meadeo-client`
+- `MEADEO_ISSUER`：issuer 地址，默认 `https://issuer.mcp.meadeo.com`
+- `MEADEO_MCP_URL`：MCP 端点，默认 `https://mcp.meadeo.com/mcp`
+
+## 登录
+
+点击「使用 Meadeo 账号登录」→ 跳转 issuer 登录页（Google / GitHub / Linux.do / Telegram 或本地账号）→ 同意授权 → 回调 `http://127.0.0.1:9610/callback` → 本机保存令牌并进入客户端。
+
+- 首次启动自动向 issuer 的 `/reg` 动态注册 loopback 公共客户端（无 client secret）。
+- access token 过期前自动使用 refresh token 续期（轮换后的 refresh token 会写回本机会话）。
+- 账户页可查看身份、端点、Client ID 与权限范围；支持重新登录与退出登录（清除本机会话文件）。
+
+## 功能
+
+- **概览**：问候语、在线设备 / 工作区 / 工具数量、设备与工作区卡片、快速入口。
+- **设备**：设备在线状态、epoch、设备 ID 复制、事件上报能力。
+- **工作区**：工作区路径、权限、root 确认状态、更新时间。
+- **文件**：调用 `list_directory` 浏览工作区目录，调用 `read_file` 预览文本文件（前 8 KB），支持面包屑、返回上级与复制内容。
+- **工具**：列出当前账号可用的 MCP 工具并支持名称/描述搜索。
+- **账户**：账号资料、issuer / MCP 端点、Client ID、scope 与令牌到期时间。
+
+## 安全说明
+
+- 服务只监听回环地址 `127.0.0.1`；所有 MCP 调用由本机服务携带 Bearer token 转发，浏览器端不接触令牌。
+- 会话文件 `~/.meadeo-client/session.json` 权限为 0600；退出登录会删除该文件。
+- POST API 校验 Origin，仅接受来自本机客户端页面的请求。

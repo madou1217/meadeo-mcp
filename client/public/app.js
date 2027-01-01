@@ -1,0 +1,942 @@
+const app = document.getElementById('app');
+const toastStack = document.getElementById('toasts');
+
+const ICON = {
+  grid: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>',
+  monitor: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></svg>',
+  folder: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>',
+  file: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/></svg>',
+  tool: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-5.9 5.9L3.4 17.6a2 2 0 1 0 2.8 2.8l5.4-5.4a4.5 4.5 0 0 0 5.9-5.9l-2.8 2.8-2.2-.6-.6-2.2Z"/></svg>',
+  terminal: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 5 5-5 5M12 19h7"/></svg>',
+  user: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6"/></svg>',
+  refresh: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg>',
+  copy: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  check: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg>',
+  chevronRight: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
+  chevronLeft: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>',
+  arrowRight: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  search: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  logout: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>',
+  shield: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 7.6 7.5 9.5 4.3-1.9 7.5-4.9 7.5-9.5V6Z"/><path d="m9 12 2 2 4-4"/></svg>',
+  link: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 4.9"/><path d="M14 11a5 5 0 0 0-7.1 0l-2.4 2.4a5 5 0 0 0 7.1 7.1L13 19.1"/></svg>',
+  x: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  alert: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.6 17.4A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.6L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>',
+  sparkles: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/></svg>',
+  cpu: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>',
+  layers: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg>',
+  wifi: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg>',
+  clock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  lock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
+  info: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>'
+};
+
+const VIEW_META = {
+  overview: { eyebrow: 'OVERVIEW', title: '概览', sub: '查看设备、工作区与连接状态' },
+  devices: { eyebrow: 'DEVICES', title: '设备', sub: '已连接到 Meadeo 网络的设备' },
+  workspaces: { eyebrow: 'WORKSPACES', title: '工作区', sub: '已授权给当前会话的目录与权限' },
+  files: { eyebrow: 'FILES', title: '文件', sub: '浏览并预览工作区中的文件' },
+  tools: { eyebrow: 'TOOLS', title: '工具', sub: '当前账号可用的 MCP 工具' },
+  account: { eyebrow: 'ACCOUNT', title: '账户', sub: '登录身份、会话与端点信息' }
+};
+
+const state = {
+  session: null,
+  view: 'overview',
+  loading: { devices: true, workspaces: true, tools: true },
+  errors: {},
+  devices: [],
+  workspaces: [],
+  tools: [],
+  toolQuery: '',
+  files: { path: '.', entries: [], loading: false, error: null, preview: null, loaded: false }
+};
+
+function esc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+  });
+}
+
+function initials(name) {
+  const s = String(name || 'M').trim();
+  if (!s) return 'M';
+  const parts = s.split(/\s+/);
+  if (parts.length >= 2 && /^[A-Za-z]/.test(s)) return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  return s.slice(0, 1).toUpperCase();
+}
+
+function avatarHtml(acc, cls) {
+  const display = (acc && (acc.displayName || acc.username)) || 'Member';
+  const url = acc && acc.avatar;
+  if (url) return '<span class="' + cls + '"><img src="' + esc(url) + '" alt="" referrerpolicy="no-referrer"></span>';
+  return '<span class="' + cls + '">' + esc(initials(display)) + '</span>';
+}
+
+function toDate(value) {
+  if (value === null || value === undefined || value === '') return null;
+  if (typeof value === 'number') return new Date(value < 1e12 ? value * 1000 : value);
+  const s = String(value).trim();
+  if (/^\d+$/.test(s)) {
+    const n = Number(s);
+    return new Date(n < 1e12 ? n * 1000 : n);
+  }
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+function formatRelative(value) {
+  const d = toDate(value);
+  if (!d) return '—';
+  const diff = Date.now() - d.getTime();
+  const abs = Math.abs(diff);
+  const suffix = diff >= 0 ? '前' : '后';
+  if (abs < 45000) return '刚刚';
+  const mins = Math.round(abs / 60000);
+  if (mins < 60) return mins + ' 分钟' + suffix;
+  const hours = Math.round(mins / 60);
+  if (hours < 24) return hours + ' 小时' + suffix;
+  const days = Math.round(hours / 24);
+  if (days < 30) return days + ' 天' + suffix;
+  return d.toLocaleDateString('zh-CN', { year: 'numeric', month: 'short', day: 'numeric' });
+}
+
+function formatDate(value) {
+  const d = toDate(value);
+  if (!d) return '—';
+  return d.toLocaleString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
+}
+
+function shortId(id) {
+  const s = String(id || '');
+  if (!s) return '—';
+  return s.length > 14 ? s.slice(0, 8) + '…' + s.slice(-4) : s;
+}
+
+function formatBytes(n) {
+  const v = Number(n);
+  if (!Number.isFinite(v)) return '—';
+  if (v < 1024) return v + ' B';
+  if (v < 1024 * 1024) return (v / 1024).toFixed(1) + ' KB';
+  return (v / 1024 / 1024).toFixed(1) + ' MB';
+}
+
+function toast(message, type) {
+  type = type || 'info';
+  const el = document.createElement('div');
+  el.className = 'toast toast-' + type;
+  const ic = type === 'success' ? ICON.check : type === 'error' ? ICON.alert : ICON.info;
+  el.innerHTML = ic + '<span>' + esc(message) + '</span>';
+  toastStack.appendChild(el);
+  setTimeout(function () {
+    el.classList.add('leaving');
+    setTimeout(function () { el.remove(); }, 300);
+  }, 3200);
+}
+
+async function copyText(text, btn) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    if (btn) {
+      const old = btn.innerHTML;
+      btn.classList.add('copied');
+      btn.innerHTML = ICON.check + '<span>已复制</span>';
+      setTimeout(function () { btn.classList.remove('copied'); btn.innerHTML = old; }, 1500);
+    }
+  } catch (e) {
+    toast('复制失败，请手动复制', 'error');
+  }
+}
+
+async function apiMcp(method, params) {
+  const res = await fetch('/api/mcp', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ method: method, params: params || {} })
+  });
+  let data = null;
+  try { data = await res.json(); } catch (e) { data = null; }
+  if (!res.ok || !data || !data.ok) {
+    if (res.status === 401) {
+      state.session = { authenticated: false };
+      renderLogin();
+      toast('登录已过期，请重新登录', 'error');
+    }
+    const err = new Error((data && (data.message || data.error)) || '请求失败');
+    err.code = data && data.error;
+    throw err;
+  }
+  return data.result;
+}
+
+function unwrapTool(result) {
+  if (!result) return null;
+  if (result.structuredContent) return result.structuredContent;
+  const first = result.content && result.content[0];
+  if (first && typeof first.text === 'string') {
+    try { return JSON.parse(first.text); } catch (e) { return { text: first.text }; }
+  }
+  return result;
+}
+
+const WORKSPACE_TOOLS = new Set(['list_directory', 'get_file_info', 'read_file', 'read_multiple_files', 'create_directory', 'write_file', 'move_file', 'edit_block', 'start_search', 'list_searches', 'get_more_search_results', 'stop_search', 'start_process', 'read_process_output', 'interact_with_process', 'list_sessions', 'list_processes', 'kill_process']);
+
+async function ensureTarget() {
+  if (state.workspaces && state.workspaces.length) return state.workspaces[0];
+  try {
+    const d = await callTool('list_workspaces', {});
+    if (d && Array.isArray(d.workspaces) && d.workspaces.length) { state.workspaces = d.workspaces; return d.workspaces[0]; }
+  } catch (e) {}
+  return null;
+}
+
+async function callTool(name, args) {
+  let finalArgs = args || {};
+  if (WORKSPACE_TOOLS.has(name) && (!finalArgs.deviceId || !finalArgs.workspaceId)) {
+    const ws = await ensureTarget();
+    finalArgs = Object.assign({}, finalArgs);
+    if (ws) {
+      if (!finalArgs.deviceId) finalArgs.deviceId = ws.deviceId;
+      if (!finalArgs.workspaceId) finalArgs.workspaceId = ws.workspaceId;
+    }
+    if (!finalArgs.deviceId && state.devices && state.devices[0]) finalArgs.deviceId = state.devices[0].deviceId;
+  }
+  const result = await apiMcp('tools/call', { name: name, arguments: finalArgs });
+  const data = unwrapTool(result);
+  if (result && result.isError) {
+    const err = new Error((data && (data.code || data.message)) || '工具调用失败');
+    err.code = data && data.code;
+    throw err;
+  }
+  if (data && typeof data === 'object' && data.code) {
+    const err = new Error(data.code);
+    err.code = data.code;
+    err.data = data;
+    throw err;
+  }
+  return data;
+}
+
+function renderLogin() {
+  document.title = '登录 · Meadeo';
+  app.innerHTML = `
+  <div class="bg-stage" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+  <div class="login-screen">
+    <div class="login-shell">
+      <div class="login-copy">
+        <div class="login-brand">
+          <span class="brand-mark"><img src="/logo.svg" alt="Meadeo"></span>
+          <span class="brand-text">Meadeo <em>Client</em></span>
+        </div>
+        <div class="eyebrow">Local control center</div>
+        <h1 class="login-title">让每一台设备，<br><em>随时触手可及。</em></h1>
+        <p class="login-sub">登录你的 Meadeo 账号，在一个安静、专注的界面里查看在线设备、工作区与可用工具。</p>
+        <a class="btn-primary btn-login" href="/api/login"><span>使用 Meadeo 账号登录</span>${ICON.arrowRight}</a>
+        <p class="login-providers">支持 Google · GitHub · Linux.do · Telegram 与本地账号</p>
+        <div class="login-features">
+          <span class="feature-chip">${ICON.monitor}<span>设备在线状态</span></span>
+          <span class="feature-chip">${ICON.folder}<span>工作区与文件</span></span>
+          <span class="feature-chip">${ICON.tool}<span>工具与进程</span></span>
+          <span class="feature-chip">${ICON.shield}<span>安全 OAuth 登录</span></span>
+        </div>
+        <p class="login-foot">OAuth 2.1 · PKCE S256 · 会话仅保存在本机</p>
+      </div>
+      <div class="login-preview" aria-hidden="true">
+        <div class="preview-glow"></div>
+        <div class="preview-card pc-device">
+          <div class="pc-head"><span class="dot online"></span><span>Meadeo Mac</span><span class="badge badge-green">在线</span></div>
+          <div class="pc-meta">device · 9251f2e0…</div>
+          <div class="pulse-line"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+        <div class="preview-card pc-workspace">
+          <div class="pc-label">Workspace</div>
+          <div class="pc-path">~/projects/feature/ai_home</div>
+          <div class="chips"><span class="perm-chip read">read</span><span class="perm-chip write">write</span><span class="perm-chip exec">exec</span></div>
+        </div>
+        <div class="preview-card pc-tools">
+          <div class="pc-label">Tools</div>
+          <div class="tool-pills"><span>list_directory</span><span>read_file</span><span>start_process</span><span>start_search</span></div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function navItem(view, label, ic) {
+  return '<button class="nav-item" data-view="' + view + '">' + ic + '<span>' + label + '</span></button>';
+}
+
+function renderShell() {
+  const acc = state.session.account || {};
+  const display = acc.displayName || acc.username || 'Member';
+  app.innerHTML = `
+  <div class="bg-stage" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <span class="brand-mark"><img src="/logo.svg" alt="Meadeo"></span>
+        <span class="brand-text">Meadeo <em>Client</em></span>
+      </div>
+      <nav class="nav" id="nav" aria-label="主导航">
+        <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
+        ${navItem('overview', '概览', ICON.grid)}
+        ${navItem('devices', '设备', ICON.monitor)}
+        ${navItem('workspaces', '工作区', ICON.folder)}
+        ${navItem('files', '文件', ICON.file)}
+        ${navItem('tools', '工具', ICON.tool)}
+        ${navItem('account', '账户', ICON.user)}
+      </nav>
+      <div class="side-foot">
+        <button class="account-chip" data-view="account" title="账户">
+          ${avatarHtml(acc, 'avatar')}
+          <span class="account-meta">
+            <span class="account-name">${esc(display)}</span>
+            <span class="account-user"><span class="dot online"></span>${esc(acc.username || 'member')}</span>
+          </span>
+        </button>
+      </div>
+    </aside>
+    <div class="main-wrap">
+      <header class="topbar">
+        <div>
+          <div class="top-eyebrow" id="page-eyebrow"></div>
+          <h1 class="top-title" id="page-title"></h1>
+          <p class="top-sub" id="page-sub"></p>
+        </div>
+        <div class="top-actions">
+          <span class="conn-pill" title="已连接到 Meadeo MCP"><span class="dot online"></span><span>已连接</span></span>
+          <button class="icon-btn" id="refresh-btn" title="刷新数据" aria-label="刷新数据">${ICON.refresh}</button>
+        </div>
+      </header>
+      <main class="view" id="view"></main>
+    </div>
+  </div>`;
+  app.querySelectorAll('.nav-item').forEach(function (btn) {
+    btn.addEventListener('click', function () { switchView(btn.getAttribute('data-view')); });
+  });
+  const chip = app.querySelector('.account-chip');
+  if (chip) chip.addEventListener('click', function () { switchView('account'); });
+  const refresh = document.getElementById('refresh-btn');
+  if (refresh) refresh.addEventListener('click', function () { refreshAll(); });
+  updateNavIndicator();
+  switchView('overview', true);
+}
+
+function updateNavIndicator() {
+  const active = app.querySelector('.nav-item.active');
+  const indicator = document.getElementById('nav-indicator');
+  const nav = document.getElementById('nav');
+  if (!active || !indicator || !nav) return;
+  if (window.innerWidth <= 860) { indicator.style.opacity = '0'; return; }
+  indicator.style.opacity = '1';
+  const navRect = nav.getBoundingClientRect();
+  const rect = active.getBoundingClientRect();
+  indicator.style.height = rect.height + 'px';
+  indicator.style.transform = 'translateY(' + (rect.top - navRect.top) + 'px)';
+}
+
+function switchView(view, initial) {
+  if (!state.session || !state.session.authenticated) return;
+  state.view = view;
+  app.querySelectorAll('.nav-item').forEach(function (b) {
+    b.classList.toggle('active', b.getAttribute('data-view') === view);
+  });
+  updateNavIndicator();
+  const meta = VIEW_META[view] || VIEW_META.overview;
+  document.title = meta.title + ' · Meadeo';
+  const te = document.getElementById('page-eyebrow');
+  const tt = document.getElementById('page-title');
+  const ts = document.getElementById('page-sub');
+  if (te) te.textContent = meta.eyebrow;
+  if (tt) {
+    tt.textContent = meta.title;
+    if (!initial) { tt.style.animation = 'none'; void tt.offsetWidth; tt.style.animation = ''; }
+  }
+  if (ts) ts.textContent = meta.sub || '';
+  renderCurrentView();
+  if (view === 'files' && !state.files.loaded) openDir('.');
+}
+
+function renderCurrentView() {
+  const viewEl = document.getElementById('view');
+  if (!viewEl) return;
+  const map = { overview: renderOverview, devices: renderDevices, workspaces: renderWorkspaces, files: renderFiles, tools: renderTools, account: renderAccount };
+  const fn = map[state.view] || renderOverview;
+  viewEl.innerHTML = fn();
+  afterRender(state.view);
+}
+
+function afterRender(view) {
+  animateCounters();
+  if (view === 'files') bindFiles();
+  if (view === 'tools') bindTools();
+  if (view === 'account') bindAccount();
+}
+
+function animateCounters() {
+  const els = app.querySelectorAll('[data-count]');
+  if (!els.length) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  els.forEach(function (el) {
+    const target = Number(el.getAttribute('data-count')) || 0;
+    if (reduce) { el.textContent = String(target); return; }
+    const start = performance.now();
+    const dur = 680;
+    function tick(now) {
+      const t = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = String(Math.round(target * eased));
+      if (t < 1) requestAnimationFrame(tick); else el.textContent = String(target);
+    }
+    requestAnimationFrame(tick);
+  });
+}
+
+function errorBox(message) {
+  return '<div class="error-box">' + ICON.alert + '<span>' + esc(message) + '</span></div>';
+}
+
+function emptyState(title, text) {
+  return '<div class="empty">' + ICON.info + '<div><div style="font-weight:700;color:var(--ink);margin-bottom:3px">' + esc(title) + '</div><div style="font-size:12px">' + esc(text) + '</div></div></div>';
+}
+
+function skeletonCards(n) {
+  let html = '<div class="card-grid">';
+  for (let i = 0; i < n; i++) {
+    html += '<div class="card" style="padding:18px 19px"><div style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="skeleton" style="width:38px;height:38px;border-radius:12px"></span><div style="flex:1"><div class="skeleton" style="width:52%;height:12px;margin-bottom:7px"></div><div class="skeleton" style="width:34%;height:10px"></div></div></div><div class="skeleton" style="height:10px;margin-bottom:8px"></div><div class="skeleton" style="width:74%;height:10px;margin-bottom:8px"></div><div class="skeleton" style="width:58%;height:10px"></div></div>';
+  }
+  html += '</div>';
+  return html;
+}
+
+function deviceCard(d, i, base) {
+  base = base || 0;
+  const online = d.status === 'online';
+  const id = d.deviceId || '';
+  return '<article class="card hover device-card stagger" style="--i:' + (base + i) + '">' +
+    '<div class="device-head">' +
+      '<span class="device-icon">' + ICON.monitor + '</span>' +
+      '<div style="min-width:0"><div class="device-name">' + esc(d.name || '未命名设备') + '</div><div class="device-sub">Device · epoch ' + esc(d.epoch == null ? '—' : d.epoch) + '</div></div>' +
+      '<span class="badge ' + (online ? 'badge-green' : 'badge-gray') + '"><span class="dot ' + (online ? 'online' : 'offline') + '"></span>' + (online ? '在线' : '离线') + '</span>' +
+    '</div>' +
+    '<div class="device-rows">' +
+      '<div class="device-row"><span>设备 ID</span><span class="val"><span class="mono">' + esc(shortId(id)) + '</span><button class="copy-btn" data-copy="' + esc(id) + '" title="复制设备 ID" aria-label="复制设备 ID">' + ICON.copy + '</button></span></div>' +
+      '<div class="device-row"><span>事件上报</span><span class="val">' + (d.agentEventTime ? '已启用' : '未启用') + '</span></div>' +
+      '<div class="device-row"><span>连接状态</span><span class="val">' + (online ? '实时在线' : '等待重连') + '</span></div>' +
+    '</div>' +
+  '</article>';
+}
+
+function workspaceCard(w, i, base) {
+  base = base || 0;
+  const perms = Array.isArray(w.permissions) ? w.permissions : String(w.permissions || '').split(',').filter(Boolean);
+  const path = w.requestedPath || w.path || w.canonicalRoot || '—';
+  const confirmed = w.rootStatus === 'confirmed';
+  return '<article class="card hover workspace-card stagger" style="--i:' + (base + i) + '">' +
+    '<div class="ws-label">' + ICON.folder + '<span>' + esc(w.label || '工作区') + '</span>' +
+      '<span class="badge ' + (confirmed ? 'badge-green' : 'badge-amber') + '" style="margin-left:auto">' + (confirmed ? '已确认' : esc(w.rootStatus || w.status || '待确认')) + '</span>' +
+    '</div>' +
+    '<div class="ws-path">' + esc(path) + '</div>' +
+    '<div class="ws-meta">' +
+      perms.map(function (p) { return '<span class="perm-chip ' + esc(p) + '">' + esc(p) + '</span>'; }).join('') +
+      (w.workspaceId ? '<span class="chip mono" style="font-size:10.5px">' + esc(shortId(w.workspaceId)) + '</span>' : '') +
+    '</div>' +
+    '<div class="device-rows" style="margin-top:12px">' +
+      '<div class="device-row"><span>设备</span><span class="val"><span class="mono">' + esc(shortId(w.deviceId)) + '</span></span></div>' +
+      '<div class="device-row"><span>更新时间</span><span class="val">' + formatRelative(w.updatedAt || w.registeredAt) + '</span></div>' +
+    '</div>' +
+  '</article>';
+}
+
+function renderOverview() {
+  const acc = (state.session && state.session.account) || {};
+  const display = acc.displayName || acc.username || 'Member';
+  const hour = new Date().getHours();
+  const greet = hour < 6 ? '夜深了' : hour < 12 ? '上午好' : hour < 18 ? '下午好' : '晚上好';
+  const loading = state.loading;
+  const errors = state.errors;
+  const devices = state.devices;
+  const workspaces = state.workspaces;
+  const tools = state.tools;
+  const online = devices.filter(function (d) { return d.status === 'online'; }).length;
+  const devicesLoading = loading.devices && !devices.length;
+  const wsLoading = loading.workspaces && !workspaces.length;
+  const toolsLoading = loading.tools && !tools.length;
+  const heroLine = devicesLoading ? '正在同步设备状态…' : (online > 0 ? '你的 Meadeo 网络运行正常，' + online + ' 台设备在线。' : '当前没有在线设备，请检查设备上的 agent。');
+  const statValue = function (value, isLoading, err) {
+    if (isLoading) return '<span class="skeleton" style="display:inline-block;width:42px;height:28px;vertical-align:middle"></span>';
+    if (err) return '—';
+    return '<span data-count="' + value + '">0</span>';
+  };
+  return `
+  <section class="card hero-card stagger" style="--i:0">
+    <div class="hero-copy">
+      <div class="eyebrow" style="margin-bottom:10px">Connected</div>
+      <h2 class="hero-greeting">${greet}，${esc(display)}</h2>
+      <p class="hero-sub">${esc(heroLine)}</p>
+    </div>
+    <div class="hero-orb">${ICON.sparkles}</div>
+  </section>
+
+  <section class="stat-grid">
+    <div class="card hover stat-card stagger" style="--i:1">
+      <div class="stat-top"><span class="stat-icon green">${ICON.wifi}</span><span class="badge badge-green">实时</span></div>
+      <div class="stat-value">${statValue(online, devicesLoading, errors.devices)}</div>
+      <div class="stat-label">在线设备</div>
+      <div class="stat-hint">${errors.devices ? '同步失败' : devicesLoading ? '加载中…' : '共 ' + devices.length + ' 台设备'}</div>
+    </div>
+    <div class="card hover stat-card stagger" style="--i:2">
+      <div class="stat-top"><span class="stat-icon violet">${ICON.layers}</span></div>
+      <div class="stat-value">${statValue(workspaces.length, wsLoading, errors.workspaces)}</div>
+      <div class="stat-label">工作区</div>
+      <div class="stat-hint">${errors.workspaces ? '同步失败' : wsLoading ? '加载中…' : '已授权当前会话'}</div>
+    </div>
+    <div class="card hover stat-card stagger" style="--i:3">
+      <div class="stat-top"><span class="stat-icon">${ICON.tool}</span></div>
+      <div class="stat-value">${statValue(tools.length, toolsLoading, errors.tools)}</div>
+      <div class="stat-label">可用工具</div>
+      <div class="stat-hint">${errors.tools ? '同步失败' : toolsLoading ? '加载中…' : 'MCP tools'}</div>
+    </div>
+    <div class="card hover stat-card stagger" style="--i:4">
+      <div class="stat-top"><span class="stat-icon sky">${ICON.shield}</span></div>
+      <div class="stat-value" style="font-size:22px;letter-spacing:-.3px">已连接</div>
+      <div class="stat-label">会话状态</div>
+      <div class="stat-hint">OAuth 2.1 · 自动续期</div>
+    </div>
+  </section>
+
+  <div class="section-head stagger" style="--i:5">
+    <h3 class="section-title">设备 <span class="count">${devicesLoading ? '…' : devices.length}</span></h3>
+    <button class="section-link" data-goto="devices">查看全部 ${ICON.chevronRight}</button>
+  </div>
+  ${devicesLoading ? skeletonCards(2) : errors.devices && !devices.length ? errorBox(errors.devices) : devices.length ? '<div class="card-grid">' + devices.map(function (d, i) { return deviceCard(d, i, 6); }).join('') + '</div>' : emptyState('还没有设备', '在设备上安装 Meadeo agent 并完成配对后，会显示在这里。')}
+
+  <div class="section-head stagger" style="--i:7">
+    <h3 class="section-title">工作区 <span class="count">${wsLoading ? '…' : workspaces.length}</span></h3>
+    <button class="section-link" data-goto="workspaces">查看全部 ${ICON.chevronRight}</button>
+  </div>
+  ${wsLoading ? skeletonCards(1) : errors.workspaces && !workspaces.length ? errorBox(errors.workspaces) : workspaces.length ? '<div class="card-grid">' + workspaces.map(function (w, i) { return workspaceCard(w, i, 8); }).join('') + '</div>' : emptyState('还没有工作区', '确认设备上的工作区后，它会出现在这里。')}
+
+  <div class="section-head stagger" style="--i:10">
+    <h3 class="section-title">快速入口</h3>
+  </div>
+  <div class="quick-grid">
+    <button class="card hover quick-card stagger" style="--i:11" data-goto="files">
+      <span class="quick-icon">${ICON.file}</span>
+      <span><span class="quick-title" style="display:block">浏览文件</span><span class="quick-desc">在线预览工作区文件</span></span>
+      <span class="quick-arrow">${ICON.chevronRight}</span>
+    </button>
+    <button class="card hover quick-card stagger" style="--i:12" data-goto="tools">
+      <span class="quick-icon">${ICON.tool}</span>
+      <span><span class="quick-title" style="display:block">查看工具</span><span class="quick-desc">${tools.length || '全部'} 个 MCP 工具</span></span>
+      <span class="quick-arrow">${ICON.chevronRight}</span>
+    </button>
+    <button class="card hover quick-card stagger" style="--i:13" data-goto="account">
+      <span class="quick-icon">${ICON.user}</span>
+      <span><span class="quick-title" style="display:block">账户与会话</span><span class="quick-desc">登录身份与端点信息</span></span>
+      <span class="quick-arrow">${ICON.chevronRight}</span>
+    </button>
+  </div>`;
+}
+
+function renderDevices() {
+  const loading = state.loading.devices && !state.devices.length;
+  const err = state.errors.devices;
+  return `
+  <div class="section-head stagger" style="--i:0;margin-top:4px">
+    <h3 class="section-title">全部设备 <span class="count">${loading ? '…' : state.devices.length}</span></h3>
+    <span class="chip">${ICON.wifi}<span>${state.devices.filter(function (d) { return d.status === 'online'; }).length} 台在线</span></span>
+  </div>
+  ${loading ? skeletonCards(3) : err && !state.devices.length ? errorBox(err) : state.devices.length ? '<div class="card-grid">' + state.devices.map(function (d, i) { return deviceCard(d, i, 1); }).join('') + '</div>' : emptyState('还没有设备', '在设备上安装 Meadeo agent 并完成配对后，会显示在这里。')}`;
+}
+
+function renderWorkspaces() {
+  const loading = state.loading.workspaces && !state.workspaces.length;
+  const err = state.errors.workspaces;
+  return `
+  <div class="section-head stagger" style="--i:0;margin-top:4px">
+    <h3 class="section-title">已授权工作区 <span class="count">${loading ? '…' : state.workspaces.length}</span></h3>
+    <span class="chip">${ICON.lock}<span>受控访问</span></span>
+  </div>
+  ${loading ? skeletonCards(2) : err && !state.workspaces.length ? errorBox(err) : state.workspaces.length ? '<div class="card-grid">' + state.workspaces.map(function (w, i) { return workspaceCard(w, i, 1); }).join('') + '</div>' : emptyState('还没有工作区', '确认设备上的工作区后，它会出现在这里。')}`;
+}
+
+function parentPath(p) {
+  if (!p || p === '.') return '.';
+  const idx = p.lastIndexOf('/');
+  return idx < 0 ? '.' : p.slice(0, idx);
+}
+
+function renderFiles() {
+  const f = state.files;
+  const crumbs = [];
+  if (f.path === '.') {
+    crumbs.push({ label: '工作区根目录', path: '.', current: true });
+  } else {
+    crumbs.push({ label: '根目录', path: '.', current: false });
+    const parts = f.path.split('/');
+    let acc = '';
+    parts.forEach(function (p, idx) {
+      acc = acc ? acc + '/' + p : p;
+      crumbs.push({ label: p, path: acc, current: idx === parts.length - 1 });
+    });
+  }
+  const entries = f.entries.slice().sort(function (a, b) {
+    const ad = a.type === 'directory' ? 0 : 1;
+    const bd = b.type === 'directory' ? 0 : 1;
+    if (ad !== bd) return ad - bd;
+    return String(a.path).localeCompare(String(b.path));
+  });
+  let listHtml = '';
+  if (f.loading) {
+    listHtml = '<div class="file-list-skeleton"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>';
+  } else if (f.error) {
+    listHtml = '<div style="padding:14px 4px">' + errorBox(f.error) + '<button class="btn-secondary" id="files-retry" style="margin-top:12px;width:100%">重试</button></div>';
+  } else if (!entries.length) {
+    listHtml = emptyState('目录为空', '这个目录里还没有文件。');
+  } else {
+    listHtml = '<div class="file-list">' + entries.map(function (entry) {
+      const name = String(entry.path).split('/').pop();
+      const isDir = entry.type === 'directory';
+      const selected = f.preview && f.preview.path === entry.path ? ' selected' : '';
+      const attr = isDir ? 'data-dir' : 'data-file';
+      const typeText = isDir ? '文件夹' : entry.type === 'unavailable' ? '不可用' : '文件';
+      return '<button class="file-row' + selected + '" ' + attr + '="' + esc(entry.path) + '">' +
+        '<span class="file-icon' + (isDir ? ' dir' : '') + '">' + (isDir ? ICON.folder : ICON.file) + '</span>' +
+        '<span class="file-name">' + esc(name) + '</span>' +
+        '<span class="file-type">' + typeText + '</span>' +
+        (isDir ? '<span class="chev">' + ICON.chevronRight + '</span>' : '') +
+      '</button>';
+    }).join('') + '</div>';
+  }
+  let previewHtml = '';
+  const p = f.preview;
+  if (!p) {
+    previewHtml = '<div class="preview-empty">' + ICON.file + '<div><div style="font-weight:650;color:var(--muted);margin-bottom:3px">文件预览</div><div>从左侧选择一个文件查看内容</div></div></div>';
+  } else if (p.loading) {
+    previewHtml = '<div class="preview-head"><span class="preview-title">' + esc(String(p.path).split('/').pop()) + '</span></div><div class="preview-loading"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>';
+  } else if (p.error) {
+    previewHtml = '<div class="preview-head"><span class="preview-title">' + esc(String(p.path).split('/').pop()) + '</span><button class="preview-close" id="preview-close" aria-label="关闭预览">' + ICON.x + '</button></div><div style="padding-top:14px">' + errorBox(p.error) + '</div>';
+  } else {
+    const isText = p.encoding === 'utf-8' || p.contentType === 'text';
+    const body = isText
+      ? '<pre class="preview-pre">' + esc(p.content || '') + '</pre>'
+      : '<div class="preview-empty">' + ICON.file + '<div><div style="font-weight:650;color:var(--muted);margin-bottom:3px">二进制文件</div><div>暂不支持预览此类型的文件</div></div></div>';
+    previewHtml = '<div class="preview-head">' +
+        '<span class="preview-title">' + esc(String(p.path).split('/').pop()) + '</span>' +
+        (isText && p.content ? '<button class="copy-btn" id="preview-copy" title="复制内容">' + ICON.copy + '<span>复制</span></button>' : '') +
+        '<button class="preview-close" id="preview-close" aria-label="关闭预览">' + ICON.x + '</button>' +
+      '</div>' +
+      '<div class="preview-meta">' +
+        '<span class="badge badge-accent">' + (isText ? 'TEXT' : 'BINARY') + '</span>' +
+        '<span class="chip">' + esc(formatBytes(p.size)) + '</span>' +
+        (p.mode != null ? '<span class="chip mono">' + Number(p.mode).toString(8).padStart(3, '0') + '</span>' : '') +
+        (p.hasMore ? '<span class="badge badge-amber">已截取前 ' + esc(formatBytes(p.returnedBytes || 8192)) + '</span>' : '') +
+      '</div>' +
+      '<div class="preview-body">' + body + '</div>';
+  }
+  return `
+  <div class="files-layout">
+    <section class="card files-panel stagger" style="--i:0">
+      <div class="files-toolbar">
+        <button class="files-back" id="files-back" title="返回上级目录" aria-label="返回上级目录" ${f.path === '.' ? 'disabled' : ''}>${ICON.chevronLeft}</button>
+        <div class="breadcrumbs">
+          ${crumbs.map(function (c, i) { return (i ? '<span class="crumb-sep">' + ICON.chevronRight + '</span>' : '') + '<button class="crumb' + (c.current ? ' current' : '') + '" data-crumb="' + esc(c.path) + '">' + esc(c.label) + '</button>'; }).join('')}
+        </div>
+      </div>
+      ${listHtml}
+    </section>
+    <section class="card preview-panel stagger" style="--i:1">
+      ${previewHtml}
+    </section>
+  </div>`;
+}
+
+function bindFiles() {
+  const back = document.getElementById('files-back');
+  if (back) back.addEventListener('click', function () { openDir(parentPath(state.files.path)); });
+  app.querySelectorAll('.crumb').forEach(function (c) {
+    c.addEventListener('click', function () { openDir(c.getAttribute('data-crumb')); });
+  });
+  app.querySelectorAll('.file-row').forEach(function (row) {
+    row.addEventListener('click', function () {
+      if (row.hasAttribute('data-dir')) openDir(row.getAttribute('data-dir'));
+      else openFile(row.getAttribute('data-file'));
+    });
+  });
+  const close = document.getElementById('preview-close');
+  if (close) close.addEventListener('click', function () { state.files.preview = null; renderCurrentView(); });
+  const retry = document.getElementById('files-retry');
+  if (retry) retry.addEventListener('click', function () { openDir(state.files.path); });
+  const pcopy = document.getElementById('preview-copy');
+  if (pcopy) pcopy.addEventListener('click', function () {
+    const p = state.files.preview;
+    if (p && typeof p.content === 'string') copyText(p.content, pcopy);
+  });
+}
+
+async function openDir(path) {
+  const f = state.files;
+  f.path = path;
+  f.loading = true;
+  f.error = null;
+  f.entries = [];
+  f.preview = null;
+  f.loaded = true;
+  if (state.view === 'files') renderCurrentView();
+  try {
+    const data = await callTool('list_directory', { path: path });
+    f.entries = data && Array.isArray(data.entries) ? data.entries : [];
+  } catch (e) {
+    f.error = e.message || '读取目录失败';
+  }
+  f.loading = false;
+  if (state.view === 'files' && state.session && state.session.authenticated) renderCurrentView();
+}
+
+async function openFile(path) {
+  const f = state.files;
+  f.preview = { path: path, loading: true };
+  if (state.view === 'files') renderCurrentView();
+  try {
+    const data = await callTool('read_file', { path: path, length: 8192 });
+    f.preview = Object.assign({ path: (data && data.path) || path, loading: false }, data || {});
+  } catch (e) {
+    f.preview = { path: path, loading: false, error: e.message || '读取文件失败' };
+  }
+  if (state.view === 'files' && state.session && state.session.authenticated) renderCurrentView();
+}
+
+function toolCategory(name) {
+  if (/process|session|interact|kill/.test(name)) return 'exec';
+  if (/write|edit|move|create_directory/.test(name)) return 'write';
+  if (/search/.test(name)) return 'search';
+  return '';
+}
+
+function toolIcon(name) {
+  if (/search/.test(name)) return ICON.search;
+  if (/process|session|interact|kill/.test(name)) return ICON.terminal;
+  if (/device|profile|server_info/.test(name)) return ICON.monitor;
+  if (/directory|file/.test(name)) return ICON.file;
+  return ICON.tool;
+}
+
+function filteredTools() {
+  const q = state.toolQuery.trim().toLowerCase();
+  if (!q) return state.tools;
+  return state.tools.filter(function (t) {
+    return String(t.name || '').toLowerCase().indexOf(q) >= 0 || String(t.description || '').toLowerCase().indexOf(q) >= 0;
+  });
+}
+
+function toolsGridHtml(list) {
+  if (!list.length) return '<div class="empty" style="grid-column:1/-1">' + ICON.search + '<div><div style="font-weight:700;color:var(--ink);margin-bottom:3px">没有匹配的工具</div><div style="font-size:12px">换个关键词试试</div></div></div>';
+  return list.map(function (t, i) {
+    const cat = toolCategory(t.name || '');
+    const required = (t.inputSchema && Array.isArray(t.inputSchema.required)) ? t.inputSchema.required : [];
+    return '<article class="card hover tool-card stagger" style="--i:' + Math.min(i, 12) + '">' +
+      '<div class="tool-top"><span class="tool-icon ' + cat + '">' + toolIcon(t.name || '') + '</span><span class="tool-name">' + esc(t.name) + '</span></div>' +
+      '<p class="tool-desc">' + esc(t.description || '') + '</p>' +
+      (required.length ? '<div class="tool-args">' + required.map(function (a) { return '<span class="tool-arg">' + esc(a) + '</span>'; }).join('') + '</div>' : '') +
+    '</article>';
+  }).join('');
+}
+
+function renderTools() {
+  const loading = state.loading.tools && !state.tools.length;
+  const err = state.errors.tools;
+  const list = filteredTools();
+  let content = '';
+  if (loading) {
+    content = '<div class="tools-grid">' + [0, 1, 2, 3, 4, 5].map(function () { return '<div class="card" style="padding:16px"><div class="skeleton" style="width:40%;height:14px;margin-bottom:12px"></div><div class="skeleton" style="height:10px;margin-bottom:7px"></div><div class="skeleton" style="width:72%;height:10px"></div></div>'; }).join('') + '</div>';
+  } else if (err && !state.tools.length) {
+    content = errorBox(err);
+  } else {
+    content = '<div class="tools-grid" id="tools-grid">' + toolsGridHtml(list) + '</div>';
+  }
+  return `
+  <div class="tools-toolbar stagger" style="--i:0">
+    <div class="search-box">${ICON.search}<input id="tool-search" class="search-input" type="search" placeholder="搜索工具名称或描述…" value="${esc(state.toolQuery)}" autocomplete="off" spellcheck="false"></div>
+    <span class="chip" id="tool-count">${loading ? '…' : list.length + ' / ' + state.tools.length + ' 个工具'}</span>
+  </div>
+  ${content}`;
+}
+
+function bindTools() {
+  const inp = document.getElementById('tool-search');
+  if (!inp) return;
+  inp.addEventListener('input', function () {
+    state.toolQuery = inp.value;
+    const grid = document.getElementById('tools-grid');
+    const list = filteredTools();
+    if (grid) {
+      grid.innerHTML = toolsGridHtml(list);
+      grid.querySelectorAll('.stagger').forEach(function (el) { el.style.animation = 'none'; });
+    }
+    const count = document.getElementById('tool-count');
+    if (count) count.textContent = list.length + ' / ' + state.tools.length + ' 个工具';
+  });
+}
+
+function renderAccount() {
+  const acc = (state.session && state.session.account) || {};
+  const display = acc.displayName || acc.username || 'Member';
+  const scopes = String((state.session && state.session.scope) || '').split(' ').filter(Boolean);
+  const expires = toDate(state.session && state.session.expiresAt);
+  const mins = expires ? Math.max(0, Math.round((expires.getTime() - Date.now()) / 60000)) : null;
+  return `
+  <div class="account-grid">
+    <section class="card profile-card stagger" style="--i:0">
+      <div class="profile-banner"></div>
+      <div class="profile-body">
+        ${avatarHtml(acc, 'profile-avatar')}
+        <div class="profile-name">${esc(display)}</div>
+        <div class="profile-email">${esc(acc.email || acc.username || '')}</div>
+        <div class="profile-fields">
+          <div class="field-row"><span class="field-label">用户名</span><span class="field-value">${esc(acc.username || '—')}</span></div>
+          <div class="field-row"><span class="field-label">邮箱</span><span class="field-value">${esc(acc.email || '—')}</span></div>
+          <div class="field-row"><span class="field-label">Subject</span><span class="field-value"><span class="mono">${esc(shortId(acc.sub))}</span><button class="copy-btn" data-copy="${esc(acc.sub || '')}">${ICON.copy}</button></span></div>
+          <div class="field-row"><span class="field-label">登录方式</span><span class="field-value"><span class="chip">${ICON.shield}<span>Google · GitHub · Linux.do · Telegram</span></span></span></div>
+        </div>
+      </div>
+    </section>
+    <section class="card session-card stagger" style="--i:1">
+      <div class="session-head">${ICON.link}<span>连接信息</span></div>
+      <div class="endpoint-row"><span class="k">Issuer</span><span class="v"><code>${esc(state.session.issuer)}</code><button class="copy-btn" data-copy="${esc(state.session.issuer)}">${ICON.copy}</button></span></div>
+      <div class="endpoint-row"><span class="k">MCP 端点</span><span class="v"><code>${esc(state.session.mcpUrl)}</code><button class="copy-btn" data-copy="${esc(state.session.mcpUrl)}">${ICON.copy}</button></span></div>
+      <div class="endpoint-row"><span class="k">Client ID</span><span class="v"><code>${esc(shortId(state.session.clientId))}</code><button class="copy-btn" data-copy="${esc(state.session.clientId || '')}">${ICON.copy}</button></span></div>
+      <div class="endpoint-row"><span class="k">访问令牌</span><span class="v"><span class="badge badge-green">${mins == null ? '有效' : '约 ' + mins + ' 分钟后到期'}</span></span></div>
+      <div class="scope-list">${scopes.map(function (s) { return '<span class="chip mono" style="font-size:10.5px">' + esc(s) + '</span>'; }).join('')}</div>
+      <p class="token-note">${ICON.lock} 会话令牌保存在本机，访问令牌过期时会自动使用 refresh token 续期。</p>
+      <div class="account-actions">
+        <a class="btn-secondary" href="/api/login">${ICON.refresh}<span>重新登录</span></a>
+        <button class="btn-danger" id="logout-btn">${ICON.logout}<span>退出登录</span></button>
+      </div>
+    </section>
+  </div>`;
+}
+
+function bindAccount() {
+  const btn = document.getElementById('logout-btn');
+  if (btn) btn.addEventListener('click', openLogoutModal);
+}
+
+function openLogoutModal() {
+  const existing = document.getElementById('modal-backdrop');
+  if (existing) existing.remove();
+  const wrap = document.createElement('div');
+  wrap.className = 'modal-backdrop';
+  wrap.id = 'modal-backdrop';
+  wrap.innerHTML = `
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-icon">${ICON.logout}</div>
+    <h3 class="modal-title" id="modal-title">退出登录？</h3>
+    <p class="modal-text">将清除本机保存的 Meadeo 会话令牌。你可以随时重新登录，设备与工作区不会受到影响。</p>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="modal-cancel">取消</button>
+      <button class="btn-danger" id="modal-confirm">退出登录</button>
+    </div>
+  </div>`;
+  document.body.appendChild(wrap);
+  function close() { wrap.remove(); }
+  wrap.addEventListener('click', function (e) { if (e.target === wrap) close(); });
+  wrap.querySelector('#modal-cancel').addEventListener('click', close);
+  wrap.querySelector('#modal-confirm').addEventListener('click', async function () {
+    try {
+      await fetch('/api/logout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+    } catch (e) {}
+    close();
+    state.session = { authenticated: false };
+    renderLogin();
+    toast('已退出登录', 'info');
+  });
+}
+
+async function loadData(isRefresh) {
+  state.loading = { devices: true, workspaces: true, tools: true };
+  state.errors = {};
+  if (!isRefresh) renderCurrentView();
+  const tasks = [
+    callTool('list_devices').then(function (d) {
+      state.devices = d && Array.isArray(d.devices) ? d.devices : [];
+    }).catch(function (e) { state.errors.devices = e.message; }).finally(function () { state.loading.devices = false; }),
+    callTool('list_workspaces').then(function (d) {
+      state.workspaces = d && Array.isArray(d.workspaces) ? d.workspaces : [];
+    }).catch(function (e) { state.errors.workspaces = e.message; }).finally(function () { state.loading.workspaces = false; }),
+    apiMcp('tools/list', {}).then(function (r) {
+      state.tools = r && Array.isArray(r.tools) ? r.tools : [];
+    }).catch(function (e) { state.errors.tools = e.message; }).finally(function () { state.loading.tools = false; })
+  ];
+  await Promise.allSettled(tasks);
+  if (!state.session || !state.session.authenticated) return;
+  renderCurrentView();
+  if (isRefresh) {
+    const err = state.errors.devices || state.errors.workspaces || state.errors.tools;
+    if (err) toast('刷新失败：' + err, 'error');
+    else toast('数据已刷新', 'success');
+  }
+}
+
+async function refreshAll() {
+  if (state.loading.devices && state.loading.workspaces && state.loading.tools) return;
+  const btn = document.getElementById('refresh-btn');
+  if (btn) btn.classList.add('spinning');
+  await loadData(true);
+  if (btn) btn.classList.remove('spinning');
+}
+
+app.addEventListener('click', function (e) {
+  const copyEl = e.target.closest('[data-copy]');
+  if (copyEl) {
+    e.preventDefault();
+    copyText(copyEl.getAttribute('data-copy') || '', copyEl);
+    return;
+  }
+  const goEl = e.target.closest('[data-goto]');
+  if (goEl) {
+    switchView(goEl.getAttribute('data-goto'));
+  }
+});
+
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') {
+    const modal = document.getElementById('modal-backdrop');
+    if (modal) modal.remove();
+  }
+});
+
+window.addEventListener('resize', updateNavIndicator);
+
+async function boot() {
+  const params = new URLSearchParams(location.search);
+  const welcome = params.get('welcome');
+  const loginError = params.get('login_error');
+  if (welcome || loginError) history.replaceState({}, '', '/');
+  try {
+    const res = await fetch('/api/session');
+    state.session = await res.json();
+  } catch (e) {
+    state.session = { authenticated: false };
+  }
+  if (state.session && state.session.authenticated) {
+    renderShell();
+    loadData(false);
+    if (welcome) setTimeout(function () { toast('登录成功，欢迎回来', 'success'); }, 350);
+  } else {
+    renderLogin();
+    if (loginError) setTimeout(function () { toast('登录失败：' + loginError, 'error'); }, 350);
+  }
+}
+
+boot();
