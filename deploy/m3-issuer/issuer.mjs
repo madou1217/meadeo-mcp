@@ -217,53 +217,90 @@ function htmlSafe(input) {
   return '';
 }
 const pageCss = `
-:root{color-scheme:light dark;--bg:#f4f6fb;--card:#fff;--text:#101828;--muted:#667085;--line:#e4e7ec;--accent:#2563eb;--accent-hover:#1d4ed8;--chip:#f2f4f7;--shadow:0 18px 50px rgba(16,24,40,.12)}
-@media(prefers-color-scheme:dark){:root{--bg:#0b0f19;--card:#111827;--text:#f9fafb;--muted:#9ca3af;--line:#1f2937;--accent:#3b82f6;--accent-hover:#60a5fa;--chip:#1f2937;--shadow:0 18px 50px rgba(0,0,0,.35)}}
+:root{color-scheme:light dark;--bg:#060a16;--bg-2:#0b1226;--surface:rgba(15,22,44,.66);--surface-2:rgba(22,31,60,.55);--text:#f2f5ff;--muted:#96a2c4;--faint:#6c7899;--line:rgba(146,162,220,.16);--line-strong:rgba(146,162,220,.32);--accent:#7c8cff;--accent-2:#8b5cf6;--accent-3:#22d3ee;--chip:rgba(146,162,220,.09);--danger:#ff7a88;--success:#34d399;--shadow:0 32px 90px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.06) inset;--ease:cubic-bezier(.22,1,.36,1)}
+@media(prefers-color-scheme:light){:root{--bg:#eef1ff;--bg-2:#f7f8ff;--surface:rgba(255,255,255,.76);--surface-2:rgba(244,246,255,.72);--text:#0c1226;--muted:#5a6686;--faint:#8893b2;--line:rgba(20,35,90,.10);--line-strong:rgba(20,35,90,.20);--chip:rgba(20,35,90,.055);--shadow:0 32px 90px rgba(45,60,130,.18),0 1px 0 rgba(255,255,255,.9) inset}}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(1200px 600px at 50% -10%,rgba(59,130,246,.18),transparent 60%),var(--bg);color:var(--text);display:flex;align-items:center;justify-content:center;padding:24px;min-height:100vh}
-.card{width:100%;max-width:430px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 30px 26px;box-shadow:var(--shadow)}
-.card.wide{max-width:760px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px;margin-bottom:20px;font-size:15px}
-.logo{width:36px;height:36px;border-radius:10px;display:inline-flex;flex:none;overflow:hidden;background:#2563eb}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);background:var(--bg);display:flex;align-items:center;justify-content:center;padding:28px 20px;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(1200px 700px at 50% -15%,rgba(88,101,242,.28),transparent 62%),radial-gradient(900px 600px at 100% 110%,rgba(124,58,237,.18),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg-2))}
+.bg .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55;will-change:transform;animation:drift 22s var(--ease) infinite alternate}
+.orb.o1{width:520px;height:520px;left:-140px;top:-160px;background:radial-gradient(circle at 30% 30%,#4f6bff,transparent 70%)}
+.orb.o2{width:460px;height:460px;right:-120px;top:10%;background:radial-gradient(circle at 40% 40%,#8b5cf6,transparent 70%);animation-delay:-7s}
+.orb.o3{width:560px;height:560px;left:30%;bottom:-280px;background:radial-gradient(circle at 50% 50%,#0ea5e9,transparent 70%);animation-delay:-13s;opacity:.38}
+.bg .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(148,163,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,255,.06) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 30%,transparent 75%)}
+@media(prefers-color-scheme:light){.bg .orb{opacity:.4}.bg .grid{background-image:linear-gradient(rgba(60,80,180,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(60,80,180,.05) 1px,transparent 1px)}}
+@keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(40px,-30px,0) scale(1.08)}100%{transform:translate3d(-30px,36px,0) scale(.96)}}
+.shell{width:100%;max-width:440px;display:flex;flex-direction:column;align-items:stretch}
+.shell.wide{max-width:800px}
+.card{width:100%;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:32px 32px 28px;box-shadow:var(--shadow);backdrop-filter:blur(26px) saturate(140%);-webkit-backdrop-filter:blur(26px) saturate(140%);animation:cardIn .7s var(--ease) both;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,0) 32%,rgba(124,140,255,.25) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.7}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.2px;margin:0 auto 24px;font-size:15px;justify-content:center}
+.logo{width:42px;height:42px;border-radius:13px;display:inline-flex;flex:none;overflow:hidden;background:#2563eb;box-shadow:0 10px 28px rgba(99,102,241,.45);animation:logoGlow 4s ease-in-out infinite}
 .logo img{width:100%;height:100%;display:block}
-h1{font-size:22px;line-height:1.3;margin:0 0 8px;font-weight:700;letter-spacing:-.2px}
-.sub{margin:0 0 20px;color:var(--muted);font-size:14px;line-height:1.55}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:var(--chip);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere;word-break:normal}
-label{display:block;font-size:13px;font-weight:600;margin:0 0 14px}
-input{display:block;width:100%;margin-top:6px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--text);font-size:15px;outline:none;transition:border-color .15s,box-shadow .15s}
-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.18)}
-button{width:100%;margin-top:4px;padding:12px 14px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:15px;font-weight:600;cursor:pointer;transition:background .15s}
-button:hover{background:var(--accent-hover)}
-button:disabled{opacity:.72;cursor:progress}
+@keyframes logoGlow{0%,100%{box-shadow:0 10px 26px rgba(99,102,241,.38)}50%{box-shadow:0 12px 34px rgba(124,58,237,.6)}}
+.brand b{font-weight:750;font-size:16px;letter-spacing:.3px}
+.brand b span{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:25px;line-height:1.22;margin:0 0 9px;font-weight:750;letter-spacing:-.5px;text-wrap:balance}
+.sub{margin:0 0 22px;color:var(--muted);font-size:14.5px;line-height:1.6}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:var(--chip);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere;word-break:normal;border:1px solid var(--line)}
+label{display:block;font-size:12.5px;font-weight:650;margin:0 0 14px;color:var(--muted);letter-spacing:.15px}
+input{display:block;width:100%;margin-top:7px;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--text);font-size:15px;outline:none;transition:border-color .2s,box-shadow .2s,background .2s;-webkit-appearance:none}
+input:focus{border-color:var(--accent);background:var(--surface-2);box-shadow:0 0 0 4px rgba(124,140,255,.2)}
+input::placeholder{color:var(--faint)}
+button{width:100%;margin-top:6px;padding:13px 16px;border:0;border-radius:12px;background:linear-gradient(135deg,#5b6cff,#7c5cff 55%,#9a5cff);color:#fff;font-size:15px;font-weight:650;letter-spacing:.15px;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s var(--ease),box-shadow .25s,filter .2s;-webkit-tap-highlight-color:transparent}
+button:hover{filter:brightness(1.06);box-shadow:0 12px 30px rgba(99,102,241,.4);transform:translateY(-1px)}
+button:active{transform:translateY(0) scale(.985)}
+button:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(124,140,255,.35)}
+button:disabled{opacity:.75;cursor:progress;transform:none;box-shadow:none}
 button.busy::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;vertical-align:-2px;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.scopes{display:flex;flex-direction:column;gap:8px;margin:0 0 18px}
-.scope{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--chip)}
-.scope .tick{color:var(--accent);font-weight:800;line-height:1.35;flex:none}
-.scope>div{min-width:0}
-.scope b{display:block;font-size:13.5px}
-.scope span{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.45}
-.note{font-size:12px;color:var(--muted);margin:0 0 16px;line-height:1.5}
-.foot{margin:18px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
-.errbox{background:var(--chip);border-radius:10px;padding:12px 14px;font-size:12px;color:var(--muted);word-break:break-word;margin-top:16px;line-height:1.6}
-.errbox strong{color:var(--text)}
-.btnlink{display:block;width:100%;margin-top:16px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--text);font-size:14px;font-weight:600;text-align:center;text-decoration:none}
-.providers{display:flex;flex-direction:column;gap:8px;margin:0 0 16px}
-.provider{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}
-.provider:hover{background:var(--chip);border-color:var(--muted)}
-.provider-icon{display:inline-flex;width:20px;height:20px;align-items:center;justify-content:center;flex:none;font-size:14px;font-weight:800}
+.providers{display:flex;flex-direction:column;gap:9px;margin:0 0 18px}
+.provider{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--text);font-size:14px;font-weight:650;text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),border-color .2s,background .2s,box-shadow .25s}
+.provider:hover{transform:translateY(-1.5px);border-color:var(--line-strong);background:var(--surface);box-shadow:0 10px 26px rgba(0,0,0,.22)}
+.provider:active{transform:scale(.985)}
+.provider-icon{display:inline-flex;width:20px;height:20px;align-items:center;justify-content:center;flex:none;font-size:14px;font-weight:800;transition:transform .25s var(--ease)}
+.provider:hover .provider-icon{transform:scale(1.12) rotate(-3deg)}
 .provider-icon svg{width:18px;height:18px;display:block}
-.divider{display:flex;align-items:center;gap:10px;margin:4px 0 16px;color:var(--muted);font-size:12px}
-.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
-.error-line{font-size:13px;color:#b42318;background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:0 0 14px;line-height:1.45}
-@media(prefers-color-scheme:dark){.error-line{color:#fda29b}}
-.signed-in{font-size:12px;color:var(--muted);margin:-10px 0 16px}
-@media(max-width:560px){body{padding:14px 12px;align-items:flex-start}.card{padding:22px 18px 20px;border-radius:16px}.card.wide{max-width:100%}.brand{margin-bottom:16px}h1{font-size:20px}.sub{font-size:13.5px;margin-bottom:16px}.scopes{gap:7px;margin-bottom:14px}.scope{padding:9px 10px;gap:8px}code{font-size:12px;padding:2px 5px}.note{font-size:12px}}
+.divider{display:flex;align-items:center;gap:12px;margin:6px 0 18px;color:var(--faint);font-size:11.5px;letter-spacing:.4px;text-transform:uppercase}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+.error-line{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--danger);background:rgba(255,122,136,.1);border:1px solid rgba(255,122,136,.28);border-radius:12px;padding:10px 12px;margin:0 0 16px;line-height:1.5;animation:shake .45s var(--ease)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}55%{transform:translateX(4px)}80%{transform:translateX(-2px)}}
+.scopes{display:flex;flex-direction:column;gap:8px;margin:0 0 20px}
+.scope{display:flex;gap:11px;align-items:flex-start;padding:11px 13px;border:1px solid var(--line);border-radius:13px;background:var(--chip);transition:border-color .2s,transform .2s var(--ease),background .2s;animation:rise .55s var(--ease) both;animation-delay:calc(var(--i,0)*55ms + 120ms)}
+.scope:hover{border-color:var(--line-strong);transform:translateX(2px)}
+.scope .tick{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex:none;border-radius:50%;background:linear-gradient(135deg,rgba(124,140,255,.25),rgba(139,92,246,.25));color:var(--accent);font-weight:800;font-size:12px;line-height:1;border:1px solid rgba(124,140,255,.35)}
+.scope>div{min-width:0}
+.scope b{display:block;font-size:13.5px;font-weight:650}
+.scope span{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.45}
+.note{font-size:12.5px;color:var(--muted);margin:0 0 18px;line-height:1.6}
+.foot{margin:18px 0 0;font-size:12px;color:var(--faint);line-height:1.55;text-align:center}
+.page-foot{margin:18px 0 0;text-align:center;font-size:11.5px;color:var(--faint);letter-spacing:.3px}
+.signed-in{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin:-8px 0 18px;padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:var(--chip)}
+.signed-in::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--success);box-shadow:0 0 0 3px rgba(52,211,153,.18);animation:pulse 2.4s ease-in-out infinite}
+.signed-in strong{color:var(--text);font-weight:650}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(52,211,153,.18)}50%{box-shadow:0 0 0 6px rgba(52,211,153,.06)}}
+.errbox{background:var(--chip);border:1px solid var(--line);border-radius:13px;padding:12px 14px;font-size:12px;color:var(--muted);word-break:break-word;margin-top:16px;line-height:1.65;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.errbox strong{color:var(--text);font-weight:650}
+.card.error{--line:rgba(255,122,136,.22)}
+.card.error h1{background:linear-gradient(90deg,#ff8a95,#ffb199);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btnlink{display:block;width:100%;margin-top:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--text);font-size:14px;font-weight:650;text-align:center;text-decoration:none;transition:border-color .2s,background .2s}
+.btnlink:hover{border-color:var(--line-strong);background:var(--chip)}
+.hero{font-size:30px;letter-spacing:-.8px;line-height:1.15;margin:0 0 10px;font-weight:780}
+.hero em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent-2) 55%,var(--accent-3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:650;letter-spacing:.9px;text-transform:uppercase;color:var(--accent);background:rgba(124,140,255,.12);border:1px solid rgba(124,140,255,.25);border-radius:999px;padding:5px 11px;margin:0 0 16px}
+.section-title{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--faint);margin:22px 0 10px}
+.copy-btn{margin:0 0 0 auto;width:auto;padding:5px 9px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:11px;font-weight:650;cursor:pointer;flex:none;transition:all .2s}
+.copy-btn:hover{color:var(--text);border-color:var(--line-strong);background:var(--chip);box-shadow:none;transform:none;filter:none}
+.copy-btn.copied{color:var(--success);border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.1)}
+.stagger{animation:rise .6s var(--ease) both;animation-delay:calc(var(--i,0)*65ms)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}}
+@media(max-width:560px){body{padding:16px 12px;align-items:flex-start}.shell,.card{max-width:100%}.card{padding:24px 18px 22px;border-radius:20px}.brand{margin-bottom:18px}.brand .logo{width:38px;height:38px;border-radius:11px}h1{font-size:22px}.hero{font-size:25px}.sub{font-size:13.5px;margin-bottom:18px}.scopes{gap:7px;margin-bottom:16px}.scope{padding:10px 11px;gap:9px}code{font-size:12px;padding:2px 5px}.note{font-size:12px}}
 `;
 const guardScript = `(function(){document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){if(f.dataset.busy==='1'){e.preventDefault();return;}f.dataset.busy='1';var buttons=f.querySelectorAll('button');var btn=e.submitter||f.querySelector('button[type="submit"]')||buttons[0];if(btn&&btn.name&&!f.querySelector('input[data-submit-compat]')){var h=document.createElement('input');h.type='hidden';h.name=btn.name;h.value=btn.value;h.setAttribute('data-submit-compat','1');f.appendChild(h);}buttons.forEach(function(b){b.disabled=true;});if(btn){btn.classList.add('busy');if(btn.dataset.wait){btn.textContent=btn.dataset.wait;}}});});})();`;
-function htmlPage({title, error=false, body, nonce=null, wide=false}) {
-  const script = nonce ? `<script nonce="${htmlSafe(nonce)}">${guardScript}</script>` : '';
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="https://issuer.mcp.meadeo.com/logo.svg"><title>${htmlSafe(title)}</title><style>${pageCss}</style></head><body><main class="card${error ? ' error' : ''}${wide ? ' wide' : ''}"><div class="brand"><span class="logo"><img src="https://issuer.mcp.meadeo.com/logo.svg" alt="Meadeo MCP"></span><span>Meadeo MCP</span></div>${body}</main>${script}</body></html>`;
+function htmlPage({title, error=false, body, nonce=null, wide=false, extraScript=''}) {
+  const script = nonce ? `<script nonce="${htmlSafe(nonce)}">${guardScript}${extraScript}</script>` : '';
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="https://issuer.mcp.meadeo.com/logo.svg"><title>${htmlSafe(title)}</title><style>${pageCss}</style></head><body><div class="bg" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="grid"></span></div><div class="shell${wide ? ' wide' : ''}"><div class="brand"><span class="logo"><img src="https://issuer.mcp.meadeo.com/logo.svg" alt="Meadeo MCP"></span><b>Meadeo <span>MCP</span></b></div><main class="card${error ? ' error' : ''}${wide ? ' wide' : ''}">${body}</main><p class="page-foot">OAuth 2.1 · PKCE S256 · Meadeo MCP</p></div>${script}</body></html>`;
 }
 const scopeDetails = {
   'devices:read': ['View devices', 'List paired devices and read device information'],
@@ -283,16 +320,17 @@ function providerIcon(provider) {
   return `<span class="provider-icon">${htmlSafe((provider.label || provider.name || '?').slice(0, 1).toUpperCase())}</span>`;
 }
 function loginPage(clientLabel, nonce, uid = '', providers = [], errorCode = '') {
-  const buttons = providers.map(p => `<a class="provider" href="/auth/federation/start/${encodeURIComponent(p.name)}?uid=${encodeURIComponent(uid)}">${providerIcon(p)}<span>Continue with ${htmlSafe(p.label)}</span></a>`).join('');
+  const buttons = providers.map((p, i) => `<a class="provider stagger" style="--i:${i + 2}" href="/auth/federation/start/${encodeURIComponent(p.name)}?uid=${encodeURIComponent(uid)}">${providerIcon(p)}<span>Continue with ${htmlSafe(p.label)}</span></a>`).join('');
   const providerBlock = providers.length
-    ? `<div class="providers">${buttons}</div><div class="divider"><span>or sign in with username</span></div>` : '';
-  const errorLine = errorCode ? `<p class="error-line" role="alert">${htmlSafe(federationErrorText(errorCode))}</p>` : '';
+    ? `<div class="providers">${buttons}</div><div class="divider stagger" style="--i:${providers.length + 2}"><span>or sign in with username</span></div>` : '';
+  const errorLine = errorCode ? `<p class="error-line" role="alert"><span>⚠</span><span>${htmlSafe(federationErrorText(errorCode))}</span></p>` : '';
+  const formIndex = providers.length + 3;
   return htmlPage({title: 'Sign in · Meadeo MCP', body: `
-    <h1>Sign in to continue</h1>
-    <p class="sub">${htmlSafe(clientLabel)} is requesting access to your Meadeo MCP server.</p>
+    <h1 class="stagger" style="--i:0">Sign in to continue</h1>
+    <p class="sub stagger" style="--i:1">${htmlSafe(clientLabel)} is requesting access to your Meadeo MCP server.</p>
     ${errorLine}
     ${providerBlock}
-    <form method="post">
+    <form method="post" class="stagger" style="--i:${formIndex}">
       <label>Username<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus></label>
       <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
       <button type="submit" data-wait="Signing in…">Sign in</button>
@@ -300,17 +338,18 @@ function loginPage(clientLabel, nonce, uid = '', providers = [], errorCode = '')
     <p class="foot">Sign in with a linked provider or a local Meadeo account.</p>`, nonce});
 }
 function consentPage(clientLabel, resource, scope, nonce, account = null) {
-  const items = (scope || '').split(' ').filter(Boolean).map(s => {
+  const items = (scope || '').split(' ').filter(Boolean).map((s, i) => {
     const d = scopeDetails[s] || [s, 'Allow this permission'];
-    return `<div class="scope"><span class="tick">✓</span><div><b>${htmlSafe(d[0])}</b><span>${htmlSafe(d[1])}</span></div></div>`;
+    return `<div class="scope" style="--i:${i + 2}"><span class="tick">✓</span><div><b>${htmlSafe(d[0])}</b><span>${htmlSafe(d[1])}</span></div></div>`;
   }).join('');
+  const approveIndex = (scope || '').split(' ').filter(Boolean).length + 3;
   return htmlPage({title: 'Authorize access · Meadeo MCP', body: `
-    <h1>Authorize access</h1>
-    <p class="sub">${htmlSafe(clientLabel)} wants to connect to <code>${htmlSafe(resource)}</code> with the following permissions:</p>
-    ${account ? `<p class="signed-in">Signed in as <strong>${htmlSafe(account.displayName || account.username)}</strong>${account.username && account.username !== account.displayName ? ` (${htmlSafe(account.username)})` : ''}</p>` : ''}
+    <h1 class="stagger" style="--i:0">Authorize access</h1>
+    <p class="sub stagger" style="--i:1">${htmlSafe(clientLabel)} wants to connect to <code>${htmlSafe(resource)}</code> with the following permissions:</p>
+    ${account ? `<p class="signed-in stagger" style="--i:2">Signed in as <strong>${htmlSafe(account.displayName || account.username)}</strong>${account.username && account.username !== account.displayName ? ` (${htmlSafe(account.username)})` : ''}</p>` : ''}
     <div class="scopes">${items}</div>
-    <p class="note">Device actions still require a trusted conversation context. You can disconnect this app at any time to revoke access.</p>
-    <form method="post"><button type="submit" name="approve" value="yes" data-wait="Allowing…">Allow</button></form>
+    <p class="note stagger" style="--i:${approveIndex - 1}">Device actions still require a trusted conversation context. You can disconnect this app at any time to revoke access.</p>
+    <form method="post" class="stagger" style="--i:${approveIndex}"><button type="submit" name="approve" value="yes" data-wait="Allowing…">Allow</button></form>
     <p class="foot">You will return to the application after approval.</p>`, nonce});
 }
 function errorPage(out) {
@@ -322,16 +361,16 @@ function errorPage(out) {
     : 'The authorization request could not be completed. Close this page and try again from the application.';
   const details = Object.entries(out).map(([key, value]) => `<div><strong>${htmlSafe(key)}</strong>: ${htmlSafe(value)}</div>`).join('');
   return htmlPage({title: heading + ' · Meadeo MCP', error: true, body: `
-    <h1>${htmlSafe(heading)}</h1>
-    <p class="sub">${htmlSafe(message)}</p>
-    <p class="note">授权会话已失效或已使用。请关闭此页面，回到发起连接的应用（ChatGPT / Gemini 等）重新点击连接，并只点一次「Allow」。<br>Do not use browser Back or refresh the approval page after submitting.</p>
-    <div class="errbox">${details}</div>`});
+    <h1 class="stagger" style="--i:0">${htmlSafe(heading)}</h1>
+    <p class="sub stagger" style="--i:1">${htmlSafe(message)}</p>
+    <p class="note stagger" style="--i:2">授权会话已失效或已使用。请关闭此页面，回到发起连接的应用（ChatGPT / Gemini 等）重新点击连接，并只点一次「Allow」。<br>Do not use browser Back or refresh the approval page after submitting.</p>
+    <div class="errbox stagger" style="--i:3">${details}</div>`});
 }
 function refusedPage() {
   return htmlPage({title: 'Request refused · Meadeo MCP', error: true, body: `
-    <h1>Request could not be verified</h1>
-    <p class="sub">The sign-in or consent request was invalid or expired.</p>
-    <p class="note">请关闭此页面，回到发起连接的应用（ChatGPT / Gemini 等）重新发起连接。<br>Close this page and start the connection again from the application.</p>`});
+    <h1 class="stagger" style="--i:0">Request could not be verified</h1>
+    <p class="sub stagger" style="--i:1">The sign-in or consent request was invalid or expired.</p>
+    <p class="note stagger" style="--i:2">请关闭此页面，回到发起连接的应用（ChatGPT / Gemini 等）重新发起连接。<br>Close this page and start the connection again from the application.</p>`});
 }
 async function renderError(ctx, out) {
   ctx.type = 'html';
@@ -444,6 +483,7 @@ async function grantStatus(req, res) {
 
 const op = new Provider(cfg.issuer, {
   adapter: Adapter, clients, jwks: {keys: [key]}, clockTolerance: 0,
+  claims: {openid: ['sub', 'name', 'preferred_username', 'email', 'picture']},
   ttl, clientBasedCORS, renderError,
   cookies: {...((typeof tls !== 'undefined' && tls) ? {short: {secure: true, httpOnly: true, signed: true}, long: {secure: true, httpOnly: true, signed: true}} : {}), keys: getSecret('cookies', () => [randomBytes(32).toString('base64url')])},
   pkce: {required: () => true}, responseTypes: ['code'],
@@ -530,27 +570,32 @@ function sendUnexpected(res) {
     'Content-Length': Buffer.byteLength(body), 'Cache-Control': 'no-store'});
   res.end(body);
 }
-function connectPage() {
-  return htmlPage({title: 'Connect AI apps · Meadeo MCP', wide: true, body: `
-    <h1>Connect Meadeo MCP</h1>
-    <p class="sub">One remote MCP endpoint for any AI client that supports OAuth 2.1. With Dynamic Client Registration, no callback or Client ID setup is required on the server.</p>
+function connectPage(nonce) {
+  const copyScript = `(function(){document.querySelectorAll('.copy-btn').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-copy')||'';var done=function(){var old=b.textContent;b.textContent='Copied';b.classList.add('copied');setTimeout(function(){b.textContent=old;b.classList.remove('copied');},1600);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){});}});});})();`;
+  const row = (i, tick, title, value, copy) => `<div class="scope" style="--i:${i}"><span class="tick">${tick}</span><div><b>${title}</b><span>${value}</span></div>${copy ? `<button class="copy-btn" type="button" data-copy="${copy}">Copy</button>` : ''}</div>`;
+  return htmlPage({title: 'Connect AI apps · Meadeo MCP', wide: true, nonce, extraScript: copyScript, body: `
+    <span class="eyebrow stagger" style="--i:0">Universal remote MCP</span>
+    <h1 class="hero stagger" style="--i:1">Connect <em>Meadeo MCP</em></h1>
+    <p class="sub stagger" style="--i:2">One remote MCP endpoint for any AI client that supports OAuth 2.1. With Dynamic Client Registration, no callback or Client ID setup is required on the server.</p>
+    <div class="section-title stagger" style="--i:3">Endpoints</div>
     <div class="scopes">
-      <div class="scope"><span class="tick">◆</span><div><b>MCP endpoint</b><span><code>https://mcp.meadeo.com/mcp</code></span></div></div>
-      <div class="scope"><span class="tick">◆</span><div><b>OAuth issuer</b><span><code>https://issuer.mcp.meadeo.com</code></span></div></div>
-      <div class="scope"><span class="tick">◆</span><div><b>Discovery</b><span><code>https://issuer.mcp.meadeo.com/.well-known/oauth-authorization-server</code><br><code>https://mcp.meadeo.com/.well-known/oauth-protected-resource</code></span></div></div>
+      ${row(4, '◆', 'MCP endpoint', '<code>https://mcp.meadeo.com/mcp</code>', 'https://mcp.meadeo.com/mcp')}
+      ${row(5, '◆', 'OAuth issuer', '<code>https://issuer.mcp.meadeo.com</code>', 'https://issuer.mcp.meadeo.com')}
+      ${row(6, '◆', 'Discovery', '<code>https://issuer.mcp.meadeo.com/.well-known/oauth-authorization-server</code><br><code>https://mcp.meadeo.com/.well-known/oauth-protected-resource</code>', '')}
     </div>
-    <p class="note"><strong>Quick start:</strong> add a remote MCP server with the MCP endpoint above, choose OAuth, then sign in with your Meadeo account (local account or a configured sign-in provider such as Google / GitHub / Linux.do / Telegram) and click Allow. If a client asks for manual OAuth endpoints, use:</p>
+    <div class="section-title stagger" style="--i:7">Quick start</div>
+    <p class="note stagger" style="--i:8"><strong>Quick start:</strong> add a remote MCP server with the MCP endpoint above, choose OAuth, then sign in with your Meadeo account (local account or a configured sign-in provider such as Google / GitHub / Linux.do / Telegram) and click Allow. If a client asks for manual OAuth endpoints, use:</p>
     <div class="scopes">
-      <div class="scope"><span class="tick">•</span><div><b>Authorization URL</b><span><code>https://issuer.mcp.meadeo.com/auth</code></span></div></div>
-      <div class="scope"><span class="tick">•</span><div><b>Token URL</b><span><code>https://issuer.mcp.meadeo.com/token</code></span></div></div>
-      <div class="scope"><span class="tick">•</span><div><b>Registration URL</b><span><code>https://issuer.mcp.meadeo.com/reg</code> (Dynamic Client Registration; public client, no secret)</span></div></div>
-      <div class="scope"><span class="tick">•</span><div><b>Authorization Server Base URL</b><span><code>https://issuer.mcp.meadeo.com</code></span></div></div>
-      <div class="scope"><span class="tick">•</span><div><b>Resource</b><span><code>https://mcp.meadeo.com/mcp</code></span></div></div>
-      <div class="scope"><span class="tick">•</span><div><b>Scopes</b><span><code>openid offline_access devices:read calls:read files:read files:write process:exec</code></span></div></div>
+      ${row(9, '•', 'Authorization URL', '<code>https://issuer.mcp.meadeo.com/auth</code>', 'https://issuer.mcp.meadeo.com/auth')}
+      ${row(10, '•', 'Token URL', '<code>https://issuer.mcp.meadeo.com/token</code>', 'https://issuer.mcp.meadeo.com/token')}
+      ${row(11, '•', 'Registration URL', '<code>https://issuer.mcp.meadeo.com/reg</code> (Dynamic Client Registration; public client, no secret)', 'https://issuer.mcp.meadeo.com/reg')}
+      ${row(12, '•', 'Authorization Server Base URL', '<code>https://issuer.mcp.meadeo.com</code>', 'https://issuer.mcp.meadeo.com')}
+      ${row(13, '•', 'Resource', '<code>https://mcp.meadeo.com/mcp</code>', 'https://mcp.meadeo.com/mcp')}
+      ${row(14, '•', 'Scopes', '<code>openid offline_access devices:read calls:read files:read files:write process:exec</code>', 'openid offline_access devices:read calls:read files:read files:write process:exec')}
     </div>
-    <p class="note"><strong>Platforms:</strong> ChatGPT Web (Settings → Plugins → Add custom MCP server), Gemini Web (custom MCP app / Developer mode), Claude Web (Connectors → Add custom connector → Automatic registration / DCR), Perplexity (custom remote connector), Kimi Web (Kimi Plugins), Codex CLI (<code>codex mcp add meadeo --url https://mcp.meadeo.com/mcp</code>), Claude Code CLI (<code>claude mcp add --transport http meadeo https://mcp.meadeo.com/mcp</code>). Other platforms that require a pre-registered client can use <code>scripts/register_ai_client.py &lt;callback-url&gt;</code>.</p>
-    <p class="note">The server creates dynamic public clients (no client secret) only after exact HTTPS or loopback callbacks. Every connection still requires Meadeo member login and explicit consent. You can revoke access from the client or issuer at any time.</p>
-  `});
+    <div class="section-title stagger" style="--i:15">Platforms</div>
+    <p class="note stagger" style="--i:16"><strong>Platforms:</strong> ChatGPT Web (Settings → Plugins → Add custom MCP server), Gemini Web (custom MCP app / Developer mode), Claude Web (Connectors → Add custom connector → Automatic registration / DCR), Perplexity (custom remote connector), Kimi Web (Kimi Plugins), Codex CLI (<code>codex mcp add meadeo --url https://mcp.meadeo.com/mcp</code>), Claude Code CLI (<code>claude mcp add --transport http meadeo https://mcp.meadeo.com/mcp</code>). Other platforms that require a pre-registered client can use <code>scripts/register_ai_client.py &lt;callback-url&gt;</code>.</p>
+    <p class="note stagger" style="--i:17">The server creates dynamic public clients (no client secret) only after exact HTTPS or loopback callbacks. Every connection still requires Meadeo member login and explicit consent. You can revoke access from the client or issuer at any time.</p>`, nonce});
 }
 
 async function handleRequest(req, res) {
@@ -559,8 +604,10 @@ async function handleRequest(req, res) {
     res.writeHead(403).end(); return;
   }
   if (req.method === 'GET' && (req.url === '/' || req.url === '/connect')) {
-    res.writeHead(200, {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store'});
-    res.end(connectPage()); return;
+    const nonce = randomBytes(16).toString('base64url');
+    res.writeHead(200, {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store',
+      'Content-Security-Policy': `default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; script-src 'nonce-${nonce}'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`});
+    res.end(connectPage(nonce)); return;
   }
   const fedMatch = /^\/auth\/federation\/(?:start\/([a-z0-9][a-z0-9_-]{0,31})|([a-z0-9][a-z0-9_-]{0,31})\/callback)(?:\?.*)?$/.exec(req.url);
   if (fedMatch && req.method === 'GET') {
@@ -646,8 +693,10 @@ async function handleRequest(req, res) {
           const data = row ? JSON.parse(row.data) : {};
           if (typeof data.client_name === 'string') clientName = data.client_name.trim().slice(0, 80);
         } catch {}
-        label = clientName && clientName.toLowerCase() !== base.toLowerCase() && clientName !== callback.hostname
-          ? `${base} (${callback.hostname}) · ${clientName}` : `${base} (custom app)`;
+        const loopback = ['127.0.0.1', 'localhost', '::1', '[::1]'].includes(callback.hostname);
+        label = loopback ? (clientName || 'Local app')
+          : clientName && clientName.toLowerCase() !== base.toLowerCase() && clientName !== callback.hostname
+            ? `${base} (${callback.hostname}) · ${clientName}` : `${base} (custom app)`;
       }
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
       if (prompt.name === 'login') {
