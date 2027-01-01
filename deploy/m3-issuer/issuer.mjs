@@ -684,7 +684,8 @@ async function handleRequest(req, res) {
       if (slot) {
         const names = [['chatgpt.com', 'ChatGPT'], ['googleusercontent.com', 'Gemini'], ['claude.ai', 'Claude'],
           ['perplexity.ai', 'Perplexity'], ['kimi.ai', 'Kimi'], ['moonshot.cn', 'Kimi'],
-          ['doubao.com', 'Doubao'], ['feishu.cn', 'Doubao'], ['mistral.ai', 'Le Chat']];
+          ['doubao.com', 'Doubao'], ['feishu.cn', 'Doubao'], ['mistral.ai', 'Le Chat'],
+          ['client.mcp.meadeo.com', 'Meadeo Client']];
         const match = names.find(([host]) => callback.hostname === host || callback.hostname.endsWith('.' + host));
         const base = match ? match[1] : callback.hostname;
         let clientName = '';

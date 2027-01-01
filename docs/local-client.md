@@ -23,9 +23,24 @@ cd meadeo-mcp
 
 点击「使用 Meadeo 账号登录」→ 跳转 issuer 登录页（Google / GitHub / Linux.do / Telegram 或本地账号）→ 同意授权 → 回调 `http://127.0.0.1:9610/callback` → 本机保存令牌并进入客户端。
 
-- 首次启动自动向 issuer 的 `/reg` 动态注册 loopback 公共客户端（无 client secret）。
-- access token 过期前自动使用 refresh token 续期（轮换后的 refresh token 会写回本机会话）。
-- 账户页可查看身份、端点、Client ID 与权限范围；支持重新登录与退出登录（清除本机会话文件）。
+- 首次启动自动向 issuer 的 `/reg` 动态注册公共客户端（无 client secret；本地回调为 `http://127.0.0.1:9610/callback`，远程部署为精确 HTTPS 回调）。
+- access token 过期前自动使用 refresh token 续期（轮换后的 refresh token 会写回会话存储，并发刷新会合并）。
+- 账户页可查看身份、端点、Client ID 与权限范围；支持重新登录与退出登录（清除当前浏览器会话）。
+- 会话按浏览器隔离：随机 sid 存在 `sessions.json`（0600），浏览器通过 HttpOnly、SameSite=Lax Cookie 标识；HTTPS 部署自动加 Secure。本机 `127.0.0.1` 访问且只有一个会话时会自动沿用，便于重启后保持登录。
+
+## 远程部署（EC2）
+
+当前生产部署：`https://client.mcp.meadeo.com`（EC2，systemd `com.meadeo.prod.client.service`，监听 `127.0.0.1:9610`，由 Caddy 终止 TLS 并反代）。
+
+远程环境变量：
+
+```bash
+MEADEO_CLIENT_PUBLIC_ORIGIN=https://client.mcp.meadeo.com
+MEADEO_CLIENT_REDIRECT=https://client.mcp.meadeo.com/callback
+MEADEO_CLIENT_HOME=/home/ubuntu/.local/share/meadeo-prod/roles/client
+```
+
+远程模式下未登录请求只返回登录页与 `authenticated:false`，`/api/mcp` 返回 401；每个浏览器都必须通过 issuer 登录后才能读取设备、工作区与文件。
 
 ## 功能
 
@@ -38,6 +53,6 @@ cd meadeo-mcp
 
 ## 安全说明
 
-- 服务只监听回环地址 `127.0.0.1`；所有 MCP 调用由本机服务携带 Bearer token 转发，浏览器端不接触令牌。
-- 会话文件 `~/.meadeo-client/session.json` 权限为 0600；退出登录会删除该文件。
-- POST API 校验 Origin，仅接受来自本机客户端页面的请求。
+- 服务只监听回环地址 `127.0.0.1`；所有 MCP 调用由服务端携带 Bearer token 转发，浏览器端不接触令牌。
+- 会话存储权限为 0600；退出登录会删除当前会话并从存储移除；HTTPS 部署 Cookie 带 Secure，未认证访问不会暴露任何设备或工作区数据。
+- POST API 校验 Origin，仅接受来自客户端自身来源（本机地址或 `MEADEO_CLIENT_PUBLIC_ORIGIN`）的请求；HTML 响应带 CSP、`X-Frame-Options: DENY` 与 `Referrer-Policy: no-referrer`。
