@@ -73,7 +73,7 @@ node --test tests/client-preview.test.mjs tests/workspace-core.test.mjs
 
 ### 端到端浏览器测试（多工作区切换）
 
-使用真实 Chrome/Edge（通过 CDP，无需安装额外依赖），在本地启动 fixture 服务与两个真实工作区目录，验证工作区卡片跳转、多工作区下拉切换、工作区作用域参数、面包屑回到工作区根目录、大文件预览加载与刷新后选择保留。Windows 上运行时会使用真实的 Windows 路径与文件。
+使用真实 Chrome/Edge（通过 CDP，无需安装额外依赖），在本地启动 fixture 服务与两个真实工作区目录，验证工作区卡片跳转、多工作区下拉切换、工作区作用域参数、面包屑回到工作区根目录、大文件预览加载与刷新后选择保留。Windows 上运行时会使用真实的 Windows 路径与文件。CI 在 ubuntu-latest 与 windows-latest 上持续运行该测试。
 
 ```bash
 python3 tests/e2e_workspace_switch.py
