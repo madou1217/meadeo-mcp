@@ -26,9 +26,8 @@ issuer. A mismatch fails before credential refresh and signed device actions.
 `--discovery-only` verifies schema availability and marks deviceIOVerified=false.
 It cannot establish that a device workflow works.
 
-Verify discovers actual authorized tools and inputSchema. The report maps six
-historical tools: agentdock_context, recall_search, list_dir, read_file,
-exec_command and file_edit. Native identifiers are deviceId/workspaceId;
+Verify discovers actual authorized tools and inputSchema. The report maps
+historical tool names to native identifiers. Native identifiers are deviceId/workspaceId;
 read_file uses byte offset/length. Historical line ranges, edit delete and
 implicit dry-run semantics are unsupported. The client validates every input
 against the discovered schema and verifies actual output windows, cursor

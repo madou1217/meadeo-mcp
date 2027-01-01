@@ -3,7 +3,7 @@
 All operations require an explicit, empty, owner-private installation root.
 The manager never invokes launchctl, systemctl, Docker, or another service manager.
 It only controls recorded processes with matching birth time and managed arguments.
-Do not use existing RDC, AgentDock, aih, production service homes, or service names.
+Do not use existing third-party gateways, production service homes, or service names.
 
 Runtime prerequisites: macOS arm64 or Linux x86_64; a private Python 3.13
 runtime containing the dependencies from `locks/m0/sdk.txt` and

@@ -8,7 +8,7 @@ the roles' IPv4 loopback listeners. TLS terminates at the native roles.
 
 Build inputs: Python 3.13, Node 24.15.0, Dockerfile-pinned base image digests,
 locks/m0/sdk.txt, locks/m4/websockets.txt, deploy/m11/build-requirements.txt,
-and deploy/m3-issuer/package-lock.json. No NexusDock image is involved.
+and deploy/m3-issuer/package-lock.json. The image contains only the reviewed native service.
 The OCI revision label identifies the input checkpoint. The adjacent source
 manifest digest identifies the actual uncommitted candidate bytes. It is not
 a workflow-generated candidate commit, a source publication, or a deployment.

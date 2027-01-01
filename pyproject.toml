@@ -19,10 +19,6 @@ meadeo-mcp = "meadeo_mcp.cli:main"
 
 [tool.uv.build-backend]
 module-root = ""
-source-exclude = [
-    "meadeo_mcp/install.py",
-    "meadeo_mcp/releases.json",
-]
 source-include = [
     "Dockerfile", ".dockerignore", "deploy/compose.meadeo.yml", "deploy/m11/**",
     "README.md", "SECURITY.md", "docs/M3-oauth.md", "docs/M4-agent.md",

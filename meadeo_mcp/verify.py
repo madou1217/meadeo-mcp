@@ -167,7 +167,6 @@ class NativeClient:
 
 # Historical mappings describe migration, never an alternate service or execution path.
 MIGRATIONS = [
-    ("agentdock_context", ["list_devices"], "nodes/node_id -> devices/deviceId; workspace must be explicitly confirmed"),
     ("recall_search", ["start_search", "get_more_search_results"], "search_id + opaque cursor; running first page must reach completed terminal"),
     ("list_dir", ["list_directory"], "relative path, deviceId/workspaceId; bounded entry offset/length"),
     ("read_file", ["read_file"], "legacy node_id/start_line/end_line -> deviceId/workspaceId and byte offset/length; no implicit line conversion"),

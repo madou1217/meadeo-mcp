@@ -4,8 +4,11 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import platform
+import stat
 import subprocess
+import tarfile
 import tempfile
+import zipfile
 from urllib.parse import urlsplit
 
 class SafetyError(ValueError):
@@ -78,6 +81,59 @@ def archive_path(name: str) -> Path:
     if not p.parts:
         raise SafetyError("Empty archive entry")
     return Path(*p.parts)
+
+MAX_ARCHIVE = 160 * 1024 * 1024
+MAX_UNPACKED = 600 * 1024 * 1024
+
+
+def extract_archive(archive: Path, target: Path):
+    """Do not use extractall: reject traversal, links, duplicates, and huge payloads."""
+    seen, total = set(), 0
+
+    def write(name, size, source, directory=False):
+        nonlocal total
+        relative = archive_path(name)
+        if str(relative).casefold() in seen:
+            raise SafetyError("Duplicate archive path")
+        seen.add(str(relative).casefold())
+        total += size
+        if total > MAX_UNPACKED:
+            raise SafetyError("Archive too large")
+        dest = target / relative
+        if directory:
+            dest.mkdir(parents=True, exist_ok=True)
+            return
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with dest.open("xb") as out:
+            remaining = size
+            while remaining:
+                chunk = source.read(min(remaining, 1024 * 1024))
+                if not chunk:
+                    raise SafetyError("Truncated archive entry")
+                out.write(chunk)
+                remaining -= len(chunk)
+        if source.read(1):
+            raise SafetyError("Archive entry size mismatch")
+
+    if zipfile.is_zipfile(archive):
+        with zipfile.ZipFile(archive) as z:
+            for info in z.infolist():
+                mode = info.external_attr >> 16
+                if stat.S_ISLNK(mode):
+                    raise SafetyError("Archive links are not allowed")
+                with z.open(info) as src:
+                    write(info.filename, info.file_size, src, info.is_dir())
+    else:
+        with tarfile.open(archive, "r:gz") as t:
+            for info in t:
+                if not (info.isfile() or info.isdir()):
+                    raise SafetyError("Archive special entry refused")
+                if info.isdir():
+                    write(info.name, 0, None, True)
+                else:
+                    with t.extractfile(info) as src:
+                        write(info.name, info.size, src)
+
 
 def platform_key(system: str | None = None, machine: str | None = None) -> str:
     system = (system or platform.system()).lower()

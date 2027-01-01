@@ -133,9 +133,6 @@ def build_info():
     sources = sorted([*package.glob("*.py"), *package.glob("server/*.py")])
     digest = hashlib.sha256()
     for source in sources:
-        # Source-only compatibility modules are not part of the native distribution.
-        if source.relative_to(package).as_posix() in {"install.py"}:
-            continue
         data = source.read_bytes()
         digest.update(source.relative_to(package).as_posix().encode() + b"\0")
         digest.update(len(data).to_bytes(8, "big"))

@@ -6,8 +6,7 @@ import tarfile
 import tempfile
 import unittest
 import zipfile
-from meadeo_mcp.security import SafetyError, origin, archive_path, platform_key, save_json, load_json
-from meadeo_mcp.install import extract, LOCK
+from meadeo_mcp.security import SafetyError, origin, archive_path, platform_key, save_json, load_json, extract_archive
 from meadeo_mcp.transport import decode_sse, ProtocolError, HttpMCP, NoRedirect, structured
 
 class CoreTests(unittest.TestCase):
@@ -27,13 +26,13 @@ class CoreTests(unittest.TestCase):
         with self.assertRaises(SafetyError): origin("https://example.com:99999")
     def test_all_six_platforms(self):
         for system,machine in (("Darwin","arm64"),("Darwin","x86_64"),("Linux","aarch64"),("Linux","x86_64"),("Windows","ARM64"),("Windows","AMD64")):
-            self.assertIn(platform_key(system,machine),LOCK["assets"])
+            self.assertIn(platform_key(system,machine),{"darwin-arm64","darwin-amd64","linux-arm64","linux-amd64","windows-arm64","windows-amd64"})
     def test_unsupported_platform_not_mislabeled(self):
         with self.assertRaises(SafetyError): platform_key("iOS","arm64")
     def test_archive_traversal(self):
         for path in ("../x","a/../../x","/tmp/x","C:/temp/x","..\\x"):
             with self.subTest(path=path),self.assertRaises(SafetyError):archive_path(path)
-    def test_safe_archive_name(self): self.assertEqual(archive_path("bin/agentdock"),Path("bin/agentdock"))
+    def test_safe_archive_name(self): self.assertEqual(archive_path("bin/tool"),Path("bin/tool"))
     def test_atomic_private_state(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/"config.json";save_json(p,{"test":"not-a-real-secret"})
@@ -44,17 +43,17 @@ class CoreTests(unittest.TestCase):
             d=Path(d);p=d/"bad.tar.gz";out=d/"out";out.mkdir()
             with tarfile.open(p,"w:gz") as t:
                 info=tarfile.TarInfo("escape");info.type=tarfile.SYMTYPE;info.linkname="/tmp";t.addfile(info)
-            with self.assertRaises(SafetyError):extract(p,out)
+            with self.assertRaises(SafetyError):extract_archive(p,out)
     def test_zip_traversal_denied(self):
         with tempfile.TemporaryDirectory() as d:
             d=Path(d);p=d/"bad.zip";out=d/"out";out.mkdir()
             with zipfile.ZipFile(p,"w") as z:z.writestr("../escape.txt","bad")
-            with self.assertRaises(SafetyError):extract(p,out)
+            with self.assertRaises(SafetyError):extract_archive(p,out)
     def test_safe_archive_extract(self):
         with tempfile.TemporaryDirectory() as d:
             d=Path(d);p=d/"ok.zip";out=d/"out";out.mkdir()
             with zipfile.ZipFile(p,"w") as z:z.writestr("bin/test.txt","ok")
-            extract(p,out);self.assertEqual((out/"bin/test.txt").read_text(),"ok")
+            extract_archive(p,out);self.assertEqual((out/"bin/test.txt").read_text(),"ok")
     def test_sse(self):
         result=decode_sse([b': ping\n',b'data: {"id":1,"result":{}}\n',b'\n'],1)
         self.assertEqual(result["result"],{})

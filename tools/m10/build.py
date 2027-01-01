@@ -39,7 +39,7 @@ def build():
   report['artifacts']=[{'path':str(p.relative_to(ROOT)),'sha256':digest(p),'bytes':p.stat().st_size} for p in (wheel,sdist)]
   with zipfile.ZipFile(wheel) as z:
    packaged={p for p in z.namelist() if p.startswith('meadeo_mcp/') and p.endswith('.py')}
-   expected={str(p.relative_to(ROOT)) for p in (ROOT/'meadeo_mcp').rglob('*.py') if p.name not in ('install.py','transport.py')}
+   expected={str(p.relative_to(ROOT)) for p in (ROOT/'meadeo_mcp').rglob('*.py') if p.name != 'transport.py'}
    assert packaged==expected,(packaged^expected)
    assert all(z.read(p)==(ROOT/p).read_bytes() for p in packaged)
    report['wheelPythonFiles']=len(packaged);report['wheelSourceBytesMatch']=True
