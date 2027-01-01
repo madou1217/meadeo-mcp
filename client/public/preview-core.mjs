@@ -1,0 +1,154 @@
+// Pure file-preview state and paging logic for Meadeo Remote.
+// Kept free of DOM/browser globals so tests/client-preview.test.mjs can exercise it directly.
+
+export const READ_PAGE = 8192;
+export const READ_CHUNK_PAGES = 4;
+export const READ_ALL_LIMIT = 256 * 1024;
+
+export const PREVIEW_ERRORS = {
+  file_too_large: '文件超过 1 MB，无法在线预览（read_file 工具单文件上限）。',
+  unsafe_file: '这个文件不支持预览（可能是符号链接或硬链接文件）。',
+  permission_denied: '没有读取这个文件的权限。',
+  not_found: '文件不存在或已被移除。',
+  file_changed: '文件在读取过程中发生了变化，请重试。',
+  invalid_utf8: '文件编码不是有效的 UTF-8，暂不支持预览。',
+  not_text: '这不是文本文件，暂不支持预览。',
+  workspace_boundary: '文件不在当前授权工作区内。',
+  execution_lease_expired: '设备连接已过期，请稍后重试。',
+  preview_file_changed: '文件内容在加载过程中发生变化，请重新打开文件'
+};
+
+const HTML_ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+
+export function escapeHtml(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) { return HTML_ESCAPES[ch]; });
+}
+
+export function previewErrorText(err) {
+  if (err && err.code && PREVIEW_ERRORS[err.code]) return PREVIEW_ERRORS[err.code];
+  if (err && typeof err.message === 'string' && PREVIEW_ERRORS[err.message]) return PREVIEW_ERRORS[err.message];
+  return (err && (err.message || err.code)) || '读取文件失败';
+}
+
+export function previewFileName(path) {
+  return String(path || '').split('/').pop() || String(path || '');
+}
+
+export function previewLineCount(text) {
+  if (!text) return 0;
+  const n = String(text).split('\n').length;
+  return text.charAt(text.length - 1) === '\n' ? n - 1 : n;
+}
+
+export function previewPercent(loaded, total) {
+  const t = Number(total) || 0;
+  const l = Number(loaded) || 0;
+  if (t <= 0) return 0;
+  return Math.min(100, Math.round((l / t) * 1000) / 10);
+}
+
+export function previewChunkInfo(preview) {
+  const total = Number(preview && preview.size) || 0;
+  const loaded = Number(preview && preview.loadedBytes != null ? preview.loadedBytes : (preview && preview.returnedBytes || 0)) || 0;
+  const hasMore = !!(preview && preview.hasMore);
+  const remain = total > loaded ? total - loaded : 0;
+  const chunk = Math.min(remain || READ_PAGE * READ_CHUNK_PAGES, READ_PAGE * READ_CHUNK_PAGES);
+  const pct = previewPercent(loaded, total);
+  const canLoadAll = hasMore && total > 0 && total <= READ_ALL_LIMIT && remain > chunk;
+  return { total: total, loaded: loaded, hasMore: hasMore, remain: remain, chunk: chunk, pct: pct, canLoadAll: canLoadAll };
+}
+
+export function renderCodeHtml(text) {
+  if (!text) return '';
+  const lines = String(text).split('\n');
+  if (lines.length > 1 && lines[lines.length - 1] === '') lines.pop();
+  const width = Math.max(2, String(lines.length).length) + 2;
+  return '<div class="code-lines" style="--ln-w:' + width + 'ch">' + lines.map(function (line, i) {
+    return '<div class="code-line"><span class="ln" aria-hidden="true">' + (i + 1) + '</span><span class="lc">' + (line === '' ? ' ' : escapeHtml(line)) + '</span></div>';
+  }).join('') + '</div>';
+}
+
+export function previewFromFirstPage(data, fallbackPath) {
+  const preview = Object.assign({ path: (data && data.path) || fallbackPath, loading: false, loadingMore: false, moreError: null }, data || {});
+  preview.content = typeof preview.content === 'string' ? preview.content : '';
+  const next = Number(preview.nextOffset);
+  const returned = Number(preview.returnedBytes);
+  preview.loadedBytes = Number.isFinite(next) ? next : (Number.isFinite(returned) ? returned : 0);
+  preview.nextOffset = preview.loadedBytes;
+  preview.hasMore = !!preview.hasMore;
+  return preview;
+}
+
+export function createPreviewSession(readPage, options) {
+  if (typeof readPage !== 'function') throw new TypeError('readPage must be a function');
+  const opts = options || {};
+  let seq = 0;
+  let current = null;
+
+  async function open(path) {
+    const mine = ++seq;
+    current = null;
+    let preview;
+    try {
+      const data = await readPage(path, 0, READ_PAGE);
+      if (mine !== seq) return null;
+      preview = previewFromFirstPage(data, path);
+    } catch (e) {
+      if (mine !== seq) return null;
+      preview = { path: path, loading: false, error: previewErrorText(e) };
+    }
+    current = preview;
+    return preview;
+  }
+
+  async function loadPages(preview, maxPages, onPage) {
+    if (!preview || preview.loading || preview.loadingMore || !preview.hasMore) return preview;
+    if (current !== preview) return preview;
+    const mine = seq;
+    const limit = maxPages == null ? READ_CHUNK_PAGES : maxPages;
+    preview.loadingMore = true;
+    preview.moreError = null;
+    try {
+      let pages = 0;
+      while (preview.hasMore && pages < limit) {
+        if (mine !== seq) {
+          preview.loadingMore = false;
+          return preview;
+        }
+        const data = await readPage(preview.path, preview.nextOffset, READ_PAGE);
+        if (mine !== seq) {
+          preview.loadingMore = false;
+          return preview;
+        }
+        if (!data || Number(data.offset) !== preview.nextOffset) {
+          throw new Error('preview_file_changed');
+        }
+        preview.content += typeof data.content === 'string' ? data.content : '';
+        const next = Number(data.nextOffset);
+        preview.nextOffset = Number.isFinite(next) ? next : preview.nextOffset + (Number(data.returnedBytes) || 0);
+        preview.loadedBytes = preview.nextOffset;
+        preview.hasMore = !!data.hasMore;
+        if (data.size != null) preview.size = data.size;
+        if (data.mode != null) preview.mode = data.mode;
+        pages++;
+        if (typeof onPage === 'function') onPage(preview);
+        if (typeof opts.onPage === 'function') opts.onPage(preview);
+      }
+    } catch (e) {
+      if (mine !== seq) {
+        preview.loadingMore = false;
+        return preview;
+      }
+      preview.moreError = previewErrorText(e);
+    }
+    preview.loadingMore = false;
+    return preview;
+  }
+
+  function invalidate() {
+    seq++;
+    current = null;
+  }
+
+  return { open: open, loadPages: loadPages, invalidate: invalidate };
+}

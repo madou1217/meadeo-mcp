@@ -1,3 +1,14 @@
+import {
+  READ_PAGE,
+  READ_CHUNK_PAGES,
+  previewChunkInfo,
+  previewErrorText,
+  previewFileName,
+  previewLineCount,
+  renderCodeHtml,
+  createPreviewSession
+} from '/preview-core.mjs';
+
 const app = document.getElementById('app');
 const toastStack = document.getElementById('toasts');
 
@@ -588,61 +599,20 @@ function parentPath(p) {
   return idx < 0 ? '.' : p.slice(0, idx);
 }
 
-const READ_PAGE = 8192;
-const READ_CHUNK_PAGES = 4;
-const READ_ALL_LIMIT = 256 * 1024;
-let previewSeq = 0;
+const previewSession = createPreviewSession(function (path, offset, length) {
+  return callTool('read_file', { path: path, offset: offset, length: length });
+});
 
-const PREVIEW_ERRORS = {
-  file_too_large: '文件超过 1 MB，无法在线预览（read_file 工具单文件上限）。',
-  unsafe_file: '这个文件不支持预览（可能是符号链接或硬链接文件）。',
-  permission_denied: '没有读取这个文件的权限。',
-  not_found: '文件不存在或已被移除。',
-  file_changed: '文件在读取过程中发生了变化，请重试。',
-  invalid_utf8: '文件编码不是有效的 UTF-8，暂不支持预览。',
-  not_text: '这不是文本文件，暂不支持预览。',
-  workspace_boundary: '文件不在当前授权工作区内。',
-  execution_lease_expired: '设备连接已过期，请稍后重试。'
-};
-
-function previewErrorText(e) {
-  if (e && e.code && PREVIEW_ERRORS[e.code]) return PREVIEW_ERRORS[e.code];
-  if (e && typeof e.message === 'string' && PREVIEW_ERRORS[e.message]) return PREVIEW_ERRORS[e.message];
-  return (e && (e.message || e.code)) || '读取文件失败';
-}
-
-function updatePreviewProgress() {
-  const p = state.files.preview;
+function updatePreviewProgress(p) {
+  p = p || state.files.preview;
   if (!p) return;
-  const total = Number(p.size) || 0;
-  const loaded = Number(p.loadedBytes) || 0;
-  const pct = total > 0 ? Math.min(100, Math.round((loaded / total) * 1000) / 10) : 0;
+  const info = previewChunkInfo(p);
   const bar = app.querySelector('.preview-progress span');
-  if (bar) bar.style.width = Math.max(pct, 1.5) + '%';
+  if (bar) bar.style.width = Math.max(info.pct, 1.5) + '%';
   const prog = app.querySelector('.preview-progress');
-  if (prog) prog.setAttribute('aria-valuenow', String(pct));
-  const info = app.querySelector('.preview-footinfo');
-  if (info) info.innerHTML = '已加载 <b>' + esc(formatBytes(loaded)) + '</b> / ' + esc(formatBytes(total)) + ' · ' + pct + '%';
-}
-
-function previewFileName(path) {
-  return String(path || '').split('/').pop() || String(path || '');
-}
-
-function previewLineCount(text) {
-  if (!text) return 0;
-  const n = String(text).split('\n').length;
-  return text.charAt(text.length - 1) === '\n' ? n - 1 : n;
-}
-
-function renderCodeHtml(text) {
-  if (!text) return '';
-  const lines = String(text).split('\n');
-  if (lines.length > 1 && lines[lines.length - 1] === '') lines.pop();
-  const width = Math.max(2, String(lines.length).length) + 2;
-  return '<div class="code-lines" style="--ln-w:' + width + 'ch">' + lines.map(function (line, i) {
-    return '<div class="code-line"><span class="ln" aria-hidden="true">' + (i + 1) + '</span><span class="lc">' + (line === '' ? ' ' : esc(line)) + '</span></div>';
-  }).join('') + '</div>';
+  if (prog) prog.setAttribute('aria-valuenow', String(info.pct));
+  const label = app.querySelector('.preview-footinfo');
+  if (label) label.innerHTML = '已加载 <b>' + esc(formatBytes(info.loaded)) + '</b> / ' + esc(formatBytes(info.total)) + ' · ' + info.pct + '%';
 }
 
 function previewHeadHtml(p, actions) {
@@ -675,11 +645,12 @@ function previewInnerHtml() {
       '<div class="preview-empty">' + ICON.file + '<div><div style="font-weight:650;color:var(--muted);margin-bottom:3px">二进制文件</div><div>暂不支持预览此类型的文件' + (p.size != null ? ' · ' + esc(formatBytes(p.size)) : '') + '</div></div></div>';
   }
   const content = typeof p.content === 'string' ? p.content : '';
-  const total = Number(p.size) || 0;
-  const loaded = Number(p.loadedBytes != null ? p.loadedBytes : (p.returnedBytes || 0)) || 0;
-  const hasMore = !!p.hasMore;
+  const info = previewChunkInfo(p);
+  const total = info.total;
+  const loaded = info.loaded;
+  const hasMore = info.hasMore;
   const lines = previewLineCount(content);
-  const pct = total > 0 ? Math.min(100, Math.round((loaded / total) * 1000) / 10) : 0;
+  const pct = info.pct;
   const copyBtn = '<button class="preview-tool" id="preview-copy" data-label="1" title="复制已加载的内容" aria-label="复制内容">' + ICON.copy + '<span>复制</span></button>';
   const wrapBtn = '<button class="preview-tool toggle' + (ui.wrap ? ' on' : '') + '" id="preview-wrap" aria-pressed="' + (ui.wrap ? 'true' : 'false') + '" title="' + (ui.wrap ? '关闭自动换行' : '开启自动换行') + '">' + ICON.wrap + '<span>换行</span></button>';
   const expandBtn = '<button class="preview-tool icon' + (ui.expanded ? ' on' : '') + '" id="preview-expand" aria-pressed="' + (ui.expanded ? 'true' : 'false') + '" title="' + (ui.expanded ? '还原分栏（Esc）' : '放大预览') + '" aria-label="' + (ui.expanded ? '还原分栏' : '放大预览') + '">' + (ui.expanded ? ICON.collapse : ICON.expand) + '</button>';
@@ -689,9 +660,9 @@ function previewInnerHtml() {
     : '<div class="preview-empty">' + ICON.file + '<div><div style="font-weight:650;color:var(--muted);margin-bottom:3px">文件为空</div><div>这个文件里还没有内容</div></div></div>';
   let foot = '';
   if (hasMore) {
-    const remain = total > loaded ? total - loaded : 0;
-    const chunk = Math.min(remain || READ_PAGE * READ_CHUNK_PAGES, READ_PAGE * READ_CHUNK_PAGES);
-    const canLoadAll = total > 0 && total <= READ_ALL_LIMIT && remain > chunk;
+    const remain = info.remain;
+    const chunk = info.chunk;
+    const canLoadAll = info.canLoadAll;
     foot = '<div class="preview-foot">' +
       '<div class="preview-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="已加载比例"><span style="width:' + Math.max(pct, 1.5) + '%"></span></div>' +
       '<div class="preview-footrow">' +
@@ -779,7 +750,7 @@ function renderFiles() {
 function bindPreviewActions() {
   const close = document.getElementById('preview-close');
   if (close) close.addEventListener('click', function () {
-    previewSeq++;
+    previewSession.invalidate();
     state.files.preview = null;
     state.files.ui.expanded = false;
     renderCurrentView();
@@ -862,7 +833,7 @@ document.addEventListener('keydown', function (e) {
 
 async function openDir(path) {
   const f = state.files;
-  previewSeq++;
+  previewSession.invalidate();
   f.path = path;
   f.loading = true;
   f.error = null;
@@ -883,61 +854,23 @@ async function openDir(path) {
 
 async function openFile(path) {
   const f = state.files;
-  const seq = ++previewSeq;
   f.ui.expanded = false;
   f.preview = { path: path, loading: true };
   if (state.view === 'files') renderCurrentView();
-  try {
-    const data = await callTool('read_file', { path: path, offset: 0, length: READ_PAGE });
-    if (seq !== previewSeq) return;
-    const p = Object.assign({ path: (data && data.path) || path, loading: false, loadingMore: false, moreError: null }, data || {});
-    p.content = typeof p.content === 'string' ? p.content : '';
-    const next = Number(p.nextOffset);
-    const ret = Number(p.returnedBytes);
-    p.loadedBytes = Number.isFinite(next) ? next : (Number.isFinite(ret) ? ret : 0);
-    p.nextOffset = p.loadedBytes;
-    p.hasMore = !!p.hasMore;
-    f.preview = p;
-  } catch (e) {
-    if (seq !== previewSeq) return;
-    f.preview = { path: path, loading: false, error: previewErrorText(e) };
-  }
-  if (state.view === 'files' && state.session && state.session.authenticated) renderCurrentView();
+  const preview = await previewSession.open(path);
+  if (!preview) return;
+  if (!state.session || !state.session.authenticated) { f.preview = null; return; }
+  f.preview = preview;
+  if (state.view === 'files') renderCurrentView();
 }
 
 async function loadPreviewPages(maxPages) {
-  const f = state.files;
-  const p = f.preview;
+  const p = state.files.preview;
   if (!p || p.loading || p.loadingMore || !p.hasMore) return;
-  const seq = previewSeq;
-  p.loadingMore = true;
-  p.moreError = null;
+  const job = previewSession.loadPages(p, maxPages, updatePreviewProgress);
   refreshPreviewPanel({ keepScroll: true });
-  let pages = 0;
-  try {
-    while (p.hasMore && pages < maxPages) {
-      if (seq !== previewSeq || f.preview !== p) return;
-      const data = await callTool('read_file', { path: p.path, offset: p.nextOffset, length: READ_PAGE });
-      if (seq !== previewSeq || f.preview !== p) return;
-      if (!data || Number(data.offset) !== p.nextOffset) {
-        throw new Error('文件内容在加载过程中发生变化，请重新打开文件');
-      }
-      p.content += typeof data.content === 'string' ? data.content : '';
-      const next = Number(data.nextOffset);
-      p.nextOffset = Number.isFinite(next) ? next : p.nextOffset + (Number(data.returnedBytes) || 0);
-      p.loadedBytes = p.nextOffset;
-      p.hasMore = !!data.hasMore;
-      if (data.size != null) p.size = data.size;
-      if (data.mode != null) p.mode = data.mode;
-      pages++;
-      updatePreviewProgress();
-    }
-  } catch (e) {
-    if (seq !== previewSeq || f.preview !== p) return;
-    p.moreError = previewErrorText(e);
-  }
-  p.loadingMore = false;
-  refreshPreviewPanel({ keepScroll: true });
+  await job;
+  if (state.files.preview === p) refreshPreviewPanel({ keepScroll: true });
 }
 
 function toolCategory(name) {

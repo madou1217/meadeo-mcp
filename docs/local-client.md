@@ -62,3 +62,11 @@ MEADEO_CLIENT_HOME=/home/ubuntu/.local/share/meadeo-prod/roles/client
 - 所有 MCP 调用由服务端携带 Bearer token 转发，浏览器端不接触令牌。
 - 会话存储权限为 0600；退出登录会删除当前会话并从存储移除；HTTPS 部署 Cookie 带 Secure，未认证访问不会暴露任何设备或工作区数据。
 - POST API 校验 Origin，仅接受来自客户端自身来源（本机地址或 `MEADEO_CLIENT_PUBLIC_ORIGIN`）的请求；HTML 响应带 CSP、`X-Frame-Options: DENY` 与 `Referrer-Policy: no-referrer`。
+
+## 回归测试
+
+大文件预览的分页与状态机在 \`client/public/preview-core.mjs\`，使用 Node 内置测试运行：
+
+\`\`\`bash
+node --test tests/client-preview.test.mjs
+\`\`\`
