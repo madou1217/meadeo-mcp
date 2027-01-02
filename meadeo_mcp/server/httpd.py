@@ -25,7 +25,7 @@ from ..security import SafetyError
 from ..oauth import FILE_SCOPES, ADMIN_SCOPE, CALL_SCOPE, MCP_SCOPE, META
 from .oauth import Refusal, RequestGrant, Validator
 from ..agent_protocol import DRAIN_PATH, RECEIPT_PATH, audit
-from . import call_api, calls, devices, dispositions, drains, m16, workspaces, observability
+from . import call_api, calls, devices, dispositions, drains, me_audit, m16, telemetry, workspaces, observability
 from .channels import Channels
 from ..workspace_tools import SCHEMAS as FILE_TOOLS
 from ..agent_protocol import FILE_FRAME_LIMIT, identifier, require_channel_runtime
@@ -81,6 +81,7 @@ class Service:
             self._wal_anchor.execute('PRAGMA user_version').fetchone()
             self.observability = observability.Observer(self)
             self.observability.flush()
+            self.telemetry = telemetry.Telemetry(self)
         except BaseException:
             self._wal_context.__exit__(*sys.exc_info())
             raise
@@ -539,6 +540,7 @@ class Application:
                     await self.service.channels.drain_observers()
                     try:
                         await anyio.to_thread.run_sync(self.service.observability.close)
+                        await anyio.to_thread.run_sync(self.service.telemetry.close)
                     finally:
                         self.service._wal_context.__exit__(None,None,None)
                     self.drain_confirmed = True
@@ -556,6 +558,12 @@ class Application:
             response_headers["X-Request-Id"] = request_id
         try:
             self.service.boundary(request)
+            if request.method == "GET" and path in (b"/api/v1/admin/accounts", b"/api/v1/admin/traffic", b"/api/v1/admin/logs"):
+                data = await telemetry.handle_admin(self.service, request)
+                return await JSONResponse(data, headers=response_headers)(scope, receive, send)
+            if request.method == "GET" and (path == b"/api/v1/me/calls" or path.startswith(b"/api/v1/me/calls/")):
+                response = await me_audit.handle(self.service, request, response_headers)
+                return await response(scope, receive, send)
             if request.method == "GET" and (path in (b"/api/v1/status", b"/api/v1/metrics") or path.startswith(b"/api/v1/audit/calls/")):
                 if scope["query_string"]:
                     import re
@@ -639,7 +647,7 @@ def serve(home, host, port):
     # SDK and HTTP diagnostics may contain untrusted request fields. Only emit
     # this service's explicit, field-limited events during this CLI invocation.
     logging.disable(logging.CRITICAL)
-    application = Application(service)
+    application = telemetry.TelemetryMiddleware(Application(service), service)
     config = uvicorn.Config(application, host=settings.host, port=settings.port,
                             interface="asgi3", http="h11", ws="websockets" if service.oauth else "none",
                             ws_max_size=FILE_FRAME_LIMIT, ws_max_queue=8, ws_per_message_deflate=False,

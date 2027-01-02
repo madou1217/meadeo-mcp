@@ -145,6 +145,7 @@ async def handle(service, request, headers, send=None):
     product_events = bool(match[2])
     params = request.query_params
     original = await asyncio.to_thread(service.oauth.check, request.headers, admin=True, required=(CALL_SCOPE,ADMIN_SCOPE))
+    request.scope['meadeo.principal'] = original
     privileged = ADMIN_SCOPE in original.scopes
     read_context = None
     if not privileged:

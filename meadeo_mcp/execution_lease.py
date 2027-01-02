@@ -1,11 +1,12 @@
 """Wire contract for permission to begin a side effect, independent of result delivery."""
 import time
 
-from .file_tools import FileError, READ_TOOLS, SCHEMAS
+from .file_tools import FileError
+from .toolset import REGISTRY
 
 HEADER = 'X-Meadeo-Execution-Lease'
 VERSION = 1
-TOOLS = (SCHEMAS.keys() - READ_TOOLS) | {'start_process', 'interact_with_process', 'start_search'}
+TOOLS = REGISTRY.lease_tools()
 
 
 def valid(expiry):

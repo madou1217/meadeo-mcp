@@ -15,10 +15,7 @@ import uuid
 
 from . import path_policy, redaction
 
-MAX_PATH = path_policy.MAX_PATH
-MAX_FILE = 1024 * 1024
-MAX_CONTENT = 8192
-MAX_SCAN = 4096
+from .toolset.schema import (MAX_PATH, MAX_FILE, MAX_CONTENT, MAX_SCAN, PATH, WINDOW, SHA, CONTENT, schema)
 MAX_BINDING_ENTRIES = 8192
 if os.name == "posix":
     DIR_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
@@ -33,37 +30,7 @@ class FileError(Exception):
         self.details = details
 
 
-PATH = {"type": "string", "minLength": 1, "maxLength": MAX_PATH}
-WINDOW = {"offset": {"type": "integer", "minimum": 0, "maximum": MAX_FILE},
-          "length": {"type": "integer", "minimum": 1, "maximum": MAX_CONTENT}}
-
-
-def schema(required, **properties):
-    return {"type": "object", "properties": properties, "required": required, "additionalProperties": False}
-
-
-SCHEMAS = {
-    "list_directory": schema(["path"], path=PATH, depth={"type": "integer", "minimum": 1, "maximum": 8},
-                             offset={"type": "integer", "minimum": 0, "maximum": MAX_SCAN},
-                             length={"type": "integer", "minimum": 1, "maximum": 128}),
-    "get_file_info": schema(["path"], path=PATH),
-    "read_file": schema(["path"], path=PATH, **WINDOW),
-    "read_multiple_files": schema(["paths"], paths={"type": "array", "minItems": 1, "maxItems": 8, "items": PATH}),
-}
-READ_TOOLS = frozenset(SCHEMAS)
-
-
-SHA = {"type": "string", "pattern": "^[a-f0-9]{64}$", "maxLength": 64}
-CONTENT = {"type": "string", "maxLength": MAX_CONTENT}
-SCHEMAS.update({
-    "create_directory": schema(["path"], path=PATH),
-    "write_file": schema(["path", "content", "mode"], path=PATH, content=CONTENT,
-                         mode={"enum": ["rewrite", "append"]}, expected_sha256=SHA),
-    "move_file": schema(["source", "destination"], source=PATH, destination=PATH, expected_sha256=SHA),
-})
-SCHEMAS["edit_block"] = schema(["file_path", "old_string", "new_string", "expected_replacements"],
-                               file_path=PATH, old_string={**CONTENT, "minLength": 1}, new_string=CONTENT,
-                               expected_replacements={"type": "integer", "const": 1}, expected_sha256=SHA)
+from .toolset.file import SCHEMAS, READ_TOOLS  # derived from abstract Tool declarations
 MUTATION_LOCK = threading.Lock()
 _EXACT_BINDING = contextvars.ContextVar("meadeo_exact_shared_binding", default=False)
 

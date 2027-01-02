@@ -31,6 +31,7 @@ from ..agent_protocol import audit
 from .. import path_policy, redaction, search_protocol
 from ..file_tools import SCHEMAS as FILE_TOOLS
 from ..workspace_tools import SCHEMAS, READ_TOOLS, permission as needed, valid_args
+from ..toolset import REGISTRY
 from ..oauth import CALL_SCOPE, FILE_SCOPES, MCP_SCOPE
 from ..security import SafetyError
 
@@ -40,39 +41,47 @@ BODY_LIMIT = 1024 * 1024
 RESULT_LIMIT = 768 * 1024
 
 
-SERVER_INFO = types.Tool(name="server_info", description="Running Meadeo server build, start time and capabilities.",
-                         input_schema={"type": "object", "properties": {}, "additionalProperties": False})
+WORKSPACE_EXTRA_PROPERTIES = {
+    "deviceId": {"type": "string", "maxLength": 128,
+                 "description": "Target device identifier returned by list_devices."},
+    "workspaceId": {"type": "string", "maxLength": 128,
+                    "description": "Target workspace identifier returned by list_workspaces."},
+    "async": {"type": "boolean",
+              "description": "Queue the call asynchronously when the device supports agentEventTime."},
+}
+SCOPE_BY_KIND = {
+    'none': Scope.NONE, 'profile': Scope.PROFILE, 'owned_devices': Scope.OWNED_DEVICES,
+    'calls': Scope.CALLS, 'device': Scope.DEVICE, 'workspace': Scope.WORKSPACE,
+}
 PROFILE_SECURITY = [{"type": "oauth2", "scopes": [MCP_SCOPE]}]
-GET_PROFILE = types.Tool(
-    name="get_profile", description="Identify the authenticated member on this connection.",
-    input_schema=SERVER_INFO.input_schema,
-    output_schema={"type": "object", "properties": {"id": {"type": "string", "minLength": 1, "pattern": r"\S"}},
-                   "required": ["id"], "additionalProperties": False},
-    annotations=types.ToolAnnotations(read_only_hint=True, destructive_hint=False, open_world_hint=False),
-    meta={"openai/profile": True, "securitySchemes": PROFILE_SECURITY},
-)
 
 
-LIST_DEVICES = types.Tool(name="list_devices", description="List devices owned by the authenticated subject.",
-                          input_schema=SERVER_INFO.input_schema)
-LIST_WORKSPACES = types.Tool(
-    name="list_workspaces",
-    description="List authorized workspaces (workspaceId, path, label, permissions, root status) for the confirmed device.",
-    input_schema=SERVER_INFO.input_schema)
-DEVICE_INFO = types.Tool(name="get_device_info", description="Read platform information from a connected device.",
-                         input_schema={"type": "object", "properties": {"deviceId": {"type": "string", "maxLength": 128},
-                                                             "resume_call_id": {"type":"string","pattern":"^[0-9a-f]{32}$","maxLength":32},
-                                                             "async": {"type": "boolean", "description":
-                                                                 "Requires agentEventTime on the connected device."}},
-                                       "required": ["deviceId"], "additionalProperties": False})
+def wire_tool(tool):
+    """Project one declarative registry Tool into an MCP SDK Tool object."""
+    schema = tool.mcp_schema(WORKSPACE_EXTRA_PROPERTIES if tool.inject_workspace_params else None)
+    description = tool.description
+    if tool.capability in ('file', 'search', 'process') and tool.name != 'list_searches':
+        description = "Use list_devices and list_workspaces first to get deviceId and workspaceId. " + description
+    extra = {}
+    if tool.name == 'get_profile':
+        extra = dict(
+            output_schema={"type": "object", "properties": {"id": {"type": "string", "minLength": 1, "pattern": r"\S"}},
+                           "required": ["id"], "additionalProperties": False},
+            annotations=types.ToolAnnotations(read_only_hint=True, destructive_hint=False, open_world_hint=False),
+            meta={"openai/profile": True, "securitySchemes": PROFILE_SECURITY},
+        )
+    return types.Tool(name=tool.name, description=description, input_schema=schema, **extra)
 
-CALL_ID = {"type": "string", "pattern": "^[0-9a-f]{32}$", "maxLength": 32}
-GET_RESULT = types.Tool(name="get_tool_result", description="Read a durable call and its confirmed result.",
-                        input_schema={"type": "object", "properties": {"call_id": CALL_ID},
-                                      "required": ["call_id"], "additionalProperties": False})
-LIST_CALLS = types.Tool(name="list_remote_tool_calls", description="List visible durable calls.",
-                        input_schema={"type": "object", "properties": {"after": CALL_ID,
-                            "limit": {"type": "integer", "minimum": 1, "maximum": 100}}, "additionalProperties": False})
+
+SERVER_INFO = wire_tool(REGISTRY.require('server_info'))
+GET_PROFILE = wire_tool(REGISTRY.require('get_profile'))
+LIST_DEVICES = wire_tool(REGISTRY.require('list_devices'))
+LIST_WORKSPACES = wire_tool(REGISTRY.require('list_workspaces'))
+DEVICE_INFO = wire_tool(REGISTRY.require('get_device_info'))
+GET_RESULT = wire_tool(REGISTRY.require('get_tool_result'))
+LIST_CALLS = wire_tool(REGISTRY.require('list_remote_tool_calls'))
+SERVER_TOOL_ORDER = ('server_info', 'get_profile', 'list_devices', 'list_workspaces',
+                     'get_device_info', 'get_tool_result', 'list_remote_tool_calls')
 
 
 def invalid_argument_code(tool, args):
@@ -161,41 +170,13 @@ async def reject_handshake(scope, receive, send):
 class ModernEndpoint:
     def __init__(self, service):
         self.service = service
-        tools = [(SERVER_INFO, Scope.NONE)]
+        tools = [(wire_tool(REGISTRY.require('server_info')), Scope.NONE)]
         if getattr(service.settings, "issuer", None):
-            tools.extend([(GET_PROFILE, Scope.PROFILE), (LIST_DEVICES, Scope.OWNED_DEVICES),
-                          (LIST_WORKSPACES, Scope.OWNED_DEVICES), (DEVICE_INFO, Scope.DEVICE),
-                          (GET_RESULT, Scope.CALLS), (LIST_CALLS, Scope.CALLS)])
-            hints = {
-                'list_directory': 'List entries in a workspace directory. Path is relative to the workspace root; use "." for the workspace root.',
-                'get_file_info': 'Get metadata for a file or directory at a workspace-relative path.',
-                'read_file': 'Read a UTF-8 text file at a workspace-relative path.',
-                'read_multiple_files': 'Read multiple workspace-relative files in one call.',
-                'create_directory': 'Create a directory at a workspace-relative path.',
-                'write_file': 'Write or append a file at a workspace-relative path with mode rewrite or append.',
-                'move_file': 'Move or rename a workspace-relative file or directory.',
-                'edit_block': 'Replace one exact text block in a workspace-relative file.',
-                'start_search': 'Start a filename or content search inside a workspace-relative path; poll with get_more_search_results.',
-                'list_searches': 'List search sessions for this workspace.',
-                'get_more_search_results': 'Fetch the next page of a search using search_id and cursor.',
-                'stop_search': 'Stop a running search session.',
-                'start_process': 'Run a shell command (bash) in a workspace-relative cwd, e.g. git/go/npm/tests or rm to delete files. Returns session_id/process_state; pass async=true for long-running commands.',
-                'read_process_output': 'Read stdout/stderr pages by session_id; repeat with offset/line_offset until eof, then inspect process_state/exit_code.',
-                'interact_with_process': 'Send stdin text to a running process session or set close_stdin=true.',
-                'list_sessions': 'List live process sessions for this workspace.',
-                'list_processes': 'List processes owned by the live process sessions.',
-                'kill_process': 'Terminate a process session by session_id.',
-            }
-            for name, spec in SCHEMAS.items():
-                inputs = {**spec, "properties": {**spec["properties"], "deviceId": {"type": "string", "maxLength": 128},
-                          "workspaceId": {"type": "string", "maxLength": 128}, "async": {"type": "boolean"}},
-                          "required": [*spec["required"], "deviceId", "workspaceId"]}
-                if name in search_protocol.HANDLES:
-                    inputs = spec
-                hint = hints.get(name, f"{name} on the authorized device workspace.")
-                description = ("Use list_devices and list_workspaces first to get deviceId and workspaceId. "
-                               + hint) if name != 'list_searches' else hint
-                tools.append((types.Tool(name=name, description=description, input_schema=inputs), Scope.WORKSPACE))
+            for name in SERVER_TOOL_ORDER[1:]:
+                tool = REGISTRY.require(name)
+                tools.append((wire_tool(tool), SCOPE_BY_KIND[tool.scope_kind]))
+            for tool in REGISTRY.workspace_tools():
+                tools.append((wire_tool(tool), Scope.WORKSPACE))
         self.tools = {tool.name: tool for tool, _ in tools}
         self.scopes = {tool.name: scope for tool, scope in tools}
         self.validators = {name: Draft202012Validator(tool.input_schema) for name, tool in self.tools.items()}
@@ -269,6 +250,14 @@ class ModernEndpoint:
         return await anyio.to_thread.run_sync(check)
 
     async def check_scope(self, ctx, call_next):
+        # Telemetry: record MCP method/channel before any refusal can occur.
+        scope = getattr(getattr(ctx, 'request', None), 'scope', None)
+        if isinstance(scope, dict):
+            existing = scope.get('meadeo.telemetry')
+            if not isinstance(existing, dict):
+                scope['meadeo.telemetry'] = {'mcp_method': ctx.method}
+            else:
+                existing.setdefault('mcp_method', ctx.method)
         # This grant can never acquire additional methods as SDK defaults evolve.
         handshake = ctx.request.scope.get("meadeo.handshake")
         if handshake and ctx.method in ("initialize", "notifications/initialized"):
@@ -341,12 +330,24 @@ class ModernEndpoint:
                 "protocolVersion": protocol, "capabilities": caps.model_dump(by_alias=True, exclude_none=True)}
 
     async def call_tool(self, ctx, params):
+        scope = getattr(getattr(ctx, 'request', None), 'scope', None)
+        raw_args = ctx.params.get("arguments") if isinstance(getattr(ctx, 'params', None), dict) else {}
+        if isinstance(scope, dict):
+            from . import telemetry as telemetry_module
+            scope['meadeo.telemetry'] = {
+                'mcp_method': 'tools/call', 'tool': params.name,
+                'args_preview': telemetry_module.preview_arguments(params.name, raw_args),
+            }
         if params.name not in self.tools:
+            if isinstance(scope, dict) and isinstance(scope.get('meadeo.telemetry'), dict):
+                scope['meadeo.telemetry'].update(ok=False, error_code='unknown_tool')
             raise MCPError(code=types.INVALID_PARAMS, message="Unknown tool")
         args = ctx.params.get("arguments", {})
         if not self.validators[params.name].is_valid(args):
             rid = (ctx.request.scope or {}).get("meadeo.request_id") if hasattr(ctx, "request") else None
             audit("tool.refused", tool=params.name, requestId=rid, code="invalid_tool_arguments")
+            if isinstance(scope, dict) and isinstance(scope.get('meadeo.telemetry'), dict):
+                scope['meadeo.telemetry'].update(ok=False, error_code='invalid_tool_arguments')
             raise MCPError(code=types.INVALID_PARAMS, message="Invalid tool arguments")
         resource_scope = self.scopes[params.name]
         if resource_scope == Scope.PROFILE:
@@ -356,6 +357,8 @@ class ModernEndpoint:
             # Domain-separated, unambiguous tuple of verified, immutable identity fields.
             binding = json.dumps(["meadeo-profile-v1", actor.issuer, actor.subject], separators=(",", ":")).encode()
             result = {"id": hashlib.sha256(binding).hexdigest()}
+            if isinstance(scope, dict) and isinstance(scope.get('meadeo.telemetry'), dict):
+                scope['meadeo.telemetry'].update(ok=True, error_code='')
             return types.CallToolResult(structured_content=result,
                                         content=[types.TextContent(type="text", text=json.dumps(result))])
         if resource_scope != Scope.NONE:
@@ -507,6 +510,13 @@ class ModernEndpoint:
                 audit("tool.refused", tool=params.name, requestId=rid, code=error_code)
             else:
                 audit("tool.execute", tool=params.name, requestId=rid)
+            if isinstance(scope, dict) and isinstance(scope.get('meadeo.telemetry'), dict):
+                meta = scope['meadeo.telemetry']
+                meta['tool'] = params.name
+                meta['ok'] = error_code is None
+                meta['error_code'] = error_code or ''
+                if isinstance(result, dict) and isinstance(result.get('call_id'), str):
+                    meta['call_id'] = result['call_id']
             return types.CallToolResult(is_error=error_code is not None, structured_content=result,
                                         content=[types.TextContent(type="text", text=json.dumps(result))])
         print(json.dumps({"event": "tool.execute", "tool": SERVER_INFO.name,

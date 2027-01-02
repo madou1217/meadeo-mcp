@@ -4,14 +4,14 @@ M16 device execution is confined by the verified OS sandbox; cwd is only a
 workspace-relative starting directory and is never a security boundary.
 """
 from .agent_protocol import identifier
-from .file_tools import PATH, FileError, parts, schema, valid_args as validate
+from .file_tools import FileError, parts, valid_args as validate
+from .toolset.schema import (PATH, PROCESS_CAP as CAP, PROCESS_PAGE as PAGE,
+                             PROCESS_MAX_SESSIONS as MAX_SESSIONS, schema)
+from .toolset.process import SCHEMAS
 
 HEADER = 'X-Meadeo-Processes'
 FINAL_ACK_HEADER = 'X-Meadeo-Process-Final-Ack'
 ROOT_NOTICE_HEADER = 'X-Meadeo-Process-Root-Notice'
-CAP = 256 * 1024
-PAGE = 8192
-MAX_SESSIONS = 16
 
 
 def number(lo, hi):
@@ -20,15 +20,6 @@ def number(lo, hi):
 
 WAIT = number(0, 3000)
 ID = {'type': 'string', 'maxLength': 36, 'minLength': 36}
-SCHEMAS = {'start_process': schema(['command'], command={'type':'string','minLength':1,'maxLength':8192},
-                                   cwd=PATH, timeout_ms=WAIT, run_timeout_ms={'type':'integer','minimum':1,'maximum':3600000,'default':300000},
-                                   pty={'type':'boolean'})}
-SCHEMAS['read_process_output'] = schema(['session_id'], session_id=ID,
-    stream={'enum':['stdout','stderr','both']}, mode={'enum':['lines','bytes']},
-    offset=number(0,CAP), line_offset=number(0,CAP), length=number(1,PAGE))
-SCHEMAS.update(interact_with_process=schema(['session_id','input'],session_id=ID,
-    input={'type':'string','maxLength':8192},timeout_ms=WAIT,close_stdin={'type':'boolean'}),
-    list_sessions=schema([]),list_processes=schema([]),kill_process=schema(['session_id'],session_id=ID))
 
 
 def valid_args(tool, args):

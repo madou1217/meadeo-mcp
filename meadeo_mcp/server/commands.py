@@ -118,6 +118,16 @@ def add_commands(subs):
     actions = ctl.add_subparsers(dest="action", required=True)
     status = actions.add_parser("status",help="Read authorized live operational status")
     status.add_argument("--json",action="store_true")
+    admin_accounts = actions.add_parser("accounts", help="List accounts observed by the server with usage totals")
+    admin_accounts.add_argument("--json", action="store_true")
+    admin_traffic = actions.add_parser("traffic", help="Show per-day and per-account MCP/API traffic usage")
+    admin_traffic.add_argument("--days", type=int, default=14, help="Days to include (1-90)")
+    admin_traffic.add_argument("--json", action="store_true")
+    admin_logs = actions.add_parser("logs", help="Show recent MCP/API execution log entries")
+    admin_logs.add_argument("--limit", type=int, default=50, help="Number of entries (1-500)")
+    admin_logs.add_argument("--subject", help="Filter by account subject")
+    admin_logs.add_argument("--tool", help="Filter by tool name")
+    admin_logs.add_argument("--json", action="store_true")
     audit = actions.add_parser("audit").add_subparsers(dest="operation",required=True)
     export = audit.add_parser("export")
     export.add_argument("--call",required=True)
@@ -381,11 +391,30 @@ def run(args):
         with open_home(path, role, create=initialize) as home:
             if role == "admin":
                 import re
-                if args.action in ("status","audit"):
+                if args.action in ("status","audit","accounts","traffic","logs"):
                     from .admin import admin_request
                     if args.action == "status":
                         result=admin_request(home,args.url,"GET","/api/v1/status",response_limit=1024*1024)
                         print(json.dumps(result) if args.json else json.dumps(result,indent=2))
+                    elif args.action == "accounts":
+                        result = admin_request(home, args.url, "GET", "/api/v1/admin/accounts", response_limit=4*1024*1024)
+                        print(json.dumps(result) if args.json else json.dumps(result, indent=2))
+                    elif args.action == "traffic":
+                        if not 1 <= args.days <= 90:
+                            raise SafetyError("days must be between 1 and 90")
+                        result = admin_request(home, args.url, "GET", "/api/v1/admin/traffic?days=" + str(args.days), response_limit=4*1024*1024)
+                        print(json.dumps(result) if args.json else json.dumps(result, indent=2))
+                    elif args.action == "logs":
+                        if not 1 <= args.limit <= 500:
+                            raise SafetyError("limit must be between 1 and 500")
+                        from urllib.parse import urlencode
+                        query = {"limit": str(args.limit)}
+                        if args.subject:
+                            query["subject"] = args.subject
+                        if args.tool:
+                            query["tool"] = args.tool
+                        result = admin_request(home, args.url, "GET", "/api/v1/admin/logs?" + urlencode(query), response_limit=4*1024*1024)
+                        print(json.dumps(result) if args.json else json.dumps(result, indent=2))
                     else:
                         if not re.fullmatch('[0-9a-f]{32}',args.call):raise SafetyError('Invalid call identifier')
                         result=admin_request(home,args.url,"GET","/api/v1/audit/calls/"+args.call,response_limit=2*1024*1024)

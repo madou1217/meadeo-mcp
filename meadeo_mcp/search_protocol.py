@@ -1,14 +1,12 @@
 """Workspace search contracts shared by the authenticated channel endpoints."""
 from .agent_protocol import identifier
-from .file_tools import FileError, PATH, parts, schema, valid_args as validate
+from .file_tools import FileError, parts, valid_args as validate
+from .toolset.schema import (PATH, SEARCH_MAX_RESULTS as MAX_RESULTS, SEARCH_MAX_DEPTH as MAX_DEPTH,
+                             SEARCH_MAX_ENTRIES as MAX_ENTRIES, SEARCH_MAX_READ as MAX_READ,
+                             SEARCH_MAX_RETAINED as MAX_RETAINED, SEARCH_MAX_PAGE_BYTES as MAX_PAGE_BYTES,
+                             SEARCH_RETENTION as RETENTION, schema)
+from .toolset.search import SCHEMAS
 
-MAX_RESULTS = 1000
-MAX_DEPTH = 64
-MAX_ENTRIES = 100000
-MAX_READ = 256 * 1024 * 1024
-MAX_RETAINED = 2 * 1024 * 1024
-MAX_PAGE_BYTES = 48 * 1024
-RETENTION = 120
 DIRECTORIES = frozenset((".git", "node_modules", "cache", ".cache", "caches", "__pycache__", "snapshots", ".test-artifacts"))
 EXTENSIONS = (".bin", ".img", ".iso", ".dmg", ".sparseimage", ".sparsebundle", ".qcow2", ".vmdk",
               ".exe", ".dll", ".dylib", ".so", ".zip", ".gz", ".pdf", ".png", ".jpg", ".mp4")
@@ -16,24 +14,7 @@ HEADER = "X-Meadeo-Search"
 HANDLES = {"get_more_search_results", "stop_search"}
 
 
-def bounded(maximum, default):
-    return {"type": "integer", "minimum": 1, "maximum": maximum, "default": default}
 
-
-GLOBS = {"type": "array", "minItems": 0, "maxItems": 16,
-         "items": {"type": "string", "minLength": 1, "maxLength": 256}}
-ID = {"type": "string", "minLength": 36, "maxLength": 36}
-CURSOR = {"type": "string", "minLength": 1, "maxLength": 128}
-SCHEMAS = {
-    "start_search": schema(["path", "pattern", "searchType"], path=PATH,
-        pattern={"type": "string", "minLength": 1, "maxLength": 512},
-        searchType={"enum": ["filename", "content"]}, regex={"type": "boolean", "default": False},
-        include=GLOBS, exclude=GLOBS, maxFileSize=bounded(1048576, 1048576),
-        maxResults=bounded(MAX_RESULTS, MAX_RESULTS), timeout_ms=bounded(300000, 30000), pageSize=bounded(16, 8)),
-    "list_searches": schema([]),
-    "get_more_search_results": schema(["search_id", "cursor"], search_id=ID, cursor=CURSOR, length=bounded(16, 8)),
-    "stop_search": schema(["search_id"], search_id=ID),
-}
 
 
 def valid_args(tool, args):

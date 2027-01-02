@@ -512,6 +512,7 @@ async def handle(service,request):
     try:
         actor=await asyncio.to_thread(authorize)
         if actor is None:raise Refusal(403,'formal_management_authorization_required')
+        request.scope['meadeo.principal'] = actor
     except Refusal:
         def rejected():
             with service.session(write=True) as (db,_):access(db,None,'audit.denied','management_authorization_required',request_id=rid)
