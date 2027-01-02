@@ -32,6 +32,7 @@ M16_VERSION = "2"
 BINDING = {"schemaVersion", "deviceId", "epoch"}
 CORRELATION = {"requestId", "call_id", "messageId", "revision"}
 INFO_FIELDS = {"hostname", "os", "architecture", "agentVersion", "capabilities"}
+OPTIONAL_INFO_FIELDS = {"osVersion", "osId"}
 
 
 def require_channel_runtime():
@@ -153,13 +154,17 @@ def correlation(data):
 
 
 def valid_info(data):
-    caps = data.get("capabilities") if isinstance(data, dict) else None
-    return (isinstance(data, dict) and set(data) == INFO_FIELDS
-            and isinstance(caps, list) and 1 <= len(caps) <= 32
+    if not isinstance(data, dict):
+        return False
+    keys = set(data)
+    if not INFO_FIELDS <= keys <= INFO_FIELDS | OPTIONAL_INFO_FIELDS:
+        return False
+    caps = data.get("capabilities")
+    return (isinstance(caps, list) and 1 <= len(caps) <= 32
             and all(isinstance(x, str) and 0 < len(x) <= 64 and x.isprintable() for x in caps)
             and "get_device_info" in caps
             and all(isinstance(data[k], str) and 0 < len(data[k]) <= 255 and data[k].isprintable()
-                    for k in INFO_FIELDS - {"capabilities"}))
+                    for k in keys - {"capabilities"}))
 
 
 def bound(obj, kind, origin):

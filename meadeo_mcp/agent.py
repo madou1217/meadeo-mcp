@@ -3,7 +3,7 @@ import asyncio
 from contextlib import ExitStack, contextmanager, suppress
 from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
-from functools import partial
+from functools import lru_cache, partial
 import stat
 import json
 import os
@@ -11,9 +11,11 @@ from pathlib import Path
 import pwd
 import platform
 import random
+import re
 import secrets
 import signal
 import socket
+import subprocess
 import threading
 import time
 
@@ -83,17 +85,53 @@ def identity(home):
     return cred
 
 
-def device_info():
+@lru_cache(maxsize=1)
+def _platform_summary():
     system = platform.system()
+    if system == "Darwin":
+        version = platform.mac_ver()[0] or platform.release()
+        return "Darwin", (f"macOS {version}" if version else "macOS"), "macos"
     if system == "Linux":
+        release = ""
         try:
             with open("/proc/sys/kernel/osrelease", encoding="utf-8", errors="replace") as release_file:
-                release = release_file.read().lower()
-            if "microsoft" in release or "wsl" in release:
-                system = "Windows"
+                release = release_file.read().strip()
         except OSError:
             pass
-    return {"hostname": socket.gethostname(), "os": system, "architecture": platform.machine(),
+        if "microsoft" in release.lower() or "wsl" in release.lower():
+            for executable in ("/mnt/c/Windows/System32/cmd.exe", "cmd.exe"):
+                try:
+                    completed = subprocess.run([executable, "/c", "ver"], capture_output=True,
+                                               stdin=subprocess.DEVNULL, timeout=3)
+                    output = ((completed.stdout or b"") + (completed.stderr or b"")).decode("utf-8", "replace")
+                    match = re.search(r"(\d+)\.(\d+)\.(\d+)(?:\.(\d+))?", output)
+                    if match:
+                        build = int(match.group(3))
+                        name = "Windows 11" if build >= 22000 else ("Windows 10" if match.group(1) == "10" else "Windows")
+                        return "Windows", f"{name} ({match.group(0)})", "windows"
+                except (OSError, subprocess.SubprocessError):
+                    continue
+            return "Windows", f"Windows (WSL2 {release or platform.release()})", "windows"
+        pretty, os_id = "", "linux"
+        try:
+            values = {}
+            with open("/etc/os-release", encoding="utf-8", errors="replace") as release_file:
+                for line in release_file:
+                    if "=" in line:
+                        key, value = line.rstrip("\n").split("=", 1)
+                        values[key] = value.strip().strip('"')
+            pretty = values.get("PRETTY_NAME") or values.get("NAME") or ""
+            os_id = (values.get("ID") or "linux").lower()
+        except OSError:
+            pass
+        return "Linux", (pretty or f"Linux {platform.release()}"), os_id
+    return system, f"{system} {platform.release()}".strip(), system.lower() or "unknown"
+
+
+def device_info():
+    system, version, os_id = _platform_summary()
+    return {"hostname": socket.gethostname(), "os": system, "osVersion": version, "osId": os_id,
+            "architecture": platform.machine(),
             "agentVersion": __version__, "capabilities": [
                 "get_device_info", "list_devices", "list_workspaces",
                 "list_directory", "get_file_info", "read_file", "read_multiple_files",
