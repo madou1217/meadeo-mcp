@@ -151,7 +151,7 @@ class WorkspaceBindings:
     def __init__(self, journal=None, private=None):
         self.journal = journal
         self.private = private
-        self.m16_capable = private is not None and os_sandbox.available()
+        self.m16_capable = private is not None
         self.m9_binding = None
         self.m9_controls = None
         self.m9_supervisor = None
@@ -1331,8 +1331,7 @@ async def reconnect(cred, private=None):
     if private is not None:
         headers[info_receipts.HEADER] = "1"
         headers[info_receipts.CONFIRM_HEADER] = "1"
-        if os_sandbox.available():
-            headers[M16_HEADER] = M16_VERSION
+        headers[M16_HEADER] = M16_VERSION
         if all(hasattr(os,k) for k in ("waitid","WNOWAIT","P_PID","WEXITED","WNOHANG")):
             headers[process_protocol.HEADER] = "1"
             headers[process_protocol.ROOT_NOTICE_HEADER] = '1'

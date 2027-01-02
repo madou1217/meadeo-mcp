@@ -375,7 +375,7 @@ def on_call_accepted(db, cid, tool, args, ctx, target, actor):
             return link_for_call(db, cid)
         from . import m16
         lineage_id = new32()
-        target_row = m16.context_target(db, ctx, actor)
+        target_row = target if isinstance(target, dict) else dict(target)
         grant_id = _grant(actor)
         if not grant_id:
             return None

@@ -883,15 +883,12 @@ class Channels:
                         m16.mark_blocked(db, cid, blocker, 0.2)
                     continue
                 ctx_row = db.execute("SELECT * FROM trusted_contexts WHERE context_id=?", (q["context_id"],)).fetchone()
-                target = db.execute("SELECT * FROM conversation_targets WHERE context_id=?", (q["context_id"],)).fetchone()
+                base_target = db.execute("SELECT * FROM conversation_targets WHERE context_id=?", (q["context_id"],)).fetchone()
                 actor = m16.load_principal(db, cid)
                 if ctx_row is None or ctx_row["revoked_at"] is not None:
                     self._m16_fail_call(db, cid, "trusted_context_revoked")
                     continue
-                if target is None or target["version"] != q["target_version"]:
-                    self._m16_fail_call(db, cid, "target_changed")
-                    continue
-                if target["device_id"] != q["device_id"] or target["workspace_id"] != q["workspace_id"]:
+                if base_target is None or base_target["version"] != q["target_version"]:
                     self._m16_fail_call(db, cid, "target_changed")
                     continue
                 if actor is None:
@@ -913,9 +910,11 @@ class Channels:
                         continue
                 ctx = {"context_id": ctx_row["context_id"], "adapter_id": ctx_row["adapter_id"],
                        "host_user": ctx_row["host_user"], "host_space": ctx_row["host_space"],
-                       "conversation": ctx_row["conversation"], "target_version": target["version"]}
+                       "conversation": ctx_row["conversation"], "target_version": base_target["version"]}
                 try:
                     m16.verify_bound_context(db, ctx_row)
+                    target = m16.call_target(db, self.service, actor, base_target,
+                                             q["device_id"], q["workspace_id"] or None)
                     m16.verify_tool_access(db, self.service, actor, target, meta["m_tool"])
                     effective = (m16.effective_target_permissions(db, self.service, actor, target)
                                  if target["workspace_id"] else [])
@@ -1001,15 +1000,17 @@ class Channels:
                         if not row or (row["state"] not in ("queued", "dispatching", "dispatched", "acknowledged")
                                        and not active_lease):
                             return False
-                        meta = db.execute("SELECT context_id,target_version FROM m16_calls WHERE call_id=?",
+                        meta = db.execute("SELECT context_id,target_version,device_id,workspace_id FROM m16_calls WHERE call_id=?",
                                           (cid,)).fetchone()
-                        target = db.execute("SELECT * FROM conversation_targets WHERE context_id=?",
-                                            (meta["context_id"],)).fetchone() if meta else None
+                        base_target = db.execute("SELECT * FROM conversation_targets WHERE context_id=?",
+                                                 (meta["context_id"],)).fetchone() if meta else None
                         actor = m16.load_principal(db, cid)
-                        if target is None or target["version"] != meta["target_version"] or actor is None:
+                        if base_target is None or base_target["version"] != meta["target_version"] or actor is None:
                             return False
                         try:
                             actor.require_live()
+                            target = m16.call_target(db, self.service, actor, base_target,
+                                                     meta["device_id"], meta["workspace_id"] or None)
                             m16.verify_target_access(db, self.service, actor, target)
                         except (Refusal, m16.ContextError, DeviceError):
                             return False
@@ -1135,15 +1136,17 @@ class Channels:
 
             def begin_attempt():
                 with self.service.session(write=True) as (db, _):
-                    target_row = db.execute("SELECT * FROM conversation_targets WHERE context_id=? AND version=?",
-                                            (item["context"]["context_id"], item["target_version"])).fetchone()
-                    if target_row is None:
+                    base_target = db.execute("SELECT * FROM conversation_targets WHERE context_id=? AND version=?",
+                                             (item["context"]["context_id"], item["target_version"])).fetchone()
+                    if base_target is None:
                         raise m16.ContextError("target_changed", 409)
                     ctx_row = db.execute("SELECT * FROM trusted_contexts WHERE context_id=?",
                                          (item["context"]["context_id"],)).fetchone()
                     if ctx_row is None:
                         raise m16.ContextError("trusted_context_revoked", 403)
                     m16.verify_bound_context(db, ctx_row)
+                    target_row = m16.call_target(db, self.service, grant.actor, base_target,
+                                                 item["device_id"], item["workspace_id"] or None)
                     m16.verify_tool_access(db, self.service, grant.actor, target_row, item["tool"])
                     m16.record_attempt(db, attempt_id, cid, item["context"], target_row, item["permission_class"],
                                        item["tool"], item["request_digest"], device_epoch=item["device_epoch"])
@@ -1333,7 +1336,9 @@ class Channels:
 
         def accept():
             with self.service.session(write=True) as (db, _):
-                current = m16.context_target(db, context, actor)
+                base_target = m16.context_target(db, context, actor)
+                current = m16.call_target(db, self.service, actor, base_target,
+                                          ref.device, ref.workspace if ref.scope == Scope.WORKSPACE else None)
                 try:
                     m16.verify_target_access(db, self.service, actor, current, required=required)
                 except DeviceError as exc:
@@ -1397,7 +1402,9 @@ class Channels:
             except sqlite3.IntegrityError:
                 def winner():
                     with self.service.session() as (db, _):
-                        current = m16.context_target(db, context, actor)
+                        base_target = m16.context_target(db, context, actor)
+                        current = m16.call_target(db, self.service, actor, base_target,
+                                                  ref.device, ref.workspace if ref.scope == Scope.WORKSPACE else None)
                         row = m16.idempotent_row(db, context, current, actor, idempotency_key) if idempotency_key else None
                         if row is None:
                             return None

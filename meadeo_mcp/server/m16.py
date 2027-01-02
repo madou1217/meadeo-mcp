@@ -1620,6 +1620,62 @@ def verify_target_access(db, service, actor, target, required=None):
     return target
 
 
+def call_target(db, service, actor, base_target, device_id, workspace_id):
+    """Resolve a call-scoped target for an owned device/workspace.
+
+    The trusted conversation target supplies identity and version binding;
+    the concrete device/workspace may be any active owned target for the same
+    principal, so one member can use every registered device and workspace.
+    """
+    if base_target is None:
+        raise ContextError("target_not_confirmed", 403)
+    if not isinstance(device_id, str) or not device_id:
+        raise ContextError("target_device_forbidden", 403)
+    base = dict(base_target)
+    same_workspace = (base.get("workspace_id") or None) == (workspace_id or None)
+    if base.get("device_id") == device_id and same_workspace:
+        return verify_target_access(db, service, actor, base)
+    tenant = canonical_tenant(actor)
+    try:
+        device_rows = db.execute(DEVICES + " AND p.tenant=? AND d.device_id=? AND d.owner=?",
+                                 (*service_key(service), tenant, device_id, actor.subject)).fetchall()
+    except sqlite3.Error:
+        device_rows = []
+    if not device_rows:
+        raise ContextError("target_device_forbidden", 403)
+    base["device_id"] = device_id
+    base["workspace_id"] = workspace_id or None
+    if not workspace_id:
+        base["workspace_revision"] = 0
+        base["permissions"] = ""
+        base["shared_paths"] = "[]"
+        return verify_target_access(db, service, actor, base)
+    ws = db.execute("""SELECT permissions,status FROM workspaces
+        WHERE workspace_id=? AND device_id=? AND issuer=? AND owner=? AND tenant=?""",
+        (workspace_id, device_id, actor.issuer, actor.subject, tenant)).fetchone()
+    if ws is None or ws["status"] != "active":
+        raise ContextError("workspace_forbidden", 403)
+    root = db.execute("SELECT state FROM workspace_roots WHERE workspace_id=?", (workspace_id,)).fetchone()
+    root_state = root["state"] if root is not None else "missing"
+    if root_state != "confirmed":
+        raise ContextError("workspace_root_confirmation_required" if root_state == "needs_confirmation"
+                           else "workspace_reregistration_required", 409)
+    grant = db.execute(f"SELECT generation FROM ({ACTIVE_GRANTS}) WHERE workspace_id=?",
+                       (workspace_id,)).fetchone()
+    if grant is None:
+        raise ContextError("target_authorization_changed", 403)
+    actor_scopes = getattr(actor, "scopes", frozenset()) or frozenset()
+    held = {p for p, scope in PERMISSION_SCOPES.items() if scope in actor_scopes}
+    granted = [p for p in (ws["permissions"] or "").split(",") if p]
+    usable = [p for p in ("read", "write", "exec") if p in granted and p in held]
+    if not usable:
+        raise ContextError("target_permission_denied", 403)
+    base["workspace_revision"] = grant["generation"]
+    base["permissions"] = ",".join(granted)
+    base["shared_paths"] = "[]"
+    return verify_target_access(db, service, actor, base)
+
+
 def target_permissions(target):
     return [p for p in (target["permissions"] or "").split(",") if p]
 
@@ -2150,32 +2206,30 @@ class DbGrant:
         grant_id = await self.check_oauth()
         def verify():
             with self.service.session() as (db, _):
-                row = db.execute("""SELECT c.context_id,c.target_version,c.business_issuer,c.business_subject,
-                    c.business_tenant,c.device_id,c.workspace_id,c.tool AS call_tool,c.grant_id AS call_grant_id,
-                    c.adapter_id AS call_adapter,c.host_user AS call_user,c.host_space AS call_space,
-                    c.conversation AS call_conversation,c.request_digest AS call_digest,t.*
-                    FROM m16_calls c
-                    JOIN conversation_targets t ON t.context_id=c.context_id
-                    WHERE c.call_id=?""", (self.call_id,)).fetchone()
-                if row is None or row["version"] != row["target_version"]:
+                call = db.execute("SELECT * FROM m16_calls WHERE call_id=?", (self.call_id,)).fetchone()
+                base_target = db.execute("SELECT * FROM conversation_targets WHERE context_id=?",
+                                         (call["context_id"],)).fetchone() if call is not None else None
+                if call is None or base_target is None or base_target["version"] != call["target_version"]:
                     raise Refusal(403, "Authorization changed")
-                if not row["call_grant_id"] or row["call_grant_id"] != grant_id:
+                if not call["grant_id"] or call["grant_id"] != grant_id:
                     raise Refusal(403, "Authorization changed")
                 ctx_row = db.execute("SELECT * FROM trusted_contexts WHERE context_id=?",
-                                     (row["context_id"],)).fetchone()
+                                     (call["context_id"],)).fetchone()
                 if ctx_row is None:
                     raise Refusal(403, "trusted_context_revoked")
                 try:
                     _context_binding(db, ctx_row, time.time())
-                    if (row["call_adapter"] != ctx_row["adapter_id"]
-                            or row["call_user"] != ctx_row["host_user"]
-                            or row["call_space"] != ctx_row["host_space"]
-                            or row["call_conversation"] != ctx_row["conversation"]
-                            or row["business_issuer"] != self.actor.issuer
-                            or row["business_subject"] != self.actor.subject
-                            or row["business_tenant"] != canonical_tenant(self.actor)):
+                    if (call["adapter_id"] != ctx_row["adapter_id"]
+                            or call["host_user"] != ctx_row["host_user"]
+                            or call["host_space"] != ctx_row["host_space"]
+                            or call["conversation"] != ctx_row["conversation"]
+                            or call["business_issuer"] != self.actor.issuer
+                            or call["business_subject"] != self.actor.subject
+                            or call["business_tenant"] != canonical_tenant(self.actor)):
                         raise ContextError("trusted_context_mismatch", 403)
-                    verify_tool_access(db, self.service, self.actor, row, row["call_tool"])
+                    selected = call_target(db, self.service, self.actor, base_target,
+                                           call["device_id"], call["workspace_id"] or None)
+                    verify_tool_access(db, self.service, self.actor, selected, call["tool"])
                 except (ContextError, DeviceError) as exc:
                     raise Refusal(403, getattr(exc, "code", None) or str(exc)) from None
         await asyncio.to_thread(verify)
@@ -2231,8 +2285,8 @@ def grant_send_permit(db, service, call_id, message_id, device_epoch, revision=N
     if (row["q_context_id"] != row["context_id"] or row["q_target_version"] != row["target_version"]
             or row["q_device_id"] != row["device_id"] or row["q_workspace_id"] != row["workspace_id"]):
         raise ContextError("dispatch_binding_invalid", 409)
-    target = target_row(db, row["context_id"])
-    if target is None or target["version"] != row["target_version"]:
+    base_target = target_row(db, row["context_id"])
+    if base_target is None or base_target["version"] != row["target_version"]:
         raise ContextError("target_changed", 409)
     ctx_row = db.execute("SELECT * FROM trusted_contexts WHERE context_id=?",
                          (row["context_id"],)).fetchone()
@@ -2259,6 +2313,7 @@ def grant_send_permit(db, service, call_id, message_id, device_epoch, revision=N
         raise ContextError("device_disconnected", 409)
     try:
         actor.require_live()
+        target = call_target(db, service, actor, base_target, row["device_id"], row["workspace_id"] or None)
         verify_tool_access(db, service, actor, target, row["tool"])
         effective = (effective_target_permissions(db, service, actor, target)
                      if target["workspace_id"] else [])
@@ -2647,10 +2702,8 @@ def _lease_authority(db, service, call_id, now):
             or ctx_row["host_space"] != row["call_space"]
             or ctx_row["conversation"] != row["call_conversation"]):
         return "trusted_context_mismatch", row
-    target = target_row(db, row["call_context"])
-    if target is None or target["version"] != row["target_version"]:
-        return "target_changed", row
-    if target["device_id"] != row["call_device"] or target["workspace_id"] != row["call_workspace"]:
+    base_target = target_row(db, row["call_context"])
+    if base_target is None or base_target["version"] != row["target_version"]:
         return "target_changed", row
     actor = load_principal(db, call_id)
     if actor is None:
@@ -2663,6 +2716,7 @@ def _lease_authority(db, service, call_id, now):
     if not grant_id or row["call_grant_id"] != grant_id:
         return "authorization_changed", row
     try:
+        target = call_target(db, service, actor, base_target, row["call_device"], row["call_workspace"] or None)
         verify_tool_access(db, service, actor, target, row["tool"])
     except (ContextError, DeviceError) as exc:
         return getattr(exc, "code", None) or str(exc), row
@@ -3146,11 +3200,9 @@ def context_visible_call(db, ctx, target, call_id):
 def context_filter_sql(ctx, target):
     return ("""EXISTS (SELECT 1 FROM m16_calls mc WHERE mc.call_id=c.call_id AND mc.context_id=?
         AND mc.target_version=? AND mc.adapter_id=? AND mc.host_user=? AND mc.host_space=? AND mc.conversation=?
-        AND mc.business_issuer=? AND mc.business_subject=? AND mc.business_tenant=?
-        AND mc.device_id=? AND mc.workspace_id IS ?)""",
+        AND mc.business_issuer=? AND mc.business_subject=? AND mc.business_tenant=?)""",
             (ctx["context_id"], target["version"], ctx["adapter_id"], ctx["host_user"], ctx["host_space"],
-             ctx["conversation"], target["business_issuer"], target["business_subject"], target["business_tenant"],
-             target["device_id"], target["workspace_id"]))
+             ctx["conversation"], target["business_issuer"], target["business_subject"], target["business_tenant"]))
 
 
 def call_scope(db, service, ctx, target, actor, call_id, *, management_read=False):
@@ -3167,11 +3219,17 @@ def call_scope(db, service, ctx, target, actor, call_id, *, management_read=Fals
         return "missing", None
     try:
         if not management_read:
-            verify_target_access(db, service, actor, target)
+            selected = target
+            if (row["device_id"] != target["device_id"]
+                    or (row["workspace_id"] or None) != (target["workspace_id"] or None)):
+                selected = call_target(db, service, actor, target, row["device_id"], row["workspace_id"] or None)
+            verify_target_access(db, service, actor, selected)
         # Management calls:read has its own audience/grant. The caller
         # must apply current device/workspace ACLs after this binding check.
     except ContextError as exc:
         return "resource_forbidden", exc.code
+    except DeviceError as exc:
+        return "resource_forbidden", str(exc)
     return "visible", row
 
 

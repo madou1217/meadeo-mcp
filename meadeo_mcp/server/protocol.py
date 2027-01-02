@@ -380,17 +380,29 @@ class ModernEndpoint:
                     if params.name == LIST_WORKSPACES.name:
                         def list_workspaces():
                             from . import workspaces as workspace_module
+                            from .resources import visible_devices
                             with self.service.session(no_wait=True) as (db, _):
-                                rows = db.execute('SELECT * FROM workspaces WHERE device_id=? AND owner=? AND issuer=? ORDER BY requested_path',
-                                                  (target["device_id"], actor.subject, actor.issuer)).fetchall()
-                                return [workspace_module.view(db, row) for row in rows
-                                        if row["status"] == "active" and row["workspace_id"] == target["workspace_id"]]
+                                device_ids = {row["device_id"] for row in visible_devices(db, self.service, actor)}
+                                rows = db.execute(
+                                    'SELECT * FROM workspaces WHERE owner=? AND issuer=? AND tenant=? AND status=? ORDER BY requested_path',
+                                    (actor.subject, actor.issuer, m16.canonical_tenant(actor), "active")).fetchall()
+                                best = {}
+                                for row in rows:
+                                    if row["device_id"] not in device_ids:
+                                        continue
+                                    view = workspace_module.view(db, row)
+                                    if view.get("rootStatus") != "confirmed":
+                                        continue
+                                    key = (view.get("deviceId"), view.get("canonicalRoot") or view.get("requestedPath"))
+                                    previous = best.get(key)
+                                    if previous is None or (view.get("updatedAt") or "") > (previous.get("updatedAt") or ""):
+                                        best[key] = view
+                                return sorted(best.values(), key=lambda item: (
+                                    item.get("deviceId") or "", item.get("requestedPath") or ""))
                         rows = await anyio.to_thread.run_sync(list_workspaces)
                         result = {"deviceId": target["device_id"], "workspaces": rows, "requestId": rid}
                     else:
                         result = {**(await self.service.channels.list_devices(actor, authenticate)), "requestId": rid}
-                        result["devices"] = [d for d in result.get("devices", [])
-                                             if d.get("deviceId") == target["device_id"]]
                 elif resource_scope == Scope.CALLS:
                     context = (m16_ctx, target)
                     def lookup(actor, *, blocked, depend):
@@ -418,20 +430,8 @@ class ModernEndpoint:
                             code = invalid_argument_code(params.name, payload)
                             audit("tool.refused", tool=params.name, requestId=rid, code=code)
                             raise Refusal(400, code, code=code)
-                    if m16_ctx is not None:
-                        if target is None:
-                            raise m16.ContextError("target_not_confirmed", 403)
-                        # Workspace and process operations must match the confirmed target.
-                        if resource_scope == Scope.WORKSPACE and params.name not in search_protocol.HANDLES:
-                            if "deviceId" in args and args["deviceId"] != target["device_id"]:
-                                raise m16.ContextError("target_mismatch", 403)
-                            if "workspaceId" in args and args["workspaceId"] != target["workspace_id"]:
-                                raise m16.ContextError("target_mismatch", 403)
-                        if resource_scope == Scope.DEVICE and args.get("deviceId") != target["device_id"]:
-                            raise m16.ContextError("target_mismatch", 403)
-                        if params.name in search_protocol.HANDLES or (permission == 'exec' and 'session_id' in args):
-                            if target["workspace_id"] is None:
-                                raise m16.ContextError("target_not_confirmed", 403)
+                    if m16_ctx is not None and target is None:
+                        raise m16.ContextError("target_not_confirmed", 403)
                     context_arg = (m16_ctx["context_id"], target["version"])
                     if params.name in search_protocol.HANDLES:
                         def search_ref():
@@ -447,19 +447,29 @@ class ModernEndpoint:
                         ref = await anyio.to_thread.run_sync(process_ref)
                     else:
                         ref = ResourceRef.bind(self.service, actor, resource_scope, args, permission)
+                    selected_target = target
                     if m16_ctx is not None:
+                        from dataclasses import replace
                         if resource_scope == Scope.WORKSPACE:
-                            if (target["workspace_id"] is None or ref.device != target["device_id"]
-                                    or ref.workspace != target["workspace_id"]):
+                            if ref.device is None or ref.workspace is None:
                                 raise m16.ContextError("target_mismatch", 403)
+                            def resolve_target():
+                                with self.service.session() as (db, _):
+                                    return m16.call_target(db, self.service, actor, target, ref.device, ref.workspace)
+                            selected_target = await anyio.to_thread.run_sync(resolve_target)
+                            ref = replace(ref, workspace_revision=selected_target["workspace_revision"],
+                                          context_id=m16_ctx["context_id"], target_version=selected_target["version"])
                         elif resource_scope == Scope.DEVICE:
-                            if params.name != "get_device_info" or ref.device != target["device_id"]:
+                            if params.name != "get_device_info" or ref.device is None:
                                 raise m16.ContextError("target_mismatch", 403)
+                            def resolve_target():
+                                with self.service.session() as (db, _):
+                                    return m16.call_target(db, self.service, actor, target, ref.device, None)
+                            selected_target = await anyio.to_thread.run_sync(resolve_target)
+                            ref = replace(ref, workspace_revision=selected_target["workspace_revision"],
+                                          context_id=m16_ctx["context_id"], target_version=selected_target["version"])
                         else:
                             raise m16.ContextError("target_mismatch", 403)
-                        from dataclasses import replace
-                        ref = replace(ref, workspace_revision=target["workspace_revision"],
-                                      context_id=m16_ctx["context_id"], target_version=target["version"])
                     grant = RequestGrant(actor, self.service.oauth, ctx.request.headers)
                     if len(json.dumps(ctx.request_id)) > 512:
                         raise MCPError(code=types.INVALID_PARAMS, message="Device call request id is too long")
@@ -468,7 +478,7 @@ class ModernEndpoint:
                     progress = accepted if ctx.params.get("_meta", {}).get("progressToken") is not None else None
                     result = await self.service.channels.submit(
                         grant, ref, rid, ctx.request_id, args, progress, tool=params.name,
-                        context=m16_ctx, target=target,
+                        context=m16_ctx, target=selected_target,
                         idempotency_key=(m16_ctx.get("idempotency_key", "") if m16_ctx else ""))
             except m16.ContextError as exc:
                 await diagnostic_refusal(exc.code)
