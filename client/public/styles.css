@@ -288,7 +288,7 @@ a{color:inherit}
 .files-context-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
 .files-ws-name{font-size:13px;font-weight:750;color:var(--ink);min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .files-ws-scope{flex:none}
-.files-context-path{margin-top:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.files-context-path{margin-top:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;color:var(--muted);white-space:normal;overflow-wrap:anywhere;line-height:1.45;min-width:0}
 .ws-select-wrap{position:relative;display:inline-flex;align-items:center;min-width:0;max-width:100%}
 .ws-select{appearance:none;-webkit-appearance:none;font:inherit;font-size:12.5px;font-weight:700;line-height:1.2;color:var(--ink);background:var(--surface-2);border:1px solid var(--line-strong);border-radius:10px;height:30px;padding:0 28px 0 10px;max-width:100%;min-width:0;cursor:pointer;text-overflow:ellipsis}
 .ws-select:hover{border-color:var(--accent)}
