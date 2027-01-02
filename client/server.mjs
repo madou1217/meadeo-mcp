@@ -3,7 +3,7 @@
 // small authenticated proxy to the Meadeo Remote endpoint. Zero dependencies.
 import { createServer } from 'node:http';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
-import { promises as fs } from 'node:fs';
+import { promises as fs, watch } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import os from 'node:os';
@@ -458,6 +458,92 @@ function broadcast(watcher, event, data) {
   if (!watcher.clients.size) stopWatcher(watcher.sid);
 }
 
+const FRONTEND_ASSETS = [
+  'index.html', 'app.js', 'styles.css', 'preview-core.mjs',
+  'workspace-core.mjs', 'os-icons.mjs', 'logo.svg', 'version.json',
+];
+let frontendState = null;
+let frontendSig = '';
+let frontendCheckTimer = null;
+
+function publicFrontend(info) {
+  if (!info) return null;
+  return {
+    version: info.version,
+    build: info.build,
+    full: info.full,
+    label: info.label,
+    releasedAt: info.releasedAt,
+  };
+}
+
+async function computeFrontend() {
+  const stats = await Promise.all(FRONTEND_ASSETS.map(function (name) {
+    return fs.stat(join(PUBLIC_DIR, name)).then(function (st) {
+      return { mtimeMs: st.mtimeMs, size: st.size };
+    }, function () {
+      return { mtimeMs: 0, size: 0 };
+    });
+  }));
+  const sig = stats.map(function (st, i) { return FRONTEND_ASSETS[i] + ':' + st.mtimeMs + ':' + st.size; }).join('|');
+  if (frontendState && sig === frontendSig) return frontendState;
+  const buffers = await Promise.all(FRONTEND_ASSETS.map(function (name) {
+    return fs.readFile(join(PUBLIC_DIR, name)).catch(function () { return Buffer.alloc(0); });
+  }));
+  const hash = createHash('sha256');
+  FRONTEND_ASSETS.forEach(function (name, i) {
+    hash.update(name + '\n');
+    hash.update(buffers[i]);
+    hash.update('\n');
+  });
+  let manifest = null;
+  try { manifest = JSON.parse(buffers[buffers.length - 1].toString('utf8')); } catch {}
+  let version = manifest && typeof manifest.version === 'string' ? manifest.version.trim() : '';
+  if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(version)) version = '1.0.0';
+  const pinned = manifest && typeof manifest.build === 'string' ? manifest.build.trim() : '';
+  const build = pinned && pinned !== 'auto' ? pinned : hash.digest('hex').slice(0, 10);
+  let latestMtime = 0;
+  stats.forEach(function (st) { if (st.mtimeMs > latestMtime) latestMtime = st.mtimeMs; });
+  frontendSig = sig;
+  frontendState = {
+    version,
+    build,
+    full: version + '+' + build,
+    label: 'v' + version,
+    releasedAt: new Date(latestMtime || Date.now()).toISOString(),
+  };
+  return frontendState;
+}
+
+async function refreshFrontendVersion() {
+  const prev = frontendState;
+  const next = await computeFrontend();
+  if (prev && next && prev.full !== next.full) {
+    const payload = publicFrontend(next);
+    for (const watcher of Array.from(watchers.values())) {
+      if (!watcher.stopped && watcher.clients.size) broadcast(watcher, 'version', payload);
+    }
+    console.log('Frontend version updated: ' + prev.full + ' -> ' + next.full);
+  }
+  return next;
+}
+
+function scheduleFrontendCheck() {
+  if (frontendCheckTimer) clearTimeout(frontendCheckTimer);
+  frontendCheckTimer = setTimeout(function () {
+    frontendCheckTimer = null;
+    refreshFrontendVersion().catch(function () {});
+  }, 150);
+}
+
+try {
+  watch(PUBLIC_DIR, { persistent: false }, function () { scheduleFrontendCheck(); });
+} catch {}
+const frontendTimer = setInterval(function () {
+  refreshFrontendVersion().catch(function () {});
+}, 15000);
+if (frontendTimer.unref) frontendTimer.unref();
+
 function startWatcher(sid) {
   let watcher = watchers.get(sid);
   if (watcher) return watcher;
@@ -546,7 +632,11 @@ async function serveStatic(res, pathname) {
   const entry = STATIC[pathname];
   if (!entry) return false;
   try {
-    const data = await fs.readFile(resolve(PUBLIC_DIR, entry.file));
+    let data = await fs.readFile(resolve(PUBLIC_DIR, entry.file));
+    if (entry.type.startsWith('text/html')) {
+      const info = await refreshFrontendVersion();
+      data = Buffer.from(data.toString('utf8').split('__FRONTEND_FULL__').join(info.full), 'utf8');
+    }
     const headers = {
       'Content-Type': entry.type,
       'Cache-Control': 'no-store',
@@ -587,6 +677,10 @@ const server = createServer(async function (req, res) {
       if (!(await serveStatic(res, pathname))) { res.writeHead(404); res.end('Not found'); }
       return;
     }
+    if (req.method === 'GET' && pathname === '/api/version') {
+      const info = await refreshFrontendVersion();
+      return sendJson(res, 200, { ok: true, frontend: publicFrontend(info) });
+    }
     if (req.method === 'GET' && pathname === '/api/session') {
       const resolved = await resolveSession(req, res);
       let session = resolved.session;
@@ -596,9 +690,11 @@ const server = createServer(async function (req, res) {
           if (err instanceof HttpError && err.status === 401) session = null;
         }
       }
-      if (!session) return sendJson(res, 200, { authenticated: false, issuer: ISSUER, mcpUrl: MCP_URL });
+      const frontend = publicFrontend(await refreshFrontendVersion());
+      if (!session) return sendJson(res, 200, { authenticated: false, issuer: ISSUER, mcpUrl: MCP_URL, frontend });
       return sendJson(res, 200, {
         authenticated: true,
+        frontend,
         account: session.account || {},
         clientId: session.clientId,
         issuer: ISSUER,
@@ -642,6 +738,8 @@ const server = createServer(async function (req, res) {
       req.on('error', cleanup);
       res.on('close', cleanup);
       res.on('error', cleanup);
+      const info = await refreshFrontendVersion();
+      if (!closed) sseWrite(res, 'event: version\ndata: ' + JSON.stringify(publicFrontend(info)) + '\n\n');
       return;
     }
     if (req.method === 'GET' && pathname === '/api/login') {

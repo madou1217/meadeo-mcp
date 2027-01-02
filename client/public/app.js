@@ -351,6 +351,196 @@ async function callTool(name, args) {
   return data;
 }
 
+function readMetaFrontend() {
+  const el = document.querySelector('meta[name="meadeo-frontend"]');
+  return normalizeFrontend(el ? el.getAttribute('content') : '');
+}
+
+function normalizeFrontend(raw) {
+  if (!raw) return null;
+  if (typeof raw === 'string') {
+    const full = raw.trim();
+    if (!full || full.indexOf('__') !== -1) return null;
+    const plus = full.indexOf('+');
+    const version = plus >= 0 ? full.slice(0, plus) : full;
+    const build = plus >= 0 ? full.slice(plus + 1) : '';
+    return { version, build, full, label: 'v' + version, releasedAt: '' };
+  }
+  if (typeof raw !== 'object') return null;
+  const full = typeof raw.full === 'string' ? raw.full.trim() : '';
+  const version = typeof raw.version === 'string' ? raw.version.trim() : (full ? full.split('+')[0] : '');
+  const build = typeof raw.build === 'string' ? raw.build.trim() : '';
+  const id = full || (version && build ? version + '+' + build : '');
+  if (!id || id.indexOf('__') !== -1 || !version) return null;
+  return { version, build, full: id, label: raw.label || ('v' + version), releasedAt: raw.releasedAt || '' };
+}
+
+const frontendState = {
+  current: readMetaFrontend(),
+  latest: null,
+  lastCheckAt: 0,
+  dismissedFor: '',
+  reloading: false,
+  checkingManual: false,
+};
+
+function runningFrontend() {
+  if (frontendState.current) return frontendState.current;
+  const fromSession = state.session && state.session.frontend ? normalizeFrontend(state.session.frontend) : null;
+  return fromSession || null;
+}
+
+function frontendHasUpdate() {
+  const cur = runningFrontend();
+  const latest = frontendState.latest;
+  return !!(cur && latest && cur.full && latest.full && cur.full !== latest.full);
+}
+
+function applyFrontendInfo(raw) {
+  const info = normalizeFrontend(raw && raw.frontend ? raw.frontend : raw);
+  if (!info) return;
+  if (!frontendState.current) frontendState.current = info;
+  frontendState.latest = info;
+  renderFrontendVersionUI();
+}
+
+function renderFrontendVersionUI() {
+  const cur = runningFrontend();
+  const latest = frontendState.latest;
+  const hasUpdate = frontendHasUpdate();
+  const label = cur ? cur.label : '—';
+  document.querySelectorAll('.js-frontend-version').forEach(function (el) { el.textContent = label; });
+  document.querySelectorAll('.js-frontend-build').forEach(function (el) { el.textContent = cur && cur.build ? cur.build : ''; });
+  document.querySelectorAll('[data-version-copy]').forEach(function (el) { el.setAttribute('data-copy', cur ? cur.full : ''); });
+
+  const sideBtn = document.getElementById('sidebar-version');
+  if (sideBtn) {
+    sideBtn.classList.toggle('has-update', hasUpdate);
+    sideBtn.title = hasUpdate
+      ? ('发现新版本 ' + latest.label + '，点击立即更新')
+      : ('前端版本 ' + label + (cur && cur.build ? ' (' + cur.build + ')' : '') + ' · 点击检查更新');
+  }
+  const sideState = document.getElementById('sidebar-version-state');
+  if (sideState) {
+    sideState.textContent = hasUpdate ? '可更新' : '最新';
+    sideState.classList.toggle('is-update', hasUpdate);
+  }
+  const accState = document.getElementById('account-version-state');
+  if (accState) {
+    accState.textContent = hasUpdate ? ('新版本 ' + latest.label) : '已是最新';
+    accState.className = hasUpdate ? 'badge badge-accent' : 'badge badge-green';
+  }
+  const accBtn = document.getElementById('check-version-btn');
+  if (accBtn && !frontendState.checkingManual) {
+    const labelSpan = accBtn.querySelector('span');
+    const text = hasUpdate ? '立即更新' : '检查更新';
+    if (labelSpan) labelSpan.textContent = text; else accBtn.textContent = text;
+    accBtn.classList.toggle('is-update', hasUpdate);
+  }
+
+  if (hasUpdate) {
+    let autoDone = false;
+    try { autoDone = sessionStorage.getItem('meadeo_frontend_reloaded') === latest.full; } catch (e) {}
+    if (!autoDone && !frontendState.reloading && document.visibilityState === 'hidden') {
+      reloadForFrontend(latest);
+      return;
+    }
+    if (frontendState.dismissedFor !== latest.full) showUpdateBanner(cur, latest);
+  } else {
+    hideUpdateBanner();
+  }
+}
+
+function showUpdateBanner(cur, latest) {
+  let el = document.getElementById('version-update');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'version-update';
+    el.className = 'update-card';
+    el.setAttribute('role', 'status');
+    el.setAttribute('aria-live', 'polite');
+    el.innerHTML = '<span class="update-card-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>' +
+      '<div class="update-card-body"><div class="update-card-title">新版本已发布</div><div class="update-card-desc" id="version-update-desc"></div></div>' +
+      '<div class="update-card-actions"><button type="button" class="update-card-later" id="version-update-later">稍后</button>' +
+      '<button type="button" class="update-card-now" id="version-update-now">立即更新</button></div>';
+    document.body.appendChild(el);
+    el.querySelector('#version-update-later').addEventListener('click', function () {
+      const latestInfo = frontendState.latest;
+      if (latestInfo) frontendState.dismissedFor = latestInfo.full;
+      hideUpdateBanner();
+    });
+    el.querySelector('#version-update-now').addEventListener('click', function () {
+      if (frontendState.latest) reloadForFrontend(frontendState.latest);
+    });
+  }
+  document.body.classList.add('has-update-banner');
+  const desc = el.querySelector('#version-update-desc');
+  if (desc && cur) {
+    desc.innerHTML = cur.version !== latest.version
+      ? esc(cur.label) + ' <span class="update-arrow">→</span> <strong>' + esc(latest.label) + '</strong>'
+      : '构建更新至 <strong class="mono">' + esc(latest.build.slice(0, 8)) + '</strong>';
+  }
+  const nowBtn = el.querySelector('#version-update-now');
+  if (nowBtn && !frontendState.reloading) { nowBtn.disabled = false; nowBtn.textContent = '立即更新'; }
+}
+
+function hideUpdateBanner() {
+  document.body.classList.remove('has-update-banner');
+  const el = document.getElementById('version-update');
+  if (el) el.remove();
+}
+
+function reloadForFrontend(target) {
+  if (!target || frontendState.reloading) return;
+  frontendState.reloading = true;
+  try { sessionStorage.setItem('meadeo_frontend_reloaded', target.full); } catch (e) {}
+  const btn = document.getElementById('version-update-now');
+  if (btn) { btn.disabled = true; btn.textContent = '更新中…'; }
+  const accBtn = document.getElementById('check-version-btn');
+  if (accBtn) accBtn.disabled = true;
+  const url = '/?_v=' + encodeURIComponent(target.build || target.full);
+  setTimeout(function () {
+    try { location.replace(url); } catch (e) { location.reload(); }
+  }, 120);
+}
+
+function checkFrontendVersion(force) {
+  const now = Date.now();
+  if (!force && now - frontendState.lastCheckAt < 3000) return Promise.resolve(null);
+  frontendState.lastCheckAt = now;
+  return fetch('/api/version', { cache: 'no-store', credentials: 'same-origin' })
+    .then(function (res) { return res.ok ? res.json() : null; })
+    .then(function (data) {
+      const info = data && (data.frontend || data.full) ? (data.frontend || data.full) : null;
+      if (info) applyFrontendInfo(info);
+      return info;
+    })
+    .catch(function () { return null; });
+}
+
+async function manualCheckVersion() {
+  if (frontendState.reloading || frontendState.checkingManual) return;
+  if (frontendHasUpdate()) {
+    reloadForFrontend(frontendState.latest);
+    return;
+  }
+  frontendState.checkingManual = true;
+  const btn = document.getElementById('check-version-btn');
+  if (btn) btn.disabled = true;
+  try {
+    const latest = await checkFrontendVersion(true);
+    if (latest && frontendHasUpdate()) {
+      reloadForFrontend(frontendState.latest);
+      return;
+    }
+    if (latest) toast('当前已是最新版本 ' + (runningFrontend() ? runningFrontend().label : ('v' + latest.version)), 'success');
+    else toast('暂时无法获取版本信息，请稍后再试', 'error');
+  } finally {
+    frontendState.checkingManual = false;
+    if (btn) btn.disabled = false;
+  }
+}
+
 let eventSource = null;
 let eventRetryTimer = null;
 let focusRefreshAt = 0;
@@ -452,6 +642,12 @@ function connectEvents() {
     try { data = JSON.parse(ev.data); } catch (e) { return; }
     applyLiveSnapshot(data);
   });
+  source.addEventListener('version', function (ev) {
+    let data = null;
+    try { data = JSON.parse(ev.data); } catch (e) { return; }
+    applyFrontendInfo(data);
+  });
+  source.onopen = function () { checkFrontendVersion(true); };
   source.addEventListener('expired', async function () {
     if (eventSource === source) stopEvents();
     try {
@@ -510,7 +706,7 @@ function renderLogin() {
           <span class="feature-chip">${ICON.tool}<span>工具与进程</span></span>
           <span class="feature-chip">${ICON.shield}<span>安全 OAuth 登录</span></span>
         </div>
-        <p class="login-foot">OAuth 2.1 · PKCE S256 · 会话仅保存在本机</p>
+        <p class="login-foot">OAuth 2.1 · PKCE S256 · 会话仅保存在本机 · 前端 <span class="js-frontend-version mono">—</span></p>
       </div>
       <div class="login-preview" aria-hidden="true">
         <div class="preview-glow"></div>
@@ -531,6 +727,7 @@ function renderLogin() {
       </div>
     </div>
   </div>`;
+  renderFrontendVersionUI();
 }
 
 function navItem(view, label, ic) {
@@ -565,6 +762,12 @@ function renderShell() {
             <span class="account-user"><span class="dot online"></span>${esc(acc.username || 'member')}</span>
           </span>
         </button>
+        <button class="version-chip" id="sidebar-version" type="button" title="前端版本 · 点击检查更新">
+          <span class="version-dot" aria-hidden="true"></span>
+          <span class="version-chip-ver mono js-frontend-version">—</span>
+          <span class="version-chip-build mono js-frontend-build"></span>
+          <span class="version-chip-state" id="sidebar-version-state">最新</span>
+        </button>
       </div>
     </aside>
     <div class="main-wrap">
@@ -589,6 +792,8 @@ function renderShell() {
   if (chip) chip.addEventListener('click', function () { switchView('account'); });
   const refresh = document.getElementById('refresh-btn');
   if (refresh) refresh.addEventListener('click', function () { refreshAll(); });
+  const verBtn = document.getElementById('sidebar-version');
+  if (verBtn) verBtn.addEventListener('click', manualCheckVersion);
   updateNavIndicator();
   switchView('overview', true);
 }
@@ -639,6 +844,7 @@ function renderCurrentView(silent) {
 }
 
 function afterRender(view, silent) {
+  renderFrontendVersionUI();
   applyArrivedClasses();
   animateCounters(!!silent);
   if (view === 'files') bindFiles();
@@ -880,7 +1086,8 @@ function renderOverview() {
       <span><span class="quick-title" style="display:block">账户与会话</span><span class="quick-desc">登录身份与端点信息</span></span>
       <span class="quick-arrow">${ICON.chevronRight}</span>
     </button>
-  </div>`;
+  </div>
+  <div class="overview-version"><span class="overview-version-label">Meadeo Remote 前端</span><span class="mono js-frontend-version">—</span><span class="overview-version-sep">·</span><span class="mono overview-version-build js-frontend-build"></span></div>`;
 }
 
 function renderDevices() {
@@ -1317,6 +1524,17 @@ function renderAccount() {
       <div class="endpoint-row"><span class="k">Client ID</span><span class="v"><code>${esc(shortId(state.session.clientId))}</code><button class="copy-btn" data-copy="${esc(state.session.clientId || '')}">${ICON.copy}</button></span></div>
       <div class="endpoint-row"><span class="k">访问令牌</span><span class="v"><span class="badge badge-green">${mins == null ? '有效' : '约 ' + mins + ' 分钟后到期'}</span></span></div>
       <div class="scope-list">${scopes.map(function (s) { return '<span class="chip mono" style="font-size:10.5px">' + esc(s) + '</span>'; }).join('')}</div>
+      <div class="version-panel">
+        <div class="version-panel-main">
+          <div class="version-panel-top">
+            <span class="version-panel-title">前端版本</span>
+            <span class="mono version-panel-ver js-frontend-version">—</span>
+            <span class="badge badge-green" id="account-version-state">已是最新</span>
+          </div>
+          <div class="version-panel-build mono"><span>build</span><span class="js-frontend-build"></span><button class="copy-btn" type="button" data-version-copy title="复制完整版本标识">${ICON.copy}</button></div>
+        </div>
+        <button class="btn-secondary version-panel-btn" id="check-version-btn" type="button">${ICON.refresh}<span>检查更新</span></button>
+      </div>
       <p class="token-note">${ICON.lock} 会话令牌保存在本机，访问令牌过期时会自动使用 refresh token 续期。</p>
       <div class="account-actions">
         <a class="btn-secondary" href="/api/login">${ICON.refresh}<span>重新登录</span></a>
@@ -1329,6 +1547,8 @@ function renderAccount() {
 function bindAccount() {
   const btn = document.getElementById('logout-btn');
   if (btn) btn.addEventListener('click', openLogoutModal);
+  const verBtn = document.getElementById('check-version-btn');
+  if (verBtn) verBtn.addEventListener('click', manualCheckVersion);
 }
 
 function openLogoutModal() {
@@ -1430,22 +1650,25 @@ document.addEventListener('keydown', function (e) {
 });
 
 window.addEventListener('resize', updateNavIndicator);
-window.addEventListener('focus', silentRefresh);
+window.addEventListener('focus', function () { silentRefresh(); checkFrontendVersion(false); });
 document.addEventListener('visibilitychange', function () {
-  if (document.visibilityState === 'visible') silentRefresh();
+  if (document.visibilityState === 'visible') { silentRefresh(); checkFrontendVersion(false); }
+  else if (frontendHasUpdate()) reloadForFrontend(frontendState.latest);
 });
 
 async function boot() {
   const params = new URLSearchParams(location.search);
   const welcome = params.get('welcome');
   const loginError = params.get('login_error');
-  if (welcome || loginError) history.replaceState({}, '', '/');
+  if (welcome || loginError || params.has('_v')) history.replaceState({}, '', '/');
   try {
     const res = await fetch('/api/session');
     state.session = await res.json();
   } catch (e) {
     state.session = { authenticated: false };
   }
+  applyFrontendInfo(state.session && state.session.frontend);
+  checkFrontendVersion(true);
   if (state.session && state.session.authenticated) {
     renderShell();
     loadData(false).then(function () { if (state.session && state.session.authenticated) connectEvents(); });
