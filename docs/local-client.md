@@ -57,32 +57,45 @@ MEADEO_CLIENT_HOME=/home/ubuntu/.local/share/meadeo-prod/roles/client
 - **工具**：列出当前账号可用的 MCP 工具并支持名称/描述搜索。
 - **账户**：账号资料、issuer / MCP 端点、Client ID、scope 与令牌到期时间。
 
-## 前端版本与新版本感知
+## 前端版本、更新日志与新版本感知
 
-客户端前端版本由 `client/public/version.json`（语义版本，如 `1.0.0`）和静态资源内容哈希（10 位 `build`）共同组成，完整标识形如 `1.0.0+a1b2c3d4e5`。即使只改了 `app.js` 或 `styles.css` 而忘记修改 `version.json`，`build` 哈希也会变化，客户端依然能感知到新版本。
+### 版本组成与更新日志数据源
 
-版本号展示位置：
-- 桌面侧边栏底部版本胶囊（版本号、短 build、最新/可更新状态，点击可检查更新或立即更新）；
-- 概览页底部版本行（移动端同样可见）；
-- 「账户 → 连接信息」中的「前端版本」面板（含完整版本复制、「检查更新 / 立即更新」按钮）；
-- 登录页底部。
+`client/public/version.json` 是前端版本与发布说明的唯一数据源：
 
-发布新版本后已打开页面的感知机制（前端零定时轮询）：
-- 服务端通过 `fs.watch`（150ms 防抖）+ 每 15s 本地文件 stat 兜底（仅读本地磁盘，不发外部请求）监测 `client/public/` 下全部静态资源与 `version.json`；
-- 发现版本标识变化时，立即通过已有 SSE `/api/events` 向所有已连接浏览器推送 `event: version`；SSE 每次（重）连建立时也会先下发一次当前版本；
-- 同时提供公开 `GET /api/version`（返回 `{ ok: true, frontend: { version, build, full, label, releasedAt } }`），并在 `/api/session` 中附带 `frontend` 字段，在 `index.html` 的 `<meta name="meadeo-frontend">` 中写入页面加载时的真实版本；
-- 浏览器端在 SSE 推送、SSE 重连成功、窗口重新聚焦、标签页重新可见（3s 节流）时核对版本，不做 `setInterval` API 轮询。
+- `version`：语义版本号（如 `1.0.1`）；
+- `date`：发布日期（YYYY-MM-DD）；
+- `notes`：本版本更新条目，类型为 `feat`（新增）/ `improve`（优化）/ `fix`（修复）；
+- `history`：历史版本数组（每项含 `version/date/notes`），最多随接口返回 20 个版本；
+- 可选 `build`：默认按全部静态资源 + `version.json` 的内容哈希自动计算 10 位短哈希；也可显式指定 git short SHA。
 
-客户端感知到新版本后的体验：
-- **当前标签页可见**：右下角（移动端在底部导航上方）弹出圆角「新版本已发布」浮层，展示「当前版本 → 新版本」，提供「立即更新」和「稍后」；同时侧栏版本胶囊与账户面板切换为「可更新 / 新版本」高亮态，稍后也可随时点击更新，不遮挡正在进行的预览与操作；
-- **标签页在后台（不可见）或更新待处理时切到后台**：自动静默刷新到新版本（使用 `sessionStorage` 记录已更新目标版本防止循环刷新），切回来时直接就是新版；
-- 更新跳转使用 `location.replace('/?_v=' + build)` 并配合静态资源 `Cache-Control: no-store` 确保拿到最新文件，进入后自动清理 URL 上的 `_v` 参数。
+完整版本标识为 `<version>+<build>`（如 `1.0.1+a1b2c3d4e5`）。即使只改静态文件忘记改 `version`，`build` 变化也会触发客户端更新提示。
 
-发布步骤：
-1. 修改 `client/public/version.json` 中的 `version`（如 `1.0.0` → `1.0.1`；`build` 默认自动计算，也可显式指定如 git short SHA）。只改静态文件不改 `version` 也会因 build 变化而被识别。
-2. 把 `client/public/` 下更新的文件同步到服务端 `client/public/`：
-   - **仅静态资源 / version.json 变更**：无需重启 `server.mjs`，也不会断开设备 SSE；服务端数秒内（通常 150ms 内）检测到文件变化并主动推送 `version` 事件。
-   - **`server.mjs` 自身变更**：同步后重启客户端服务（线上为 `sudo systemctl restart com.meadeo.prod.client.service`），SSE 重连时会立即完成版本核对。
+### 版本与更新日志查看入口
+
+- **侧边栏底部版本胶囊**：显示版本号、短 build、最新/可更新状态；点击打开「版本与更新日志」弹窗（不再直接刷新页面）。
+- **概览页底部版本行**：点击打开弹窗（移动端同样可用）。
+- **账户 → 连接信息 → 前端版本面板**：提供「日志」按钮打开弹窗，以及「检查更新 / 立即更新」按钮（窄屏下自动分行、按钮等宽对齐）。
+- **新版本提醒卡片**：「更新日志」按钮可先打开弹窗阅读新版本条目再决定是否更新；卡片内另有「稍后」「立即更新」。
+- 登录页底部展示当前前端版本号。
+
+弹窗排版约定：
+- 顶部固定标题、当前运行/线上最新摘要条；中部按版本分组扁平排列（版本号 + 单一状态徽标「当前版本」或「最新」+ 右侧日期，下接「分类胶囊 + 正文」对齐列表，细分隔线分隔，不做卡片套卡片或色块堆砌）；底部固定构建号与操作按钮；
+- 内容超出时仅中间列表滚动；弹窗层级高于新版本提醒卡片，Esc 或点击遮罩关闭。
+
+### 线上感知与更新机制（前端零定时轮询）
+
+- 服务端通过 `fs.watch`（150ms 防抖）+ 每 15s 本地文件 stat 兜底监测 `client/public/`；版本标识变化时通过已有 SSE `/api/events` 向所有连接推送 `event: version`（含完整 `releases` 更新日志），SSE 建立连接时也会先下发一次当前版本；
+- 接口 `GET /api/version`、`/api/session` 的 `frontend` 字段以及 `index.html` 的 `<meta name="meadeo-frontend">` 同步提供版本信息；
+- 浏览器端在 SSE 推送、SSE 重连成功、窗口聚焦、标签页可见（3s 节流）时核对版本，不使用 `setInterval` 拉接口；
+- 更新体验：可见页弹出规整的双行「新版本已发布」卡片（含更新内容条数提示与「更新日志」入口），不自动打断当前操作；后台不可见标签页（或待更新时切到后台）自动静默刷新；跳转采用 `location.replace('/?_v=' + build)` 并自动清理参数，`sessionStorage` 防重复刷新。
+
+### 发布步骤
+
+1. 更新 `client/public/version.json`：修改 `version/date/notes`，并把上一版本移到 `history` 顶部。
+2. 同步到服务端 `client/public/`：
+   - **仅前端静态资源 / version.json 变更**：无需重启 `server.mjs`，服务端自动检测并通过 SSE 推送新版本（如纯静态资源热更新）；
+   - **`server.mjs` 自身变更**：重启 `com.meadeo.prod.client.service`，浏览器 SSE 自动重连后立即收到当前版本并核对。
 
 ## 安全说明
 

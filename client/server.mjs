@@ -474,7 +474,33 @@ function publicFrontend(info) {
     full: info.full,
     label: info.label,
     releasedAt: info.releasedAt,
+    date: info.date,
+    notes: info.notes,
+    releases: info.releases,
   };
+}
+
+function cleanNoteType(value) {
+  const t = String(value || '').toLowerCase();
+  if (t === 'feat' || t === 'new' || t === 'add' || t === '新增') return 'feat';
+  if (t === 'fix' || t === 'bugfix' || t === '修复') return 'fix';
+  return 'improve';
+}
+
+function cleanReleaseNotes(list) {
+  if (!Array.isArray(list)) return [];
+  const out = [];
+  for (const item of list.slice(0, 20)) {
+    const rawText = typeof item === 'string' ? item : (item && typeof item.text === 'string' ? item.text : '');
+    const text = rawText.trim();
+    if (!text) continue;
+    out.push({ type: cleanNoteType(typeof item === 'object' && item ? item.type : 'improve'), text: text.slice(0, 240) });
+  }
+  return out;
+}
+
+function cleanReleaseDate(value, fallback) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(value || '') ? value : fallback;
 }
 
 async function computeFrontend() {
@@ -504,13 +530,34 @@ async function computeFrontend() {
   const build = pinned && pinned !== 'auto' ? pinned : hash.digest('hex').slice(0, 10);
   let latestMtime = 0;
   stats.forEach(function (st) { if (st.mtimeMs > latestMtime) latestMtime = st.mtimeMs; });
+  const releasedAt = new Date(latestMtime || Date.now()).toISOString();
+  const fallbackDate = releasedAt.slice(0, 10);
+  const notes = cleanReleaseNotes(manifest && manifest.notes);
+  const date = cleanReleaseDate(manifest && manifest.date, fallbackDate);
+  const releases = [{ version, date, notes }];
+  if (manifest && Array.isArray(manifest.history)) {
+    for (const item of manifest.history) {
+      if (releases.length >= 20) break;
+      if (!item || typeof item !== 'object') continue;
+      const hv = String(item.version || '').trim();
+      if (!hv || releases.some(function (r) { return r.version === hv; })) continue;
+      releases.push({
+        version: hv.slice(0, 40),
+        date: cleanReleaseDate(item.date, ''),
+        notes: cleanReleaseNotes(item.notes),
+      });
+    }
+  }
   frontendSig = sig;
   frontendState = {
     version,
     build,
     full: version + '+' + build,
     label: 'v' + version,
-    releasedAt: new Date(latestMtime || Date.now()).toISOString(),
+    releasedAt,
+    date,
+    notes,
+    releases,
   };
   return frontendState;
 }

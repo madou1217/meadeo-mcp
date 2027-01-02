@@ -356,6 +356,14 @@ function readMetaFrontend() {
   return normalizeFrontend(el ? el.getAttribute('content') : '');
 }
 
+function normalizeReleaseEntry(r) {
+  if (!r || typeof r !== 'object' || !r.version) return null;
+  const notes = Array.isArray(r.notes) ? r.notes.filter(function (n) { return n && typeof n.text === 'string' && n.text; }).map(function (n) {
+    return { type: n.type === 'feat' || n.type === 'fix' ? n.type : 'improve', text: String(n.text) };
+  }) : [];
+  return { version: String(r.version), date: typeof r.date === 'string' ? r.date : '', notes };
+}
+
 function normalizeFrontend(raw) {
   if (!raw) return null;
   if (typeof raw === 'string') {
@@ -364,7 +372,7 @@ function normalizeFrontend(raw) {
     const plus = full.indexOf('+');
     const version = plus >= 0 ? full.slice(0, plus) : full;
     const build = plus >= 0 ? full.slice(plus + 1) : '';
-    return { version, build, full, label: 'v' + version, releasedAt: '' };
+    return { version, build, full, label: 'v' + version, releasedAt: '', date: '', releases: [] };
   }
   if (typeof raw !== 'object') return null;
   const full = typeof raw.full === 'string' ? raw.full.trim() : '';
@@ -372,7 +380,14 @@ function normalizeFrontend(raw) {
   const build = typeof raw.build === 'string' ? raw.build.trim() : '';
   const id = full || (version && build ? version + '+' + build : '');
   if (!id || id.indexOf('__') !== -1 || !version) return null;
-  return { version, build, full: id, label: raw.label || ('v' + version), releasedAt: raw.releasedAt || '' };
+  const releases = Array.isArray(raw.releases) ? raw.releases.map(normalizeReleaseEntry).filter(Boolean) : [];
+  return {
+    version, build, full: id,
+    label: raw.label || ('v' + version),
+    releasedAt: raw.releasedAt || '',
+    date: raw.date || '',
+    releases,
+  };
 }
 
 const frontendState = {
@@ -449,6 +464,14 @@ function renderFrontendVersionUI() {
   } else {
     hideUpdateBanner();
   }
+  const openModal = document.querySelector('#modal-backdrop .version-modal');
+  if (openModal) {
+    const listEl = openModal.querySelector('.cl-list');
+    const top = listEl ? listEl.scrollTop : 0;
+    renderVersionModalContent(openModal);
+    const nextList = openModal.querySelector('.cl-list');
+    if (nextList) nextList.scrollTop = top;
+  }
 }
 
 function showUpdateBanner(cur, latest) {
@@ -459,10 +482,14 @@ function showUpdateBanner(cur, latest) {
     el.className = 'update-card';
     el.setAttribute('role', 'status');
     el.setAttribute('aria-live', 'polite');
-    el.innerHTML = '<span class="update-card-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>' +
+    el.innerHTML = '<div class="update-card-top">' +
+      '<span class="update-card-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>' +
       '<div class="update-card-body"><div class="update-card-title">新版本已发布</div><div class="update-card-desc" id="version-update-desc"></div></div>' +
+      '</div>' +
+      '<div class="update-card-foot">' +
+      '<button type="button" class="update-card-log" id="version-update-log">更新日志</button>' +
       '<div class="update-card-actions"><button type="button" class="update-card-later" id="version-update-later">稍后</button>' +
-      '<button type="button" class="update-card-now" id="version-update-now">立即更新</button></div>';
+      '<button type="button" class="update-card-now" id="version-update-now">立即更新</button></div></div>';
     document.body.appendChild(el);
     el.querySelector('#version-update-later').addEventListener('click', function () {
       const latestInfo = frontendState.latest;
@@ -472,22 +499,106 @@ function showUpdateBanner(cur, latest) {
     el.querySelector('#version-update-now').addEventListener('click', function () {
       if (frontendState.latest) reloadForFrontend(frontendState.latest);
     });
+    el.querySelector('#version-update-log').addEventListener('click', function () {
+      openVersionModal();
+    });
   }
   document.body.classList.add('has-update-banner');
   const desc = el.querySelector('#version-update-desc');
   if (desc && cur) {
-    desc.innerHTML = cur.version !== latest.version
+    const noteCount = latest.releases && latest.releases.length && latest.releases[0].version === latest.version ? latest.releases[0].notes.length : 0;
+    const extra = noteCount > 0 ? '<span class="update-notes-hint">' + noteCount + ' 项更新内容</span>' : '';
+    desc.innerHTML = (cur.version !== latest.version
       ? esc(cur.label) + ' <span class="update-arrow">→</span> <strong>' + esc(latest.label) + '</strong>'
-      : '构建更新至 <strong class="mono">' + esc(latest.build.slice(0, 8)) + '</strong>';
+      : '构建更新至 <strong class="mono">' + esc(latest.build.slice(0, 8)) + '</strong>') + (extra ? '<span class="update-sep">·</span>' + extra : '');
   }
   const nowBtn = el.querySelector('#version-update-now');
   if (nowBtn && !frontendState.reloading) { nowBtn.disabled = false; nowBtn.textContent = '立即更新'; }
+  requestAnimationFrame(function () {
+    const live = document.getElementById('version-update');
+    if (live) document.documentElement.style.setProperty('--update-banner-h', live.offsetHeight + 'px');
+  });
 }
 
 function hideUpdateBanner() {
   document.body.classList.remove('has-update-banner');
+  document.documentElement.style.removeProperty('--update-banner-h');
   const el = document.getElementById('version-update');
   if (el) el.remove();
+}
+
+const CHANGELOG_TAGS = {
+  feat: { label: '新增', cls: 'cl-tag-feat' },
+  improve: { label: '优化', cls: 'cl-tag-improve' },
+  fix: { label: '修复', cls: 'cl-tag-fix' }
+};
+
+function openVersionModal() {
+  const existing = document.getElementById('modal-backdrop');
+  if (existing) existing.remove();
+  const wrap = document.createElement('div');
+  wrap.className = 'modal-backdrop cl-backdrop';
+  wrap.id = 'modal-backdrop';
+  wrap.innerHTML = '<div class="modal version-modal" role="dialog" aria-modal="true" aria-labelledby="cl-title"></div>';
+  wrap.addEventListener('click', function (e) {
+    if (e.target === wrap || e.target.closest('#cl-close-x') || e.target.closest('#cl-later') || e.target.closest('#cl-done')) {
+      wrap.remove();
+      return;
+    }
+    if (e.target.closest('#cl-update')) {
+      if (frontendState.latest) reloadForFrontend(frontendState.latest);
+      return;
+    }
+    if (e.target.closest('#cl-check')) {
+      manualCheckVersion();
+    }
+  });
+  document.body.appendChild(wrap);
+  renderVersionModalContent(wrap.querySelector('.version-modal'));
+}
+
+function renderVersionModalContent(modal) {
+  if (!modal) return;
+  const cur = runningFrontend();
+  const latest = frontendState.latest || cur;
+  const hasUpdate = frontendHasUpdate();
+  let releases = [];
+  if (latest && Array.isArray(latest.releases) && latest.releases.length) {
+    releases = latest.releases;
+  } else if (latest) {
+    releases = [{ version: latest.version, date: (latest.releasedAt || '').slice(0, 10), notes: [] }];
+  }
+  const itemsHtml = releases.map(function (rel) {
+    const isCur = !!(cur && rel.version === cur.version);
+    const isLatest = !!(latest && rel.version === latest.version);
+    let badge = '';
+    if (isCur) badge = '<span class="badge badge-green cl-status-badge">当前版本</span>';
+    else if (isLatest) badge = '<span class="badge badge-accent cl-status-badge">最新</span>';
+    const notesHtml = rel.notes.length
+      ? rel.notes.map(function (n) {
+          const tag = CHANGELOG_TAGS[n.type] || CHANGELOG_TAGS.improve;
+          return '<div class="cl-note"><span class="cl-tag ' + tag.cls + '">' + tag.label + '</span><span class="cl-note-text">' + esc(n.text) + '</span></div>';
+        }).join('')
+      : '<div class="cl-note-empty">本次发布未填写详细说明</div>';
+    return '<section class="cl-item">' +
+      '<div class="cl-item-head"><span class="cl-item-ver mono">' + esc('v' + rel.version) + '</span>' + badge +
+      (rel.date ? '<time class="cl-item-date mono">' + esc(rel.date) + '</time>' : '') + '</div>' +
+      '<div class="cl-notes">' + notesHtml + '</div></section>';
+  }).join('');
+
+  const summaryStatus = hasUpdate
+    ? '<span class="badge badge-accent">有可用更新</span>'
+    : '<span class="badge badge-green">已是最新</span>';
+  const footButtons = hasUpdate
+    ? '<button type="button" class="btn-secondary cl-btn" id="cl-later">稍后</button><button type="button" class="cl-primary-btn cl-btn" id="cl-update">立即更新到 ' + esc(latest.label) + '</button>'
+    : '<button type="button" class="btn-secondary cl-btn" id="cl-check">检查更新</button><button type="button" class="cl-primary-btn cl-btn" id="cl-done">完成</button>';
+
+  modal.innerHTML =
+    '<div class="cl-head"><div class="cl-head-text"><h3 class="cl-title" id="cl-title">版本与更新日志</h3><p class="cl-subtitle">Meadeo Remote 前端发布记录</p></div>' +
+    '<button type="button" class="cl-close" id="cl-close-x" aria-label="关闭" title="关闭">✕</button></div>' +
+    '<div class="cl-summary"><div class="cl-summary-vers">当前运行 <b class="mono">' + esc(cur ? cur.label : '—') + '</b><span class="cl-sep">·</span>线上最新 <b class="mono">' + esc(latest ? latest.label : '—') + '</b></div>' + summaryStatus + '</div>' +
+    '<div class="cl-list">' + (itemsHtml || '<div class="cl-empty">暂无版本记录</div>') + '</div>' +
+    '<div class="cl-foot"><span class="cl-build mono" title="当前运行完整版本标识">build ' + esc(cur && cur.build ? cur.build : '—') + '</span><div class="cl-foot-actions">' + footButtons + '</div></div>';
 }
 
 function reloadForFrontend(target) {
@@ -520,24 +631,22 @@ function checkFrontendVersion(force) {
 
 async function manualCheckVersion() {
   if (frontendState.reloading || frontendState.checkingManual) return;
-  if (frontendHasUpdate()) {
-    reloadForFrontend(frontendState.latest);
-    return;
-  }
   frontendState.checkingManual = true;
-  const btn = document.getElementById('check-version-btn');
-  if (btn) btn.disabled = true;
+  const btns = [document.getElementById('check-version-btn'), document.getElementById('cl-check')].filter(Boolean);
+  btns.forEach(function (b) { b.disabled = true; });
   try {
     const latest = await checkFrontendVersion(true);
     if (latest && frontendHasUpdate()) {
-      reloadForFrontend(frontendState.latest);
-      return;
+      toast('发现新版本 ' + frontendState.latest.label + '，可查看更新日志后更新', 'info');
+    } else if (latest) {
+      toast('当前已是最新版本 ' + (runningFrontend() ? runningFrontend().label : ('v' + latest.version)), 'success');
+    } else {
+      toast('暂时无法获取版本信息，请稍后再试', 'error');
     }
-    if (latest) toast('当前已是最新版本 ' + (runningFrontend() ? runningFrontend().label : ('v' + latest.version)), 'success');
-    else toast('暂时无法获取版本信息，请稍后再试', 'error');
   } finally {
     frontendState.checkingManual = false;
-    if (btn) btn.disabled = false;
+    btns.forEach(function (b) { b.disabled = false; });
+    renderFrontendVersionUI();
   }
 }
 
@@ -762,7 +871,7 @@ function renderShell() {
             <span class="account-user"><span class="dot online"></span>${esc(acc.username || 'member')}</span>
           </span>
         </button>
-        <button class="version-chip" id="sidebar-version" type="button" title="前端版本 · 点击检查更新">
+        <button class="version-chip" id="sidebar-version" type="button" data-open-changelog title="查看版本与更新日志">
           <span class="version-dot" aria-hidden="true"></span>
           <span class="version-chip-ver mono js-frontend-version">—</span>
           <span class="version-chip-build mono js-frontend-build"></span>
@@ -792,8 +901,7 @@ function renderShell() {
   if (chip) chip.addEventListener('click', function () { switchView('account'); });
   const refresh = document.getElementById('refresh-btn');
   if (refresh) refresh.addEventListener('click', function () { refreshAll(); });
-  const verBtn = document.getElementById('sidebar-version');
-  if (verBtn) verBtn.addEventListener('click', manualCheckVersion);
+
   updateNavIndicator();
   switchView('overview', true);
 }
@@ -1087,7 +1195,7 @@ function renderOverview() {
       <span class="quick-arrow">${ICON.chevronRight}</span>
     </button>
   </div>
-  <div class="overview-version"><span class="overview-version-label">Meadeo Remote 前端</span><span class="mono js-frontend-version">—</span><span class="overview-version-sep">·</span><span class="mono overview-version-build js-frontend-build"></span></div>`;
+  <div class="overview-version" data-open-changelog role="button" tabindex="0" title="查看版本与更新日志"><span class="overview-version-label">Meadeo Remote 前端</span><span class="mono js-frontend-version">—</span><span class="overview-version-sep">·</span><span class="mono overview-version-build js-frontend-build"></span></div>`;
 }
 
 function renderDevices() {
@@ -1533,7 +1641,10 @@ function renderAccount() {
           </div>
           <div class="version-panel-build mono"><span>build</span><span class="js-frontend-build"></span><button class="copy-btn" type="button" data-version-copy title="复制完整版本标识">${ICON.copy}</button></div>
         </div>
-        <button class="btn-secondary version-panel-btn" id="check-version-btn" type="button">${ICON.refresh}<span>检查更新</span></button>
+        <div class="version-panel-actions">
+          <button class="btn-secondary version-panel-btn version-panel-log-btn" type="button" data-open-changelog>日志</button>
+          <button class="btn-secondary version-panel-btn" id="check-version-btn" type="button">${ICON.refresh}<span>检查更新</span></button>
+        </div>
       </div>
       <p class="token-note">${ICON.lock} 会话令牌保存在本机，访问令牌过期时会自动使用 refresh token 续期。</p>
       <div class="account-actions">
@@ -1548,7 +1659,10 @@ function bindAccount() {
   const btn = document.getElementById('logout-btn');
   if (btn) btn.addEventListener('click', openLogoutModal);
   const verBtn = document.getElementById('check-version-btn');
-  if (verBtn) verBtn.addEventListener('click', manualCheckVersion);
+  if (verBtn) verBtn.addEventListener('click', function () {
+    if (frontendHasUpdate()) reloadForFrontend(frontendState.latest);
+    else manualCheckVersion();
+  });
 }
 
 function openLogoutModal() {
@@ -1634,6 +1748,12 @@ app.addEventListener('click', function (e) {
   if (openWsEl) {
     e.preventDefault();
     openWorkspaceFiles(openWsEl.getAttribute('data-open-workspace'), true);
+    return;
+  }
+  const clEl = e.target.closest('[data-open-changelog]');
+  if (clEl) {
+    e.preventDefault();
+    openVersionModal();
     return;
   }
   const goEl = e.target.closest('[data-goto]');
