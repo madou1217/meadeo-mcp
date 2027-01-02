@@ -18,16 +18,40 @@ export const PREVIEW_ERRORS = {
   preview_file_changed: '文件内容在加载过程中发生变化，请重新打开文件'
 };
 
+export const PREVIEW_ERRORS_EN = {
+  file_too_large: 'File exceeds 1 MB and cannot be previewed online (read_file limit).',
+  unsafe_file: 'This file cannot be previewed (it may be a symlink or hard link).',
+  permission_denied: 'You do not have permission to read this file.',
+  not_found: 'The file does not exist or has been removed.',
+  file_changed: 'The file changed while it was being read. Please try again.',
+  invalid_utf8: 'The file is not valid UTF-8 and cannot be previewed.',
+  not_text: 'This is not a text file and cannot be previewed.',
+  workspace_boundary: 'The file is outside the authorized workspace.',
+  execution_lease_expired: 'The device connection expired. Please try again shortly.',
+  preview_file_changed: 'The file changed while loading. Please reopen it.'
+};
+
+function previewDict(locale) {
+  return String(locale || 'zh-CN').toLowerCase().indexOf('en') === 0 ? PREVIEW_ERRORS_EN : PREVIEW_ERRORS;
+}
+
 const HTML_ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
 export function escapeHtml(value) {
   return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) { return HTML_ESCAPES[ch]; });
 }
 
-export function previewErrorText(err) {
-  if (err && err.code && PREVIEW_ERRORS[err.code]) return PREVIEW_ERRORS[err.code];
-  if (err && typeof err.message === 'string' && PREVIEW_ERRORS[err.message]) return PREVIEW_ERRORS[err.message];
-  return (err && (err.message || err.code)) || '读取文件失败';
+export function previewErrorText(err, locale) {
+  const dict = previewDict(locale);
+  if (err && err.code && dict[err.code]) return dict[err.code];
+  if (err && typeof err.message === 'string' && dict[err.message]) return dict[err.message];
+  const fallback = dict === PREVIEW_ERRORS_EN ? 'Failed to read file' : '读取文件失败';
+  return (err && (err.message || err.code)) || fallback;
+}
+
+function sessionLocale(opts) {
+  if (typeof opts.locale === 'function') return opts.locale();
+  return opts.locale || 'zh-CN';
 }
 
 export function previewFileName(path) {
@@ -96,7 +120,7 @@ export function createPreviewSession(readPage, options) {
       preview = previewFromFirstPage(data, path);
     } catch (e) {
       if (mine !== seq) return null;
-      preview = { path: path, loading: false, error: previewErrorText(e) };
+      preview = { path: path, loading: false, error: previewErrorText(e, sessionLocale(opts)) };
     }
     current = preview;
     return preview;
@@ -140,7 +164,7 @@ export function createPreviewSession(readPage, options) {
         preview.loadingMore = false;
         return preview;
       }
-      preview.moreError = previewErrorText(e);
+      preview.moreError = previewErrorText(e, sessionLocale(opts));
     }
     preview.loadingMore = false;
     return preview;

@@ -1,40 +1,68 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.2",
   "date": "2027-01-02",
   "notes": [
     {
       "type": "feat",
-      "text": "新增版本与更新日志弹窗，支持查看当前版本、最新版本与历史发布记录"
+      "text": "支持中英文双语界面（标准 i18n，跟随浏览器语言识别，也可随时切换且无需刷新）",
+      "en": "Bilingual Chinese & English UI with standard i18n, browser language detection and instant in-place switching"
     },
     {
       "type": "feat",
-      "text": "新版本提醒卡片支持先查看更新日志再决定是否立即更新"
+      "text": "全局自托管 Inter 与 JetBrains Mono 字体，统一按钮、数字与代码字形",
+      "en": "Self-hosted Inter and JetBrains Mono fonts for consistent button, numeric and code typography"
     },
     {
       "type": "improve",
-      "text": "点击侧栏版本号改为打开版本详情，避免误触直接刷新页面"
-    },
-    {
-      "type": "improve",
-      "text": "规整版本面板与新版本卡片排版，窄屏设备自动换行不拥挤"
+      "text": "更新日志支持双语条目，新增按通道隔离的灰度发布能力",
+      "en": "Bilingual release notes and channel-isolated canary release support"
     }
   ],
   "history": [
+    {
+      "version": "1.0.1",
+      "date": "2027-01-02",
+      "notes": [
+        {
+          "type": "feat",
+          "text": "新增版本与更新日志弹窗，支持查看当前版本、最新版本与历史发布记录",
+          "en": "Added version & release notes modal with version context and release history"
+        },
+        {
+          "type": "feat",
+          "text": "新版本提醒卡片支持先查看更新日志再决定是否立即更新",
+          "en": "New version card can show release notes before choosing to update"
+        },
+        {
+          "type": "feat",
+          "text": "点击侧栏版本号改为打开版本详情，避免误触直接刷新页面",
+          "en": "Sidebar version pill now opens version details instead of reloading directly"
+        },
+        {
+          "type": "feat",
+          "text": "规整版本面板与新版本卡片排版，窄屏设备自动换行不拥挤",
+          "en": "Cleaner version panel and update card layout with tidy wrapping on narrow screens"
+        }
+      ]
+    },
     {
       "version": "1.0.0",
       "date": "2027-01-02",
       "notes": [
         {
           "type": "feat",
-          "text": "新增前端版本号与构建哈希展示（侧栏、概览、账户与登录页）"
+          "text": "新增前端版本号与构建哈希展示（侧栏、概览、账户与登录页）",
+          "en": "Added frontend version and build hash display (sidebar, overview, account, and sign-in)"
         },
         {
           "type": "feat",
-          "text": "支持通过 SSE 实时感知线上新版本并一键更新"
+          "text": "支持通过 SSE 实时感知线上新版本并一键更新",
+          "en": "Live new-version detection over SSE with one-click update"
         },
         {
           "type": "improve",
-          "text": "后台标签页检测到新版本时自动静默更新"
+          "text": "后台标签页检测到新版本时自动静默更新",
+          "en": "Background tabs automatically update silently when a new release is published"
         }
       ]
     }

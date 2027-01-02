@@ -5,13 +5,14 @@ export function workspacePath(workspace) {
   return String(workspace.requestedPath || workspace.path || workspace.canonicalRoot || '');
 }
 
-export function workspaceLabel(workspace) {
-  if (!workspace) return '工作区';
+export function workspaceLabel(workspace, fallbackLabel) {
+  const fallback = fallbackLabel || '工作区';
+  if (!workspace) return fallback;
   const label = workspace.label == null ? '' : String(workspace.label).trim();
   if (label) return label;
   const trimmed = workspacePath(workspace).replace(/[\\/]+$/, '');
   const base = trimmed.split(/[\\/]/).filter(Boolean).pop();
-  return base || '工作区';
+  return base || fallback;
 }
 
 export function workspaceDeviceLabel(workspace) {

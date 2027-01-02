@@ -14,6 +14,9 @@ import {
   workspaceOptionText,
   resolveWorkspaceSelection
 } from '/workspace-core.mjs';
+import { createI18n, negotiateLocale } from '/i18n.mjs';
+import zhCN from '/locales/zh-CN.mjs';
+import enUS from '/locales/en-US.mjs';
 import {
   applyDeviceOsCache,
   deviceOsKind,
@@ -78,17 +81,120 @@ const ICON = {
   expand: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>',
   collapse: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3M16 3v3a2 2 0 0 0 2 2h3M8 21v-3a2 2 0 0 0-2-2H3M16 21v-3a2 2 0 0 1 2-2h3"/></svg>'
 ,
-  chevronDown: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>'
+  chevronDown: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
+  globe: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg>'
 };
 
-const VIEW_META = {
-  overview: { eyebrow: 'OVERVIEW', title: '概览', sub: '查看设备、工作区与连接状态' },
-  devices: { eyebrow: 'DEVICES', title: '设备', sub: '已连接到 Meadeo 网络的设备' },
-  workspaces: { eyebrow: 'WORKSPACES', title: '工作区', sub: '已授权给当前会话的目录与权限' },
-  files: { eyebrow: 'FILES', title: '文件', sub: '在已授权的工作区中浏览与预览文件' },
-  tools: { eyebrow: 'TOOLS', title: '工具', sub: '当前账号可用的 MCP 工具' },
-  account: { eyebrow: 'ACCOUNT', title: '账户', sub: '登录身份、会话与端点信息' }
+function initialLocale() {
+  try {
+    const q = new URLSearchParams(location.search).get('lang');
+    if (q && (q === 'zh-CN' || q === 'en-US')) return negotiateLocale(q);
+  } catch (e) {}
+  try {
+    const saved = window.localStorage.getItem('meadeo_locale');
+    if (saved) return negotiateLocale(saved);
+  } catch (e) {}
+  const meta = document.querySelector('meta[name="meadeo-locale"]');
+  const fromMeta = meta ? meta.getAttribute('content') : '';
+  if (fromMeta && fromMeta.indexOf('__') === -1) return negotiateLocale(fromMeta);
+  if (typeof navigator !== 'undefined' && navigator.language) return negotiateLocale(navigator.language);
+  return 'zh-CN';
+}
+
+const i18n = createI18n({ messages: { 'zh-CN': zhCN, 'en-US': enUS }, locale: initialLocale() });
+
+function t(key, params) { return i18n.t(key, params); }
+function currentLocale() { return i18n.getLocale(); }
+function wsLabelText(w) { return workspaceLabel(w, t('common.workspaceFallback')); }
+
+const VIEW_EYEBROWS = {
+  overview: 'OVERVIEW', devices: 'DEVICES', workspaces: 'WORKSPACES',
+  files: 'FILES', tools: 'TOOLS', account: 'ACCOUNT'
 };
+
+function viewMeta(view) {
+  const key = Object.prototype.hasOwnProperty.call(VIEW_EYEBROWS, view) ? view : 'overview';
+  return { eyebrow: VIEW_EYEBROWS[key], title: t('view.' + key + '.title'), sub: t('view.' + key + '.sub') };
+}
+
+function closeLangMenu() {
+  const menu = document.getElementById('lang-menu');
+  const btn = document.getElementById('lang-btn');
+  if (menu) menu.hidden = true;
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+
+function renderLangMenu() {
+  const menu = document.getElementById('lang-menu');
+  if (!menu) return;
+  const cur = currentLocale();
+  const items = [
+    { code: 'zh-CN', name: '简体中文' },
+    { code: 'en-US', name: 'English' }
+  ];
+  menu.innerHTML = items.map(function (item) {
+    const active = cur === item.code;
+    return '<button type="button" role="menuitemradio" aria-checked="' + (active ? 'true' : 'false') + '" class="lang-option' + (active ? ' active' : '') + '" data-lang="' + item.code + '">' +
+      '<span>' + item.name + '</span><span class="lang-check">' + (active ? ICON.check : '') + '</span></button>';
+  }).join('');
+}
+
+function refreshShellTexts() {
+  const nav = document.getElementById('nav');
+  if (nav) nav.setAttribute('aria-label', t('nav.label'));
+  app.querySelectorAll('.nav-item').forEach(function (b) {
+    const v = b.getAttribute('data-view');
+    const span = b.querySelector('span');
+    if (span) span.textContent = t('nav.' + v);
+  });
+  const chip = app.querySelector('.account-chip');
+  if (chip) chip.setAttribute('title', t('nav.account'));
+  const conn = app.querySelector('.conn-pill');
+  if (conn) {
+    conn.title = t('common.connectedTitle');
+    const txt = conn.querySelector('span:not(.dot)');
+    if (txt) txt.textContent = t('common.connected');
+  }
+  const rb = document.getElementById('refresh-btn');
+  if (rb) { rb.title = t('shell.refreshData'); rb.setAttribute('aria-label', t('shell.refreshData')); }
+  const lb = document.getElementById('lang-btn');
+  if (lb) { lb.title = t('lang.label'); lb.setAttribute('aria-label', t('lang.label')); }
+  const meta = viewMeta(state.view);
+  document.title = meta.title + ' · Meadeo Remote';
+  const te = document.getElementById('page-eyebrow');
+  const tt = document.getElementById('page-title');
+  const ts = document.getElementById('page-sub');
+  if (te) te.textContent = meta.eyebrow;
+  if (tt) tt.textContent = meta.title;
+  if (ts) ts.textContent = meta.sub;
+  renderLangMenu();
+  renderFrontendVersionUI();
+}
+
+function applyLocale(next, options) {
+  const opts = options || {};
+  const locale = i18n.setLocale(next);
+  document.documentElement.lang = locale;
+  if (opts.persist !== false) {
+    try { window.localStorage.setItem('meadeo_locale', locale); } catch (e) {}
+    if (opts.remote !== false) {
+      fetch('/api/locale', {
+        method: 'POST', credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ locale: locale })
+      }).catch(function () {});
+    }
+  }
+  closeLangMenu();
+  if (!state.session || !state.session.authenticated) {
+    renderLogin();
+  } else {
+    refreshShellTexts();
+    renderCurrentView(true);
+    const vmodal = document.querySelector('#modal-backdrop .version-modal');
+    if (vmodal) renderVersionModalContent(vmodal);
+  }
+}
 
 function readStoredWorkspaceId() {
   try { return window.localStorage.getItem('meadeo_selected_workspace') || null; } catch (e) { return null; }
@@ -200,21 +306,20 @@ function formatRelative(value) {
   if (!d) return '—';
   const diff = Date.now() - d.getTime();
   const abs = Math.abs(diff);
-  const suffix = diff >= 0 ? '前' : '后';
-  if (abs < 45000) return '刚刚';
+  if (abs < 45000) return t('common.justNow');
   const mins = Math.round(abs / 60000);
-  if (mins < 60) return mins + ' 分钟' + suffix;
+  if (mins < 60) return t(diff >= 0 ? 'common.minutesAgo' : 'common.minutesLater', { count: mins });
   const hours = Math.round(mins / 60);
-  if (hours < 24) return hours + ' 小时' + suffix;
+  if (hours < 24) return t(diff >= 0 ? 'common.hoursAgo' : 'common.hoursLater', { count: hours });
   const days = Math.round(hours / 24);
-  if (days < 30) return days + ' 天' + suffix;
-  return d.toLocaleDateString('zh-CN', { year: 'numeric', month: 'short', day: 'numeric' });
+  if (days < 30) return t(diff >= 0 ? 'common.daysAgo' : 'common.daysLater', { count: days });
+  return i18n.formatDate(d, { year: 'numeric', month: 'short', day: 'numeric' });
 }
 
 function formatDate(value) {
   const d = toDate(value);
   if (!d) return '—';
-  return d.toLocaleString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
+  return i18n.formatDate(d, { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
 }
 
 function shortId(id) {
@@ -264,7 +369,7 @@ async function copyText(text, btn) {
       const hadLabel = btn.hasAttribute('data-label');
       clearTimeout(Number(btn.dataset.copyTimer) || 0);
       btn.classList.add('copied');
-      btn.innerHTML = ICON.check + (hadLabel ? '<span>已复制</span>' : '');
+      btn.innerHTML = ICON.check + (hadLabel ? '<span>' + esc(t('common.copied')) + '</span>' : '');
       btn.dataset.copyTimer = String(setTimeout(function () {
         btn.classList.remove('copied');
         btn.innerHTML = original;
@@ -273,7 +378,7 @@ async function copyText(text, btn) {
       }, 1500));
     }
   } catch (e) {
-    toast('复制失败，请手动复制', 'error');
+    toast(t('common.copyFailed'), 'error');
   }
 }
 
@@ -289,9 +394,9 @@ async function apiMcp(method, params) {
     if (res.status === 401) {
       state.session = { authenticated: false };
       renderLogin();
-      toast('登录已过期，请重新登录', 'error');
+      toast(t('common.sessionExpired'), 'error');
     }
-    const err = new Error((data && (data.message || data.error)) || '请求失败');
+    const err = new Error((data && (data.message || data.error)) || t('common.requestFailed'));
     err.code = data && data.error;
     throw err;
   }
@@ -338,7 +443,7 @@ async function callTool(name, args) {
   const result = await apiMcp('tools/call', { name: name, arguments: finalArgs });
   const data = unwrapTool(result);
   if (result && result.isError) {
-    const err = new Error((data && (data.code || data.message)) || '工具调用失败');
+    const err = new Error((data && (data.code || data.message)) || t('common.toolFailed'));
     err.code = data && data.code;
     throw err;
   }
@@ -365,7 +470,7 @@ function readMetaFrontend() {
 function normalizeReleaseEntry(r) {
   if (!r || typeof r !== 'object' || !r.version) return null;
   const notes = Array.isArray(r.notes) ? r.notes.filter(function (n) { return n && typeof n.text === 'string' && n.text; }).map(function (n) {
-    return { type: n.type === 'feat' || n.type === 'fix' ? n.type : 'improve', text: String(n.text) };
+    return { type: n.type === 'feat' || n.type === 'fix' ? n.type : 'improve', text: String(n.text), en: typeof n.en === 'string' ? n.en : '' };
   }) : [];
   return { version: String(r.version), date: typeof r.date === 'string' ? r.date : '', notes };
 }
@@ -446,33 +551,39 @@ function renderFrontendVersionUI() {
 
   const ch = (cur && cur.channel) || loadedChannel();
   const canaryBadge = document.getElementById('sidebar-canary-badge');
-  if (canaryBadge) canaryBadge.hidden = ch !== 'canary';
+  if (canaryBadge) {
+    canaryBadge.hidden = ch !== 'canary';
+    canaryBadge.textContent = t('version.canaryBadge');
+  }
   const accChannelBadge = document.getElementById('account-channel-badge');
-  if (accChannelBadge) accChannelBadge.hidden = ch !== 'canary';
+  if (accChannelBadge) {
+    accChannelBadge.hidden = ch !== 'canary';
+    accChannelBadge.textContent = t('version.channel.canary');
+  }
   const sideBtn = document.getElementById('sidebar-version');
   if (sideBtn) {
     const sideBuild = sideBtn.querySelector('.version-chip-build');
     if (sideBuild) sideBuild.hidden = ch === 'canary';
     sideBtn.classList.toggle('has-update', hasUpdate);
-    const chName = ch === 'canary' ? '灰度通道' : '稳定通道';
+    const chName = ch === 'canary' ? t('version.channel.canary') : t('version.channel.stable');
     sideBtn.title = hasUpdate
-      ? ('[' + chName + '] 发现新版本 ' + latest.label + '，点击查看')
-      : ('[' + chName + '] 前端版本 ' + label + (cur && cur.build ? ' (' + cur.build + ')' : '') + ' · 点击查看版本与更新日志');
+      ? t('version.chipTipUpdate', { channel: chName, version: latest.label })
+      : (t('version.chipTipLatestPrefix', { channel: chName }) + ' ' + label + (cur && cur.build ? ' (' + cur.build + ')' : '') + ' · ' + t('version.viewDetailsTitle'));
   }
   const sideState = document.getElementById('sidebar-version-state');
   if (sideState) {
-    sideState.textContent = hasUpdate ? '可更新' : '最新';
+    sideState.textContent = hasUpdate ? t('common.canUpdate') : t('common.latest');
     sideState.classList.toggle('is-update', hasUpdate);
   }
   const accState = document.getElementById('account-version-state');
   if (accState) {
-    accState.textContent = hasUpdate ? ('新版本 ' + latest.label) : '已是最新';
+    accState.textContent = hasUpdate ? t('version.newVersionBadge', { version: latest.label }) : t('version.upToDate');
     accState.className = hasUpdate ? 'badge badge-accent' : 'badge badge-green';
   }
   const accBtn = document.getElementById('check-version-btn');
   if (accBtn && !frontendState.checkingManual) {
     const labelSpan = accBtn.querySelector('span');
-    const text = hasUpdate ? '立即更新' : '检查更新';
+    const text = hasUpdate ? t('version.updateNow') : t('version.checkUpdate');
     if (labelSpan) labelSpan.textContent = text; else accBtn.textContent = text;
     accBtn.classList.toggle('is-update', hasUpdate);
   }
@@ -508,12 +619,12 @@ function showUpdateBanner(cur, latest) {
     el.setAttribute('aria-live', 'polite');
     el.innerHTML = '<div class="update-card-top">' +
       '<span class="update-card-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>' +
-      '<div class="update-card-body"><div class="update-card-title">新版本已发布</div><div class="update-card-desc" id="version-update-desc"></div></div>' +
+      '<div class="update-card-body"><div class="update-card-title">' + esc(t('version.bannerTitle')) + '</div><div class="update-card-desc" id="version-update-desc"></div></div>' +
       '</div>' +
       '<div class="update-card-foot">' +
-      '<button type="button" class="update-card-log" id="version-update-log">更新日志</button>' +
-      '<div class="update-card-actions"><button type="button" class="update-card-later" id="version-update-later">稍后</button>' +
-      '<button type="button" class="update-card-now" id="version-update-now">立即更新</button></div></div>';
+      '<button type="button" class="update-card-log" id="version-update-log">' + esc(t('version.changelog')) + '</button>' +
+      '<div class="update-card-actions"><button type="button" class="update-card-later" id="version-update-later">' + esc(t('common.later')) + '</button>' +
+      '<button type="button" class="update-card-now" id="version-update-now">' + esc(t('version.updateNow')) + '</button></div></div>';
     document.body.appendChild(el);
     el.querySelector('#version-update-later').addEventListener('click', function () {
       const latestInfo = frontendState.latest;
@@ -531,13 +642,13 @@ function showUpdateBanner(cur, latest) {
   const desc = el.querySelector('#version-update-desc');
   if (desc && cur) {
     const noteCount = latest.releases && latest.releases.length && latest.releases[0].version === latest.version ? latest.releases[0].notes.length : 0;
-    const extra = noteCount > 0 ? '<span class="update-notes-hint">' + noteCount + ' 项更新内容</span>' : '';
+    const extra = noteCount > 0 ? '<span class="update-notes-hint">' + esc(t('version.notesCount', { count: noteCount })) + '</span>' : '';
     desc.innerHTML = (cur.version !== latest.version
       ? esc(cur.label) + ' <span class="update-arrow">→</span> <strong>' + esc(latest.label) + '</strong>'
-      : '构建更新至 <strong class="mono">' + esc(latest.build.slice(0, 8)) + '</strong>') + (extra ? '<span class="update-sep">·</span>' + extra : '');
+      : esc(t('version.buildUpdateTo')) + ' <strong class="mono">' + esc(latest.build.slice(0, 8)) + '</strong>') + (extra ? '<span class="update-sep">·</span>' + extra : '');
   }
   const nowBtn = el.querySelector('#version-update-now');
-  if (nowBtn && !frontendState.reloading) { nowBtn.disabled = false; nowBtn.textContent = '立即更新'; }
+  if (nowBtn && !frontendState.reloading) { nowBtn.disabled = false; nowBtn.textContent = t('version.updateNow'); }
   requestAnimationFrame(function () {
     const live = document.getElementById('version-update');
     if (live) document.documentElement.style.setProperty('--update-banner-h', live.offsetHeight + 'px');
@@ -551,10 +662,10 @@ function hideUpdateBanner() {
   if (el) el.remove();
 }
 
-const CHANGELOG_TAGS = {
-  feat: { label: '新增', cls: 'cl-tag-feat' },
-  improve: { label: '优化', cls: 'cl-tag-improve' },
-  fix: { label: '修复', cls: 'cl-tag-fix' }
+const CHANGELOG_TAG_CLASS = {
+  feat: 'cl-tag-feat',
+  improve: 'cl-tag-improve',
+  fix: 'cl-tag-fix'
 };
 
 function openVersionModal() {
@@ -602,7 +713,7 @@ async function switchVariant(targetVariant, wrap) {
     location.reload();
   } catch (e) {
     buttons.forEach(function (b) { b.disabled = false; });
-    toast('切换发布通道失败，请稍后再试', 'error');
+    toast(t('version.channelSwitchFailed'), 'error');
   }
 }
 
@@ -623,14 +734,14 @@ function renderVersionModalContent(modal) {
     const isCur = !!(cur && rel.version === cur.version);
     const isLatest = !!(latest && rel.version === latest.version);
     let badge = '';
-    if (isCur) badge = '<span class="badge badge-green cl-status-badge">当前版本</span>';
-    else if (isLatest) badge = '<span class="badge badge-accent cl-status-badge">最新</span>';
+    if (isCur) badge = '<span class="badge badge-green cl-status-badge">' + esc(t('version.currentBadge')) + '</span>';
+    else if (isLatest) badge = '<span class="badge badge-accent cl-status-badge">' + esc(t('version.latestBadge')) + '</span>';
     const notesHtml = rel.notes.length
       ? rel.notes.map(function (n) {
-          const tag = CHANGELOG_TAGS[n.type] || CHANGELOG_TAGS.improve;
-          return '<div class="cl-note"><span class="cl-tag ' + tag.cls + '">' + tag.label + '</span><span class="cl-note-text">' + esc(n.text) + '</span></div>';
+          const type = CHANGELOG_TAG_CLASS[n.type] ? n.type : 'improve';
+          return '<div class="cl-note"><span class="cl-tag ' + CHANGELOG_TAG_CLASS[type] + '">' + esc(t('version.tag.' + type)) + '</span><span class="cl-note-text">' + esc(currentLocale() === 'en-US' && n.en ? n.en : n.text) + '</span></div>';
         }).join('')
-      : '<div class="cl-note-empty">本次发布未填写详细说明</div>';
+      : '<div class="cl-note-empty">' + esc(t('version.noNotes')) + '</div>';
     return '<section class="cl-item">' +
       '<div class="cl-item-head"><span class="cl-item-ver mono">' + esc('v' + rel.version) + '</span>' + badge +
       (rel.date ? '<time class="cl-item-date mono">' + esc(rel.date) + '</time>' : '') + '</div>' +
@@ -638,33 +749,36 @@ function renderVersionModalContent(modal) {
   }).join('');
 
   const summaryStatus = hasUpdate
-    ? '<span class="badge badge-accent">有可用更新</span>'
-    : '<span class="badge badge-green">已是最新</span>';
+    ? '<span class="badge badge-accent">' + esc(t('version.hasUpdate')) + '</span>'
+    : '<span class="badge badge-green">' + esc(t('version.upToDate')) + '</span>';
   const footButtons = hasUpdate
-    ? '<button type="button" class="btn-secondary cl-btn" id="cl-later">稍后</button><button type="button" class="cl-primary-btn cl-btn" id="cl-update">立即更新到 ' + esc(latest.label) + '</button>'
-    : '<button type="button" class="btn-secondary cl-btn" id="cl-check">检查更新</button><button type="button" class="cl-primary-btn cl-btn" id="cl-done">完成</button>';
+    ? '<button type="button" class="btn-secondary cl-btn" id="cl-later">' + esc(t('common.later')) + '</button><button type="button" class="cl-primary-btn cl-btn" id="cl-update">' + esc(t('version.updateTo', { version: latest.label })) + '</button>'
+    : '<button type="button" class="btn-secondary cl-btn" id="cl-check">' + esc(t('version.checkUpdate')) + '</button><button type="button" class="cl-primary-btn cl-btn" id="cl-done">' + esc(t('common.done')) + '</button>';
 
-  const manualTag = cm.override && cm.override !== 'auto' ? '<span class="cl-channel-manual">手动</span>' : '';
+  const manualTag = cm.override && cm.override !== 'auto' ? '<span class="cl-channel-manual">' + esc(t('version.manualTag')) + '</span>' : '';
   let chAction = '';
-  if (ch === 'canary') {
-    chAction = '<button type="button" class="cl-channel-btn" data-set-variant="stable">退出灰度</button>';
-  } else if (cm.available && !cm.paused) {
-    chAction = '<button type="button" class="cl-channel-btn cl-channel-join" data-set-variant="canary">加入灰度</button>';
+  if (ch === 'canary' && !cm.paused) {
+    chAction = '<button type="button" class="cl-channel-btn" data-set-variant="stable">' + esc(t('version.leaveCanary')) + '</button>';
+  } else if (ch === 'stable' && cm.available && !cm.paused) {
+    chAction = '<button type="button" class="cl-channel-btn cl-channel-join" data-set-variant="canary">' + esc(t('version.joinCanary')) + '</button>';
   } else {
-    chAction = '<span class="cl-channel-off">' + (cm.paused ? '灰度已暂停' : '灰度未开放') + '</span>';
+    chAction = '<span class="cl-channel-off">' + esc(cm.paused ? t('version.canaryPaused') : (ch === 'canary' ? t('version.leaveCanary') : t('version.canaryClosed'))) + '</span>';
+  }
+  if (cm.paused && ch === 'canary') {
+    chAction = '<span class="cl-channel-off">' + esc(t('version.canaryPaused')) + '</span>';
   }
   if (cm.override && cm.override !== 'auto') {
-    chAction += '<button type="button" class="cl-channel-reset" data-set-variant="auto" title="恢复自动分组">重置</button>';
+    chAction += '<button type="button" class="cl-channel-reset" data-set-variant="auto" title="' + esc(t('version.resetAutoTitle')) + '">' + esc(t('version.resetAuto')) + '</button>';
   }
-  const channelRow = '<div class="cl-channel"><div class="cl-channel-left"><span>发布通道</span><b>' + (ch === 'canary' ? '灰度通道' : '稳定通道') + '</b>' + manualTag + '</div><div class="cl-channel-actions">' + chAction + '</div></div>';
+  const channelRow = '<div class="cl-channel"><div class="cl-channel-left"><span>' + esc(t('version.channelLabel')) + '</span><b>' + esc(ch === 'canary' ? t('version.channel.canary') : t('version.channel.stable')) + '</b>' + manualTag + '</div><div class="cl-channel-actions">' + chAction + '</div></div>';
 
   modal.innerHTML =
-    '<div class="cl-head"><div class="cl-head-text"><h3 class="cl-title" id="cl-title">版本与更新日志</h3><p class="cl-subtitle">Meadeo Remote 前端发布记录</p></div>' +
-    '<button type="button" class="cl-close" id="cl-close-x" aria-label="关闭" title="关闭">✕</button></div>' +
-    '<div class="cl-summary"><div class="cl-summary-vers">当前运行 <b class="mono">' + esc(cur ? cur.label : '—') + '</b><span class="cl-sep">·</span>线上最新 <b class="mono">' + esc(latest ? latest.label : '—') + '</b></div>' + summaryStatus + '</div>' +
+    '<div class="cl-head"><div class="cl-head-text"><h3 class="cl-title" id="cl-title">' + esc(t('version.modalTitle')) + '</h3><p class="cl-subtitle">' + esc(t('version.modalSubtitle')) + '</p></div>' +
+    '<button type="button" class="cl-close" id="cl-close-x" aria-label="' + esc(t('common.close')) + '" title="' + esc(t('common.close')) + '">✕</button></div>' +
+    '<div class="cl-summary"><div class="cl-summary-vers">' + esc(t('version.currentRunning')) + ' <b class="mono">' + esc(cur ? cur.label : '—') + '</b><span class="cl-sep">·</span>' + esc(t('version.onlineLatest')) + ' <b class="mono">' + esc(latest ? latest.label : '—') + '</b></div>' + summaryStatus + '</div>' +
     channelRow +
-    '<div class="cl-list">' + (itemsHtml || '<div class="cl-empty">暂无版本记录</div>') + '</div>' +
-    '<div class="cl-foot"><span class="cl-build mono" title="当前运行完整版本标识">build ' + esc(cur && cur.build ? cur.build : '—') + '</span><div class="cl-foot-actions">' + footButtons + '</div></div>';
+    '<div class="cl-list">' + (itemsHtml || '<div class="cl-empty">' + esc(t('version.noReleases')) + '</div>') + '</div>' +
+    '<div class="cl-foot"><span class="cl-build mono" title="' + esc(t('version.buildTitle')) + '">build ' + esc(cur && cur.build ? cur.build : '—') + '</span><div class="cl-foot-actions">' + footButtons + '</div></div>';
 }
 
 function reloadForFrontend(target) {
@@ -672,7 +786,7 @@ function reloadForFrontend(target) {
   frontendState.reloading = true;
   try { sessionStorage.setItem('meadeo_frontend_reloaded', target.full); } catch (e) {}
   const btn = document.getElementById('version-update-now');
-  if (btn) { btn.disabled = true; btn.textContent = '更新中…'; }
+  if (btn) { btn.disabled = true; btn.textContent = t('version.updating'); }
   const accBtn = document.getElementById('check-version-btn');
   if (accBtn) accBtn.disabled = true;
   const url = '/?_v=' + encodeURIComponent(target.build || target.full);
@@ -704,11 +818,11 @@ async function manualCheckVersion() {
   try {
     const latest = await checkFrontendVersion(true);
     if (latest && frontendHasUpdate()) {
-      toast('发现新版本 ' + frontendState.latest.label + '，可查看更新日志后更新', 'info');
+      toast(t('version.newFoundToast', { version: frontendState.latest.label }), 'info');
     } else if (latest) {
-      toast('当前已是最新版本 ' + (runningFrontend() ? runningFrontend().label : ('v' + latest.version)), 'success');
+      toast(t('version.alreadyLatestToast', { version: runningFrontend() ? runningFrontend().label : ('v' + latest.version) }), 'success');
     } else {
-      toast('暂时无法获取版本信息，请稍后再试', 'error');
+      toast(t('version.checkFailedToast'), 'error');
     }
   } finally {
     frontendState.checkingManual = false;
@@ -800,11 +914,11 @@ function applyLiveSnapshot(snapshot) {
   }
   if (newDevices.length) {
     const first = newDevices[0];
-    toast('新设备已上线：' + (first.name || '未命名设备') + (newDevices.length > 1 ? ' 等 ' + newDevices.length + ' 台' : ''), 'success');
+    toast(t('live.newDevice', { name: first.name || t('live.unnamedDevice') }) + (newDevices.length > 1 ? t('live.newDeviceMore', { count: newDevices.length }) : ''), 'success');
   }
   if (newWorkspaces.length) {
     const first = newWorkspaces[0];
-    toast('新工作区已授权：' + workspaceLabel(first) + (newWorkspaces.length > 1 ? ' 等 ' + newWorkspaces.length + ' 个' : ''), 'success');
+    toast(t('live.newWorkspace', { name: wsLabelText(first) }) + (newWorkspaces.length > 1 ? t('live.newWorkspaceMore', { count: newWorkspaces.length }) : ''), 'success');
   }
 }
 
@@ -833,7 +947,7 @@ function connectEvents() {
       if (!session.authenticated) {
         state.session = session;
         renderLogin();
-        toast('登录已过期，请重新登录', 'error');
+        toast(t('common.sessionExpired'), 'error');
       } else {
         connectEvents();
       }
@@ -862,10 +976,14 @@ function silentRefresh() {
 
 function renderLogin() {
   stopEvents();
-  document.title = '登录 · Meadeo Remote';
+  document.title = t('login.titleDoc') + ' · Meadeo Remote';
+  document.documentElement.lang = currentLocale();
+  const otherLocale = currentLocale() === 'zh-CN' ? 'en-US' : 'zh-CN';
+  const otherLabel = otherLocale === 'en-US' ? 'English' : '简体中文';
   app.innerHTML = `
   <div class="bg-stage" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
   <div class="login-screen">
+    <button type="button" class="login-lang-btn" data-lang="${otherLocale}" aria-label="${esc(t('login.langSwitch'))}" title="${esc(t('lang.label'))}">${ICON.globe}<span>${otherLabel}</span></button>
     <div class="login-shell">
       <div class="login-copy">
         <div class="login-brand">
@@ -873,22 +991,22 @@ function renderLogin() {
           <span class="brand-text">Meadeo <em>Remote</em></span>
         </div>
         <div class="eyebrow">Local control center</div>
-        <h1 class="login-title">让每一台设备，<br><em>随时触手可及。</em></h1>
-        <p class="login-sub">登录你的 Meadeo 账号，在一个安静、专注的界面里查看在线设备、工作区与可用工具。</p>
-        <a class="btn-primary btn-login" href="/api/login"><span>使用 Meadeo 账号登录</span>${ICON.arrowRight}</a>
-        <p class="login-providers">支持 Google · GitHub · Linux.do · Telegram 与本地账号</p>
+        <h1 class="login-title">${t('login.titleHtml')}</h1>
+        <p class="login-sub">${esc(t('login.sub'))}</p>
+        <a class="btn-primary btn-login" href="/api/login"><span>${esc(t('login.button'))}</span>${ICON.arrowRight}</a>
+        <p class="login-providers">${esc(t('login.providers'))}</p>
         <div class="login-features">
-          <span class="feature-chip">${ICON.monitor}<span>设备在线状态</span></span>
-          <span class="feature-chip">${ICON.folder}<span>工作区与文件</span></span>
-          <span class="feature-chip">${ICON.tool}<span>工具与进程</span></span>
-          <span class="feature-chip">${ICON.shield}<span>安全 OAuth 登录</span></span>
+          <span class="feature-chip">${ICON.monitor}<span>${esc(t('login.featDevices'))}</span></span>
+          <span class="feature-chip">${ICON.folder}<span>${esc(t('login.featWorkspaces'))}</span></span>
+          <span class="feature-chip">${ICON.tool}<span>${esc(t('login.featTools'))}</span></span>
+          <span class="feature-chip">${ICON.shield}<span>${esc(t('login.featSecurity'))}</span></span>
         </div>
-        <p class="login-foot">OAuth 2.1 · PKCE S256 · 会话仅保存在本机 · 前端 <span class="js-frontend-version mono">—</span></p>
+        <p class="login-foot">${esc(t('login.foot'))} <span class="js-frontend-version mono">—</span></p>
       </div>
       <div class="login-preview" aria-hidden="true">
         <div class="preview-glow"></div>
         <div class="preview-card pc-device">
-          <div class="pc-head"><span class="dot online"></span><span>Meadeo Mac</span><span class="badge badge-green">在线</span></div>
+          <div class="pc-head"><span class="dot online"></span><span>Meadeo Mac</span><span class="badge badge-green">${esc(t('common.online'))}</span></div>
           <div class="pc-meta">device · 9251f2e0…</div>
           <div class="pulse-line"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
         </div>
@@ -907,8 +1025,8 @@ function renderLogin() {
   renderFrontendVersionUI();
 }
 
-function navItem(view, label, ic) {
-  return '<button class="nav-item" data-view="' + view + '">' + ic + '<span>' + label + '</span></button>';
+function navItem(view, ic) {
+  return '<button class="nav-item" data-view="' + view + '">' + ic + '<span>' + esc(t('nav.' + view)) + '</span></button>';
 }
 
 function renderShell() {
@@ -922,29 +1040,29 @@ function renderShell() {
         <span class="brand-mark"><img src="/logo.svg" alt="Meadeo"></span>
         <span class="brand-text">Meadeo <em>Remote</em></span>
       </div>
-      <nav class="nav" id="nav" aria-label="主导航">
+      <nav class="nav" id="nav" aria-label="${esc(t('nav.label'))}">
         <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
-        ${navItem('overview', '概览', ICON.grid)}
-        ${navItem('devices', '设备', ICON.monitor)}
-        ${navItem('workspaces', '工作区', ICON.folder)}
-        ${navItem('files', '文件', ICON.file)}
-        ${navItem('tools', '工具', ICON.tool)}
-        ${navItem('account', '账户', ICON.user)}
+        ${navItem('overview', ICON.grid)}
+        ${navItem('devices', ICON.monitor)}
+        ${navItem('workspaces', ICON.folder)}
+        ${navItem('files', ICON.file)}
+        ${navItem('tools', ICON.tool)}
+        ${navItem('account', ICON.user)}
       </nav>
       <div class="side-foot">
-        <button class="account-chip" data-view="account" title="账户">
+        <button class="account-chip" data-view="account" title="${esc(t('nav.account'))}">
           ${avatarHtml(acc, 'avatar')}
           <span class="account-meta">
             <span class="account-name">${esc(display)}</span>
             <span class="account-user"><span class="dot online"></span>${esc(acc.username || 'member')}</span>
           </span>
         </button>
-        <button class="version-chip" id="sidebar-version" type="button" data-open-changelog title="查看版本与更新日志">
+        <button class="version-chip" id="sidebar-version" type="button" data-open-changelog title="${esc(t('version.viewDetailsTitle'))}">
           <span class="version-dot" aria-hidden="true"></span>
           <span class="version-chip-ver mono js-frontend-version">—</span>
-          <span class="version-chip-canary" id="sidebar-canary-badge" hidden>灰度</span>
+          <span class="version-chip-canary" id="sidebar-canary-badge" hidden>${esc(t('version.canaryBadge'))}</span>
           <span class="version-chip-build mono js-frontend-build"></span>
-          <span class="version-chip-state" id="sidebar-version-state">最新</span>
+          <span class="version-chip-state" id="sidebar-version-state">${esc(t('common.latest'))}</span>
         </button>
       </div>
     </aside>
@@ -956,8 +1074,12 @@ function renderShell() {
           <p class="top-sub" id="page-sub"></p>
         </div>
         <div class="top-actions">
-          <span class="conn-pill" title="已连接到 Meadeo Remote"><span class="dot online"></span><span>已连接</span></span>
-          <button class="icon-btn" id="refresh-btn" title="刷新数据" aria-label="刷新数据">${ICON.refresh}</button>
+          <span class="conn-pill" title="${esc(t('common.connectedTitle'))}"><span class="dot online"></span><span>${esc(t('common.connected'))}</span></span>
+          <div class="lang-wrap">
+            <button class="icon-btn lang-btn" id="lang-btn" type="button" title="${esc(t('lang.label'))}" aria-label="${esc(t('lang.label'))}" aria-haspopup="menu" aria-expanded="false">${ICON.globe}</button>
+            <div class="lang-menu" id="lang-menu" role="menu" hidden></div>
+          </div>
+          <button class="icon-btn" id="refresh-btn" title="${esc(t('shell.refreshData'))}" aria-label="${esc(t('shell.refreshData'))}">${ICON.refresh}</button>
         </div>
       </header>
       <main class="view" id="view"></main>
@@ -970,7 +1092,16 @@ function renderShell() {
   if (chip) chip.addEventListener('click', function () { switchView('account'); });
   const refresh = document.getElementById('refresh-btn');
   if (refresh) refresh.addEventListener('click', function () { refreshAll(); });
-
+  const langBtn = document.getElementById('lang-btn');
+  if (langBtn) langBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    const menu = document.getElementById('lang-menu');
+    if (!menu) return;
+    const open = menu.hidden;
+    if (open) renderLangMenu();
+    menu.hidden = !open;
+    langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
   updateNavIndicator();
   switchView('overview', true);
 }
@@ -995,7 +1126,7 @@ function switchView(view, initial) {
     b.classList.toggle('active', b.getAttribute('data-view') === view);
   });
   updateNavIndicator();
-  const meta = VIEW_META[view] || VIEW_META.overview;
+  const meta = viewMeta(view);
   document.title = meta.title + ' · Meadeo Remote';
   const te = document.getElementById('page-eyebrow');
   const tt = document.getElementById('page-title');
@@ -1125,13 +1256,13 @@ function deviceCard(d, i, base) {
   return '<article class="card hover device-card stagger" style="--i:' + (base + i) + '" data-device-id="' + esc(id) + '">' +
     '<div class="device-head">' +
       '<span class="' + deviceIconClass(d) + '"' + (osTitle ? ' title="' + esc(osTitle) + '" aria-label="' + esc(osTitle) + '"' : '') + '>' + osIconSvg(osKind, d.osId) + '</span>' +
-      '<div style="min-width:0"><div class="device-name" title="' + esc(d.name || '未命名设备') + '">' + esc(d.name || '未命名设备') + '</div><div class="device-sub" title="' + esc(subText) + '">' + esc(subText) + '</div></div>' +
-      '<span class="badge ' + (online ? 'badge-green' : 'badge-gray') + '"><span class="dot ' + (online ? 'online' : 'offline') + '"></span>' + (online ? '在线' : '离线') + '</span>' +
+      '<div style="min-width:0"><div class="device-name" title="' + esc(d.name || t('devices.unnamed')) + '">' + esc(d.name || t('devices.unnamed')) + '</div><div class="device-sub" title="' + esc(subText) + '">' + esc(subText) + '</div></div>' +
+      '<span class="badge ' + (online ? 'badge-green' : 'badge-gray') + '"><span class="dot ' + (online ? 'online' : 'offline') + '"></span>' + (online ? t('common.online') : t('common.offline')) + '</span>' +
     '</div>' +
     '<div class="device-rows">' +
-      '<div class="device-row"><span>设备 ID</span><span class="val"><span class="mono">' + esc(shortId(id)) + '</span><button class="copy-btn" data-copy="' + esc(id) + '" title="复制设备 ID" aria-label="复制设备 ID">' + ICON.copy + '</button></span></div>' +
-      '<div class="device-row"><span>事件上报</span><span class="val">' + (d.agentEventTime ? '已启用' : '未启用') + '</span></div>' +
-      '<div class="device-row"><span>连接状态</span><span class="val">' + (online ? '实时在线' : '等待重连') + '</span></div>' +
+      '<div class="device-row"><span>' + esc(t('devices.deviceId')) + '</span><span class="val"><span class="mono">' + esc(shortId(id)) + '</span><button class="copy-btn" data-copy="' + esc(id) + '" title="' + esc(t('common.copyDeviceId')) + '" aria-label="' + esc(t('common.copyDeviceId')) + '">' + ICON.copy + '</button></span></div>' +
+      '<div class="device-row"><span>' + esc(t('devices.eventReporting')) + '</span><span class="val">' + (d.agentEventTime ? t('devices.enabled') : t('devices.disabled')) + '</span></div>' +
+      '<div class="device-row"><span>' + esc(t('devices.connectionStatus')) + '</span><span class="val">' + (online ? t('devices.liveOnline') : t('devices.waitingReconnect')) + '</span></div>' +
     '</div>' +
   '</article>';
 }
@@ -1158,7 +1289,7 @@ function workspaceCard(w, i, base) {
     '<div class="ws-label">' +
       ICON.folder +
       '<span class="ws-label-text" title="' + esc(label) + '">' + esc(label) + '</span>' +
-      '<span class="badge ' + (confirmed ? 'badge-green' : 'badge-amber') + '">' + (confirmed ? '已确认' : esc(w.rootStatus || w.status || '待确认')) + '</span>' +
+      '<span class="badge ' + (confirmed ? 'badge-green' : 'badge-amber') + '">' + (confirmed ? t('ws.confirmed') : esc(w.rootStatus || w.status || t('ws.pending'))) + '</span>' +
     '</div>' +
     '<div class="ws-path" title="' + esc(path) + '"><span class="ws-path-text">' + esc(path) + '</span></div>' +
     '<div class="ws-meta">' +
@@ -1166,12 +1297,12 @@ function workspaceCard(w, i, base) {
       (w.workspaceId ? '<span class="chip mono ws-ws-id" title="' + esc(w.workspaceId) + '">' + esc(shortId(w.workspaceId)) + '</span>' : '') +
     '</div>' +
     '<div class="device-rows ws-rows">' +
-      '<div class="device-row ws-device-row"><span class="ws-row-label">设备</span><span class="val">' + deviceVal + '</span></div>' +
-      '<div class="device-row ws-updated-row"><span class="ws-row-label">更新时间</span><span class="val ws-time-val" title="' + esc(updatedTitle) + '">' + esc(updated) + '</span></div>' +
+      '<div class="device-row ws-device-row"><span class="ws-row-label">' + esc(t('ws.device')) + '</span><span class="val">' + deviceVal + '</span></div>' +
+      '<div class="device-row ws-updated-row"><span class="ws-row-label">' + esc(t('ws.updatedAt')) + '</span><span class="val ws-time-val" title="' + esc(updatedTitle) + '">' + esc(updated) + '</span></div>' +
     '</div>' +
     '<button class="btn-secondary ws-open-btn" data-open-workspace="' + esc(w.workspaceId || '') + '"' +
-      (canBrowse ? '' : ' disabled title="工作区尚未确认或缺少 ID"') +
-      '>' + ICON.folder + '<span>浏览文件</span>' + ICON.chevronRight + '</button>' +
+      (canBrowse ? '' : ' disabled title="' + esc(t('ws.browseDisabled')) + '"') +
+      '>' + ICON.folder + '<span>' + esc(t('ws.browseFiles')) + '</span>' + ICON.chevronRight + '</button>' +
   '</article>';
 }
 
@@ -1179,7 +1310,7 @@ function renderOverview() {
   const acc = (state.session && state.session.account) || {};
   const display = acc.displayName || acc.username || 'Member';
   const hour = new Date().getHours();
-  const greet = hour < 6 ? '夜深了' : hour < 12 ? '上午好' : hour < 18 ? '下午好' : '晚上好';
+  const greet = hour < 6 ? t('overview.greetNight') : hour < 12 ? t('overview.greetMorning') : hour < 18 ? t('overview.greetAfternoon') : t('overview.greetEvening');
   const loading = state.loading;
   const errors = state.errors;
   const devices = state.devices;
@@ -1189,7 +1320,7 @@ function renderOverview() {
   const devicesLoading = loading.devices && !devices.length;
   const wsLoading = loading.workspaces && !workspaces.length;
   const toolsLoading = loading.tools && !tools.length;
-  const heroLine = devicesLoading ? '正在同步设备状态…' : (online > 0 ? '你的 Meadeo 网络运行正常，' + online + ' 台设备在线。' : '当前没有在线设备，请检查设备上的 agent。');
+  const heroLine = devicesLoading ? t('overview.heroSyncing') : (online > 0 ? t('overview.heroOnline', { count: online }) : t('overview.heroOffline'));
   const statValue = function (value, isLoading, err) {
     if (isLoading) return '<span class="skeleton" style="display:inline-block;width:42px;height:28px;vertical-align:middle"></span>';
     if (err) return '—';
@@ -1207,64 +1338,64 @@ function renderOverview() {
 
   <section class="stat-grid">
     <div class="card hover stat-card stagger" style="--i:1">
-      <div class="stat-top"><span class="stat-icon green">${ICON.wifi}</span><span class="badge badge-green">实时</span></div>
+      <div class="stat-top"><span class="stat-icon green">${ICON.wifi}</span><span class="badge badge-green">${t('overview.statLive')}</span></div>
       <div class="stat-value">${statValue(online, devicesLoading, errors.devices)}</div>
-      <div class="stat-label">在线设备</div>
-      <div class="stat-hint">${errors.devices ? '同步失败' : devicesLoading ? '加载中…' : '共 ' + devices.length + ' 台设备'}</div>
+      <div class="stat-label">${t('overview.statOnlineDevices')}</div>
+      <div class="stat-hint">${errors.devices ? t('common.syncFailed') : devicesLoading ? t('common.loading') : t('overview.deviceCountHint', { count: devices.length })}</div>
     </div>
     <div class="card hover stat-card stagger" style="--i:2">
       <div class="stat-top"><span class="stat-icon violet">${ICON.layers}</span></div>
       <div class="stat-value">${statValue(workspaces.length, wsLoading, errors.workspaces)}</div>
-      <div class="stat-label">工作区</div>
-      <div class="stat-hint">${errors.workspaces ? '同步失败' : wsLoading ? '加载中…' : '已授权当前会话'}</div>
+      <div class="stat-label">${t('overview.statWorkspaces')}</div>
+      <div class="stat-hint">${errors.workspaces ? t('common.syncFailed') : wsLoading ? t('common.loading') : t('overview.authorizedHint')}</div>
     </div>
     <div class="card hover stat-card stagger" style="--i:3">
       <div class="stat-top"><span class="stat-icon">${ICON.tool}</span></div>
       <div class="stat-value">${statValue(tools.length, toolsLoading, errors.tools)}</div>
-      <div class="stat-label">可用工具</div>
-      <div class="stat-hint">${errors.tools ? '同步失败' : toolsLoading ? '加载中…' : 'MCP tools'}</div>
+      <div class="stat-label">${t('overview.statTools')}</div>
+      <div class="stat-hint">${errors.tools ? t('common.syncFailed') : toolsLoading ? t('common.loading') : 'MCP tools'}</div>
     </div>
     <div class="card hover stat-card stagger" style="--i:4">
       <div class="stat-top"><span class="stat-icon sky">${ICON.shield}</span></div>
-      <div class="stat-value" style="font-size:22px;letter-spacing:-.3px">已连接</div>
-      <div class="stat-label">会话状态</div>
-      <div class="stat-hint">OAuth 2.1 · 自动续期</div>
+      <div class="stat-value" style="font-size:22px;letter-spacing:-.3px">${t('common.connected')}</div>
+      <div class="stat-label">${t('overview.statSession')}</div>
+      <div class="stat-hint">${t('overview.oauthAutoRenew')}</div>
     </div>
   </section>
 
   <div class="section-head stagger" style="--i:5">
-    <h3 class="section-title">设备 <span class="count">${devicesLoading ? '…' : devices.length}</span></h3>
-    <button class="section-link" data-goto="devices">查看全部 ${ICON.chevronRight}</button>
+    <h3 class="section-title">${t('nav.devices')} <span class="count">${devicesLoading ? '…' : devices.length}</span></h3>
+    <button class="section-link" data-goto="devices">${t('common.viewAll')} ${ICON.chevronRight}</button>
   </div>
-  ${devicesLoading ? skeletonCards(2) : errors.devices && !devices.length ? errorBox(errors.devices) : devices.length ? '<div class="card-grid">' + devices.map(function (d, i) { return deviceCard(d, i, 6); }).join('') + '</div>' : emptyState('还没有设备', '在设备上安装 Meadeo agent 并完成配对后，会显示在这里。')}
+  ${devicesLoading ? skeletonCards(2) : errors.devices && !devices.length ? errorBox(errors.devices) : devices.length ? '<div class="card-grid">' + devices.map(function (d, i) { return deviceCard(d, i, 6); }).join('') + '</div>' : emptyState(t('devices.emptyTitle'), t('devices.emptyBody'))}
 
   <div class="section-head stagger" style="--i:7">
-    <h3 class="section-title">工作区 <span class="count">${wsLoading ? '…' : workspaces.length}</span></h3>
-    <button class="section-link" data-goto="workspaces">查看全部 ${ICON.chevronRight}</button>
+    <h3 class="section-title">${t('nav.workspaces')} <span class="count">${wsLoading ? '…' : workspaces.length}</span></h3>
+    <button class="section-link" data-goto="workspaces">${t('common.viewAll')} ${ICON.chevronRight}</button>
   </div>
-  ${wsLoading ? skeletonCards(1) : errors.workspaces && !workspaces.length ? errorBox(errors.workspaces) : workspaces.length ? '<div class="card-grid">' + workspaces.map(function (w, i) { return workspaceCard(w, i, 8); }).join('') + '</div>' : emptyState('还没有工作区', '确认设备上的工作区后，它会出现在这里。')}
+  ${wsLoading ? skeletonCards(1) : errors.workspaces && !workspaces.length ? errorBox(errors.workspaces) : workspaces.length ? '<div class="card-grid">' + workspaces.map(function (w, i) { return workspaceCard(w, i, 8); }).join('') + '</div>' : emptyState(t('ws.emptyTitle'), t('ws.emptyBody'))}
 
   <div class="section-head stagger" style="--i:10">
-    <h3 class="section-title">快速入口</h3>
+    <h3 class="section-title">${t('overview.quickEntry')}</h3>
   </div>
   <div class="quick-grid">
     <button class="card hover quick-card stagger" style="--i:11" data-goto="files">
       <span class="quick-icon">${ICON.file}</span>
-      <span><span class="quick-title" style="display:block">浏览文件</span><span class="quick-desc">在线预览工作区文件</span></span>
+      <span><span class="quick-title" style="display:block">${t('ws.browseFiles')}</span><span class="quick-desc">${t('overview.previewOnline')}</span></span>
       <span class="quick-arrow">${ICON.chevronRight}</span>
     </button>
     <button class="card hover quick-card stagger" style="--i:12" data-goto="tools">
       <span class="quick-icon">${ICON.tool}</span>
-      <span><span class="quick-title" style="display:block">查看工具</span><span class="quick-desc">${tools.length || '全部'} 个 MCP 工具</span></span>
+      <span><span class="quick-title" style="display:block">${t('overview.viewTools')}</span><span class="quick-desc">${tools.length ? t('overview.mcpToolsCount', { count: tools.length }) : t('overview.allMcpTools')}</span></span>
       <span class="quick-arrow">${ICON.chevronRight}</span>
     </button>
     <button class="card hover quick-card stagger" style="--i:13" data-goto="account">
       <span class="quick-icon">${ICON.user}</span>
-      <span><span class="quick-title" style="display:block">账户与会话</span><span class="quick-desc">登录身份与端点信息</span></span>
+      <span><span class="quick-title" style="display:block">${t('overview.accountSession')}</span><span class="quick-desc">${t('view.account.sub')}</span></span>
       <span class="quick-arrow">${ICON.chevronRight}</span>
     </button>
   </div>
-  <div class="overview-version" data-open-changelog role="button" tabindex="0" title="查看版本与更新日志"><span class="overview-version-label">Meadeo Remote 前端</span><span class="mono js-frontend-version">—</span><span class="overview-version-sep">·</span><span class="mono overview-version-build js-frontend-build"></span></div>`;
+  <div class="overview-version" data-open-changelog role="button" tabindex="0" title="${esc(t('version.viewDetailsTitle'))}"><span class="overview-version-label">${t('version.overviewLabel')}</span><span class="mono js-frontend-version">—</span><span class="overview-version-sep">·</span><span class="mono overview-version-build js-frontend-build"></span></div>`;
 }
 
 function renderDevices() {
@@ -1272,10 +1403,10 @@ function renderDevices() {
   const err = state.errors.devices;
   return `
   <div class="section-head stagger" style="--i:0;margin-top:4px">
-    <h3 class="section-title">全部设备 <span class="count">${loading ? '…' : state.devices.length}</span></h3>
-    <span class="chip">${ICON.wifi}<span>${state.devices.filter(function (d) { return d.status === 'online'; }).length} 台在线</span></span>
+    <h3 class="section-title">${t('devices.allDevices')} <span class="count">${loading ? '…' : state.devices.length}</span></h3>
+    <span class="chip">${ICON.wifi}<span>${t('devices.onlineCount', { count: state.devices.filter(function (d) { return d.status === 'online'; }).length })}</span></span>
   </div>
-  ${loading ? skeletonCards(3) : err && !state.devices.length ? errorBox(err) : state.devices.length ? '<div class="card-grid">' + state.devices.map(function (d, i) { return deviceCard(d, i, 1); }).join('') + '</div>' : emptyState('还没有设备', '在设备上安装 Meadeo agent 并完成配对后，会显示在这里。')}`;
+  ${loading ? skeletonCards(3) : err && !state.devices.length ? errorBox(err) : state.devices.length ? '<div class="card-grid">' + state.devices.map(function (d, i) { return deviceCard(d, i, 1); }).join('') + '</div>' : emptyState(t('devices.emptyTitle'), t('devices.emptyBody'))}`;
 }
 
 function renderWorkspaces() {
@@ -1283,10 +1414,10 @@ function renderWorkspaces() {
   const err = state.errors.workspaces;
   return `
   <div class="section-head stagger" style="--i:0;margin-top:4px">
-    <h3 class="section-title">已授权工作区 <span class="count">${loading ? '…' : state.workspaces.length}</span></h3>
-    <span class="chip">${ICON.lock}<span>受控访问</span></span>
+    <h3 class="section-title">${t('ws.allAuthorized')} <span class="count">${loading ? '…' : state.workspaces.length}</span></h3>
+    <span class="chip">${ICON.lock}<span>${t('ws.controlledAccess')}</span></span>
   </div>
-  ${loading ? skeletonCards(2) : err && !state.workspaces.length ? errorBox(err) : state.workspaces.length ? '<div class="card-grid">' + state.workspaces.map(function (w, i) { return workspaceCard(w, i, 1); }).join('') + '</div>' : emptyState('还没有工作区', '确认设备上的工作区后，它会出现在这里。')}`;
+  ${loading ? skeletonCards(2) : err && !state.workspaces.length ? errorBox(err) : state.workspaces.length ? '<div class="card-grid">' + state.workspaces.map(function (w, i) { return workspaceCard(w, i, 1); }).join('') + '</div>' : emptyState(t('ws.emptyTitle'), t('ws.emptyBody'))}`;
 }
 
 function parentPath(p) {
@@ -1297,7 +1428,7 @@ function parentPath(p) {
 
 const previewSession = createPreviewSession(function (path, offset, length) {
   return callTool('read_file', { path: path, offset: offset, length: length });
-});
+}, { locale: currentLocale });
 
 function updatePreviewProgress(p) {
   p = p || state.files.preview;
@@ -1308,7 +1439,7 @@ function updatePreviewProgress(p) {
   const prog = app.querySelector('.preview-progress');
   if (prog) prog.setAttribute('aria-valuenow', String(info.pct));
   const label = app.querySelector('.preview-footinfo');
-  if (label) label.innerHTML = '已加载 <b>' + esc(formatBytes(info.loaded)) + '</b> / ' + esc(formatBytes(info.total)) + ' · ' + info.pct + '%';
+  if (label) label.innerHTML = esc(t('preview.loadedPrefix')) + ' <b>' + esc(formatBytes(info.loaded)) + '</b> / ' + esc(formatBytes(info.total)) + ' · ' + info.pct + '%';
 }
 
 function previewHeadHtml(p, actions) {
@@ -1326,19 +1457,19 @@ function previewInnerHtml() {
   const p = state.files.preview;
   const ui = state.files.ui;
   if (!p) {
-    return '<div class="preview-empty">' + ICON.file + '<div><div style="font-weight:650;color:var(--muted);margin-bottom:3px">文件预览</div><div>从左侧选择一个文件查看内容</div></div></div>';
+    return '<div class="preview-empty">' + ICON.file + '<div><div style="font-weight:650;color:var(--muted);margin-bottom:3px">' + esc(t('preview.emptyTitle')) + '</div><div>' + esc(t('preview.emptyHint')) + '</div></div></div>';
   }
-  const closeBtn = '<button class="preview-close" id="preview-close" aria-label="关闭预览" title="关闭预览">' + ICON.x + '</button>';
+  const closeBtn = '<button class="preview-close" id="preview-close" aria-label="' + esc(t('preview.closeAria')) + '" title="' + esc(t('preview.closeAria')) + '">' + ICON.x + '</button>';
   if (p.loading) {
     return previewHeadHtml(p, closeBtn) + '<div class="preview-loading"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>';
   }
   if (p.error) {
-    return previewHeadHtml(p, closeBtn) + '<div class="preview-error">' + errorBox(p.error) + '<button class="btn-secondary" id="preview-retry">重新加载</button></div>';
+    return previewHeadHtml(p, closeBtn) + '<div class="preview-error">' + errorBox(p.error) + '<button class="btn-secondary" id="preview-retry">' + esc(t('preview.reload')) + '</button></div>';
   }
   const isText = p.encoding === 'utf-8' || p.contentType === 'text';
   if (!isText) {
     return previewHeadHtml(p, closeBtn) +
-      '<div class="preview-empty">' + ICON.file + '<div><div style="font-weight:650;color:var(--muted);margin-bottom:3px">二进制文件</div><div>暂不支持预览此类型的文件' + (p.size != null ? ' · ' + esc(formatBytes(p.size)) : '') + '</div></div></div>';
+      '<div class="preview-empty">' + ICON.file + '<div><div style="font-weight:650;color:var(--muted);margin-bottom:3px">' + esc(t('preview.binaryTitle')) + '</div><div>' + esc(t('preview.binaryHint')) + (p.size != null ? ' · ' + esc(formatBytes(p.size)) : '') + '</div></div></div>';
   }
   const content = typeof p.content === 'string' ? p.content : '';
   const info = previewChunkInfo(p);
@@ -1347,28 +1478,28 @@ function previewInnerHtml() {
   const hasMore = info.hasMore;
   const lines = previewLineCount(content);
   const pct = info.pct;
-  const copyBtn = '<button class="preview-tool" id="preview-copy" data-label="1" title="复制已加载的内容" aria-label="复制内容">' + ICON.copy + '<span>复制</span></button>';
-  const wrapBtn = '<button class="preview-tool toggle' + (ui.wrap ? ' on' : '') + '" id="preview-wrap" aria-pressed="' + (ui.wrap ? 'true' : 'false') + '" title="' + (ui.wrap ? '关闭自动换行' : '开启自动换行') + '">' + ICON.wrap + '<span>换行</span></button>';
-  const expandBtn = '<button class="preview-tool icon' + (ui.expanded ? ' on' : '') + '" id="preview-expand" aria-pressed="' + (ui.expanded ? 'true' : 'false') + '" title="' + (ui.expanded ? '还原分栏（Esc）' : '放大预览') + '" aria-label="' + (ui.expanded ? '还原分栏' : '放大预览') + '">' + (ui.expanded ? ICON.collapse : ICON.expand) + '</button>';
+  const copyBtn = '<button class="preview-tool" id="preview-copy" data-label="1" title="' + esc(t('preview.copyLoaded')) + '" aria-label="' + esc(t('preview.copyContent')) + '">' + ICON.copy + '<span>' + esc(t('common.copy')) + '</span></button>';
+  const wrapBtn = '<button class="preview-tool toggle' + (ui.wrap ? ' on' : '') + '" id="preview-wrap" aria-pressed="' + (ui.wrap ? 'true' : 'false') + '" title="' + esc(ui.wrap ? t('preview.wrapOff') : t('preview.wrapOn')) + '">' + ICON.wrap + '<span>' + esc(t('preview.wrapShort')) + '</span></button>';
+  const expandBtn = '<button class="preview-tool icon' + (ui.expanded ? ' on' : '') + '" id="preview-expand" aria-pressed="' + (ui.expanded ? 'true' : 'false') + '" title="' + esc(ui.expanded ? t('preview.collapseTitle') : t('preview.expandTitle')) + '" aria-label="' + esc(ui.expanded ? t('preview.collapseShort') : t('preview.expandTitle')) + '">' + (ui.expanded ? ICON.collapse : ICON.expand) + '</button>';
   const actions = (content ? copyBtn : '') + wrapBtn + expandBtn + closeBtn;
   const body = content
     ? '<div class="preview-body code-scroll ' + (ui.wrap ? 'wrap' : 'nowrap') + '">' + renderCodeHtml(content) + '</div>'
-    : '<div class="preview-empty">' + ICON.file + '<div><div style="font-weight:650;color:var(--muted);margin-bottom:3px">文件为空</div><div>这个文件里还没有内容</div></div></div>';
+    : '<div class="preview-empty">' + ICON.file + '<div><div style="font-weight:650;color:var(--muted);margin-bottom:3px">' + esc(t('preview.emptyFileTitle')) + '</div><div>' + esc(t('preview.emptyFileHint')) + '</div></div></div>';
   let foot = '';
   if (hasMore) {
     const remain = info.remain;
     const chunk = info.chunk;
     const canLoadAll = info.canLoadAll;
     foot = '<div class="preview-foot">' +
-      '<div class="preview-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="已加载比例"><span style="width:' + Math.max(pct, 1.5) + '%"></span></div>' +
+      '<div class="preview-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="' + esc(t('preview.loadRatioAria')) + '"><span style="width:' + Math.max(pct, 1.5) + '%"></span></div>' +
       '<div class="preview-footrow">' +
-        '<span class="preview-footinfo">已加载 <b>' + esc(formatBytes(loaded)) + '</b> / ' + esc(formatBytes(total)) + ' · ' + pct + '%</span>' +
+        '<span class="preview-footinfo">' + esc(t('preview.loadedPrefix')) + ' <b>' + esc(formatBytes(loaded)) + '</b> / ' + esc(formatBytes(total)) + ' · ' + pct + '%</span>' +
         '<div class="preview-footbtns">' +
-          (canLoadAll ? '<button class="preview-linkbtn" id="preview-loadall"' + (p.loadingMore ? ' disabled' : '') + '>全部加载</button>' : '') +
-          '<button class="preview-more" id="preview-more"' + (p.loadingMore ? ' disabled' : '') + '>' + (p.loadingMore ? '<span class="spinner" aria-hidden="true"></span>加载中…' : '加载更多 <small>+' + esc(formatBytes(chunk)) + '</small>') + '</button>' +
+          (canLoadAll ? '<button class="preview-linkbtn" id="preview-loadall"' + (p.loadingMore ? ' disabled' : '') + '>' + esc(t('preview.loadAll')) + '</button>' : '') +
+          '<button class="preview-more" id="preview-more"' + (p.loadingMore ? ' disabled' : '') + '>' + (p.loadingMore ? '<span class="spinner" aria-hidden="true"></span>' + esc(t('common.loading')) : esc(t('preview.loadMore')) + ' <small>+' + esc(formatBytes(chunk)) + '</small>') + '</button>' +
         '</div>' +
       '</div>' +
-      (p.moreError ? '<div class="preview-moreerr">' + ICON.alert + '<span>' + esc(p.moreError) + '</span><button class="preview-linkbtn" id="preview-moreretry">重试</button></div>' : '') +
+      (p.moreError ? '<div class="preview-moreerr">' + ICON.alert + '<span>' + esc(p.moreError) + '</span><button class="preview-linkbtn" id="preview-moreretry">' + esc(t('common.retry')) + '</button></div>' : '') +
     '</div>';
   }
   return previewHeadHtml(p, actions) +
@@ -1376,7 +1507,7 @@ function previewInnerHtml() {
       '<span class="badge badge-accent">TEXT</span>' +
       '<span class="chip">' + esc(formatBytes(total)) + '</span>' +
       (p.mode != null ? '<span class="chip mono">' + Number(p.mode).toString(8).padStart(3, '0') + '</span>' : '') +
-      '<span class="preview-stats">' + (lines ? lines.toLocaleString('zh-CN') + ' 行' : '无内容') + (hasMore ? ' · 分段加载' : (content ? ' · 已全部加载' : '')) + '</span>' +
+      '<span class="preview-stats">' + (lines ? esc(t('preview.linesCount', { count: lines })) : esc(t('preview.noContent'))) + (hasMore ? ' · ' + esc(t('preview.pagedLoading')) : (content ? ' · ' + esc(t('preview.allLoaded')) : '')) + '</span>' +
     '</div>' +
     body + foot;
 }
@@ -1386,14 +1517,14 @@ function renderFiles() {
   if (!ws) {
     const body = state.loading.workspaces
       ? '<div class="file-list-skeleton"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>'
-      : emptyState('还没有可用的工作区', '先在设备上登记并确认工作区，然后就可以在这里浏览文件。') +
-        '<button class="btn-secondary" data-goto="workspaces" style="width:100%;margin-bottom:10px">查看工作区</button>';
+      : emptyState(t('files.noWorkspacesTitle'), t('files.noWorkspacesHint')) +
+        '<button class="btn-secondary" data-goto="workspaces" style="width:100%;margin-bottom:10px">' + esc(t('files.viewWorkspaces')) + '</button>';
     return '<section class="card files-panel stagger" style="--i:0">' + body + '</section>';
   }
   const f = state.files;
   const wsLabel = workspaceLabel(ws);
   const wsPath = workspacePath(ws);
-  const rootTitle = '当前工作区根目录：' + wsPath;
+  const rootTitle = t('files.rootTitle', { path: wsPath });
   const crumbs = [];
   if (f.path === '.') {
     crumbs.push({ label: wsLabel, path: '.', current: true, root: true, title: rootTitle });
@@ -1416,16 +1547,16 @@ function renderFiles() {
   if (f.loading) {
     listHtml = '<div class="file-list-skeleton"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>';
   } else if (f.error) {
-    listHtml = '<div style="padding:14px 4px">' + errorBox(f.error) + '<button class="btn-secondary" id="files-retry" style="margin-top:12px;width:100%">重试</button></div>';
+    listHtml = '<div style="padding:14px 4px">' + errorBox(f.error) + '<button class="btn-secondary" id="files-retry" style="margin-top:12px;width:100%">' + esc(t('common.retry')) + '</button></div>';
   } else if (!entries.length) {
-    listHtml = emptyState('目录为空', '这个目录里还没有文件。');
+    listHtml = emptyState(t('files.emptyDirTitle'), t('files.emptyDirHint'));
   } else {
     listHtml = '<div class="file-list">' + entries.map(function (entry) {
       const name = String(entry.path).split('/').pop();
       const isDir = entry.type === 'directory';
       const selected = f.preview && f.preview.path === entry.path ? ' selected' : '';
       const attr = isDir ? 'data-dir' : 'data-file';
-      const typeText = isDir ? '文件夹' : entry.type === 'unavailable' ? '不可用' : '文件';
+      const typeText = isDir ? t('files.typeDir') : entry.type === 'unavailable' ? t('files.typeUnavailable') : t('files.typeFile');
       return '<button class="file-row' + selected + '" ' + attr + '="' + esc(entry.path) + '">' +
         '<span class="file-icon' + (isDir ? ' dir' : '') + '">' + (isDir ? ICON.folder : ICON.file) + '</span>' +
         '<span class="file-name">' + esc(name) + '</span>' +
@@ -1438,11 +1569,11 @@ function renderFiles() {
     return '<option value="' + esc(w.workspaceId) + '"' + (w.workspaceId === ws.workspaceId ? ' selected' : '') + '>' + esc(workspaceOptionText(w)) + '</option>';
   }).join('');
   const wsControl = (state.workspaces || []).length > 1
-    ? '<div class="ws-select-wrap"><select id="files-workspace-select" class="ws-select" aria-label="切换工作区">' + wsOptions + '</select><span class="ws-select-chev" aria-hidden="true">' + ICON.chevronDown + '</span></div>'
+    ? '<div class="ws-select-wrap"><select id="files-workspace-select" class="ws-select" aria-label="' + esc(t('files.switchWsAria')) + '">' + wsOptions + '</select><span class="ws-select-chev" aria-hidden="true">' + ICON.chevronDown + '</span></div>'
     : '<span class="files-ws-name">' + esc(wsLabel) + '</span>';
   const scopeBadge = ws.rootStatus && ws.rootStatus !== 'confirmed'
-    ? '<span class="badge badge-amber files-ws-scope">' + esc(ws.rootStatus || '待确认') + '</span>'
-    : '<span class="badge badge-green files-ws-scope">' + ICON.lock + '<span>已授权工作区</span></span>';
+    ? '<span class="badge badge-amber files-ws-scope">' + esc(ws.rootStatus || t('ws.pending')) + '</span>'
+    : '<span class="badge badge-green files-ws-scope">' + ICON.lock + '<span>' + esc(t('files.authorizedScope')) + '</span></span>';
   const wsContext = '<div class="files-context">' +
     '<span class="files-context-icon" aria-hidden="true">' + ICON.folder + '</span>' +
     '<div class="files-context-body">' +
@@ -1455,7 +1586,7 @@ function renderFiles() {
     '<section class="card files-panel stagger" style="--i:0">' +
       wsContext +
       '<div class="files-toolbar">' +
-        '<button class="files-back" id="files-back" title="返回上级目录" aria-label="返回上级目录"' + (f.path === '.' ? ' disabled' : '') + '>' + ICON.chevronLeft + '</button>' +
+        '<button class="files-back" id="files-back" title="' + esc(t('files.backUp')) + '" aria-label="' + esc(t('files.backUp')) + '"' + (f.path === '.' ? ' disabled' : '') + '>' + ICON.chevronLeft + '</button>' +
         '<div class="breadcrumbs">' +
           crumbs.map(function (c, i) {
             return (i ? '<span class="crumb-sep">' + ICON.chevronRight + '</span>' : '') +
@@ -1573,7 +1704,7 @@ async function openDir(path) {
     const data = await callTool('list_directory', { path: path });
     f.entries = data && Array.isArray(data.entries) ? data.entries : [];
   } catch (e) {
-    f.error = e.message || '读取目录失败';
+    f.error = e.message || t('files.readDirFailed');
   }
   f.loading = false;
   if (state.view === 'files' && state.session && state.session.authenticated) renderCurrentView();
@@ -1624,7 +1755,7 @@ function filteredTools() {
 }
 
 function toolsGridHtml(list) {
-  if (!list.length) return '<div class="empty" style="grid-column:1/-1">' + ICON.search + '<div><div style="font-weight:700;color:var(--ink);margin-bottom:3px">没有匹配的工具</div><div style="font-size:12px">换个关键词试试</div></div></div>';
+  if (!list.length) return '<div class="empty" style="grid-column:1/-1">' + ICON.search + '<div><div style="font-weight:700;color:var(--ink);margin-bottom:3px">' + esc(t('tools.noMatchTitle')) + '</div><div style="font-size:12px">' + esc(t('tools.noMatchHint')) + '</div></div></div>';
   return list.map(function (t, i) {
     const cat = toolCategory(t.name || '');
     const required = (t.inputSchema && Array.isArray(t.inputSchema.required)) ? t.inputSchema.required : [];
@@ -1650,8 +1781,8 @@ function renderTools() {
   }
   return `
   <div class="tools-toolbar stagger" style="--i:0">
-    <div class="search-box">${ICON.search}<input id="tool-search" class="search-input" type="search" placeholder="搜索工具名称或描述…" value="${esc(state.toolQuery)}" autocomplete="off" spellcheck="false"></div>
-    <span class="chip" id="tool-count">${loading ? '…' : list.length + ' / ' + state.tools.length + ' 个工具'}</span>
+    <div class="search-box">${ICON.search}<input id="tool-search" class="search-input" type="search" placeholder="${esc(t('tools.searchPlaceholder'))}" value="${esc(state.toolQuery)}" autocomplete="off" spellcheck="false"></div>
+    <span class="chip" id="tool-count">${loading ? '…' : list.length + ' / ' + state.tools.length + ' ' + t('tools.countUnit')}</span>
   </div>
   ${content}`;
 }
@@ -1668,7 +1799,7 @@ function bindTools() {
       grid.querySelectorAll('.stagger').forEach(function (el) { el.style.animation = 'none'; });
     }
     const count = document.getElementById('tool-count');
-    if (count) count.textContent = list.length + ' / ' + state.tools.length + ' 个工具';
+    if (count) count.textContent = list.length + ' / ' + state.tools.length + ' ' + t('tools.countUnit');
   });
 }
 
@@ -1687,39 +1818,39 @@ function renderAccount() {
         <div class="profile-name">${esc(display)}</div>
         <div class="profile-email">${esc(acc.email || acc.username || '')}</div>
         <div class="profile-fields">
-          <div class="field-row"><span class="field-label">用户名</span><span class="field-value">${esc(acc.username || '—')}</span></div>
-          <div class="field-row"><span class="field-label">邮箱</span><span class="field-value">${esc(acc.email || '—')}</span></div>
+          <div class="field-row"><span class="field-label">${t('account.username')}</span><span class="field-value">${esc(acc.username || '—')}</span></div>
+          <div class="field-row"><span class="field-label">${t('account.email')}</span><span class="field-value">${esc(acc.email || '—')}</span></div>
           <div class="field-row"><span class="field-label">Subject</span><span class="field-value"><span class="mono">${esc(shortId(acc.sub))}</span><button class="copy-btn" data-copy="${esc(acc.sub || '')}">${ICON.copy}</button></span></div>
-          <div class="field-row"><span class="field-label">登录方式</span><span class="field-value"><span class="chip">${ICON.shield}<span>Google · GitHub · Linux.do · Telegram</span></span></span></div>
+          <div class="field-row"><span class="field-label">${t('account.loginMethod')}</span><span class="field-value"><span class="chip">${ICON.shield}<span>Google · GitHub · Linux.do · Telegram</span></span></span></div>
         </div>
       </div>
     </section>
     <section class="card session-card stagger" style="--i:1">
-      <div class="session-head">${ICON.link}<span>连接信息</span></div>
+      <div class="session-head">${ICON.link}<span>${t('account.connectionInfo')}</span></div>
       <div class="endpoint-row"><span class="k">Issuer</span><span class="v"><code>${esc(state.session.issuer)}</code><button class="copy-btn" data-copy="${esc(state.session.issuer)}">${ICON.copy}</button></span></div>
-      <div class="endpoint-row"><span class="k">MCP 端点</span><span class="v"><code>${esc(state.session.mcpUrl)}</code><button class="copy-btn" data-copy="${esc(state.session.mcpUrl)}">${ICON.copy}</button></span></div>
+      <div class="endpoint-row"><span class="k">${t('account.mcpEndpoint')}</span><span class="v"><code>${esc(state.session.mcpUrl)}</code><button class="copy-btn" data-copy="${esc(state.session.mcpUrl)}">${ICON.copy}</button></span></div>
       <div class="endpoint-row"><span class="k">Client ID</span><span class="v"><code>${esc(shortId(state.session.clientId))}</code><button class="copy-btn" data-copy="${esc(state.session.clientId || '')}">${ICON.copy}</button></span></div>
-      <div class="endpoint-row"><span class="k">访问令牌</span><span class="v"><span class="badge badge-green">${mins == null ? '有效' : '约 ' + mins + ' 分钟后到期'}</span></span></div>
+      <div class="endpoint-row"><span class="k">${t('account.accessToken')}</span><span class="v"><span class="badge badge-green">${mins == null ? t('account.tokenValid') : t('account.tokenExpiresIn', { mins: mins })}</span></span></div>
       <div class="scope-list">${scopes.map(function (s) { return '<span class="chip mono" style="font-size:10.5px">' + esc(s) + '</span>'; }).join('')}</div>
       <div class="version-panel">
         <div class="version-panel-main">
           <div class="version-panel-top">
-            <span class="version-panel-title">前端版本</span>
+            <span class="version-panel-title">${t('account.frontendVersion')}</span>
             <span class="mono version-panel-ver js-frontend-version">—</span>
-            <span class="badge badge-green" id="account-version-state">已是最新</span>
-            <span class="badge badge-accent" id="account-channel-badge" hidden>灰度通道</span>
+            <span class="badge badge-green" id="account-version-state">${t('version.upToDate')}</span>
+            <span class="badge badge-accent" id="account-channel-badge" hidden>${t('version.channel.canary')}</span>
           </div>
-          <div class="version-panel-build mono"><span>build</span><span class="js-frontend-build"></span><button class="copy-btn" type="button" data-version-copy title="复制完整版本标识">${ICON.copy}</button></div>
+          <div class="version-panel-build mono"><span>build</span><span class="js-frontend-build"></span><button class="copy-btn" type="button" data-version-copy title="${esc(t('account.copyVersionTitle'))}">${ICON.copy}</button></div>
         </div>
         <div class="version-panel-actions">
-          <button class="btn-secondary version-panel-btn version-panel-log-btn" type="button" data-open-changelog>日志</button>
-          <button class="btn-secondary version-panel-btn" id="check-version-btn" type="button">${ICON.refresh}<span>检查更新</span></button>
+          <button class="btn-secondary version-panel-btn version-panel-log-btn" type="button" data-open-changelog>${t('account.changelogShort')}</button>
+          <button class="btn-secondary version-panel-btn" id="check-version-btn" type="button">${ICON.refresh}<span>${t('version.checkUpdate')}</span></button>
         </div>
       </div>
-      <p class="token-note">${ICON.lock} 会话令牌保存在本机，访问令牌过期时会自动使用 refresh token 续期。</p>
+      <p class="token-note">${ICON.lock} ${t('account.tokenNote')}</p>
       <div class="account-actions">
-        <a class="btn-secondary" href="/api/login">${ICON.refresh}<span>重新登录</span></a>
-        <button class="btn-danger" id="logout-btn">${ICON.logout}<span>退出登录</span></button>
+        <a class="btn-secondary" href="/api/login">${ICON.refresh}<span>${t('account.relogin')}</span></a>
+        <button class="btn-danger" id="logout-btn">${ICON.logout}<span>${t('account.logout')}</span></button>
       </div>
     </section>
   </div>`;
@@ -1744,11 +1875,11 @@ function openLogoutModal() {
   wrap.innerHTML = `
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-icon">${ICON.logout}</div>
-    <h3 class="modal-title" id="modal-title">退出登录？</h3>
-    <p class="modal-text">将清除本机保存的 Meadeo Remote 会话令牌。你可以随时重新登录，设备与工作区不会受到影响。</p>
+    <h3 class="modal-title" id="modal-title">${t('account.logoutTitle')}</h3>
+    <p class="modal-text">${t('account.logoutText')}</p>
     <div class="modal-actions">
-      <button class="btn-secondary" id="modal-cancel">取消</button>
-      <button class="btn-danger" id="modal-confirm">退出登录</button>
+      <button class="btn-secondary" id="modal-cancel">${t('common.cancel')}</button>
+      <button class="btn-danger" id="modal-confirm">${t('account.logout')}</button>
     </div>
   </div>`;
   document.body.appendChild(wrap);
@@ -1763,7 +1894,7 @@ function openLogoutModal() {
     state.session = { authenticated: false };
     stopEvents();
     renderLogin();
-    toast('已退出登录', 'info');
+    toast(t('account.loggedOutToast'), 'info');
   });
 }
 
@@ -1794,8 +1925,8 @@ async function loadData(isRefresh, silent) {
   if (state.view === 'files' && workspace && !state.files.loaded && !state.files.loading) openDir('.');
   if (isRefresh && !silent) {
     const err = state.errors.devices || state.errors.workspaces || state.errors.tools;
-    if (err) toast('刷新失败：' + err, 'error');
-    else toast('数据已刷新', 'success');
+    if (err) toast(t('common.refreshFailed', { error: err }), 'error');
+    else toast(t('common.refreshed'), 'success');
   }
 }
 
@@ -1808,6 +1939,12 @@ async function refreshAll() {
 }
 
 app.addEventListener('click', function (e) {
+  const langEl = e.target.closest('[data-lang]');
+  if (langEl) {
+    e.preventDefault();
+    applyLocale(langEl.getAttribute('data-lang'));
+    return;
+  }
   const copyEl = e.target.closest('[data-copy]');
   if (copyEl) {
     e.preventDefault();
@@ -1832,8 +1969,14 @@ app.addEventListener('click', function (e) {
   }
 });
 
+document.addEventListener('click', function (e) {
+  const menu = document.getElementById('lang-menu');
+  if (menu && !menu.hidden && !e.target.closest('.lang-wrap')) closeLangMenu();
+});
+
 document.addEventListener('keydown', function (e) {
   if (e.key === 'Escape') {
+    closeLangMenu();
     const modal = document.getElementById('modal-backdrop');
     if (modal) modal.remove();
   }
@@ -1847,10 +1990,18 @@ document.addEventListener('visibilitychange', function () {
 });
 
 async function boot() {
+  document.documentElement.lang = currentLocale();
   const params = new URLSearchParams(location.search);
   const welcome = params.get('welcome');
   const loginError = params.get('login_error');
-  if (welcome || loginError || params.has('_v')) history.replaceState({}, '', '/');
+  const langParam = params.get('lang');
+  if (langParam && (langParam === 'zh-CN' || langParam === 'en-US')) {
+    i18n.setLocale(langParam);
+    document.documentElement.lang = currentLocale();
+    try { window.localStorage.setItem('meadeo_locale', currentLocale()); } catch (e) {}
+    fetch('/api/locale', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ locale: currentLocale() }) }).catch(function () {});
+  }
+  if (welcome || loginError || langParam || params.has('_v')) history.replaceState({}, '', '/');
   try {
     const res = await fetch('/api/session');
     state.session = await res.json();
@@ -1863,10 +2014,10 @@ async function boot() {
   if (state.session && state.session.authenticated) {
     renderShell();
     loadData(false).then(function () { if (state.session && state.session.authenticated) connectEvents(); });
-    if (welcome) setTimeout(function () { toast('登录成功，欢迎回来', 'success'); }, 350);
+    if (welcome) setTimeout(function () { toast(t('login.success'), 'success'); }, 350);
   } else {
     renderLogin();
-    if (loginError) setTimeout(function () { toast('登录失败：' + loginError, 'error'); }, 350);
+    if (loginError) setTimeout(function () { toast(t('login.failed', { message: loginError }), 'error'); }, 350);
   }
 }
 

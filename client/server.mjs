@@ -7,6 +7,7 @@ import { promises as fs, watch } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import os from 'node:os';
+import { negotiateLocale } from './public/i18n.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = join(__dirname, 'public');
@@ -20,6 +21,7 @@ const LEGACY_SESSION_FILE = join(DATA_DIR, 'session.json');
 const CLIENT_FILE = join(DATA_DIR, 'client.json');
 const CANARY_CONFIG_FILE = join(DATA_DIR, 'canary.json');
 const CHANNEL_COOKIE = 'meadeo_fe_variant';
+const LOCALE_COOKIE = 'meadeo_locale';
 const ISSUER = (process.env.MEADEO_ISSUER || 'https://issuer.mcp.meadeo.com').replace(/\/$/, '');
 const MCP_URL = process.env.MEADEO_MCP_URL || 'https://mcp.meadeo.com/mcp';
 const RESOURCE = process.env.MEADEO_RESOURCE || MCP_URL;
@@ -469,6 +471,9 @@ function broadcast(watcher, event, data) {
 const FRONTEND_ASSETS = [
   'index.html', 'app.js', 'styles.css', 'preview-core.mjs',
   'workspace-core.mjs', 'os-icons.mjs', 'logo.svg', 'version.json',
+  'i18n.mjs', 'locales/zh-CN.mjs', 'locales/en-US.mjs',
+  'fonts/inter-latin-wght-normal.woff2', 'fonts/inter-latin-ext-wght-normal.woff2',
+  'fonts/jetbrains-mono-latin-wght-normal.woff2', 'fonts/jetbrains-mono-latin-ext-wght-normal.woff2',
 ];
 const frontendCaches = {
   stable: { state: null, sig: '' },
@@ -508,7 +513,10 @@ function cleanReleaseNotes(list) {
     const rawText = typeof item === 'string' ? item : (item && typeof item.text === 'string' ? item.text : '');
     const text = rawText.trim();
     if (!text) continue;
-    out.push({ type: cleanNoteType(typeof item === 'object' && item ? item.type : 'improve'), text: text.slice(0, 240) });
+    const enRaw = item && typeof item === 'object' && typeof item.en === 'string' ? item.en.trim() : '';
+    const entry = { type: cleanNoteType(typeof item === 'object' && item ? item.type : 'improve'), text: text.slice(0, 240) };
+    if (enRaw) entry.en = enRaw.slice(0, 320);
+    out.push(entry);
   }
   return out;
 }
@@ -540,7 +548,7 @@ async function computeFrontendForChannel(channel) {
     hash.update('\n');
   });
   let manifest = null;
-  try { manifest = JSON.parse(buffers[buffers.length - 1].toString('utf8')); } catch {}
+  try { manifest = JSON.parse(buffers[FRONTEND_ASSETS.indexOf('version.json')].toString('utf8')); } catch {}
   let version = manifest && typeof manifest.version === 'string' ? manifest.version.trim() : '';
   if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(version)) version = '1.0.0';
   const pinned = manifest && typeof manifest.build === 'string' ? manifest.build.trim() : '';
@@ -777,22 +785,40 @@ const STATIC = {
   '/os-icons.mjs': { file: 'os-icons.mjs', type: 'text/javascript; charset=utf-8' },
   '/styles.css': { file: 'styles.css', type: 'text/css; charset=utf-8' },
   '/logo.svg': { file: 'logo.svg', type: 'image/svg+xml' },
+  '/i18n.mjs': { file: 'i18n.mjs', type: 'text/javascript; charset=utf-8' },
+  '/locales/zh-CN.mjs': { file: 'locales/zh-CN.mjs', type: 'text/javascript; charset=utf-8' },
+  '/locales/en-US.mjs': { file: 'locales/en-US.mjs', type: 'text/javascript; charset=utf-8' },
+  '/fonts/inter-latin-wght-normal.woff2': { file: 'fonts/inter-latin-wght-normal.woff2', type: 'font/woff2' },
+  '/fonts/inter-latin-ext-wght-normal.woff2': { file: 'fonts/inter-latin-ext-wght-normal.woff2', type: 'font/woff2' },
+  '/fonts/jetbrains-mono-latin-wght-normal.woff2': { file: 'fonts/jetbrains-mono-latin-wght-normal.woff2', type: 'font/woff2' },
+  '/fonts/jetbrains-mono-latin-ext-wght-normal.woff2': { file: 'fonts/jetbrains-mono-latin-wght-normal.woff2', type: 'font/woff2' },
 };
 
-async function serveStatic(res, pathname, channel) {
+function localeFromRequest(req) {
+  const cookieLocale = parseCookies(req)[LOCALE_COOKIE];
+  if (cookieLocale) return negotiateLocale(cookieLocale);
+  return negotiateLocale(req.headers['accept-language'] || '');
+}
+
+async function serveStatic(res, pathname, channel, locale) {
   const entry = STATIC[pathname];
   if (!entry) return false;
   const ch = channel === 'canary' && canaryDirAvailable ? 'canary' : 'stable';
   const dir = ch === 'canary' ? CANARY_PUBLIC_DIR : STABLE_PUBLIC_DIR;
+  const loc = locale === 'en-US' ? 'en-US' : 'zh-CN';
   try {
     let data = await fs.readFile(resolve(dir, entry.file));
     if (entry.type.startsWith('text/html')) {
       const info = await computeFrontendForChannel(ch);
-      data = Buffer.from(data.toString('utf8').split('__FRONTEND_FULL__').join(info.full).split('__CHANNEL__').join(ch), 'utf8');
+      data = Buffer.from(data.toString('utf8')
+        .split('__FRONTEND_FULL__').join(info.full)
+        .split('__CHANNEL__').join(ch)
+        .split('__LOCALE__').join(loc)
+        .replace('<html lang="zh-CN">', '<html lang="' + loc + '">'), 'utf8');
     }
     const headers = {
       'Content-Type': entry.type,
-      'Cache-Control': 'no-store',
+      'Cache-Control': entry.type === 'font/woff2' ? 'public, max-age=31536000, immutable' : 'no-store',
       'Content-Length': data.length,
       'X-Content-Type-Options': 'nosniff',
       'X-Meadeo-Channel': ch,
@@ -825,19 +851,34 @@ const server = createServer(async function (req, res) {
     if (req.method === 'GET' && (pathname === '/' || pathname === '/index.html')) {
       const resolved = await resolveSession(req, res);
       const { channel } = await channelPayload(metaFromResolved(req, resolved));
-      if (!(await serveStatic(res, '/', channel))) { res.writeHead(404); res.end('Not found'); }
+      if (!(await serveStatic(res, '/', channel, localeFromRequest(req)))) { res.writeHead(404); res.end('Not found'); }
       return;
     }
     if (req.method === 'GET' && STATIC[pathname]) {
       const resolved = await resolveSession(req, res);
       const { channel } = await channelPayload(metaFromResolved(req, resolved));
-      if (!(await serveStatic(res, pathname, channel))) { res.writeHead(404); res.end('Not found'); }
+      if (!(await serveStatic(res, pathname, channel, localeFromRequest(req)))) { res.writeHead(404); res.end('Not found'); }
       return;
     }
     if (req.method === 'GET' && pathname === '/api/version') {
       const resolved = await resolveSession(req, res);
       const { channel, info, canary } = await channelPayload(metaFromResolved(req, resolved));
       return sendJson(res, 200, { ok: true, channel, canary, frontend: publicFrontend(info, channel) });
+    }
+    if (req.method === 'POST' && pathname === '/api/locale') {
+      if (!checkOrigin(req)) return sendJson(res, 403, { ok: false, error: 'forbidden' });
+      let body;
+      try { body = JSON.parse(await readBody(req, 16384)); } catch { return sendJson(res, 400, { ok: false, error: 'invalid_json' }); }
+      if (!body || typeof body.locale !== 'string' || !body.locale.trim()) {
+        return sendJson(res, 400, { ok: false, error: 'invalid_locale' });
+      }
+      const locale = negotiateLocale(body.locale);
+      const cookieParts = [LOCALE_COOKIE + '=' + locale, 'Path=/', 'HttpOnly', 'SameSite=Lax', 'Max-Age=31536000'];
+      if (COOKIE_SECURE) cookieParts.push('Secure');
+      const nextCookie = cookieParts.join('; ');
+      const prevCookie = res.getHeader('Set-Cookie');
+      res.setHeader('Set-Cookie', prevCookie ? (Array.isArray(prevCookie) ? prevCookie.concat([nextCookie]) : [prevCookie, nextCookie]) : nextCookie);
+      return sendJson(res, 200, { ok: true, locale });
     }
     if (req.method === 'POST' && pathname === '/api/variant') {
       if (!checkOrigin(req)) return sendJson(res, 403, { ok: false, error: 'forbidden' });

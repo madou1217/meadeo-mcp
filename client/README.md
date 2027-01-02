@@ -120,6 +120,27 @@ Environment=MEADEO_CLIENT_CANARY_DIR=/home/ubuntu/.local/share/meadeo-prod/clien
    - **仅前端静态资源 / version.json 变更**：无需重启 `server.mjs`，服务端自动检测并通过 SSE 推送新版本（如纯静态资源热更新）；
    - **`server.mjs` 自身变更**：重启 `com.meadeo.prod.client.service`，浏览器 SSE 自动重连后立即收到当前版本并核对。
 
+## 多语言（标准 i18n）与全局字体
+
+### 多语言（i18n）
+
+- **标准运行时与词典**：`client/public/i18n.mjs`（零依赖纯函数模块，服务端与浏览器共用）+ `client/public/locales/zh-CN.mjs`、`client/public/locales/en-US.mjs`。遵循 BCP 47 语言标签、RFC 9110 `Accept-Language` 权重（q 值）协商；复数、数字、日期分别使用原生 ECMA-402 `Intl.PluralRules`、`Intl.NumberFormat`、`Intl.DateTimeFormat`；消息支持 ICU MessageFormat 语法的 `{name}` 插值和 `{count, plural, one {...} other {...}}`；缺失词条自动回退到另一语言。
+- **语言识别优先级**：`?lang=zh-CN|en-US` URL 参数（进入后自动写入偏好并清理参数） > 本机 `localStorage.meadeo_locale` > Cookie `meadeo_locale`（服务端据此输出 `<html lang>` 和 `<meta name="meadeo-locale">`） > `Accept-Language` / `navigator.language`（中文系映射 `zh-CN`，其余映射 `en-US`）。
+- **切换入口与体验**：
+  - 登录后顶部栏的地球图标下拉菜单（所有页面与移动端可用）；
+  - 登录页右上角的「English / 简体中文」切换胶囊。
+  - 切换语言**不刷新页面**，即时原位更新导航、标题、卡片、按钮、版本弹窗与 `document.title`；同时写入 `localStorage` 并调用 `POST /api/locale` 保存 Cookie（下次打开或 SSR 首屏直接命中所选语言）。
+- **文件预览与工作区兜底文案**：`preview-core.mjs`、`workspace-core.mjs` 支持可选语言参数（默认仍为中文以保持原接口兼容）。
+- **双语更新日志**：`version.json` 的 `notes` 项支持 `{ "type": "feat", "text": "中文说明", "en": "English note" }`；界面为英文且存在 `en` 时展示英文说明，否则展示 `text`。
+
+### 全局自托管字体（Inter + JetBrains Mono）
+
+- **自托管、不走外部 CDN**：字体位于 `client/public/fonts/`（Inter Variable 与 JetBrains Mono Variable 的 latin / latin-ext woff2 子集，SIL Open Font License 1.1，附带 `LICENSE-Inter.txt` 与 `LICENSE-JetBrainsMono.txt`）。
+  - 不依赖 Google Fonts 等外部服务，国内访问稳定、不泄露访问元数据，天然符合 CSP `default-src 'self'`；
+  - `unicode-range` 按需加载（latin 合计约 88KB，仅当页面出现扩展拉丁字符时才拉取 latin-ext）+ `<link rel="preload">` + `font-display: swap`，避免字体闪烁与排版跳动；
+  - woff2 响应带 `Cache-Control: public, max-age=31536000, immutable`。
+- **统一字体变量**：`--font-sans`（Inter Variable + PingFang SC / Microsoft YaHei UI / Noto Sans CJK 等系统中文）与 `--font-mono`（JetBrains Mono Variable）应用到正文、所有按钮/输入框/下拉框、路径、ID、版本号与代码预览；启用 `tabular-nums` 等宽数字避免实时计数抖动，连续字重 100–900 避免系统字体伪粗体。
+
 ## 安全说明
 
 - 所有 MCP 调用由服务端携带 Bearer token 转发，浏览器端不接触令牌。

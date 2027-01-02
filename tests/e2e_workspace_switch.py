@@ -46,6 +46,7 @@ CONTENT_TYPES = {
     ".mjs": "text/javascript; charset=utf-8",
     ".css": "text/css; charset=utf-8",
     ".svg": "image/svg+xml",
+    ".woff2": "font/woff2",
 }
 
 STATIC_FILES = {
@@ -57,6 +58,13 @@ STATIC_FILES = {
     "/preview-core.mjs": "preview-core.mjs",
     "/workspace-core.mjs": "workspace-core.mjs",
     "/os-icons.mjs": "os-icons.mjs",
+    "/i18n.mjs": "i18n.mjs",
+    "/locales/zh-CN.mjs": "locales/zh-CN.mjs",
+    "/locales/en-US.mjs": "locales/en-US.mjs",
+    "/fonts/inter-latin-wght-normal.woff2": "fonts/inter-latin-wght-normal.woff2",
+    "/fonts/inter-latin-ext-wght-normal.woff2": "fonts/inter-latin-ext-wght-normal.woff2",
+    "/fonts/jetbrains-mono-latin-wght-normal.woff2": "fonts/jetbrains-mono-latin-wght-normal.woff2",
+    "/fonts/jetbrains-mono-latin-ext-wght-normal.woff2": "fonts/jetbrains-mono-latin-ext-wght-normal.woff2",
 }
 
 
@@ -178,6 +186,7 @@ class Fixture:
 def start_fixture_server(fixture, public_dir):
     class Handler(http.server.BaseHTTPRequestHandler):
         server_version = "MeadeoE2EFixture/1"
+        protocol_version = "HTTP/1.1"
 
         def log_message(self, *args):
             pass
@@ -261,7 +270,16 @@ def start_fixture_server(fixture, public_dir):
                 return
             self._json(404, {"ok": False, "error": "not_found"})
 
-    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    class FixtureServer(http.server.ThreadingHTTPServer):
+        request_queue_size = 128
+
+        def handle_error(self, request, client_address):
+            import sys as _sys
+            if isinstance(_sys.exc_info()[1], (ConnectionResetError, BrokenPipeError)):
+                return
+            super().handle_error(request, client_address)
+
+    server = FixtureServer(("127.0.0.1", 0), Handler)
     server.daemon_threads = True
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
@@ -456,6 +474,8 @@ def launch_browser(exe, url, headed=False):
         "--disable-features=Translate,MediaRouter",
         "--no-proxy-server",
         "--window-size=1440,1000",
+        "--lang=zh-CN",
+        "--accept-lang=zh-CN",
     ]
     if not headed:
         args.append("--headless=new")
