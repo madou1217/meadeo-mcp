@@ -435,6 +435,11 @@ a{color:inherit}
 @keyframes toastOut{to{opacity:0;transform:translateY(8px) scale(.96)}}
 
 /* ---------- Responsive ---------- */
+@media(max-height:520px) and (min-width:861px){
+  .sidebar{padding:16px 16px 12px;gap:12px;overflow-y:auto}
+  .side-brand .brand-mark{width:32px;height:32px}
+  .side-foot{flex:none}
+}
 @media(max-width:1080px){
   .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .files-layout,.account-grid{grid-template-columns:minmax(0,1fr)}
