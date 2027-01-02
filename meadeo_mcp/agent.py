@@ -8,7 +8,10 @@ import stat
 import json
 import os
 from pathlib import Path
-import pwd
+try:
+    import pwd
+except ImportError:
+    pwd = None
 import platform
 import random
 import re
@@ -128,6 +131,29 @@ def _platform_summary():
         except OSError:
             pass
         return "Linux", (pretty or f"Linux {platform.release()}"), os_id, ""
+    if system == "Windows":
+        pieces = platform.version().split(".")
+        try:
+            major_i, minor_i, build_i = int(pieces[0]), int(pieces[1]), int(pieces[2])
+        except (IndexError, ValueError):
+            major_i, minor_i, build_i = 10, 0, 0
+        ubr = None
+        try:
+            import winreg
+            with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\Microsoft\Windows NT\CurrentVersion") as key:
+                try:
+                    ubr = int(winreg.QueryValueEx(key, "UBR")[0])
+                except OSError:
+                    ubr = None
+                try:
+                    build_i = int(winreg.QueryValueEx(key, "CurrentBuildNumber")[0])
+                except OSError:
+                    pass
+        except (ImportError, OSError):
+            pass
+        name = "Windows 11" if build_i >= 22000 else ("Windows 10" if major_i == 10 else "Windows")
+        version_text = f"{major_i}.{minor_i}.{build_i}" + (f".{ubr}" if ubr is not None else "")
+        return "Windows", f"{name} ({version_text})", "windows", ""
     return system, f"{system} {platform.release()}".strip(), system.lower() or "unknown", ""
 
 
@@ -288,10 +314,13 @@ class WorkspaceBindings:
             raise FileError("shared_boundary_conflict")
         agent_private = os.path.dirname(os.path.dirname(base))
         forbidden = [context["canonicalRoot"], agent_private, "/private/tmp", "/tmp"]
-        try:
-            home = pwd.getpwuid(os.geteuid()).pw_dir
-        except KeyError:
-            home = None
+        if pwd is not None:
+            try:
+                home = pwd.getpwuid(os.geteuid()).pw_dir
+            except KeyError:
+                home = None
+        else:
+            home = os.path.expanduser("~")
         if home:
             forbidden.append(home)
         try:
@@ -711,7 +740,10 @@ async def connected(ws, cred, private=None, heartbeat_ready=None):
     journal = agent_drain.SessionJournal(private, cred, binding["epoch"], ticket) if ticket else None
     registrations = WorkspaceBindings(journal, private)
     if processes:
-        from .process_sessions import Processes
+        if os.name == "nt":
+            from .process_sessions_win import Processes
+        else:
+            from .process_sessions import Processes
         registrations.processes = Processes(private)
     registrations.m9_binding = dict(binding)
     registrations.m9_controls = (m9_protocol.parse_capabilities(m9_protocol.capability_header())
@@ -1385,7 +1417,9 @@ async def reconnect(cred, private=None):
         headers[info_receipts.HEADER] = "1"
         headers[info_receipts.CONFIRM_HEADER] = "1"
         headers[M16_HEADER] = M16_VERSION
-        if all(hasattr(os,k) for k in ("waitid","WNOWAIT","P_PID","WEXITED","WNOHANG")):
+        if os.name == "nt":
+            headers[process_protocol.HEADER] = "1"
+        elif all(hasattr(os,k) for k in ("waitid","WNOWAIT","P_PID","WEXITED","WNOHANG")):
             headers[process_protocol.HEADER] = "1"
             headers[process_protocol.ROOT_NOTICE_HEADER] = '1'
             headers[process_protocol.FINAL_ACK_HEADER] = "1"
@@ -1434,17 +1468,46 @@ async def foreground(cred, private):
     recovery = asyncio.create_task(asyncio.to_thread(agent_drain.recover_results, private, cred, stop))
     task = asyncio.create_task(reconnect(cred, private))
     loop = asyncio.get_running_loop()
-    for sig in (signal.SIGTERM, signal.SIGINT):
-        loop.add_signal_handler(sig, task.cancel)
-    try:
-        await task
-    except asyncio.CancelledError:
-        pass
-    finally:
-        stop.set()
-        await recovery
+    if os.name == "nt":
+        previous = {}
+        def cancel_task(*_args):
+            try:
+                loop.call_soon_threadsafe(task.cancel)
+            except RuntimeError:
+                pass
+        for sig in (getattr(signal, "SIGINT", None), getattr(signal, "SIGBREAK", None),
+                    getattr(signal, "SIGTERM", None)):
+            if sig is None:
+                continue
+            try:
+                previous[sig] = signal.getsignal(sig)
+                signal.signal(sig, cancel_task)
+            except (OSError, ValueError, RuntimeError):
+                pass
+        try:
+            await task
+        except asyncio.CancelledError:
+            pass
+        finally:
+            stop.set()
+            await recovery
+            for sig, handler in previous.items():
+                try:
+                    signal.signal(sig, handler)
+                except (OSError, ValueError, RuntimeError):
+                    pass
+    else:
         for sig in (signal.SIGTERM, signal.SIGINT):
-            loop.remove_signal_handler(sig)
+            loop.add_signal_handler(sig, task.cancel)
+        try:
+            await task
+        except asyncio.CancelledError:
+            pass
+        finally:
+            stop.set()
+            await recovery
+            for sig in (signal.SIGTERM, signal.SIGINT):
+                loop.remove_signal_handler(sig)
 
 
 def run(path, args):

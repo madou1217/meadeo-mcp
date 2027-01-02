@@ -2,7 +2,10 @@
 from contextlib import ExitStack
 from datetime import datetime, timezone
 import os
-import pwd
+try:
+    import pwd
+except ImportError:
+    pwd = None
 import select
 import signal
 import selectors

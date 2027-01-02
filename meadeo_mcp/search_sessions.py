@@ -1,6 +1,9 @@
 """A connection owns its search workers, cached pages and cursor signing key."""
 from contextlib import ExitStack, suppress
-import fcntl
+try:
+    import fcntl
+except ImportError:
+    fcntl = None
 import hashlib
 import hmac
 import json
@@ -38,6 +41,8 @@ def terminal_reason(received_final, worker_reason, returncode, stop_reason, grou
 
 
 def ripgrep():
+    if os.name != 'posix':
+        return None
     # Prefer the installed device dependency. A development CLI's private
     # vendor directory does not constitute an installed agent dependency.
     if not all(hasattr(os, name) for name in ("waitid","P_PID","WEXITED","WNOWAIT","WNOHANG")):

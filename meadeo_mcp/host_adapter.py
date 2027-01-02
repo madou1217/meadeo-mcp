@@ -3,7 +3,10 @@ from __future__ import annotations
 
 import base64
 from contextlib import closing
-import fcntl
+try:
+    import fcntl
+except ImportError:
+    fcntl = None
 import http.client
 import json
 import os

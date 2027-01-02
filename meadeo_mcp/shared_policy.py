@@ -2,7 +2,10 @@
 from __future__ import annotations
 
 from contextlib import contextmanager
-import fcntl
+try:
+    import fcntl
+except ImportError:
+    fcntl = None
 import hashlib
 import itertools
 import json
@@ -20,8 +23,11 @@ MAX_FILE = 8 * 1024 * 1024
 MAX_DEPTH = 16
 MAX_STATE = 16 * 1024 * 1024
 STATE_DIR = "m15-shared"
-DIR_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
-FILE_FLAGS = os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW
+if os.name == 'posix':
+    DIR_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    FILE_FLAGS = os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW
+else:
+    DIR_FLAGS = FILE_FLAGS = 0
 MUTATING = frozenset(("write_file", "edit_block", "create_directory", "move_file"))
 
 

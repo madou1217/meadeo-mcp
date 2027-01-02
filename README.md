@@ -91,7 +91,7 @@ cd meadeo-mcp
 
 - [本机授权与部署](docs/M3-oauth.md) — 启动 issuer 与 server
 - [设备配对、工作区与撤权](docs/M4-agent.md) — `agent pair`、`agent run`、`ctl workspaces add`
-- [Windows 设备接入（WSL2）](docs/windows-device.md)
+- [Windows 设备接入（原生 / WSL2）](docs/windows-device.md)
 
 ## 部署与运维
 
@@ -134,7 +134,7 @@ tests/              Python 测试
 | OAuth 授权、issuer 与 server 部署 | [docs/M3-oauth.md](docs/M3-oauth.md) |
 | Mac 设备配对、工作区与撤权 | [docs/M4-agent.md](docs/M4-agent.md) |
 | 网页客户端（在线 / 本机） | [docs/local-client.md](docs/local-client.md) |
-| Windows 设备接入（WSL2） | [docs/windows-device.md](docs/windows-device.md) |
+| Windows 设备接入（原生 / WSL2） | [docs/windows-device.md](docs/windows-device.md) |
 | 安全边界 | [SECURITY.md](SECURITY.md) |
 
 ## 安全边界

@@ -23,6 +23,8 @@ MAX_BINDING_ENTRIES = 8192
 if os.name == "posix":
     DIR_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
     READ_FLAGS = os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW
+else:
+    DIR_FLAGS = READ_FLAGS = 0
 
 
 class FileError(Exception):
@@ -1166,3 +1168,16 @@ def valid_result(tool, args, result):
         return check()
     except (TypeError, ValueError, KeyError, AttributeError, FileError):
         return False
+
+
+if os.name == "nt":
+    from . import file_tools_win as _win_tools
+
+    root_handle = _win_tools.root_handle
+    approved_root = _win_tools.approved_root
+    descend = _win_tools.descend
+    target = _win_tools.target
+    verify_parent = _win_tools.verify_parent
+    verify_directory = _win_tools.verify_directory
+    rename_exclusive = _win_tools.rename_exclusive
+    execute = _win_tools.execute

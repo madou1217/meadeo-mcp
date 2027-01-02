@@ -3,7 +3,10 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 import errno
-import fcntl
+try:
+    import fcntl
+except ImportError:
+    fcntl = None
 import hashlib
 import itertools
 import json
@@ -20,8 +23,11 @@ MAX_ENTRIES = 8192
 MAX_BYTES = 64 * 1024 * 1024
 MAX_FILE = 8 * 1024 * 1024
 MAX_DEPTH = 16
-DIR_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
-FILE_FLAGS = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+if os.name == 'posix':
+    DIR_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    FILE_FLAGS = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+else:
+    DIR_FLAGS = FILE_FLAGS = 0
 NAMESPACE = re.compile(r"[0-9a-f]{32}")
 
 

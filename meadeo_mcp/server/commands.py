@@ -329,6 +329,10 @@ def _call_control(home, args):
 
 
 def run(args):
+    if args.command == "agent":
+        from ..agent import run as run_agent
+        path = Path(args.home).expanduser() if args.home else CONTROL_HOME.expanduser() / "agent"
+        return run_agent(path, args)
     if os.name != "posix":
         raise SafetyError("The local bootstrap service requires POSIX private directories")
     from .state import open_home
@@ -337,11 +341,6 @@ def run(args):
         from .backup import cli
         print(json.dumps(cli(args)))
         return 0
-
-    if args.command == "agent":
-        from ..agent import run as run_agent
-        path = Path(args.home).expanduser() if args.home else CONTROL_HOME.expanduser() / "agent"
-        return run_agent(path, args)
 
     if args.command == "auth":
         from ..oauth_client import run as auth

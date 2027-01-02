@@ -2,6 +2,7 @@
 from __future__ import annotations
 import argparse
 import json
+import os
 from pathlib import Path
 import sqlite3
 import sys
@@ -32,11 +33,13 @@ def main(argv=None):
     local = subs.add_parser("verify-local", help="Legacy binary mode is unsupported; use native verify")
     local.add_argument("--binary", type=Path, required=True)
     local.add_argument("--report", type=Path)
-    from . import lifecycle
-    lifecycle.add_commands(subs)
+    lifecycle = None
+    if os.name == 'posix':
+        from . import lifecycle
+        lifecycle.add_commands(subs)
     add_commands(subs)
     args = parser.parse_args(argv)
-    if args.command in ('install','enable-service','backup','upgrade','rollback','service'):
+    if lifecycle is not None and args.command in ('install','enable-service','backup','upgrade','rollback','service'):
         try:
             print(json.dumps(lifecycle.dispatch(args), ensure_ascii=False, indent=2))
             return 0

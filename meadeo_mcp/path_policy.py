@@ -45,16 +45,49 @@ def relative_parts(path: str, *, dot_root: bool = False) -> tuple[str, ...]:
     return tuple(component(piece) for piece in pieces)
 
 
+WINDOWS_RESERVED = {"con", "prn", "aux", "nul", *(f"com{i}" for i in range(1, 10)),
+                    *(f"lpt{i}" for i in range(1, 10))}
+
+
+def _windows_component(value: str) -> str:
+    if not value or value in (".", "..") or not value.isprintable():
+        raise InvalidPath("invalid_path")
+    if any(ch in '<>:"/\\|?*' or ord(ch) < 32 for ch in value):
+        raise InvalidPath("invalid_path")
+    if value[-1] in (" ", "."):
+        raise InvalidPath("invalid_path")
+    if len(_utf8(value)) > MAX_COMPONENT:
+        raise InvalidPath("invalid_path")
+    if value.split(".", 1)[0].casefold() in WINDOWS_RESERVED:
+        raise InvalidPath("invalid_path")
+    return value
+
+
+def _windows_root(path: str) -> str:
+    if len(path) < 4 or path[0] not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ" or path[1:3] != ":\\":
+        raise InvalidPath("invalid_path")
+    rest = path[3:]
+    if not rest or rest.startswith("\\") or rest.endswith("\\") or "/" in path:
+        raise InvalidPath("invalid_path")
+    for piece in rest.split("\\"):
+        _windows_component(piece)
+    return path
+
+
 def canonical_root(path: str) -> str:
-    if (not isinstance(path, str) or not path.startswith("/") or path == "/"
-            or not path.isprintable() or path != path.strip()):
+    if (not isinstance(path, str) or path == "" or not path.isprintable()
+            or path != path.strip()):
         raise InvalidPath("invalid_path")
     if len(_utf8(path)) > MAX_PATH:
         raise InvalidPath("invalid_path")
-    if path.endswith("/") or "//" in path or os.path.normpath(path) != path:
-        raise InvalidPath("invalid_path")
-    relative_parts(path[1:])
-    return path
+    if path.startswith("/"):
+        if path == "/" or path.endswith("/") or "//" in path or os.path.normpath(path) != path:
+            raise InvalidPath("invalid_path")
+        relative_parts(path[1:])
+        return path
+    if len(path) >= 3 and path[1:3] == ":\\":
+        return _windows_root(path)
+    raise InvalidPath("invalid_path")
 
 
 def shared_path(value: str) -> str:
@@ -124,7 +157,19 @@ def search_root(path: str) -> str:
     """Refuse sensitive absolute roots; confirmed temporary subtrees stay usable."""
     canonical_root(path)
     target = path.casefold()
-    home = _real_home().casefold().rstrip("/")
+    home = _real_home().casefold().rstrip("/\\")
+    if len(path) >= 3 and path[1:3] == ":\\":
+        drive = target[:2]
+        if target == drive + "\\" or target == home or home.startswith(target + "\\"):
+            raise InvalidPath("workspace_boundary")
+        blocked = {drive + "\\windows", drive + "\\program files", drive + "\\program files (x86)",
+                   drive + "\\programdata", drive + "\\system volume information",
+                   drive + "\\$recycle.bin", drive + "\\recovery", drive + "\\users"}
+        if target in blocked or any(target.startswith(x + "\\") for x in blocked - {drive + "\\users"}):
+            raise InvalidPath("workspace_boundary")
+        if target.startswith(drive + "\\users\\") and not target.startswith(home + "\\"):
+            raise InvalidPath("workspace_boundary")
+        return path
     if target == "/" or target == home or home.startswith(target + "/"):
         raise InvalidPath("workspace_boundary")
     for blocked in ("/users", "/home", "/volumes", "/private/var", "/private/var/folders"):

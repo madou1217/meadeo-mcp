@@ -13,6 +13,7 @@ from .agent_protocol import CORRELATION, correlation, identifier, valid_info
 from .file_tools import FileError, rename_exclusive
 from .security import SafetyError
 from .server.state import checked_file, exists, publish, read_json
+from . import win_platform as _win
 
 HEADER = 'X-Meadeo-Info-Receipt'
 
@@ -95,7 +96,10 @@ def receive(fd, key):
         stream.flush()
         os.fsync(stream.fileno())
     rename_exclusive(fd, temp, fd, filename(key))
-    os.fsync(fd)
+    if _win.IS_WINDOWS:
+        _win.sync_dir(fd)
+    else:
+        os.fsync(fd)
     return row
 
 

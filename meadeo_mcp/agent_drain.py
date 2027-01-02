@@ -16,6 +16,7 @@ from .oauth import EndpointRefused, document
 from . import redaction
 from .security import SafetyError
 from .server.state import checked_file, exists, object_pairs, publish, read_json
+from . import win_platform as _win
 
 RECEIPT = "drained-session.json"
 RESULT_NAME = r"file-result-[a-f0-9]{32}\.json"
@@ -24,6 +25,43 @@ RESULT_NAME = r"file-result-[a-f0-9]{32}\.json"
 LEGACY_TEMP = r"\.publish-[a-f0-9]{24}"
 BODY_FIELDS = CORRELATION | {"instanceId", "deviceId", "epoch", "tool", "workspaceId", "workspaceRevision",
                              "taskSha256", "ackTime", "agentTime", "result"}
+
+
+def _path_at(parent, name):
+    return os.path.join(_win.fd_path(parent), name)
+
+
+def _stat_at(parent, name):
+    if _win.IS_WINDOWS:
+        return os.stat(_path_at(parent, name), follow_symlinks=False)
+    return os.stat(name, dir_fd=parent, follow_symlinks=False)
+
+
+def _unlink_at(parent, name):
+    if _win.IS_WINDOWS:
+        os.unlink(_path_at(parent, name))
+    else:
+        os.unlink(name, dir_fd=parent)
+
+
+def _scandir_at(fd):
+    if _win.IS_WINDOWS:
+        return os.scandir(_win.fd_path(fd))
+    return os.scandir(fd)
+
+
+def _sync_dir(fd):
+    if _win.IS_WINDOWS:
+        _win.sync_dir(fd)
+    else:
+        os.fsync(fd)
+
+
+def _owner_ok(st, *, links=(1,)):
+    if _win.IS_WINDOWS:
+        return stat.S_ISREG(st.st_mode) and st.st_nlink in links
+    return (stat.S_ISREG(st.st_mode) and stat.S_IMODE(st.st_mode) == 0o600
+            and st.st_uid == os.getuid() and st.st_nlink in links)
 
 
 def directory_id(fd):
@@ -64,9 +102,9 @@ class SessionJournal:
         finally:
             try:
                 try:
-                    os.stat(temp, dir_fd=parent, follow_symlinks=False)
+                    _stat_at(parent, temp)
                 except FileNotFoundError:
-                    os.fsync(parent)
+                    _sync_dir(parent)
                 else:
                     raise FileError("staging_cleanup_unconfirmed")
                 self.record["stage"] = None
@@ -120,9 +158,9 @@ def save_result(private, name, entry):
         json.dump(data, stream)
         stream.flush()
         os.fsync(fd)
-    os.fsync(private)
+    _sync_dir(private)
     rename_exclusive(private, pending, private, name)
-    os.fsync(private)
+    _sync_dir(private)
 
 
 def validate_entry(entry, cred, name, *, prepared=False):
@@ -147,18 +185,20 @@ def deliver_result(private, cred, name, *, timeout=3):
     validate_entry(entry, cred, name)
     body = entry["body"]
     send_result(cred["origin"], entry["ticket"], body, timeout=timeout)
-    os.unlink(name, dir_fd=private)
-    os.fsync(private)
+    _unlink_at(private, name)
+    _sync_dir(private)
 
 
 def finish_legacy_link(private, name):
+    if _win.IS_WINDOWS:
+        return
     # The old non-replacing publisher linked a private .publish-* inode to
     # its final name before unlinking the first name. Repair only that pair.
     st = os.stat(name, dir_fd=private, follow_symlinks=False)
     if (st.st_nlink != 2 or not stat.S_ISREG(st.st_mode) or st.st_uid != os.getuid()
             or stat.S_IMODE(st.st_mode) != 0o600):
         return
-    with os.scandir(private) as entries:
+    with _scandir_at(private) as entries:
         for entry in entries:
             if re.fullmatch(r"\.publish-[a-f0-9]{24}", entry.name) and os.path.samestat(
                     st, entry.stat(follow_symlinks=False)):
@@ -248,9 +288,7 @@ def replay_results(private, cred, retry=None, stop=None):
                 st = item.stat(follow_symlinks=False)
             except FileNotFoundError:
                 continue
-            if (not stat.S_ISREG(st.st_mode) or stat.S_IMODE(st.st_mode) != 0o600
-                    or st.st_uid != os.getuid() or st.st_nlink not in (1, 2)
-                    or st.st_size > 6 * FILE_FRAME_LIMIT):
+            if (not _owner_ok(st, links=(1, 2)) or st.st_size > 6 * FILE_FRAME_LIMIT):
                 continue
             count += 1
             if count > 4096:
@@ -289,8 +327,8 @@ def replay_results(private, cred, retry=None, stop=None):
             send_result(cred['origin'], entry['ticket'], entry['body'], timeout=1)
             for _, names in records:
                 for name in names:
-                    os.unlink(name, dir_fd=private)
-            os.fsync(private)
+                    _unlink_at(private, name)
+            _sync_dir(private)
             retry.pop(cid, None)
             audit('agent.result_recovered', call_id=cid, epoch=entry['body']['epoch'])
         except (FileError, OSError, ValueError, TypeError, RecursionError) as exc:
@@ -316,9 +354,9 @@ def verify_absence(stage):
         if directory_id(root) != stage["rootId"] or directory_id(parent) != stage["parentId"]:
             raise SafetyError("Pending staging directory changed")
         try:
-            os.stat(stage["temp"], dir_fd=parent, follow_symlinks=False)
+            _stat_at(parent, stage["temp"])
         except FileNotFoundError:
-            os.fsync(parent)
+            _sync_dir(parent)
             return
         raise SafetyError("Pending staging file requires local reconciliation")
 
@@ -326,7 +364,13 @@ def verify_absence(stage):
 @contextmanager
 def search_fence(private, *, verify=False):
     """The worker and rg inherit a shared lock until the OS closes both FDs."""
-    import fcntl
+    try:
+        import fcntl
+    except ImportError:
+        if verify and private is not None and exists(private, "search-workers.lock"):
+            raise SafetyError("Search cleanup unconfirmed")
+        yield ()
+        return
     name = "search-workers.lock"
     if private is None or (verify and not exists(private,name)):
         yield ()
@@ -346,7 +390,7 @@ def deliver(private, cred):
     # Called only from the exclusive reconnect loop, before opening a socket.
     # The previous connection has invalidated its bindings and joined its jobs.
     finish_legacy_link(private, RECEIPT)
-    with os.scandir(private) as entries:
+    with _scandir_at(private) as entries:
         if any(e.name.startswith('process-obligation-') for e in entries):
             raise SafetyError('Process cleanup unconfirmed; do not signal persisted PIDs')
     receipt = read_json(private, RECEIPT, strict=True)
@@ -362,8 +406,8 @@ def deliver(private, cred):
                      headers={"Content-Type": "application/json", "Authorization": "Bearer " + receipt["ticket"]})
     if reply != {**binding, "drained": True}:
         raise SafetyError("Cleanup receipt unconfirmed")
-    os.unlink(RECEIPT, dir_fd=private)
-    os.fsync(private)
+    _unlink_at(private, RECEIPT)
+    _sync_dir(private)
     audit("agent.drain_delivered", managedRecovery=not receipt["drained"], **binding)
 
 
@@ -397,7 +441,7 @@ def verify_legacy_staging(path, expected, progress=None):
                         if check_only:
                             continue
                         directories += 1
-                        with os.scandir(fd) as entries:
+                        with (os.scandir(_win.fd_path(fd)) if _win.IS_WINDOWS else os.scandir(fd)) as entries:
                             for entry in entries:
                                 if re.fullmatch(r"\.meadeo-[0-9a-f]{32}", entry.name):
                                     raise SafetyError("Unreconciled staging name; cleanup unconfirmed")

@@ -9,7 +9,10 @@ import argparse
 from contextlib import contextmanager, closing
 import csv
 import base64
-import fcntl
+try:
+    import fcntl
+except ImportError:
+    fcntl = None
 import hashlib
 import io
 import json
