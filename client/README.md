@@ -68,7 +68,7 @@ MEADEO_CLIENT_HOME=/home/ubuntu/.local/share/meadeo-prod/roles/client
 大文件预览的分页与工作区选择逻辑分别在 `client/public/preview-core.mjs`、`client/public/workspace-core.mjs`，使用 Node 内置测试运行：
 
 ```bash
-node --test tests/client-preview.test.mjs tests/workspace-core.test.mjs
+node --test tests/client-preview.test.mjs tests/workspace-core.test.mjs tests/client-icons.test.mjs
 ```
 
 ### 端到端浏览器测试（多工作区切换）

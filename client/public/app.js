@@ -14,6 +14,16 @@ import {
   workspaceOptionText,
   resolveWorkspaceSelection
 } from '/workspace-core.mjs';
+import {
+  applyDeviceOsCache,
+  deviceOsKind,
+  deviceOsLabel,
+  deviceOsIconKey,
+  deviceOsTitle,
+  deviceOsSub,
+  deviceIconClass,
+  deviceOsIconClass
+} from '/os-icons.mjs';
 
 const app = document.getElementById('app');
 const toastStack = document.getElementById('toasts');
@@ -544,58 +554,8 @@ function storeDeviceOsValue(id, meta) {
     window.localStorage.setItem('meadeo_device_os', JSON.stringify(cache));
   } catch (e) {}
 }
-function applyDeviceOsCache(device, cached) {
-  if (!cached) return device;
-  if (typeof cached === 'string') {
-    if (!device.os) device.os = cached;
-    return device;
-  }
-  if (!device.os && cached.os) device.os = cached.os;
-  if (!device.osVersion && cached.osVersion) device.osVersion = cached.osVersion;
-  if (!device.osId && cached.osId) device.osId = cached.osId;
-  return device;
-}
-function deviceOsKind(os) {
-  var s = String(os || '').toLowerCase();
-  if (!s) return '';
-  if (s.indexOf('mac') >= 0 || s.indexOf('darwin') >= 0 || s.indexOf('osx') >= 0 || s.indexOf('ios') >= 0) return 'mac';
-  if (s.indexOf('win') >= 0) return 'windows';
-  if (s.indexOf('linux') >= 0 || s.indexOf('ubuntu') >= 0 || s.indexOf('wsl') >= 0) return 'linux';
-  return '';
-}
-function deviceOsLabel(kind) {
-  return { mac: 'macOS', windows: 'Windows', linux: 'Linux' }[kind] || '';
-}
-const DISTRO_ALIASES = {
-  ubuntu: 'ubuntu', debian: 'debian', raspbian: 'debian', fedora: 'fedora',
-  arch: 'arch', archlinux: 'arch', alpine: 'alpine', centos: 'centos', 'centos-stream': 'centos',
-  rhel: 'redhat', redhat: 'redhat', rocky: 'rocky', rockylinux: 'rocky',
-  almalinux: 'alma', alma: 'alma', linuxmint: 'mint', mint: 'mint',
-  manjaro: 'manjaro', 'manjaro-arm': 'manjaro', gentoo: 'gentoo', nixos: 'nixos',
-  kali: 'kali', pop: 'pop', pop_os: 'pop', elementary: 'elementary'
-};
-function linuxDistroKey(osId) {
-  return DISTRO_ALIASES[String(osId || '').toLowerCase()] || '';
-}
-function deviceOsIcon(kind, osId) {
-  if (kind === 'mac') return ICON.osMac;
-  if (kind === 'windows') return ICON.osWindows;
-  if (kind === 'linux') {
-    var distro = linuxDistroKey(osId);
-    var icons = {
-      ubuntu: ICON.osUbuntu, debian: ICON.osDebian, fedora: ICON.osFedora, arch: ICON.osArch,
-      alpine: ICON.osAlpine, centos: ICON.osCentos, redhat: ICON.osRedhat, rocky: ICON.osRocky,
-      alma: ICON.osAlma, mint: ICON.osMint, manjaro: ICON.osManjaro, gentoo: ICON.osGentoo,
-      nixos: ICON.osNixos, kali: ICON.osKali, pop: ICON.osPop, elementary: ICON.osElementary
-    };
-    return icons[distro] || ICON.osLinux;
-  }
-  return ICON.monitor;
-}
-function deviceDistroClass(device) {
-  if (!device || deviceOsKind(device.os) !== 'linux') return '';
-  var distro = linuxDistroKey(device.osId);
-  return distro ? ' distro-' + distro : '';
+function osIconSvg(kind, osId) {
+  return ICON[deviceOsIconKey(kind, osId)] || ICON.monitor;
 }
 function findDevice(deviceId) {
   return (state.devices || []).filter(function (d) { return d && d.deviceId === deviceId; })[0] || null;
@@ -631,14 +591,12 @@ function deviceCard(d, i, base) {
   base = base || 0;
   const online = d.status === 'online';
   const id = d.deviceId || '';
-  const osKind = deviceOsKind(d.os);
-  const osName = deviceOsLabel(osKind);
-  const osTitle = d.osVersion || osName || '';
-  const osSub = d.osVersion || osName || 'Device';
-  const distroClass = deviceDistroClass(d);
+  const osKind = deviceOsKind(d.os, d.osId);
+  const osTitle = deviceOsTitle(d);
+  const osSub = deviceOsSub(d);
   return '<article class="card hover device-card stagger" style="--i:' + (base + i) + '">' +
     '<div class="device-head">' +
-      '<span class="device-icon' + (osKind ? ' os-' + osKind : '') + distroClass + '"' + (osTitle ? ' title="' + esc(osTitle) + '" aria-label="' + esc(osTitle) + '"' : '') + '>' + deviceOsIcon(osKind, d.osId) + '</span>' +
+      '<span class="' + deviceIconClass(d) + '"' + (osTitle ? ' title="' + esc(osTitle) + '" aria-label="' + esc(osTitle) + '"' : '') + '>' + osIconSvg(osKind, d.osId) + '</span>' +
       '<div style="min-width:0"><div class="device-name">' + esc(d.name || '未命名设备') + '</div><div class="device-sub">' + esc(osSub) + ' · epoch ' + esc(d.epoch == null ? '—' : d.epoch) + '</div></div>' +
       '<span class="badge ' + (online ? 'badge-green' : 'badge-gray') + '"><span class="dot ' + (online ? 'online' : 'offline') + '"></span>' + (online ? '在线' : '离线') + '</span>' +
     '</div>' +
@@ -657,12 +615,11 @@ function workspaceCard(w, i, base) {
   const confirmed = w.rootStatus === 'confirmed';
   const canBrowse = confirmed && !!w.workspaceId;
   const device = findDevice(w.deviceId);
-  const osKind = deviceOsKind(device && device.os);
+  const osKind = deviceOsKind(device && device.os, device && device.osId);
   const osName = deviceOsLabel(osKind);
-  const osTitle = (device && (device.osVersion || osName)) || osName || '';
-  const distroClass = deviceDistroClass(device);
+  const osTitle = (device && deviceOsTitle(device)) || osName || '';
   const deviceTitle = device && device.name ? device.name + (osTitle ? ' · ' + osTitle : '') : osTitle;
-  const deviceVal = '<span class="os-icon' + (osKind ? ' os-' + osKind : '') + distroClass + '"' + (osTitle ? ' title="' + esc(osTitle) + '" aria-label="' + esc(osTitle) + '"' : ' aria-hidden="true"') + '>' + deviceOsIcon(osKind, device && device.osId) + '</span>' +
+  const deviceVal = '<span class="' + deviceOsIconClass(device) + '"' + (osTitle ? ' title="' + esc(osTitle) + '" aria-label="' + esc(osTitle) + '"' : ' aria-hidden="true"') + '>' + osIconSvg(osKind, device && device.osId) + '</span>' +
     (device && device.name ? '<span class="device-name-mini" title="' + esc(deviceTitle) + '">' + esc(device.name) + '</span>' : '') +
     '<span class="mono">' + esc(shortId(w.deviceId)) + '</span>';
   return '<article class="card hover workspace-card stagger" style="--i:' + (base + i) + '">' +

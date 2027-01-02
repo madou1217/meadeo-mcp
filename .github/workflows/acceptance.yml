@@ -18,8 +18,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Run client file-preview regression tests
-        run: node --test tests/client-preview.test.mjs tests/workspace-core.test.mjs
+      - name: Run client file-preview and icon regression tests
+        run: node --test tests/client-preview.test.mjs tests/workspace-core.test.mjs tests/client-icons.test.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'

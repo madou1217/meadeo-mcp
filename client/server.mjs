@@ -441,6 +441,7 @@ const STATIC = {
   '/app.js': { file: 'app.js', type: 'text/javascript; charset=utf-8' },
   '/preview-core.mjs': { file: 'preview-core.mjs', type: 'text/javascript; charset=utf-8' },
   '/workspace-core.mjs': { file: 'workspace-core.mjs', type: 'text/javascript; charset=utf-8' },
+  '/os-icons.mjs': { file: 'os-icons.mjs', type: 'text/javascript; charset=utf-8' },
   '/styles.css': { file: 'styles.css', type: 'text/css; charset=utf-8' },
   '/logo.svg': { file: 'logo.svg', type: 'image/svg+xml' },
 };

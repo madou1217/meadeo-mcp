@@ -56,6 +56,7 @@ STATIC_FILES = {
     "/logo.svg": "logo.svg",
     "/preview-core.mjs": "preview-core.mjs",
     "/workspace-core.mjs": "workspace-core.mjs",
+    "/os-icons.mjs": "os-icons.mjs",
 }
 
 
@@ -66,10 +67,11 @@ class ToolError(Exception):
 
 
 class Fixture:
-    def __init__(self, workspaces, roots, devices):
+    def __init__(self, workspaces, roots, devices, device_infos=None):
         self.workspaces = workspaces
         self.roots = roots
         self.devices = devices
+        self.device_infos = device_infos or {}
         self.calls = []
         self.lock = threading.Lock()
 
@@ -159,6 +161,11 @@ class Fixture:
             return {"devices": self.devices, "requestId": "e2e"}
         if name == "list_workspaces":
             return {"deviceId": self.devices[0]["deviceId"], "workspaces": self.workspaces, "requestId": "e2e"}
+        if name == "get_device_info":
+            info = self.device_infos.get(args.get("deviceId"))
+            if info is None:
+                raise ToolError("device_not_found")
+            return dict(info)
         if name == "list_directory":
             ws = self._require_workspace(args.get("workspaceId"), args.get("deviceId"))
             return self.list_directory(ws["workspaceId"], args.get("path", "."))
@@ -586,7 +593,18 @@ def build_fixture(alpha, beta):
         {"deviceId": "e2e-device-alpha", "name": "Alpha device", "status": "online", "epoch": 3, "agentEventTime": True},
         {"deviceId": "e2e-device-beta", "name": "Beta device", "status": "online", "epoch": 7, "agentEventTime": True},
     ]
-    return Fixture(workspaces, {"ws-alpha": alpha, "ws-beta": beta}, devices)
+    capabilities = ["get_device_info", "list_devices", "list_workspaces", "list_directory", "read_file"]
+    device_infos = {
+        "e2e-device-alpha": {
+            "hostname": "alpha-e2e", "os": "Linux", "osVersion": "Ubuntu 26.04.1 LTS", "osId": "ubuntu",
+            "architecture": "x86_64", "agentVersion": "e2e", "capabilities": capabilities,
+        },
+        "e2e-device-beta": {
+            "hostname": "beta-e2e", "os": "Linux", "osVersion": "Debian GNU/Linux 12 (bookworm)", "osId": "debian",
+            "architecture": "x86_64", "agentVersion": "e2e", "capabilities": capabilities,
+        },
+    }
+    return Fixture(workspaces, {"ws-alpha": alpha, "ws-beta": beta}, devices, device_infos)
 
 
 def run(args):
@@ -623,6 +641,23 @@ def run(args):
         wait_js(cdp, "shell loaded", "document.querySelectorAll('.nav-item').length >= 6 && !!document.querySelector('.top-title')")
         check("shell-uses-mocked-session", "Meadeo Remote" in (cdp.eval("document.title") or ""))
 
+        wait_js(cdp, "overview os icons", "document.querySelectorAll('.device-card').length === 2 && !!document.querySelector('.device-card .device-icon.distro-ubuntu') && !!document.querySelector('.device-card .device-icon.distro-debian') && document.querySelectorAll('.device-card .device-icon svg').length === 2", timeout=15)
+        device_icons = cdp.eval("""(function(){return [...document.querySelectorAll('.device-card')].map(function(c){
+            var icon=c.querySelector('.device-icon');
+            return {name:(c.querySelector('.device-name')||{}).textContent||'',
+                    cls:icon?icon.className:'', title:icon?icon.getAttribute('title'):'',
+                    shapes:icon&&icon.querySelector('svg')?icon.querySelector('svg').querySelectorAll('path,circle,ellipse').length:0};
+        });})()""")
+        device_by_name = {d["name"]: d for d in device_icons}
+        check("device-cards-show-distro-icons",
+              device_by_name.get("Alpha device", {}).get("cls") == "device-icon os-linux distro-ubuntu"
+              and device_by_name.get("Beta device", {}).get("cls") == "device-icon os-linux distro-debian"
+              and device_by_name.get("Alpha device", {}).get("shapes", 0) >= 3
+              and device_by_name.get("Beta device", {}).get("shapes", 0) >= 2, device_icons)
+        check("device-cards-show-os-version-tooltips",
+              device_by_name.get("Alpha device", {}).get("title") == "Ubuntu 26.04.1 LTS"
+              and device_by_name.get("Beta device", {}).get("title") == "Debian GNU/Linux 12 (bookworm)", device_icons)
+
         cdp.eval("(function(){var b=document.querySelector('.nav-item[data-view=\"workspaces\"]'); if(b) b.click(); return !!b;})()")
         wait_js(cdp, "workspace cards", "document.querySelectorAll('.workspace-card').length === 2")
         cards = cdp.eval("""(function(){return [...document.querySelectorAll('.workspace-card')].map(function(c){
@@ -635,6 +670,23 @@ def run(args):
         check("two-workspace-cards-rendered", set(by_label.keys()) == {"Alpha workspace", "Beta workspace"}, cards)
         check("workspace-cards-show-real-roots", by_label["Alpha workspace"]["path"] == str(alpha) and by_label["Beta workspace"]["path"] == str(beta), cards)
         check("workspace-cards-expose-browse-action", all(not c["disabled"] and c["buttons"] == 1 for c in cards), cards)
+
+        wait_js(cdp, "workspace os icons", "document.querySelectorAll('.workspace-card .os-icon').length === 2 && !!document.querySelector('.workspace-card .os-icon.distro-ubuntu') && !!document.querySelector('.workspace-card .os-icon.distro-debian') && document.querySelectorAll('.workspace-card .os-icon svg').length === 2", timeout=15)
+        ws_icons = cdp.eval("""(function(){return [...document.querySelectorAll('.workspace-card')].map(function(c){
+            var icon=c.querySelector('.os-icon');
+            return {label:(c.querySelector('.ws-label span')||{}).textContent||'',
+                    cls:icon?icon.className:'', title:icon?icon.getAttribute('title'):'',
+                    shapes:icon&&icon.querySelector('svg')?icon.querySelector('svg').querySelectorAll('path,circle,ellipse').length:0};
+        });})()""")
+        ws_by_label = {w["label"]: w for w in ws_icons}
+        check("workspace-cards-show-distro-icons",
+              ws_by_label.get("Alpha workspace", {}).get("cls") == "os-icon os-linux distro-ubuntu"
+              and ws_by_label.get("Beta workspace", {}).get("cls") == "os-icon os-linux distro-debian"
+              and ws_by_label.get("Alpha workspace", {}).get("shapes", 0) >= 3
+              and ws_by_label.get("Beta workspace", {}).get("shapes", 0) >= 2, ws_icons)
+        check("workspace-cards-show-os-version-tooltips",
+              ws_by_label.get("Alpha workspace", {}).get("title") == "Ubuntu 26.04.1 LTS"
+              and ws_by_label.get("Beta workspace", {}).get("title") == "Debian GNU/Linux 12 (bookworm)", ws_icons)
 
         call_mark = len(fixture.snapshot())
         clicked = cdp.eval("""(function(){var card=[...document.querySelectorAll('.workspace-card')].find(function(c){
