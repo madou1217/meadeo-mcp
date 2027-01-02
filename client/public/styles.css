@@ -239,6 +239,22 @@ a{color:inherit}
 .device-icon.os-mac{color:#64748b}
 .device-icon.os-windows{color:#3b82f6}
 .device-icon.os-linux{color:#d97706}
+.device-icon.distro-ubuntu,.os-icon.distro-ubuntu{color:#e95420}
+.device-icon.distro-debian,.os-icon.distro-debian{color:#a80030}
+.device-icon.distro-fedora,.os-icon.distro-fedora{color:#51a2da}
+.device-icon.distro-arch,.os-icon.distro-arch{color:#1793d1}
+.device-icon.distro-alpine,.os-icon.distro-alpine{color:#0d597f}
+.device-icon.distro-centos,.os-icon.distro-centos{color:#8ca52d}
+.device-icon.distro-redhat,.os-icon.distro-redhat{color:#ee0000}
+.device-icon.distro-rocky,.os-icon.distro-rocky{color:#10b981}
+.device-icon.distro-alma,.os-icon.distro-alma{color:#0f4266}
+.device-icon.distro-mint,.os-icon.distro-mint{color:#87a556}
+.device-icon.distro-manjaro,.os-icon.distro-manjaro{color:#35bf5c}
+.device-icon.distro-gentoo,.os-icon.distro-gentoo{color:#54487a}
+.device-icon.distro-nixos,.os-icon.distro-nixos{color:#5277c3}
+.device-icon.distro-kali,.os-icon.distro-kali{color:#557c94}
+.device-icon.distro-pop,.os-icon.distro-pop{color:#48b9c7}
+.device-icon.distro-elementary,.os-icon.distro-elementary{color:#5bc0de}
 .os-icon{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;flex:none;color:var(--muted)}
 .os-icon svg{width:15px;height:15px;display:block}
 .os-icon.os-mac{color:#64748b}
@@ -268,7 +284,7 @@ a{color:inherit}
 .perm-chip.read{color:#0e7490;background:rgba(14,165,233,.13);border:1px solid rgba(14,165,233,.22)}
 .perm-chip.write{color:#7c3aed;background:rgba(139,92,246,.13);border:1px solid rgba(139,92,246,.22)}
 .perm-chip.exec{color:var(--success);background:var(--success-soft);border:1px solid rgba(15,174,122,.22)}
-@media(prefers-color-scheme:dark){.perm-chip.read{color:#7dd3fc}.perm-chip.write{color:#c4b5fd}.device-icon.os-mac,.os-icon.os-mac{color:#cbd5e1}.device-icon.os-windows,.os-icon.os-windows{color:#93c5fd}.device-icon.os-linux,.os-icon.os-linux{color:#fbbf24}}
+@media(prefers-color-scheme:dark){.perm-chip.read{color:#7dd3fc}.perm-chip.write{color:#c4b5fd}.device-icon.os-mac,.os-icon.os-mac{color:#cbd5e1}.device-icon.os-windows,.os-icon.os-windows{color:#93c5fd}.device-icon.os-linux,.os-icon.os-linux{color:#fbbf24}.device-icon.distro-alpine,.os-icon.distro-alpine{color:#38bdf8}.device-icon.distro-alma,.os-icon.distro-alma{color:#60a5fa}.device-icon.distro-gentoo,.os-icon.distro-gentoo{color:#a78bfa}.device-icon.distro-kali,.os-icon.distro-kali{color:#7dd3fc}.device-icon.distro-debian,.os-icon.distro-debian{color:#f472b6}}
 .quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:4px}
 .quick-card{display:flex;align-items:center;gap:12px;padding:15px 16px;text-align:left;cursor:pointer}
 .quick-icon{width:36px;height:36px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;flex:none;background:var(--accent-soft);color:var(--accent)}

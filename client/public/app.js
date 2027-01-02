@@ -24,6 +24,22 @@ const ICON = {
   osMac: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c0-2.4 1.96-3.56 2.05-3.62-1.12-1.64-2.86-1.86-3.48-1.89-1.48-.15-2.89.87-3.64.87-.75 0-1.91-.85-3.14-.83-1.61.02-3.1.94-3.93 2.38-1.68 2.91-.43 7.2 1.2 9.56.8 1.15 1.75 2.44 3 2.39 1.2-.05 1.66-.78 3.12-.78s1.87.78 3.14.75c1.3-.02 2.12-1.18 2.91-2.34.92-1.34 1.3-2.64 1.32-2.71-.03-.01-2.53-.97-2.55-3.86zM14.1 5.4c.66-.8 1.1-1.9.98-3-.95.04-2.1.63-2.78 1.43-.61.7-1.14 1.82-1 2.89 1.06.08 2.14-.54 2.8-1.32z"/></svg>',
   osWindows: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.4 10.4 4.4v7.3H3V5.4Zm8.6-1.2L21 3v8.7h-9.4V4.2ZM3 12.8h7.4v7.3L3 19.1v-6.3Zm8.6 0H21V21l-9.4-1.3v-6.9Z"/></svg>',
   osLinux: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.1c-2.2 0-3.7 1.9-3.7 4.6 0 1.3.4 2.5.9 3.4-1 .9-1.8 2.4-2.1 4.1-.3 1.7-1 2.6-1.8 3.5-.7.8-.7 1.8-.1 2.3.5.4 1.4.4 2.3.1.9 1 2.7 1.6 4.5 1.6s3.6-.6 4.5-1.6c.9.3 1.8.3 2.3-.1.6-.5.6-1.5-.1-2.3-.8-.9-1.5-1.8-1.8-3.5-.3-1.7-1.1-3.2-2.1-4.1.5-.9.9-2.1.9-3.4 0-2.7-1.5-4.6-3.7-4.6ZM10.8 5.3a.85.85 0 1 0 0 1.7.85.85 0 0 0 0-1.7Zm2.4 0a.85.85 0 1 0 0 1.7.85.85 0 0 0 0-1.7ZM12 7.1c.6 0 1.3.6 1.3 1.2 0 .4-.6.6-1.3.6s-1.3-.2-1.3-.6c0-.6.7-1.2 1.3-1.2Z"/><ellipse cx="7.4" cy="20.4" rx="2.8" ry="1.2"/><ellipse cx="16.6" cy="20.4" rx="2.8" ry="1.2"/></svg>',
+  osUbuntu: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.9" opacity=".28"/><circle cx="12" cy="4.4" r="2" fill="currentColor" stroke="none"/><circle cx="5.1" cy="16.2" r="2" fill="currentColor" stroke="none"/><circle cx="18.9" cy="16.2" r="2" fill="currentColor" stroke="none"/><path d="M10.3 5.2c-3.1 1-5.4 3.5-6.2 6.6M18.6 10.2c.7 1.1 1.1 2.4 1.1 3.8M5.8 17.8c1.7 2.4 4.4 3.8 7.4 3.8"/></svg>',
+  osDebian: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18.8 4.6C16.6 2.8 13.5 2 10.7 2.8 6.6 3.9 3.6 7.8 4.2 11.9c.5 3.4 3.7 5.7 7 5.4 2.4-.2 4.3-2 4.5-4.3.2-2-1.2-3.7-3.1-3.9-1.7-.2-3.2.9-3.5 2.5-.2 1.3.6 2.5 1.9 2.8 1 .2 2-.4 2.3-1.4"/><path d="M18.8 4.6c1.2 1.2 1.9 2.8 2.1 4.5"/></svg>',
+  osFedora: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.4 2.8c-3.8 0-6.5 2.4-6.5 6.2v1.8H6.2v3.4h2.7v7h3.6v-7h3.2v-3.4h-3.2V9.3c0-1.2.7-1.9 1.9-1.9h1.6V3.1c-.3-.2-.6-.3-.6-.3Z"/></svg>',
+  osArch: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2 21.6 22h-5.4l-1.4-3.2H9.2L7.8 22H2.4L12 2Zm0 7.1-1.7 5.7h3.4L12 9.1Z"/></svg>',
+  osAlpine: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2.4 20 9.3 6.8l3.1 5.8 2.6-4.5L21.6 20H2.4Zm6.2-3.4h2.9l-1.4-2.7-1.5 2.7Z"/></svg>',
+  osCentos: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.4 14.6 8l6.3-1-3.3 5.5 3.3 5.5-6.3-1L12 21.6 9.4 16l-6.3 1 3.3-5.5L3.1 6l6.3 1L12 2.4Zm0 5.2L10.7 11h2.6L12 7.6Z"/></svg>',
+  osRedhat: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.8 16.4c0 2.6 2.4 4.6 5.6 4.6h7.2c3.2 0 5.6-2 5.6-4.6v-2.9c0-.9-.7-1.6-1.6-1.6-.6 0-1.1.3-1.4.7-.5-.8-1.4-1.3-2.4-1.3-.9 0-1.7.4-2.2 1-.4-.4-1-.7-1.7-.7-1.3 0-2.4 1.1-2.4 2.4 0 .2 0 .4.1.6H2.8v1.8Z"/><path d="M7.2 9.8c.8-1.8 2.6-3 4.8-3s4 1.2 4.8 3c.3-.1.6-.2.9-.2 1.6 0 2.9 1.1 3.4 2.6-.4-2.2-2.3-3.8-4.6-3.8-.4 0-.8 0-1.2.1-.8-1.4-2.3-2.4-4.1-2.4s-3.3 1-4.1 2.4c-.4-.1-.8-.1-1.2-.1-2.3 0-4.2 1.6-4.6 3.8.5-1.5 1.8-2.6 3.4-2.6.3 0 .6.1.9.2Z" opacity=".65"/></svg>',
+  osRocky: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2 20 8.6 7.2l3.4 6.1 2.5-4.4L22 20H2Zm8.1-4.1h2.3l-1.1-2-1.2 2Z"/></svg>',
+  osAlma: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.2 21.8 20.8H2.2L12 2.2Zm0 6.4-4.6 8.5h9.2L12 8.6Z"/></svg>',
+  osMint: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.2C6.9 2.2 2.8 6.1 2.8 10.9c0 5 4 9.4 9.2 11.3 5.2-1.9 9.2-6.3 9.2-11.3 0-4.8-4.1-8.7-9.2-8.7Zm0 4.1c2.8 0 5 2.1 5 4.7 0 2.4-2 4.5-5 5.6-3-1.1-5-3.2-5-5.6 0-2.6 2.2-4.7 5-4.7Z"/></svg>',
+  osManjaro: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 4.5h4.2v15H3.4zM9.9 7.8h4.2v11.7H9.9zM16.4 11.1h4.2v8.4h-4.2z"/></svg>',
+  osGentoo: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.2a9.8 9.8 0 1 0 0 19.6 9.8 9.8 0 0 0 0-19.6Zm0 3.2a6.6 6.6 0 1 1 0 13.2 6.6 6.6 0 0 1 0-13.2Zm-1.4 3.3h4.2v2.1h-2.5v3.2h3.1v2.1H8.2V8.7h2.4Z"/></svg>',
+  osNixos: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.2v19.6M3.4 7.1l17.2 9.8M20.6 7.1 3.4 16.9"/><path d="M9.5 3.4 12 6l2.5-2.6M9.5 20.6 12 18l2.5 2.6M4.1 10.2l3.5-.9-.9-3.5M19.9 13.8l-3.5.9.9 3.5M19.9 10.2l-3.5-.9.9-3.5M4.1 13.8l3.5.9-.9 3.5" stroke-width="1.4"/></svg>',
+  osKali: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4l8.5 8L4 20Z"/><path d="M12.5 12H21M16 7.5l4 4.5-4 4.5"/></svg>',
+  osPop: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.2a9.8 9.8 0 1 0 0 19.6 9.8 9.8 0 0 0 0-19.6Zm0 3.2a6.6 6.6 0 1 1 0 13.2 6.6 6.6 0 0 1 0-13.2Zm0 2.7a3.9 3.9 0 1 0 0 7.8 3.9 3.9 0 0 0 0-7.8Z"/></svg>',
+  osElementary: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.2a9.8 9.8 0 1 0 0 19.6 9.8 9.8 0 0 0 0-19.6Zm0 3.2a6.6 6.6 0 1 0 0 13.2 6.6 6.6 0 0 0 0-13.2Zm-3.2 4.9h6.4v2.2h-4.2v1.2h3.6V15H9.2v-4.7h-.4Z"/></svg>',
   folder: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>',
   file: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/></svg>',
   tool: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-5.9 5.9L3.4 17.6a2 2 0 1 0 2.8 2.8l5.4-5.4a4.5 4.5 0 0 0 5.9-5.9l-2.8 2.8-2.2-.6-.6-2.2Z"/></svg>',
@@ -550,11 +566,36 @@ function deviceOsKind(os) {
 function deviceOsLabel(kind) {
   return { mac: 'macOS', windows: 'Windows', linux: 'Linux' }[kind] || '';
 }
-function deviceOsIcon(kind) {
+const DISTRO_ALIASES = {
+  ubuntu: 'ubuntu', debian: 'debian', raspbian: 'debian', fedora: 'fedora',
+  arch: 'arch', archlinux: 'arch', alpine: 'alpine', centos: 'centos', 'centos-stream': 'centos',
+  rhel: 'redhat', redhat: 'redhat', rocky: 'rocky', rockylinux: 'rocky',
+  almalinux: 'alma', alma: 'alma', linuxmint: 'mint', mint: 'mint',
+  manjaro: 'manjaro', 'manjaro-arm': 'manjaro', gentoo: 'gentoo', nixos: 'nixos',
+  kali: 'kali', pop: 'pop', pop_os: 'pop', elementary: 'elementary'
+};
+function linuxDistroKey(osId) {
+  return DISTRO_ALIASES[String(osId || '').toLowerCase()] || '';
+}
+function deviceOsIcon(kind, osId) {
   if (kind === 'mac') return ICON.osMac;
   if (kind === 'windows') return ICON.osWindows;
-  if (kind === 'linux') return ICON.osLinux;
+  if (kind === 'linux') {
+    var distro = linuxDistroKey(osId);
+    var icons = {
+      ubuntu: ICON.osUbuntu, debian: ICON.osDebian, fedora: ICON.osFedora, arch: ICON.osArch,
+      alpine: ICON.osAlpine, centos: ICON.osCentos, redhat: ICON.osRedhat, rocky: ICON.osRocky,
+      alma: ICON.osAlma, mint: ICON.osMint, manjaro: ICON.osManjaro, gentoo: ICON.osGentoo,
+      nixos: ICON.osNixos, kali: ICON.osKali, pop: ICON.osPop, elementary: ICON.osElementary
+    };
+    return icons[distro] || ICON.osLinux;
+  }
   return ICON.monitor;
+}
+function deviceDistroClass(device) {
+  if (!device || deviceOsKind(device.os) !== 'linux') return '';
+  var distro = linuxDistroKey(device.osId);
+  return distro ? ' distro-' + distro : '';
 }
 function findDevice(deviceId) {
   return (state.devices || []).filter(function (d) { return d && d.deviceId === deviceId; })[0] || null;
@@ -594,9 +635,10 @@ function deviceCard(d, i, base) {
   const osName = deviceOsLabel(osKind);
   const osTitle = d.osVersion || osName || '';
   const osSub = d.osVersion || osName || 'Device';
+  const distroClass = deviceDistroClass(d);
   return '<article class="card hover device-card stagger" style="--i:' + (base + i) + '">' +
     '<div class="device-head">' +
-      '<span class="device-icon' + (osKind ? ' os-' + osKind : '') + '"' + (osTitle ? ' title="' + esc(osTitle) + '" aria-label="' + esc(osTitle) + '"' : '') + '>' + deviceOsIcon(osKind) + '</span>' +
+      '<span class="device-icon' + (osKind ? ' os-' + osKind : '') + distroClass + '"' + (osTitle ? ' title="' + esc(osTitle) + '" aria-label="' + esc(osTitle) + '"' : '') + '>' + deviceOsIcon(osKind, d.osId) + '</span>' +
       '<div style="min-width:0"><div class="device-name">' + esc(d.name || '未命名设备') + '</div><div class="device-sub">' + esc(osSub) + ' · epoch ' + esc(d.epoch == null ? '—' : d.epoch) + '</div></div>' +
       '<span class="badge ' + (online ? 'badge-green' : 'badge-gray') + '"><span class="dot ' + (online ? 'online' : 'offline') + '"></span>' + (online ? '在线' : '离线') + '</span>' +
     '</div>' +
@@ -618,8 +660,9 @@ function workspaceCard(w, i, base) {
   const osKind = deviceOsKind(device && device.os);
   const osName = deviceOsLabel(osKind);
   const osTitle = (device && (device.osVersion || osName)) || osName || '';
+  const distroClass = deviceDistroClass(device);
   const deviceTitle = device && device.name ? device.name + (osTitle ? ' · ' + osTitle : '') : osTitle;
-  const deviceVal = '<span class="os-icon' + (osKind ? ' os-' + osKind : '') + '"' + (osTitle ? ' title="' + esc(osTitle) + '" aria-label="' + esc(osTitle) + '"' : ' aria-hidden="true"') + '>' + deviceOsIcon(osKind) + '</span>' +
+  const deviceVal = '<span class="os-icon' + (osKind ? ' os-' + osKind : '') + distroClass + '"' + (osTitle ? ' title="' + esc(osTitle) + '" aria-label="' + esc(osTitle) + '"' : ' aria-hidden="true"') + '>' + deviceOsIcon(osKind, device && device.osId) + '</span>' +
     (device && device.name ? '<span class="device-name-mini" title="' + esc(deviceTitle) + '">' + esc(device.name) + '</span>' : '') +
     '<span class="mono">' + esc(shortId(w.deviceId)) + '</span>';
   return '<article class="card hover workspace-card stagger" style="--i:' + (base + i) + '">' +
