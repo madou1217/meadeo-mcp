@@ -550,7 +550,7 @@ function storeDeviceOsValue(id, meta) {
   if (!id || !meta) return;
   try {
     var cache = loadDeviceOsCache();
-    cache[id] = { os: meta.os || '', osVersion: meta.osVersion || '', osId: meta.osId || '' };
+    cache[id] = { os: meta.os || '', osVersion: meta.osVersion || '', osId: meta.osId || '', osEnvironment: meta.osEnvironment || '' };
     window.localStorage.setItem('meadeo_device_os', JSON.stringify(cache));
   } catch (e) {}
 }
@@ -574,7 +574,8 @@ function hydrateDeviceOs() {
         if (info.os) d.os = info.os;
         if (info.osVersion) d.osVersion = info.osVersion;
         if (info.osId) d.osId = info.osId;
-        storeDeviceOsValue(d.deviceId, { os: d.os, osVersion: d.osVersion, osId: d.osId });
+        if (info.osEnvironment) d.osEnvironment = info.osEnvironment;
+        storeDeviceOsValue(d.deviceId, { os: d.os, osVersion: d.osVersion, osId: d.osId, osEnvironment: d.osEnvironment });
       }
     }).catch(function () {}).then(function () {
       d._osDone = true;

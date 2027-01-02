@@ -90,7 +90,7 @@ def _platform_summary():
     system = platform.system()
     if system == "Darwin":
         version = platform.mac_ver()[0] or platform.release()
-        return "Darwin", (f"macOS {version}" if version else "macOS"), "macos"
+        return "Darwin", (f"macOS {version}" if version else "macOS"), "macos", ""
     if system == "Linux":
         release = ""
         try:
@@ -98,7 +98,9 @@ def _platform_summary():
                 release = release_file.read().strip()
         except OSError:
             pass
-        if "microsoft" in release.lower() or "wsl" in release.lower():
+        lowered = release.lower()
+        if "microsoft" in lowered or "wsl" in lowered:
+            environment = "wsl2" if ("wsl2" in lowered or "microsoft-standard" in lowered) else "wsl1"
             for executable in ("/mnt/c/Windows/System32/cmd.exe", "cmd.exe"):
                 try:
                     completed = subprocess.run([executable, "/c", "ver"], capture_output=True,
@@ -108,10 +110,11 @@ def _platform_summary():
                     if match:
                         build = int(match.group(3))
                         name = "Windows 11" if build >= 22000 else ("Windows 10" if match.group(1) == "10" else "Windows")
-                        return "Windows", f"{name} ({match.group(0)})", "windows"
+                        return "Windows", f"{name} ({match.group(0)})", "windows", environment
                 except (OSError, subprocess.SubprocessError):
                     continue
-            return "Windows", f"Windows (WSL2 {release or platform.release()})", "windows"
+            label = "WSL2" if environment == "wsl2" else "WSL1"
+            return "Windows", f"Windows ({label} {release or platform.release()})", "windows", environment
         pretty, os_id = "", "linux"
         try:
             values = {}
@@ -124,13 +127,13 @@ def _platform_summary():
             os_id = (values.get("ID") or "linux").lower()
         except OSError:
             pass
-        return "Linux", (pretty or f"Linux {platform.release()}"), os_id
-    return system, f"{system} {platform.release()}".strip(), system.lower() or "unknown"
+        return "Linux", (pretty or f"Linux {platform.release()}"), os_id, ""
+    return system, f"{system} {platform.release()}".strip(), system.lower() or "unknown", ""
 
 
 def device_info():
-    system, version, os_id = _platform_summary()
-    return {"hostname": socket.gethostname(), "os": system, "osVersion": version, "osId": os_id,
+    system, version, os_id, environment = _platform_summary()
+    info = {"hostname": socket.gethostname(), "os": system, "osVersion": version, "osId": os_id,
             "architecture": platform.machine(),
             "agentVersion": __version__, "capabilities": [
                 "get_device_info", "list_devices", "list_workspaces",
@@ -139,6 +142,9 @@ def device_info():
                 "start_search", "list_searches", "get_more_search_results", "stop_search",
                 "start_process", "read_process_output", "interact_with_process",
                 "list_sessions", "list_processes", "kill_process"]}
+    if environment:
+        info["osEnvironment"] = environment
+    return info
 
 
 def confirm_workspace(registration, files=False):

@@ -32,7 +32,7 @@ M16_VERSION = "2"
 BINDING = {"schemaVersion", "deviceId", "epoch"}
 CORRELATION = {"requestId", "call_id", "messageId", "revision"}
 INFO_FIELDS = {"hostname", "os", "architecture", "agentVersion", "capabilities"}
-OPTIONAL_INFO_FIELDS = {"osVersion", "osId"}
+OPTIONAL_INFO_FIELDS = {"osVersion", "osId", "osEnvironment"}
 
 
 def require_channel_runtime():

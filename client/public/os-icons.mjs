@@ -57,6 +57,7 @@ export function applyDeviceOsCache(device, cached) {
   if (!device.os && cached.os) device.os = cached.os;
   if (!device.osVersion && cached.osVersion) device.osVersion = cached.osVersion;
   if (!device.osId && cached.osId) device.osId = cached.osId;
+  if (!device.osEnvironment && cached.osEnvironment) device.osEnvironment = cached.osEnvironment;
   return device;
 }
 
@@ -101,10 +102,23 @@ export function deviceOsIconKey(kind, osId) {
   return 'monitor';
 }
 
+export function deviceOsEnvironmentLabel(env) {
+  const value = String(env || '').trim();
+  if (!value) return '';
+  const lowered = value.toLowerCase();
+  if (lowered === 'wsl2') return 'WSL2';
+  if (lowered === 'wsl1') return 'WSL1';
+  if (lowered === 'wsl') return 'WSL';
+  return value;
+}
+
 export function deviceOsTitle(device) {
   if (!device) return '';
   const kind = deviceOsKind(device.os, device.osId);
-  return device.osVersion || deviceOsLabel(kind) || '';
+  const base = device.osVersion || deviceOsLabel(kind) || '';
+  const environment = deviceOsEnvironmentLabel(device.osEnvironment);
+  if (base && environment) return base + ' · ' + environment;
+  return base || environment;
 }
 
 export function deviceOsSub(device) {

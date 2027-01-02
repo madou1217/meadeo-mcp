@@ -16,6 +16,7 @@ import {
   deviceOsIconKey,
   deviceOsTitle,
   deviceOsSub,
+  deviceOsEnvironmentLabel,
   deviceIconClass,
   deviceOsIconClass
 } from '../client/public/os-icons.mjs';
@@ -141,6 +142,25 @@ test('OS version strings drive card titles with safe fallbacks', () => {
   assert.equal(deviceOsTitle(null), '');
 });
 
+test('WSL environment is labelled separately from the host OS title', () => {
+  assert.equal(deviceOsEnvironmentLabel('wsl2'), 'WSL2');
+  assert.equal(deviceOsEnvironmentLabel('WSL2'), 'WSL2');
+  assert.equal(deviceOsEnvironmentLabel('wsl1'), 'WSL1');
+  assert.equal(deviceOsEnvironmentLabel('wsl'), 'WSL');
+  assert.equal(deviceOsEnvironmentLabel(''), '');
+  assert.equal(deviceOsEnvironmentLabel(null), '');
+
+  const wsl = {
+    os: 'Windows', osId: 'windows', osVersion: 'Windows 11 (10.0.26300.10253)', osEnvironment: 'wsl2'
+  };
+  assert.equal(deviceOsTitle(wsl), 'Windows 11 (10.0.26300.10253) · WSL2');
+  assert.equal(deviceOsSub(wsl), 'Windows 11 (10.0.26300.10253) · WSL2');
+  assert.equal(deviceIconClass(wsl), 'device-icon os-windows');
+  assert.equal(deviceOsIconKey(deviceOsKind(wsl.os, wsl.osId), 'windows'), 'osWindows');
+  assert.equal(deviceOsTitle({ os: 'Windows', osId: 'windows', osEnvironment: 'wsl1' }), 'Windows · WSL1');
+  assert.equal(deviceOsTitle({ os: 'Windows', osId: 'windows', osEnvironment: 'wsl2' }), 'Windows · WSL2');
+});
+
 test('device OS cache accepts both legacy strings and structured objects', () => {
   const legacy = applyDeviceOsCache({ deviceId: 'a' }, 'Linux');
   assert.equal(legacy.os, 'Linux');
@@ -153,6 +173,15 @@ test('device OS cache accepts both legacy strings and structured objects', () =>
     os: 'Linux', osVersion: 'Ubuntu 26.04.1 LTS', osId: 'ubuntu'
   });
   assert.deepEqual(structured, { deviceId: 'b', os: 'Linux', osVersion: 'Ubuntu 26.04.1 LTS', osId: 'ubuntu' });
+
+  const wslCached = applyDeviceOsCache({ deviceId: 'w' }, {
+    os: 'Windows', osVersion: 'Windows 11 (10.0.26300.10253)', osId: 'windows', osEnvironment: 'wsl2'
+  });
+  assert.deepEqual(wslCached, {
+    deviceId: 'w', os: 'Windows', osVersion: 'Windows 11 (10.0.26300.10253)', osId: 'windows', osEnvironment: 'wsl2'
+  });
+  const wslKeepsFresh = applyDeviceOsCache({ osEnvironment: 'wsl1' }, { osEnvironment: 'wsl2' });
+  assert.equal(wslKeepsFresh.osEnvironment, 'wsl1');
 
   const keepsFresh = applyDeviceOsCache({
     os: 'Linux', osVersion: 'Fresh 1', osId: 'debian'
@@ -188,6 +217,7 @@ test('client wires the icon module, serves it, and avoids duplicate legacy helpe
   assert.match(appJs, /deviceIconClass\(d\)/);
   assert.match(appJs, /deviceOsIconClass\(device\)/);
   assert.match(appJs, /deviceOsIconKey\(/);
+  assert.match(appJs, /osEnvironment/);
   assert.doesNotMatch(appJs, /function deviceOsKind\(/);
   assert.doesNotMatch(appJs, /function deviceDistroKey\(/);
   assert.match(serverJs, /'\/os-icons\.mjs': \{ file: 'os-icons\.mjs', type: 'text\/javascript; charset=utf-8' \}/);
