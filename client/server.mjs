@@ -410,6 +410,35 @@ async function mcpRequest(sid, method, params, retry) {
   return reply.result;
 }
 
+async function mcpApiGet(sid, relPath) {
+  let session = await refreshSession(sid);
+  const origin = new URL(MCP_URL).origin;
+  const target = origin + relPath;
+  let res;
+  const call = async function () {
+    return fetch(target, {
+      headers: { Authorization: 'Bearer ' + session.tokens.access_token, Accept: 'application/json' },
+    });
+  };
+  try { res = await call(); }
+  catch (e) { throw new HttpError(502, 'mcp_unreachable', '无法连接 MCP 服务'); }
+  if (res.status === 401) {
+    try { await refreshSession(sid, true); } catch (e) { throw new HttpError(401, 'session_expired', '登录已过期，请重新登录'); }
+    session = await refreshSession(sid);
+    try { res = await call(); }
+    catch (e) { throw new HttpError(502, 'mcp_unreachable', '无法连接 MCP 服务'); }
+  }
+  const text = await res.text();
+  let data = null;
+  try { data = JSON.parse(text); } catch {}
+  if (!res.ok || data === null) {
+    const code = (data && data.error) || 'mcp_api_failed';
+    const message = (data && (data.message || data.error)) || ('MCP 请求失败 (' + res.status + ')');
+    throw new HttpError(res.status >= 400 && res.status < 500 ? res.status : 502, code, message);
+  }
+  return data;
+}
+
 const SSE_POLL_MS = 2000;
 const SSE_PING_MS = 15000;
 const watchers = new Map();
@@ -471,7 +500,7 @@ function broadcast(watcher, event, data) {
 const FRONTEND_ASSETS = [
   'index.html', 'app.js', 'styles.css', 'preview-core.mjs',
   'workspace-core.mjs', 'os-icons.mjs', 'logo.svg', 'version.json',
-  'i18n.mjs', 'locales/zh-CN.mjs', 'locales/en-US.mjs',
+  'i18n.mjs', 'tool-i18n.mjs', 'locales/zh-CN.mjs', 'locales/en-US.mjs', 'locales/ru-RU.mjs', 'locales/kk-KZ.mjs',
   'fonts/inter-latin-wght-normal.woff2', 'fonts/inter-latin-ext-wght-normal.woff2',
   'fonts/jetbrains-mono-latin-wght-normal.woff2', 'fonts/jetbrains-mono-latin-ext-wght-normal.woff2',
 ];
@@ -513,9 +542,11 @@ function cleanReleaseNotes(list) {
     const rawText = typeof item === 'string' ? item : (item && typeof item.text === 'string' ? item.text : '');
     const text = rawText.trim();
     if (!text) continue;
-    const enRaw = item && typeof item === 'object' && typeof item.en === 'string' ? item.en.trim() : '';
     const entry = { type: cleanNoteType(typeof item === 'object' && item ? item.type : 'improve'), text: text.slice(0, 240) };
-    if (enRaw) entry.en = enRaw.slice(0, 320);
+    for (const field of ['en', 'ru', 'kk']) {
+      const translated = item && typeof item === 'object' && typeof item[field] === 'string' ? item[field].trim() : '';
+      if (translated) entry[field] = translated.slice(0, 360);
+    }
     out.push(entry);
   }
   return out;
@@ -788,6 +819,9 @@ const STATIC = {
   '/i18n.mjs': { file: 'i18n.mjs', type: 'text/javascript; charset=utf-8' },
   '/locales/zh-CN.mjs': { file: 'locales/zh-CN.mjs', type: 'text/javascript; charset=utf-8' },
   '/locales/en-US.mjs': { file: 'locales/en-US.mjs', type: 'text/javascript; charset=utf-8' },
+  '/locales/ru-RU.mjs': { file: 'locales/ru-RU.mjs', type: 'text/javascript; charset=utf-8' },
+  '/locales/kk-KZ.mjs': { file: 'locales/kk-KZ.mjs', type: 'text/javascript; charset=utf-8' },
+  '/tool-i18n.mjs': { file: 'tool-i18n.mjs', type: 'text/javascript; charset=utf-8' },
   '/fonts/inter-latin-wght-normal.woff2': { file: 'fonts/inter-latin-wght-normal.woff2', type: 'font/woff2' },
   '/fonts/inter-latin-ext-wght-normal.woff2': { file: 'fonts/inter-latin-ext-wght-normal.woff2', type: 'font/woff2' },
   '/fonts/jetbrains-mono-latin-wght-normal.woff2': { file: 'fonts/jetbrains-mono-latin-wght-normal.woff2', type: 'font/woff2' },
@@ -805,7 +839,7 @@ async function serveStatic(res, pathname, channel, locale) {
   if (!entry) return false;
   const ch = channel === 'canary' && canaryDirAvailable ? 'canary' : 'stable';
   const dir = ch === 'canary' ? CANARY_PUBLIC_DIR : STABLE_PUBLIC_DIR;
-  const loc = locale === 'en-US' ? 'en-US' : 'zh-CN';
+  const loc = locale === 'en-US' || locale === 'ru-RU' || locale === 'kk-KZ' ? locale : 'zh-CN';
   try {
     let data = await fs.readFile(resolve(dir, entry.file));
     if (entry.type.startsWith('text/html')) {
@@ -900,6 +934,19 @@ const server = createServer(async function (req, res) {
       meta.override = variant === 'auto' ? '' : variant;
       const result = await channelPayload(meta);
       return sendJson(res, 200, { ok: true, variant, channel: result.channel, canary: result.canary });
+    }
+    if (req.method === 'GET' && (pathname === '/api/me/calls' || pathname.startsWith('/api/me/calls/'))) {
+      const resolved = await resolveSession(req, res);
+      if (!resolved.session) return sendJson(res, 401, { ok: false, error: 'not_authenticated', message: '请先登录' });
+      const suffix = pathname === '/api/me/calls' ? '' : '/' + pathname.slice('/api/me/calls/'.length);
+      if (suffix && !/^[0-9a-f]{32}$/.test(suffix.slice(1))) return sendJson(res, 400, { ok: false, error: 'invalid_call_id' });
+      try {
+        const data = await mcpApiGet(resolved.sid, '/api/v1/me/calls' + suffix + (url.search || ''));
+        return sendJson(res, 200, { ok: true, data });
+      } catch (err) {
+        if (err instanceof HttpError) return sendJson(res, err.status, { ok: false, error: err.code, message: err.message });
+        return sendJson(res, 502, { ok: false, error: 'mcp_api_failed', message: '无法读取调用日志' });
+      }
     }
     if (req.method === 'GET' && pathname === '/api/session') {
       const resolved = await resolveSession(req, res);

@@ -31,8 +31,38 @@ export const PREVIEW_ERRORS_EN = {
   preview_file_changed: 'The file changed while loading. Please reopen it.'
 };
 
+export const PREVIEW_ERRORS_RU = {
+  file_too_large: 'Файл больше 1 МБ и не может быть просмотрен онлайн (лимит read_file).',
+  unsafe_file: 'Этот файл нельзя просмотреть (возможно, это символическая или жёсткая ссылка).',
+  permission_denied: 'Нет прав на чтение этого файла.',
+  not_found: 'Файл не существует или был удалён.',
+  file_changed: 'Файл изменился во время чтения. Повторите попытку.',
+  invalid_utf8: 'Файл не является корректным UTF-8 и не может быть просмотрен.',
+  not_text: 'Это не текстовый файл, просмотр не поддерживается.',
+  workspace_boundary: 'Файл находится вне авторизованной рабочей области.',
+  execution_lease_expired: 'Срок подключения устройства истёк. Повторите попытку чуть позже.',
+  preview_file_changed: 'Файл изменился во время загрузки. Откройте его заново.'
+};
+
+export const PREVIEW_ERRORS_KK = {
+  file_too_large: 'Файл 1 МБ-тан үлкен, онлайн қарау мүмкін емес (read_file шегі).',
+  unsafe_file: 'Бұл файлды қарауға болмайды (символдық немесе қатты сілтеме болуы мүмкін).',
+  permission_denied: 'Бұл файлды оқуға рұқсат жоқ.',
+  not_found: 'Файл жоқ немесе жойылған.',
+  file_changed: 'Файл оқу кезінде өзгерді. Қайталап көріңіз.',
+  invalid_utf8: 'Файл жарамды UTF-8 емес, қарауға болмайды.',
+  not_text: 'Бұл мәтіндік файл емес, қарау қолдау көрсетілмейді.',
+  workspace_boundary: 'Файл рұқсат етілген жұмыс кеңістігінен тыс орналасқан.',
+  execution_lease_expired: 'Құрылғы байланысының мерзімі бітті. Сәл кейінірек қайталаңыз.',
+  preview_file_changed: 'Файл жүктелу кезінде өзгерді. Файлды қайта ашыңыз.'
+};
+
 function previewDict(locale) {
-  return String(locale || 'zh-CN').toLowerCase().indexOf('en') === 0 ? PREVIEW_ERRORS_EN : PREVIEW_ERRORS;
+  const tag = String(locale || 'zh-CN').toLowerCase();
+  if (tag.indexOf('en') === 0) return PREVIEW_ERRORS_EN;
+  if (tag.indexOf('ru') === 0) return PREVIEW_ERRORS_RU;
+  if (tag.indexOf('kk') === 0) return PREVIEW_ERRORS_KK;
+  return PREVIEW_ERRORS;
 }
 
 const HTML_ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -45,7 +75,9 @@ export function previewErrorText(err, locale) {
   const dict = previewDict(locale);
   if (err && err.code && dict[err.code]) return dict[err.code];
   if (err && typeof err.message === 'string' && dict[err.message]) return dict[err.message];
-  const fallback = dict === PREVIEW_ERRORS_EN ? 'Failed to read file' : '读取文件失败';
+  const fallback = dict === PREVIEW_ERRORS_EN ? 'Failed to read file'
+    : dict === PREVIEW_ERRORS_RU ? 'Не удалось прочитать файл'
+    : dict === PREVIEW_ERRORS_KK ? 'Файлды оқу сәтсіз' : '读取文件失败';
   return (err && (err.message || err.code)) || fallback;
 }
 

@@ -1,24 +1,107 @@
 {
-  "version": "1.0.2",
+  "version": "1.0.3",
   "date": "2027-01-02",
   "notes": [
     {
       "type": "feat",
-      "text": "支持中英文双语界面（标准 i18n，跟随浏览器语言识别，也可随时切换且无需刷新）",
-      "en": "Bilingual Chinese & English UI with standard i18n, browser language detection and instant in-place switching"
+      "text": "新增俄语与哈萨克语界面，支持中/英/俄/哈四语言自动识别与即时切换",
+      "en": "Added Russian and Kazakh locales with four-language auto detection and instant switching",
+      "ru": "Добавлены русский и казахский языки: автоопределение и мгновенное переключение четырёх языков",
+      "kk": "Орыс және қазақ тілдері қосылды: төрт тілді автоматты анықтау және лезде ауыстыру"
     },
     {
       "type": "feat",
-      "text": "全局自托管 Inter 与 JetBrains Mono 字体，统一按钮、数字与代码字形",
-      "en": "Self-hosted Inter and JetBrains Mono fonts for consistent button, numeric and code typography"
+      "text": "工具卡片支持四语言名称与描述展示，并补全全部工具参数说明",
+      "en": "Tool cards now localize tool names and descriptions in four languages, with full parameter descriptions",
+      "ru": "Карточки инструментов показывают названия и описания на четырёх языках; добавлены описания всех параметров",
+      "kk": "Құрал карточкалары төрт тілде атау мен сипаттама көрсетеді; барлық параметр сипаттамалары толықтырылды"
+    },
+    {
+      "type": "feat",
+      "text": "新增「调用日志」页面，可查看本账号的 MCP 工具调用记录、参数、结果与事件时间线",
+      "en": "New Call log page shows this account MCP tool calls, arguments, results and event timelines",
+      "ru": "Новая страница «Журнал вызовов»: вызовы MCP, аргументы, результаты и хронология событий",
+      "kk": "Жаңа «Шақырулар журналы» беті: MCP шақырулары, аргументтер, нәтижелер және оқиғалар тарихы"
     },
     {
       "type": "improve",
-      "text": "更新日志支持双语条目，新增按通道隔离的灰度发布能力",
-      "en": "Bilingual release notes and channel-isolated canary release support"
+      "text": "服务端新增按账号的流量统计与管理接口/命令（请求数、工具调用数、上下行字节）",
+      "en": "Server now tracks per-account traffic and exposes admin APIs/CLI for requests, tool calls and bytes",
+      "ru": "Сервер считает трафик по аккаунтам и предоставляет админ-API/CLI: запросы, вызовы инструментов, байты",
+      "kk": "Сервер тіркелгі бойынша трафикті есептейді және әкімші API/CLI ұсынады: сұраныстар, құрал шақырулары, байттар"
     }
   ],
   "history": [
+    {
+      "version": "1.0.2",
+      "date": "2027-01-02",
+      "notes": [
+        {
+          "type": "feat",
+          "text": "支持中英文双语界面（标准 i18n，跟随浏览器语言识别，也可随时切换且无需刷新）",
+          "en": "Bilingual Chinese & English UI with standard i18n, browser language detection and instant in-place switching"
+        },
+        {
+          "type": "feat",
+          "text": "全局自托管 Inter 与 JetBrains Mono 字体，统一按钮、数字与代码字形",
+          "en": "Self-hosted Inter and JetBrains Mono fonts for consistent button, numeric and code typography"
+        },
+        {
+          "type": "improve",
+          "text": "更新日志支持双语条目，新增按通道隔离的灰度发布能力",
+          "en": "Bilingual release notes and channel-isolated canary release support"
+        }
+      ],
+      "history": [
+        {
+          "version": "1.0.1",
+          "date": "2027-01-02",
+          "notes": [
+            {
+              "type": "feat",
+              "text": "新增版本与更新日志弹窗，支持查看当前版本、最新版本与历史发布记录",
+              "en": "Added version & release notes modal with version context and release history"
+            },
+            {
+              "type": "feat",
+              "text": "新版本提醒卡片支持先查看更新日志再决定是否立即更新",
+              "en": "New version card can show release notes before choosing to update"
+            },
+            {
+              "type": "feat",
+              "text": "点击侧栏版本号改为打开版本详情，避免误触直接刷新页面",
+              "en": "Sidebar version pill now opens version details instead of reloading directly"
+            },
+            {
+              "type": "feat",
+              "text": "规整版本面板与新版本卡片排版，窄屏设备自动换行不拥挤",
+              "en": "Cleaner version panel and update card layout with tidy wrapping on narrow screens"
+            }
+          ]
+        },
+        {
+          "version": "1.0.0",
+          "date": "2027-01-02",
+          "notes": [
+            {
+              "type": "feat",
+              "text": "新增前端版本号与构建哈希展示（侧栏、概览、账户与登录页）",
+              "en": "Added frontend version and build hash display (sidebar, overview, account, and sign-in)"
+            },
+            {
+              "type": "feat",
+              "text": "支持通过 SSE 实时感知线上新版本并一键更新",
+              "en": "Live new-version detection over SSE with one-click update"
+            },
+            {
+              "type": "improve",
+              "text": "后台标签页检测到新版本时自动静默更新",
+              "en": "Background tabs automatically update silently when a new release is published"
+            }
+          ]
+        }
+      ]
+    },
     {
       "version": "1.0.1",
       "date": "2027-01-02",

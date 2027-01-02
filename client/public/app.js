@@ -14,9 +14,12 @@ import {
   workspaceOptionText,
   resolveWorkspaceSelection
 } from '/workspace-core.mjs';
-import { createI18n, negotiateLocale } from '/i18n.mjs';
+import { createI18n, negotiateLocale, matchLocaleTag, SUPPORTED_LOCALES } from '/i18n.mjs';
 import zhCN from '/locales/zh-CN.mjs';
 import enUS from '/locales/en-US.mjs';
+import ruRU from '/locales/ru-RU.mjs';
+import kkKZ from '/locales/kk-KZ.mjs';
+import { toolTitle, toolDescription } from '/tool-i18n.mjs';
 import {
   applyDeviceOsCache,
   deviceOsKind,
@@ -82,26 +85,47 @@ const ICON = {
   collapse: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3M16 3v3a2 2 0 0 0 2 2h3M8 21v-3a2 2 0 0 0-2-2H3M16 21v-3a2 2 0 0 1 2-2h3"/></svg>'
 ,
   chevronDown: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
-  globe: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg>'
+  globe: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg>',
+  history: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3.5 2"/></svg>'
 };
 
 function initialLocale() {
   try {
     const q = new URLSearchParams(location.search).get('lang');
-    if (q && (q === 'zh-CN' || q === 'en-US')) return negotiateLocale(q);
+    const fromParam = q ? matchLocaleTag(q) : '';
+    if (fromParam) return fromParam;
   } catch (e) {}
   try {
     const saved = window.localStorage.getItem('meadeo_locale');
-    if (saved) return negotiateLocale(saved);
+    const fromSaved = saved ? matchLocaleTag(saved) : '';
+    if (fromSaved) return fromSaved;
   } catch (e) {}
   const meta = document.querySelector('meta[name="meadeo-locale"]');
   const fromMeta = meta ? meta.getAttribute('content') : '';
-  if (fromMeta && fromMeta.indexOf('__') === -1) return negotiateLocale(fromMeta);
+  if (fromMeta && fromMeta.indexOf('__') === -1) {
+    const hit = matchLocaleTag(fromMeta);
+    if (hit) return hit;
+  }
   if (typeof navigator !== 'undefined' && navigator.language) return negotiateLocale(navigator.language);
   return 'zh-CN';
 }
 
-const i18n = createI18n({ messages: { 'zh-CN': zhCN, 'en-US': enUS }, locale: initialLocale() });
+const i18n = createI18n({
+  messages: { 'zh-CN': zhCN, 'en-US': enUS, 'ru-RU': ruRU, 'kk-KZ': kkKZ },
+  locale: initialLocale()
+});
+
+const LOCALE_OPTIONS = [
+  { code: 'zh-CN', name: '简体中文' },
+  { code: 'en-US', name: 'English' },
+  { code: 'ru-RU', name: 'Русский' },
+  { code: 'kk-KZ', name: 'Қазақша' }
+];
+
+function localeName(code) {
+  const hit = LOCALE_OPTIONS.find(function (item) { return item.code === code; });
+  return hit ? hit.name : code;
+}
 
 function t(key, params) { return i18n.t(key, params); }
 function currentLocale() { return i18n.getLocale(); }
@@ -109,7 +133,7 @@ function wsLabelText(w) { return workspaceLabel(w, t('common.workspaceFallback')
 
 const VIEW_EYEBROWS = {
   overview: 'OVERVIEW', devices: 'DEVICES', workspaces: 'WORKSPACES',
-  files: 'FILES', tools: 'TOOLS', account: 'ACCOUNT'
+  files: 'FILES', tools: 'TOOLS', calls: 'ACTIVITY', account: 'ACCOUNT'
 };
 
 function viewMeta(view) {
@@ -117,26 +141,35 @@ function viewMeta(view) {
   return { eyebrow: VIEW_EYEBROWS[key], title: t('view.' + key + '.title'), sub: t('view.' + key + '.sub') };
 }
 
-function closeLangMenu() {
-  const menu = document.getElementById('lang-menu');
-  const btn = document.getElementById('lang-btn');
-  if (menu) menu.hidden = true;
-  if (btn) btn.setAttribute('aria-expanded', 'false');
+function closeLangMenusExcept(keep) {
+  ['lang-menu', 'login-lang-menu'].forEach(function (id) {
+    const menu = document.getElementById(id);
+    if (!menu || menu === keep) return;
+    menu.hidden = true;
+  });
+  ['lang-btn', 'login-lang-btn'].forEach(function (id) {
+    const btn = document.getElementById(id);
+    if (btn && (!keep || btn.getAttribute('data-lang-menu-toggle') !== keep.id)) btn.setAttribute('aria-expanded', 'false');
+  });
 }
 
-function renderLangMenu() {
-  const menu = document.getElementById('lang-menu');
+function closeLangMenu() {
+  closeLangMenusExcept(null);
+}
+
+function renderLangMenuIn(menu) {
   if (!menu) return;
   const cur = currentLocale();
-  const items = [
-    { code: 'zh-CN', name: '简体中文' },
-    { code: 'en-US', name: 'English' }
-  ];
-  menu.innerHTML = items.map(function (item) {
+  menu.innerHTML = LOCALE_OPTIONS.map(function (item) {
     const active = cur === item.code;
     return '<button type="button" role="menuitemradio" aria-checked="' + (active ? 'true' : 'false') + '" class="lang-option' + (active ? ' active' : '') + '" data-lang="' + item.code + '">' +
       '<span>' + item.name + '</span><span class="lang-check">' + (active ? ICON.check : '') + '</span></button>';
   }).join('');
+}
+
+function renderLangMenu() {
+  renderLangMenuIn(document.getElementById('lang-menu'));
+  renderLangMenuIn(document.getElementById('login-lang-menu'));
 }
 
 function refreshShellTexts() {
@@ -217,7 +250,8 @@ const state = {
   selectedWorkspaceId: readStoredWorkspaceId(),
   tools: [],
   toolQuery: '',
-  files: { path: '.', entries: [], loading: false, error: null, preview: null, loaded: false, ui: { wrap: true, expanded: false } }
+  files: { path: '.', entries: [], loading: false, error: null, preview: null, loaded: false, ui: { wrap: true, expanded: false } },
+  calls: { loaded: false, loading: false, error: null, items: [], hasMore: false, nextCursor: null, selectedId: null, detail: null, detailLoading: false, detailError: null }
 };
 
 function currentWorkspace() {
@@ -467,10 +501,24 @@ function readMetaFrontend() {
   return normalizeFrontend(el ? el.getAttribute('content') : '');
 }
 
+function releaseNoteText(n) {
+  const loc = currentLocale();
+  if (loc === 'ru-RU') return n.ru || n.en || n.text;
+  if (loc === 'kk-KZ') return n.kk || n.en || n.text;
+  if (loc === 'en-US') return n.en || n.text;
+  return n.text;
+}
+
 function normalizeReleaseEntry(r) {
   if (!r || typeof r !== 'object' || !r.version) return null;
   const notes = Array.isArray(r.notes) ? r.notes.filter(function (n) { return n && typeof n.text === 'string' && n.text; }).map(function (n) {
-    return { type: n.type === 'feat' || n.type === 'fix' ? n.type : 'improve', text: String(n.text), en: typeof n.en === 'string' ? n.en : '' };
+    return {
+      type: n.type === 'feat' || n.type === 'fix' ? n.type : 'improve',
+      text: String(n.text),
+      en: typeof n.en === 'string' ? n.en : '',
+      ru: typeof n.ru === 'string' ? n.ru : '',
+      kk: typeof n.kk === 'string' ? n.kk : ''
+    };
   }) : [];
   return { version: String(r.version), date: typeof r.date === 'string' ? r.date : '', notes };
 }
@@ -739,7 +787,7 @@ function renderVersionModalContent(modal) {
     const notesHtml = rel.notes.length
       ? rel.notes.map(function (n) {
           const type = CHANGELOG_TAG_CLASS[n.type] ? n.type : 'improve';
-          return '<div class="cl-note"><span class="cl-tag ' + CHANGELOG_TAG_CLASS[type] + '">' + esc(t('version.tag.' + type)) + '</span><span class="cl-note-text">' + esc(currentLocale() === 'en-US' && n.en ? n.en : n.text) + '</span></div>';
+          return '<div class="cl-note"><span class="cl-tag ' + CHANGELOG_TAG_CLASS[type] + '">' + esc(t('version.tag.' + type)) + '</span><span class="cl-note-text">' + esc(releaseNoteText(n)) + '</span></div>';
         }).join('')
       : '<div class="cl-note-empty">' + esc(t('version.noNotes')) + '</div>';
     return '<section class="cl-item">' +
@@ -978,12 +1026,13 @@ function renderLogin() {
   stopEvents();
   document.title = t('login.titleDoc') + ' · Meadeo Remote';
   document.documentElement.lang = currentLocale();
-  const otherLocale = currentLocale() === 'zh-CN' ? 'en-US' : 'zh-CN';
-  const otherLabel = otherLocale === 'en-US' ? 'English' : '简体中文';
   app.innerHTML = `
   <div class="bg-stage" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
   <div class="login-screen">
-    <button type="button" class="login-lang-btn" data-lang="${otherLocale}" aria-label="${esc(t('login.langSwitch'))}" title="${esc(t('lang.label'))}">${ICON.globe}<span>${otherLabel}</span></button>
+    <div class="login-lang-wrap">
+      <button type="button" class="login-lang-btn" id="login-lang-btn" data-lang-menu-toggle="login-lang-menu" aria-label="${esc(t('login.langSwitch'))}" title="${esc(t('lang.label'))}" aria-haspopup="menu" aria-expanded="false">${ICON.globe}<span>${esc(localeName(currentLocale()))}</span>${ICON.chevronDown}</button>
+      <div class="lang-menu" id="login-lang-menu" role="menu" hidden></div>
+    </div>
     <div class="login-shell">
       <div class="login-copy">
         <div class="login-brand">
@@ -1023,6 +1072,7 @@ function renderLogin() {
     </div>
   </div>`;
   renderFrontendVersionUI();
+  renderLangMenu();
 }
 
 function navItem(view, ic) {
@@ -1047,6 +1097,7 @@ function renderShell() {
         ${navItem('workspaces', ICON.folder)}
         ${navItem('files', ICON.file)}
         ${navItem('tools', ICON.tool)}
+        ${navItem('calls', ICON.history)}
         ${navItem('account', ICON.user)}
       </nav>
       <div class="side-foot">
@@ -1098,6 +1149,7 @@ function renderShell() {
     const menu = document.getElementById('lang-menu');
     if (!menu) return;
     const open = menu.hidden;
+    closeLangMenusExcept(menu);
     if (open) renderLangMenu();
     menu.hidden = !open;
     langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -1139,13 +1191,14 @@ function switchView(view, initial) {
   if (ts) ts.textContent = meta.sub || '';
   renderCurrentView();
   if (view === 'files' && !state.files.loaded && currentWorkspace()) openDir('.');
+  if (view === 'calls') loadCalls();
 }
 
 function renderCurrentView(silent) {
   const viewEl = document.getElementById('view');
   if (!viewEl) return;
   viewEl.classList.toggle('live-render', !!silent);
-  const map = { overview: renderOverview, devices: renderDevices, workspaces: renderWorkspaces, files: renderFiles, tools: renderTools, account: renderAccount };
+  const map = { overview: renderOverview, devices: renderDevices, workspaces: renderWorkspaces, files: renderFiles, tools: renderTools, calls: renderCalls, account: renderAccount };
   const fn = map[state.view] || renderOverview;
   viewEl.innerHTML = fn();
   afterRender(state.view, !!silent);
@@ -1157,6 +1210,7 @@ function afterRender(view, silent) {
   animateCounters(!!silent);
   if (view === 'files') bindFiles();
   if (view === 'tools') bindTools();
+  if (view === 'calls') bindCalls();
   if (view === 'account') bindAccount();
 }
 
@@ -1392,6 +1446,11 @@ function renderOverview() {
     <button class="card hover quick-card stagger" style="--i:13" data-goto="account">
       <span class="quick-icon">${ICON.user}</span>
       <span><span class="quick-title" style="display:block">${t('overview.accountSession')}</span><span class="quick-desc">${t('view.account.sub')}</span></span>
+      <span class="quick-arrow">${ICON.chevronRight}</span>
+    </button>
+    <button class="card hover quick-card stagger" style="--i:14" data-goto="calls">
+      <span class="quick-icon">${ICON.history}</span>
+      <span><span class="quick-title" style="display:block">${t('overview.callsQuick')}</span><span class="quick-desc">${t('overview.callsQuickDesc')}</span></span>
       <span class="quick-arrow">${ICON.chevronRight}</span>
     </button>
   </div>
@@ -1749,19 +1808,27 @@ function toolIcon(name) {
 function filteredTools() {
   const q = state.toolQuery.trim().toLowerCase();
   if (!q) return state.tools;
+  const loc = currentLocale();
   return state.tools.filter(function (t) {
-    return String(t.name || '').toLowerCase().indexOf(q) >= 0 || String(t.description || '').toLowerCase().indexOf(q) >= 0;
+    const name = String(t.name || '');
+    const localized = toolTitle(name, loc, '') + ' ' + toolDescription(name, loc, '');
+    return name.toLowerCase().indexOf(q) >= 0 || String(t.description || '').toLowerCase().indexOf(q) >= 0 ||
+      localized.toLowerCase().indexOf(q) >= 0;
   });
 }
 
 function toolsGridHtml(list) {
   if (!list.length) return '<div class="empty" style="grid-column:1/-1">' + ICON.search + '<div><div style="font-weight:700;color:var(--ink);margin-bottom:3px">' + esc(t('tools.noMatchTitle')) + '</div><div style="font-size:12px">' + esc(t('tools.noMatchHint')) + '</div></div></div>';
+  const loc = currentLocale();
   return list.map(function (t, i) {
-    const cat = toolCategory(t.name || '');
+    const name = t.name || '';
+    const cat = toolCategory(name);
     const required = (t.inputSchema && Array.isArray(t.inputSchema.required)) ? t.inputSchema.required : [];
+    const desc = toolDescription(name, loc, t.description || '');
+    const localTitle = toolTitle(name, loc, '');
     return '<article class="card hover tool-card stagger" style="--i:' + Math.min(i, 12) + '">' +
-      '<div class="tool-top"><span class="tool-icon ' + cat + '">' + toolIcon(t.name || '') + '</span><span class="tool-name">' + esc(t.name) + '</span></div>' +
-      '<p class="tool-desc">' + esc(t.description || '') + '</p>' +
+      '<div class="tool-top"><span class="tool-icon ' + cat + '">' + toolIcon(name) + '</span><span class="tool-name" title="' + esc(localTitle || name) + '">' + esc(name) + '</span></div>' +
+      '<p class="tool-desc" title="' + esc(t.description || '') + '">' + esc(desc) + '</p>' +
       (required.length ? '<div class="tool-args">' + required.map(function (a) { return '<span class="tool-arg">' + esc(a) + '</span>'; }).join('') + '</div>' : '') +
     '</article>';
   }).join('');
@@ -1923,11 +1990,197 @@ async function loadData(isRefresh, silent) {
   renderCurrentView(!!isRefresh);
   if (!state.errors.devices) hydrateDeviceOs();
   if (state.view === 'files' && workspace && !state.files.loaded && !state.files.loading) openDir('.');
+  if (isRefresh && (state.calls.loaded || state.view === 'calls')) loadCalls(true);
   if (isRefresh && !silent) {
     const err = state.errors.devices || state.errors.workspaces || state.errors.tools;
     if (err) toast(t('common.refreshFailed', { error: err }), 'error');
     else toast(t('common.refreshed'), 'success');
   }
+}
+
+function callStateInfo(stateName) {
+  const map = {
+    succeeded: ['succeeded', 'badge-green'],
+    failed: ['failed', 'badge-red'],
+    reconciling: ['reconciling', 'badge-amber'],
+    unknown: ['unknown', 'badge-amber'],
+    queued: ['queued', 'badge-gray'],
+    dispatching: ['running', 'badge-amber'],
+    dispatched: ['running', 'badge-amber'],
+    acknowledged: ['running', 'badge-amber']
+  };
+  const hit = map[stateName] || ['unknown', 'badge-gray'];
+  return { label: t('calls.state.' + hit[0]), cls: hit[1] };
+}
+
+function prettyValue(value) {
+  if (value == null) return '';
+  if (typeof value === 'string') {
+    const trimmed = value.trim();
+    if (trimmed && (trimmed.charAt(0) === '{' || trimmed.charAt(0) === '[')) {
+      try { return JSON.stringify(JSON.parse(trimmed), null, 2); } catch (e) {}
+    }
+    return value;
+  }
+  try { return JSON.stringify(value, null, 2); } catch (e) { return String(value); }
+}
+
+async function loadCalls(force) {
+  const calls = state.calls;
+  if (calls.loading) return;
+  if (calls.loaded && !force) return;
+  calls.loading = true;
+  calls.error = null;
+  if (state.view === 'calls') renderCurrentView(true);
+  try {
+    const res = await fetch('/api/me/calls?limit=40', { credentials: 'same-origin', cache: 'no-store' });
+    const payload = await res.json().catch(function () { return null; });
+    if (!res.ok || !payload || !payload.ok) {
+      throw new Error((payload && (payload.message || payload.error)) || ('HTTP ' + res.status));
+    }
+    const data = payload.data || {};
+    calls.items = Array.isArray(data.calls) ? data.calls : [];
+    calls.hasMore = !!data.hasMore;
+    calls.nextCursor = data.nextCursor || null;
+    calls.loaded = true;
+    if (calls.selectedId && !calls.items.some(function (x) { return x.call_id === calls.selectedId; })) {
+      calls.selectedId = null; calls.detail = null; calls.detailError = null;
+    }
+  } catch (e) {
+    calls.error = t('calls.loadFailed', { error: e.message || '' });
+  } finally {
+    calls.loading = false;
+    if (state.view === 'calls' && state.session && state.session.authenticated) renderCurrentView(true);
+  }
+}
+
+async function loadMoreCalls() {
+  const calls = state.calls;
+  if (calls.loading || !calls.hasMore || !calls.nextCursor) return;
+  calls.loading = true;
+  try {
+    const res = await fetch('/api/me/calls?limit=40&after=' + encodeURIComponent(calls.nextCursor), { credentials: 'same-origin', cache: 'no-store' });
+    const payload = await res.json().catch(function () { return null; });
+    if (!res.ok || !payload || !payload.ok) throw new Error((payload && (payload.message || payload.error)) || ('HTTP ' + res.status));
+    const data = payload.data || {};
+    const next = Array.isArray(data.calls) ? data.calls : [];
+    const seen = {};
+    calls.items.forEach(function (x) { seen[x.call_id] = true; });
+    calls.items = calls.items.concat(next.filter(function (x) { return !seen[x.call_id]; }));
+    calls.hasMore = !!data.hasMore;
+    calls.nextCursor = data.nextCursor || null;
+  } catch (e) {
+    calls.error = t('calls.loadFailed', { error: e.message || '' });
+  } finally {
+    calls.loading = false;
+    if (state.view === 'calls') renderCurrentView(true);
+  }
+}
+
+async function loadCallDetail(callId) {
+  const calls = state.calls;
+  if (!callId) return;
+  if (calls.selectedId === callId) {
+    calls.selectedId = null; calls.detail = null; calls.detailError = null;
+    renderCurrentView(true);
+    return;
+  }
+  calls.selectedId = callId;
+  calls.detail = null;
+  calls.detailError = null;
+  calls.detailLoading = true;
+  renderCurrentView(true);
+  try {
+    const res = await fetch('/api/me/calls/' + encodeURIComponent(callId), { credentials: 'same-origin', cache: 'no-store' });
+    const payload = await res.json().catch(function () { return null; });
+    if (!res.ok || !payload || !payload.ok) throw new Error((payload && (payload.message || payload.error)) || ('HTTP ' + res.status));
+    if (state.calls.selectedId === callId) state.calls.detail = (payload.data && payload.data.call) || null;
+  } catch (e) {
+    if (state.calls.selectedId === callId) state.calls.detailError = t('calls.detailFailed');
+  } finally {
+    if (state.calls.selectedId === callId) state.calls.detailLoading = false;
+    if (state.view === 'calls') renderCurrentView(true);
+  }
+}
+
+function renderCallDetail(item) {
+  const calls = state.calls;
+  if (calls.detailLoading) return '<div class="call-detail"><div class="call-detail-note">' + esc(t('common.loading')) + '</div></div>';
+  if (calls.detailError) return '<div class="call-detail"><div class="call-detail-note">' + esc(calls.detailError) + '</div></div>';
+  const d = calls.detail;
+  if (!d || d.call_id !== item.call_id) return '<div class="call-detail"><div class="call-detail-note">' + esc(t('common.loading')) + '</div></div>';
+  const args = prettyValue(d.argumentsPreview || '');
+  const resultText = d.result != null ? prettyValue(d.result) : '';
+  const events = Array.isArray(d.events) ? d.events : [];
+  const eventsHtml = events.length ? events.map(function (ev) {
+    return '<div class="call-event"><span class="call-event-seq mono">#' + esc(ev.seq) + '</span><span class="call-event-type mono">' + esc(ev.type || '') + '</span><span class="call-event-time">' + esc(formatDate(ev.serverTime)) + '</span></div>';
+  }).join('') : '';
+  const copyBtn = '<button class="copy-btn" type="button" data-copy="' + esc(d.call_id || '') + '" title="' + esc(t('common.copy')) + '" aria-label="' + esc(t('common.copy')) + '">' + ICON.copy + '</button>';
+  return '<div class="call-detail">' +
+    '<div class="call-detail-grid">' +
+      '<div class="call-kv"><span class="call-k">' + esc(t('calls.callId')) + '</span><span class="call-v mono">' + esc(d.call_id || '—') + copyBtn + '</span></div>' +
+      (d.workspaceId ? '<div class="call-kv"><span class="call-k">' + esc(t('calls.workspace')) + '</span><span class="call-v mono">' + esc(shortId(d.workspaceId)) + '</span></div>' : '') +
+      (d.requestId ? '<div class="call-kv"><span class="call-k">Request ID</span><span class="call-v mono">' + esc(shortId(d.requestId)) + '</span></div>' : '') +
+    '</div>' +
+    '<div class="call-section"><div class="call-section-title">' + esc(t('calls.args')) + '</div><pre class="call-pre mono">' + esc(args || t('calls.noArgs')) + '</pre></div>' +
+    '<div class="call-section"><div class="call-section-title">' + esc(t('calls.result')) + '</div><pre class="call-pre mono">' + esc(resultText || t('calls.noResult')) + '</pre></div>' +
+    (eventsHtml ? '<div class="call-section"><div class="call-section-title">' + esc(t('calls.events')) + '</div><div class="call-events">' + eventsHtml + '</div></div>' : '') +
+  '</div>';
+}
+
+function renderCalls() {
+  const calls = state.calls;
+  const header = '<div class="calls-toolbar stagger" style="--i:0">' +
+    '<span class="chip">' + ICON.history + '<span>' + esc(t('calls.countChip', { count: calls.items.length })) + '</span></span>' +
+    '<span class="calls-hint">' + esc(t('calls.hint')) + '</span>' +
+    '<button class="icon-btn calls-refresh" id="calls-refresh" type="button" title="' + esc(t('common.refresh')) + '" aria-label="' + esc(t('common.refresh')) + '">' + ICON.refresh + '</button>' +
+  '</div>';
+  if ((calls.loading || !calls.loaded) && !calls.items.length) {
+    return header + skeletonCards(3);
+  }
+  if (calls.error && !calls.items.length) {
+    return header + errorBox(calls.error) + '<button class="btn-secondary calls-retry" id="calls-retry" type="button">' + esc(t('common.retry')) + '</button>';
+  }
+  if (!calls.items.length) {
+    return header + emptyState(t('calls.emptyTitle'), t('calls.emptyHint'));
+  }
+  const loc = currentLocale();
+  const rows = calls.items.map(function (item, idx) {
+    const info = callStateInfo(item.state);
+    const tool = item.tool || '';
+    const title = toolTitle(tool, loc, tool || t('calls.unknownTool'));
+    const open = calls.selectedId === item.call_id;
+    const dur = item.durationMs != null ? Math.round(Number(item.durationMs)) + ' ms' : '';
+    const argsPreview = item.argumentsPreview || '';
+    return '<article class="card call-card stagger' + (open ? ' open' : '') + '" style="--i:' + Math.min(idx, 10) + '">' +
+      '<button class="call-row" type="button" data-call-id="' + esc(item.call_id || '') + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+        '<span class="badge ' + info.cls + ' call-state">' + esc(info.label) + '</span>' +
+        '<span class="call-main"><span class="call-tool">' + esc(title) + '</span><span class="call-tool-name mono">' + esc(tool || '—') + '</span></span>' +
+        '<span class="call-meta">' +
+          (dur ? '<span class="call-dur mono">' + esc(dur) + '</span>' : '') +
+          '<span class="call-time">' + esc(formatRelative(item.createdAt || item.updatedAt)) + '</span>' +
+          '<span class="call-chev">' + ICON.chevronRight + '</span>' +
+        '</span>' +
+      '</button>' +
+      (argsPreview ? '<div class="call-args-line mono" title="' + esc(argsPreview) + '">' + esc(argsPreview) + '</div>' : '') +
+      (open ? renderCallDetail(item) : '') +
+    '</article>';
+  }).join('');
+  return header + '<div class="call-list">' + rows + '</div>' +
+    (calls.error ? '<div class="calls-inline-error">' + esc(calls.error) + '</div>' : '') +
+    (calls.hasMore ? '<button class="btn-secondary calls-more" id="calls-more" type="button">' + esc(t('preview.loadMore')) + '</button>' : '');
+}
+
+function bindCalls() {
+  const refresh = document.getElementById('calls-refresh');
+  if (refresh) refresh.addEventListener('click', function () { loadCalls(true); });
+  const retry = document.getElementById('calls-retry');
+  if (retry) retry.addEventListener('click', function () { loadCalls(true); });
+  const more = document.getElementById('calls-more');
+  if (more) more.addEventListener('click', function () { loadMoreCalls(); });
+  app.querySelectorAll('.call-row').forEach(function (row) {
+    row.addEventListener('click', function () { loadCallDetail(row.getAttribute('data-call-id') || ''); });
+  });
 }
 
 async function refreshAll() {
@@ -1943,6 +2196,20 @@ app.addEventListener('click', function (e) {
   if (langEl) {
     e.preventDefault();
     applyLocale(langEl.getAttribute('data-lang'));
+    return;
+  }
+  const toggleEl = e.target.closest('[data-lang-menu-toggle]');
+  if (toggleEl) {
+    e.preventDefault();
+    e.stopPropagation();
+    const menuId = toggleEl.getAttribute('data-lang-menu-toggle');
+    const menu = document.getElementById(menuId);
+    if (!menu) return;
+    const open = menu.hidden;
+    closeLangMenusExcept(menu);
+    if (open) renderLangMenuIn(menu);
+    menu.hidden = !open;
+    toggleEl.setAttribute('aria-expanded', open ? 'true' : 'false');
     return;
   }
   const copyEl = e.target.closest('[data-copy]');
@@ -1970,8 +2237,8 @@ app.addEventListener('click', function (e) {
 });
 
 document.addEventListener('click', function (e) {
-  const menu = document.getElementById('lang-menu');
-  if (menu && !menu.hidden && !e.target.closest('.lang-wrap')) closeLangMenu();
+  if (e.target.closest('.lang-menu') || e.target.closest('[data-lang-menu-toggle]')) return;
+  closeLangMenu();
 });
 
 document.addEventListener('keydown', function (e) {
@@ -1995,8 +2262,9 @@ async function boot() {
   const welcome = params.get('welcome');
   const loginError = params.get('login_error');
   const langParam = params.get('lang');
-  if (langParam && (langParam === 'zh-CN' || langParam === 'en-US')) {
-    i18n.setLocale(langParam);
+  const langMatched = langParam ? matchLocaleTag(langParam) : '';
+  if (langMatched) {
+    i18n.setLocale(langMatched);
     document.documentElement.lang = currentLocale();
     try { window.localStorage.setItem('meadeo_locale', currentLocale()); } catch (e) {}
     fetch('/api/locale', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ locale: currentLocale() }) }).catch(function () {});

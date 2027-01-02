@@ -134,6 +134,8 @@ tests/              Python 测试
 | OAuth 授权、issuer 与 server 部署 | [docs/M3-oauth.md](docs/M3-oauth.md) |
 | Mac 设备配对、工作区与撤权 | [docs/M4-agent.md](docs/M4-agent.md) |
 | 网页客户端（在线 / 本机） | [docs/local-client.md](docs/local-client.md) |
+| 工具架构与扩展新工具 | [docs/tools-architecture.md](docs/tools-architecture.md) |
+| 管理后台、流量统计与 MCP 执行日志 | [docs/admin-and-telemetry.md](docs/admin-and-telemetry.md) |
 | Windows 设备接入（原生 / WSL2） | [docs/windows-device.md](docs/windows-device.md) |
 | 安全边界 | [SECURITY.md](SECURITY.md) |
 

@@ -54,7 +54,8 @@ MEADEO_CLIENT_HOME=/home/ubuntu/.local/share/meadeo-prod/roles/client
 - **设备**：设备在线状态、epoch、设备 ID 复制、事件上报能力。
 - **工作区**：工作区路径、权限、root 确认状态、更新时间；每张卡片提供「浏览文件」直接进入该工作区的文件根目录。
 - **文件**：顶部显示当前已授权工作区的名称与绝对路径（明确标识「已授权工作区」，不再显示含义模糊的“根目录”），多工作区时可通过下拉框切换并跳到对应工作区根目录；面包屑根节点显示工作区名称。列表支持 `list_directory` 浏览，`read_file` 分段预览文本文件（行号、自动换行、放大/还原预览、Esc 还原、进度条与按需加载更多、≤ 256 KB 可一键全部加载、单文件上限 1 MB、复制已加载内容）。
-- **工具**：列出当前账号可用的 MCP 工具并支持名称/描述搜索。
+- **工具**：列出当前账号可用的 MCP 工具并支持名称/描述搜索；工具名称与描述由 `client/public/tool-i18n.mjs` 按当前界面语言本地化（中/英/俄/哈四语言），每个参数也带服务端下发的英文 JSON Schema 描述。
+- **调用**：展示当前账号的 MCP 工具调用日志（时间、本地化工具名、状态、耗时、脱敏参数预览），点击任意记录展开调用 ID、工作区、请求 ID、参数、结果与事件时间线；数据来自服务端 `GET /api/v1/me/calls`，仅返回本人可见的调用且结果按权限投影脱敏。
 - **账户**：账号资料、issuer / MCP 端点、Client ID、scope 与令牌到期时间。
 
 ## 前端版本、更新日志与新版本感知
@@ -124,14 +125,15 @@ Environment=MEADEO_CLIENT_CANARY_DIR=/home/ubuntu/.local/share/meadeo-prod/clien
 
 ### 多语言（i18n）
 
-- **标准运行时与词典**：`client/public/i18n.mjs`（零依赖纯函数模块，服务端与浏览器共用）+ `client/public/locales/zh-CN.mjs`、`client/public/locales/en-US.mjs`。遵循 BCP 47 语言标签、RFC 9110 `Accept-Language` 权重（q 值）协商；复数、数字、日期分别使用原生 ECMA-402 `Intl.PluralRules`、`Intl.NumberFormat`、`Intl.DateTimeFormat`；消息支持 ICU MessageFormat 语法的 `{name}` 插值和 `{count, plural, one {...} other {...}}`；缺失词条自动回退到另一语言。
-- **语言识别优先级**：`?lang=zh-CN|en-US` URL 参数（进入后自动写入偏好并清理参数） > 本机 `localStorage.meadeo_locale` > Cookie `meadeo_locale`（服务端据此输出 `<html lang>` 和 `<meta name="meadeo-locale">`） > `Accept-Language` / `navigator.language`（中文系映射 `zh-CN`，其余映射 `en-US`）。
+- **标准运行时与词典**：`client/public/i18n.mjs`（零依赖纯函数模块，服务端与浏览器共用）+ 四套词典 `client/public/locales/zh-CN.mjs`、`en-US.mjs`、`ru-RU.mjs`、`kk-KZ.mjs`。遵循 BCP 47 语言标签、RFC 9110 `Accept-Language` 权重（q 值）协商；复数、数字、日期分别使用原生 ECMA-402 `Intl.PluralRules`、`Intl.NumberFormat`、`Intl.DateTimeFormat`；消息支持 ICU MessageFormat 语法的 `{name}` 插值和 `{count, plural, ...}`；缺失词条自动回退到另一语言。
+- **语言识别优先级**：`?lang=zh-CN|en-US|ru-RU|kk-KZ`（也接受 `ru` / `kk` 等短标签）URL 参数（进入后自动写入偏好并清理参数） > 本机 `localStorage.meadeo_locale` > Cookie `meadeo_locale`（服务端据此输出 `<html lang>` 和 `<meta name="meadeo-locale">`） > `Accept-Language` / `navigator.language`（`zh*`→`zh-CN`，`en*`→`en-US`，`ru*`→`ru-RU`，`kk*`→`kk-KZ`，其他语言回退英文）。
 - **切换入口与体验**：
-  - 登录后顶部栏的地球图标下拉菜单（所有页面与移动端可用）；
-  - 登录页右上角的「English / 简体中文」切换胶囊。
+  - 登录后顶部栏的地球图标下拉菜单（所有页面与移动端可用，列出 简体中文 / English / Русский / Қазақша）；
+  - 登录页右上角的语言下拉胶囊（同一四语言菜单）。
   - 切换语言**不刷新页面**，即时原位更新导航、标题、卡片、按钮、版本弹窗与 `document.title`；同时写入 `localStorage` 并调用 `POST /api/locale` 保存 Cookie（下次打开或 SSR 首屏直接命中所选语言）。
 - **文件预览与工作区兜底文案**：`preview-core.mjs`、`workspace-core.mjs` 支持可选语言参数（默认仍为中文以保持原接口兼容）。
-- **双语更新日志**：`version.json` 的 `notes` 项支持 `{ "type": "feat", "text": "中文说明", "en": "English note" }`；界面为英文且存在 `en` 时展示英文说明，否则展示 `text`。
+- **多语更新日志**：`version.json` 的 `notes` 项支持 `{ "type": "feat", "text": "中文说明", "en": "English note", "ru": "…", "kk": "…" }`；界面为 `ru-RU` / `kk-KZ` 时优先展示对应语种否则回退 `en` / `text`。
+- **工具描述本地化**：`client/public/tool-i18n.mjs` 为 25 个内置 MCP 工具提供四语言标题与描述；工具搜索同时匹配协议名与本地化描述，未知/第三方工具回退服务端英文 `description`。
 
 ### 全局自托管字体（Inter + JetBrains Mono）
 

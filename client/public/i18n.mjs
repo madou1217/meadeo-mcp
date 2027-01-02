@@ -3,22 +3,28 @@
 // ECMA-402 Intl.PluralRules / Intl.NumberFormat / Intl.DateTimeFormat,
 // and ICU MessageFormat-style placeholders and plurals.
 
-export const SUPPORTED_LOCALES = ['zh-CN', 'en-US'];
+export const SUPPORTED_LOCALES = ['zh-CN', 'en-US', 'ru-RU', 'kk-KZ'];
 export const DEFAULT_LOCALE = 'zh-CN';
 
 export function isSupportedLocale(locale) {
   return SUPPORTED_LOCALES.indexOf(locale) !== -1;
 }
 
-function matchTag(tag) {
+export function matchLocaleTag(tag) {
   const t = String(tag || '').trim().toLowerCase();
   if (!t) return null;
   if (t === 'zh' || t.indexOf('zh-') === 0) return 'zh-CN';
   if (t === 'en' || t.indexOf('en-') === 0) return 'en-US';
+  if (t === 'ru' || t.indexOf('ru-') === 0) return 'ru-RU';
+  if (t === 'kk' || t.indexOf('kk-') === 0) return 'kk-KZ';
   for (let i = 0; i < SUPPORTED_LOCALES.length; i++) {
     if (SUPPORTED_LOCALES[i].toLowerCase() === t) return SUPPORTED_LOCALES[i];
   }
   return null;
+}
+
+function matchTag(tag) {
+  return matchLocaleTag(tag);
 }
 
 export function negotiateLocale(input, fallback) {
