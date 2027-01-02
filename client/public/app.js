@@ -610,7 +610,8 @@ function renderVersionModalContent(modal) {
   if (!modal) return;
   const cur = runningFrontend();
   const latest = frontendState.latest || cur;
-  const ch = (cur && cur.channel) || loadedChannel();
+  const cm = frontendState.canaryMeta || {};
+  const ch = cm.channel || (cur && cur.channel) || loadedChannel();
   const hasUpdate = frontendHasUpdate();
   let releases = [];
   if (latest && Array.isArray(latest.releases) && latest.releases.length) {
@@ -643,7 +644,6 @@ function renderVersionModalContent(modal) {
     ? '<button type="button" class="btn-secondary cl-btn" id="cl-later">稍后</button><button type="button" class="cl-primary-btn cl-btn" id="cl-update">立即更新到 ' + esc(latest.label) + '</button>'
     : '<button type="button" class="btn-secondary cl-btn" id="cl-check">检查更新</button><button type="button" class="cl-primary-btn cl-btn" id="cl-done">完成</button>';
 
-  const cm = frontendState.canaryMeta || {};
   const manualTag = cm.override && cm.override !== 'auto' ? '<span class="cl-channel-manual">手动</span>' : '';
   let chAction = '';
   if (ch === 'canary') {
