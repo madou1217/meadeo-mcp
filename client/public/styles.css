@@ -99,7 +99,7 @@ a{color:inherit}
 .icon-btn:active{transform:scale(.94)}
 .icon-btn.spinning svg{animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+.card{position:relative;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
   box-shadow:var(--shadow-card);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);
   transition:transform .3s var(--ease),box-shadow .35s var(--ease),border-color .25s}
 .card.hover:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);border-color:var(--line-strong)}
@@ -267,7 +267,7 @@ a{color:inherit}
 .os-icon.os-linux{color:#d97706}
 .device-name-mini{font-size:11.5px;font-weight:650;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:132px;min-width:0}
 .device-name{font-size:14.5px;font-weight:720;letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.device-sub{font-size:11.5px;color:var(--faint);margin-top:1px}
+.device-sub{font-size:11.5px;color:var(--faint);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .device-head .badge{margin-left:auto;flex:none}
 .device-rows{display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
 .device-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted)}
@@ -506,7 +506,8 @@ a{color:inherit}
   .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .stat-card{padding:14px}
   .stat-value{font-size:23px}
-  .card-grid,.tools-grid{grid-template-columns:1fr}
+  .card-grid,.tools-grid{grid-template-columns:minmax(0,1fr)}
+  .device-card{min-width:0}
   .login-screen{padding:28px 20px}
   .login-title{font-size:34px}
   .btn-login{max-width:none}
@@ -530,5 +531,11 @@ a{color:inherit}
   .preview-stats{margin-left:0;width:100%}
   .preview-footrow{align-items:flex-start;flex-direction:column}
   .preview-footbtns{margin-left:0;width:100%;justify-content:flex-end}
+}
+@media(max-width:360px){
+  .sidebar{gap:4px;padding-left:6px;padding-right:6px}
+  .nav{gap:0;min-width:0}
+  .nav-item{padding:7px 2px;gap:2px;font-size:10px}
+  .nav-item svg{width:16px;height:16px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}

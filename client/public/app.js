@@ -738,10 +738,11 @@ function deviceCard(d, i, base) {
   const osKind = deviceOsKind(d.os, d.osId);
   const osTitle = deviceOsTitle(d);
   const osSub = deviceOsSub(d);
+  const subText = osSub + ' · epoch ' + (d.epoch == null ? '—' : d.epoch);
   return '<article class="card hover device-card stagger" style="--i:' + (base + i) + '" data-device-id="' + esc(id) + '">' +
     '<div class="device-head">' +
       '<span class="' + deviceIconClass(d) + '"' + (osTitle ? ' title="' + esc(osTitle) + '" aria-label="' + esc(osTitle) + '"' : '') + '>' + osIconSvg(osKind, d.osId) + '</span>' +
-      '<div style="min-width:0"><div class="device-name">' + esc(d.name || '未命名设备') + '</div><div class="device-sub">' + esc(osSub) + ' · epoch ' + esc(d.epoch == null ? '—' : d.epoch) + '</div></div>' +
+      '<div style="min-width:0"><div class="device-name" title="' + esc(d.name || '未命名设备') + '">' + esc(d.name || '未命名设备') + '</div><div class="device-sub" title="' + esc(subText) + '">' + esc(subText) + '</div></div>' +
       '<span class="badge ' + (online ? 'badge-green' : 'badge-gray') + '"><span class="dot ' + (online ? 'online' : 'offline') + '"></span>' + (online ? '在线' : '离线') + '</span>' +
     '</div>' +
     '<div class="device-rows">' +
