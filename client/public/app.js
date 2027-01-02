@@ -351,7 +351,144 @@ async function callTool(name, args) {
   return data;
 }
 
+let eventSource = null;
+let eventRetryTimer = null;
+let focusRefreshAt = 0;
+const arrivals = { devices: new Set(), workspaces: new Set(), timer: 0 };
+
+function stopEvents() {
+  if (eventRetryTimer) { clearTimeout(eventRetryTimer); eventRetryTimer = 0; }
+  if (eventSource) { try { eventSource.close(); } catch (e) {} eventSource = null; }
+}
+
+function applyArrivedClasses() {
+  if (!arrivals.devices.size && !arrivals.workspaces.size) return;
+  const viewEl = document.getElementById('view');
+  if (!viewEl) return;
+  viewEl.querySelectorAll('.device-card').forEach(function (card) {
+    if (arrivals.devices.has(card.getAttribute('data-device-id'))) card.classList.add('card-arrived');
+  });
+  viewEl.querySelectorAll('.workspace-card').forEach(function (card) {
+    if (arrivals.workspaces.has(card.getAttribute('data-workspace-id'))) card.classList.add('card-arrived');
+  });
+}
+
+function highlightArrivals(newDevices, newWorkspaces) {
+  newDevices.forEach(function (d) { if (d && d.deviceId) arrivals.devices.add(d.deviceId); });
+  newWorkspaces.forEach(function (w) { if (w && w.workspaceId) arrivals.workspaces.add(w.workspaceId); });
+  applyArrivedClasses();
+  if (arrivals.timer) clearTimeout(arrivals.timer);
+  arrivals.timer = setTimeout(function () {
+    arrivals.devices.clear();
+    arrivals.workspaces.clear();
+    arrivals.timer = 0;
+    const viewEl = document.getElementById('view');
+    if (viewEl) viewEl.querySelectorAll('.card-arrived').forEach(function (el) { el.classList.remove('card-arrived'); });
+  }, 2800);
+}
+
+function deviceBaseFingerprint(list) {
+  return JSON.stringify((list || []).map(function (d) {
+    return { deviceId: d.deviceId, name: d.name, status: d.status, epoch: d.epoch, agentEventTime: d.agentEventTime };
+  }));
+}
+
+function applyLiveSnapshot(snapshot) {
+  if (!snapshot || !state.session || !state.session.authenticated) return;
+  if (state.loading.devices && state.loading.workspaces && state.loading.tools && !state.devices.length && !state.workspaces.length) return;
+  const nextDevices = Array.isArray(snapshot.devices) ? snapshot.devices : [];
+  const nextWorkspaces = Array.isArray(snapshot.workspaces) ? snapshot.workspaces : [];
+  if (deviceBaseFingerprint(state.devices) === deviceBaseFingerprint(nextDevices) &&
+      JSON.stringify(state.workspaces || []) === JSON.stringify(nextWorkspaces)) return;
+  const previousDevices = state.devices || [];
+  const previousWorkspaces = state.workspaces || [];
+  const priorById = {};
+  previousDevices.forEach(function (d) { if (d && d.deviceId) priorById[d.deviceId] = d; });
+  const prevDeviceIds = new Set(previousDevices.map(function (d) { return d && d.deviceId; }));
+  const prevWorkspaceIds = new Set(previousWorkspaces.map(function (w) { return w && w.workspaceId; }));
+  const cache = loadDeviceOsCache();
+  state.devices = nextDevices.map(function (item) {
+    const prior = priorById[item.deviceId];
+    let merged = applyDeviceOsCache(Object.assign({}, item), cache[item.deviceId]);
+    if (prior && prior.os) {
+      merged.os = prior.os;
+      merged.osVersion = prior.osVersion;
+      merged.osId = prior.osId;
+      merged.osEnvironment = prior.osEnvironment;
+      merged._osDone = prior._osDone;
+    }
+    return merged;
+  });
+  state.workspaces = nextWorkspaces;
+  const newDevices = nextDevices.filter(function (d) { return d && d.deviceId && !prevDeviceIds.has(d.deviceId); });
+  const newWorkspaces = nextWorkspaces.filter(function (w) { return w && w.workspaceId && !prevWorkspaceIds.has(w.workspaceId); });
+  const selectedBefore = state.selectedWorkspaceId;
+  syncWorkspaceSelection();
+  const selectionChanged = state.selectedWorkspaceId !== selectedBefore;
+  renderCurrentView(true);
+  highlightArrivals(newDevices, newWorkspaces);
+  if (state.devices.some(function (d) { return d && d.deviceId && d.status === 'online' && !d._osDone; })) hydrateDeviceOs();
+  if (state.view === 'files') {
+    const ws = currentWorkspace();
+    if (ws && (selectionChanged || (!state.files.loaded && !state.files.loading))) openDir('.');
+  }
+  if (newDevices.length) {
+    const first = newDevices[0];
+    toast('新设备已上线：' + (first.name || '未命名设备') + (newDevices.length > 1 ? ' 等 ' + newDevices.length + ' 台' : ''), 'success');
+  }
+  if (newWorkspaces.length) {
+    const first = newWorkspaces[0];
+    toast('新工作区已授权：' + workspaceLabel(first) + (newWorkspaces.length > 1 ? ' 等 ' + newWorkspaces.length + ' 个' : ''), 'success');
+  }
+}
+
+function connectEvents() {
+  stopEvents();
+  if (!window.EventSource || !state.session || !state.session.authenticated) return;
+  const source = new EventSource('/api/events');
+  eventSource = source;
+  source.addEventListener('update', function (ev) {
+    let data = null;
+    try { data = JSON.parse(ev.data); } catch (e) { return; }
+    applyLiveSnapshot(data);
+  });
+  source.addEventListener('expired', async function () {
+    if (eventSource === source) stopEvents();
+    try {
+      const res = await fetch('/api/session');
+      const session = await res.json();
+      if (!session.authenticated) {
+        state.session = session;
+        renderLogin();
+        toast('登录已过期，请重新登录', 'error');
+      } else {
+        connectEvents();
+      }
+    } catch (e) {}
+  });
+  source.onerror = function () {
+    if (eventSource !== source) return;
+    if (source.readyState === EventSource.CLOSED) {
+      eventSource = null;
+      if (eventRetryTimer) clearTimeout(eventRetryTimer);
+      eventRetryTimer = setTimeout(function () {
+        eventRetryTimer = 0;
+        if (state.session && state.session.authenticated && !eventSource) connectEvents();
+      }, 2500);
+    }
+  };
+}
+
+function silentRefresh() {
+  if (!state.session || !state.session.authenticated || document.visibilityState === 'hidden') return;
+  const now = Date.now();
+  if (now - focusRefreshAt < 1500) return;
+  focusRefreshAt = now;
+  loadData(true, true);
+}
+
 function renderLogin() {
+  stopEvents();
   document.title = '登录 · Meadeo Remote';
   app.innerHTML = `
   <div class="bg-stage" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
@@ -491,29 +628,31 @@ function switchView(view, initial) {
   if (view === 'files' && !state.files.loaded && currentWorkspace()) openDir('.');
 }
 
-function renderCurrentView() {
+function renderCurrentView(silent) {
   const viewEl = document.getElementById('view');
   if (!viewEl) return;
+  viewEl.classList.toggle('live-render', !!silent);
   const map = { overview: renderOverview, devices: renderDevices, workspaces: renderWorkspaces, files: renderFiles, tools: renderTools, account: renderAccount };
   const fn = map[state.view] || renderOverview;
   viewEl.innerHTML = fn();
-  afterRender(state.view);
+  afterRender(state.view, !!silent);
 }
 
-function afterRender(view) {
-  animateCounters();
+function afterRender(view, silent) {
+  applyArrivedClasses();
+  animateCounters(!!silent);
   if (view === 'files') bindFiles();
   if (view === 'tools') bindTools();
   if (view === 'account') bindAccount();
 }
 
-function animateCounters() {
+function animateCounters(instant) {
   const els = app.querySelectorAll('[data-count]');
   if (!els.length) return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   els.forEach(function (el) {
     const target = Number(el.getAttribute('data-count')) || 0;
-    if (reduce) { el.textContent = String(target); return; }
+    if (reduce || instant) { el.textContent = String(target); return; }
     const start = performance.now();
     const dur = 680;
     function tick(now) {
@@ -584,7 +723,11 @@ function hydrateDeviceOs() {
   })).then(function () {
     deviceOsPromise = null;
     if (state.session && state.session.authenticated &&
-        (state.view === 'overview' || state.view === 'devices' || state.view === 'workspaces')) renderCurrentView();
+        (state.view === 'overview' || state.view === 'devices' || state.view === 'workspaces')) renderCurrentView(true);
+    if (state.session && state.session.authenticated &&
+        (state.devices || []).some(function (d) { return d && d.deviceId && d.status === 'online' && !d._osDone; })) {
+      return hydrateDeviceOs();
+    }
   });
   return deviceOsPromise;
 }
@@ -595,7 +738,7 @@ function deviceCard(d, i, base) {
   const osKind = deviceOsKind(d.os, d.osId);
   const osTitle = deviceOsTitle(d);
   const osSub = deviceOsSub(d);
-  return '<article class="card hover device-card stagger" style="--i:' + (base + i) + '">' +
+  return '<article class="card hover device-card stagger" style="--i:' + (base + i) + '" data-device-id="' + esc(id) + '">' +
     '<div class="device-head">' +
       '<span class="' + deviceIconClass(d) + '"' + (osTitle ? ' title="' + esc(osTitle) + '" aria-label="' + esc(osTitle) + '"' : '') + '>' + osIconSvg(osKind, d.osId) + '</span>' +
       '<div style="min-width:0"><div class="device-name">' + esc(d.name || '未命名设备') + '</div><div class="device-sub">' + esc(osSub) + ' · epoch ' + esc(d.epoch == null ? '—' : d.epoch) + '</div></div>' +
@@ -620,21 +763,27 @@ function workspaceCard(w, i, base) {
   const osName = deviceOsLabel(osKind);
   const osTitle = (device && deviceOsTitle(device)) || osName || '';
   const deviceTitle = device && device.name ? device.name + (osTitle ? ' · ' + osTitle : '') : osTitle;
+  const label = workspaceLabel(w);
+  const updatedRaw = w.updatedAt || w.registeredAt;
+  const updated = formatRelative(updatedRaw);
+  const updatedTitle = formatDate(updatedRaw);
   const deviceVal = '<span class="' + deviceOsIconClass(device) + '"' + (osTitle ? ' title="' + esc(osTitle) + '" aria-label="' + esc(osTitle) + '"' : ' aria-hidden="true"') + '>' + osIconSvg(osKind, device && device.osId) + '</span>' +
     (device && device.name ? '<span class="device-name-mini" title="' + esc(deviceTitle) + '">' + esc(device.name) + '</span>' : '') +
-    '<span class="mono">' + esc(shortId(w.deviceId)) + '</span>';
-  return '<article class="card hover workspace-card stagger" style="--i:' + (base + i) + '">' +
-    '<div class="ws-label">' + ICON.folder + '<span>' + esc(workspaceLabel(w)) + '</span>' +
-      '<span class="badge ' + (confirmed ? 'badge-green' : 'badge-amber') + '" style="margin-left:auto">' + (confirmed ? '已确认' : esc(w.rootStatus || w.status || '待确认')) + '</span>' +
+    '<span class="mono ws-device-id" title="' + esc(w.deviceId || '') + '">' + esc(shortId(w.deviceId)) + '</span>';
+  return '<article class="card hover workspace-card stagger" style="--i:' + (base + i) + '" data-workspace-id="' + esc(w.workspaceId || '') + '">' +
+    '<div class="ws-label">' +
+      ICON.folder +
+      '<span class="ws-label-text" title="' + esc(label) + '">' + esc(label) + '</span>' +
+      '<span class="badge ' + (confirmed ? 'badge-green' : 'badge-amber') + '">' + (confirmed ? '已确认' : esc(w.rootStatus || w.status || '待确认')) + '</span>' +
     '</div>' +
-    '<div class="ws-path">' + esc(path) + '</div>' +
+    '<div class="ws-path" title="' + esc(path) + '"><span class="ws-path-text">' + esc(path) + '</span></div>' +
     '<div class="ws-meta">' +
-      perms.map(function (p) { return '<span class="perm-chip ' + esc(p) + '">' + esc(p) + '</span>'; }).join('') +
-      (w.workspaceId ? '<span class="chip mono" style="font-size:10.5px">' + esc(shortId(w.workspaceId)) + '</span>' : '') +
+      '<div class="ws-perms">' + perms.map(function (p) { return '<span class="perm-chip ' + esc(p) + '">' + esc(p) + '</span>'; }).join('') + '</div>' +
+      (w.workspaceId ? '<span class="chip mono ws-ws-id" title="' + esc(w.workspaceId) + '">' + esc(shortId(w.workspaceId)) + '</span>' : '') +
     '</div>' +
-    '<div class="device-rows" style="margin-top:12px">' +
-      '<div class="device-row"><span>设备</span><span class="val">' + deviceVal + '</span></div>' +
-      '<div class="device-row"><span>更新时间</span><span class="val">' + formatRelative(w.updatedAt || w.registeredAt) + '</span></div>' +
+    '<div class="device-rows ws-rows">' +
+      '<div class="device-row ws-device-row"><span class="ws-row-label">设备</span><span class="val">' + deviceVal + '</span></div>' +
+      '<div class="device-row ws-updated-row"><span class="ws-row-label">更新时间</span><span class="val ws-time-val" title="' + esc(updatedTitle) + '">' + esc(updated) + '</span></div>' +
     '</div>' +
     '<button class="btn-secondary ws-open-btn" data-open-workspace="' + esc(w.workspaceId || '') + '"' +
       (canBrowse ? '' : ' disabled title="工作区尚未确认或缺少 ID"') +
@@ -1207,12 +1356,13 @@ function openLogoutModal() {
     } catch (e) {}
     close();
     state.session = { authenticated: false };
+    stopEvents();
     renderLogin();
     toast('已退出登录', 'info');
   });
 }
 
-async function loadData(isRefresh) {
+async function loadData(isRefresh, silent) {
   state.loading = { devices: true, workspaces: true, tools: true };
   state.errors = {};
   if (!isRefresh) renderCurrentView();
@@ -1234,10 +1384,10 @@ async function loadData(isRefresh) {
   await Promise.allSettled(tasks);
   if (!state.session || !state.session.authenticated) return;
   const workspace = syncWorkspaceSelection();
-  renderCurrentView();
+  renderCurrentView(!!isRefresh);
   if (!state.errors.devices) hydrateDeviceOs();
   if (state.view === 'files' && workspace && !state.files.loaded && !state.files.loading) openDir('.');
-  if (isRefresh) {
+  if (isRefresh && !silent) {
     const err = state.errors.devices || state.errors.workspaces || state.errors.tools;
     if (err) toast('刷新失败：' + err, 'error');
     else toast('数据已刷新', 'success');
@@ -1279,6 +1429,10 @@ document.addEventListener('keydown', function (e) {
 });
 
 window.addEventListener('resize', updateNavIndicator);
+window.addEventListener('focus', silentRefresh);
+document.addEventListener('visibilitychange', function () {
+  if (document.visibilityState === 'visible') silentRefresh();
+});
 
 async function boot() {
   const params = new URLSearchParams(location.search);
@@ -1293,7 +1447,7 @@ async function boot() {
   }
   if (state.session && state.session.authenticated) {
     renderShell();
-    loadData(false);
+    loadData(false).then(function () { if (state.session && state.session.authenticated) connectEvents(); });
     if (welcome) setTimeout(function () { toast('登录成功，欢迎回来', 'success'); }, 350);
   } else {
     renderLogin();

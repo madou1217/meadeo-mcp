@@ -24,7 +24,7 @@ def _terminate_tree(pid):
     try:
         subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"],
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                       timeout=2, check=False)
+                       timeout=2, check=False, creationflags=CREATE_NO_WINDOW)
     except (OSError, subprocess.SubprocessError):
         pass
 

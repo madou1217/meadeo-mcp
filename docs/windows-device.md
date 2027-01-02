@@ -39,7 +39,7 @@ powershell -ExecutionPolicy Bypass -File .\setup-native-device.ps1 `
 1. 创建安装目录、工作区，并收紧安装目录 ACL（仅当前用户与 SYSTEM）。
 2. 用 uv/Python 3.13 创建虚拟环境并安装 `meadeo-mcp` wheel。
 3. 首次运行时执行 `meadeo-mcp agent pair`（配对文件用后即删）。
-4. 生成 `run-agent.ps1`，注册登录时运行的计划任务（隐藏窗口，失败自动重启）。
+4. 生成 `run-agent.ps1` 与 `run-agent.vbs`；计划任务通过 `wscript.exe` 隐藏启动 PowerShell 与 agent（`CREATE_NO_WINDOW`，运行期间不弹出终端窗口，失败自动重启）。
 5. 启动计划任务并输出 `DEVICE_ID=...`。
 
 重复运行是幂等的：保留已有设备身份，只更新包、启动脚本和计划任务。

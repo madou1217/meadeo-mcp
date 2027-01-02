@@ -95,9 +95,17 @@ $runnerTemplate = @'
 $ErrorActionPreference = 'Continue'
 $env:PYTHONUTF8 = '1'
 & 'VENV_PYTHON' -m meadeo_mcp --home 'AGENT_HOME' agent run *>> 'LOG_PATH'
+exit $LASTEXITCODE
 '@
 $runnerBody = $runnerTemplate.Replace('VENV_PYTHON', $venvPython).Replace('AGENT_HOME', $agentHome).Replace('LOG_PATH', $logPath)
 [IO.File]::WriteAllText($runner, $runnerBody, [Text.UTF8Encoding]::new($true))
+$vbs = Join-Path $InstallDir 'run-agent.vbs'
+$vbsTemplate = @'
+Set sh = CreateObject("WScript.Shell")
+sh.Run "powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File ""RUNNER_PATH""", 0, True
+'@
+$vbsBody = $vbsTemplate.Replace('RUNNER_PATH', $runner)
+[IO.File]::WriteAllText($vbs, $vbsBody, [Text.Encoding]::Unicode)
 
 try {
   $existing = Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue
@@ -110,8 +118,8 @@ try {
     Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue
   }
   Start-Sleep -Seconds 1
-  $argument = '-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "' + $runner + '"'
-  $action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument $argument -WorkingDirectory $InstallDir
+  $argument = '//B //NoLogo "' + $vbs + '"'
+  $action = New-ScheduledTaskAction -Execute 'wscript.exe' -Argument $argument -WorkingDirectory $InstallDir
   $trigger = New-ScheduledTaskTrigger -AtLogOn -User $userFull
   $principal = New-ScheduledTaskPrincipal -UserId $userFull -LogonType Interactive -RunLevel Limited
   $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero) -RestartCount 999 -RestartInterval (New-TimeSpan -Minutes 1) -MultipleInstances IgnoreNew -Hidden -StartWhenAvailable

@@ -404,6 +404,102 @@ async function mcpRequest(sid, method, params, retry) {
   return reply.result;
 }
 
+const SSE_POLL_MS = 2000;
+const SSE_PING_MS = 15000;
+const watchers = new Map();
+
+function toolPayload(result) {
+  if (!result || typeof result !== 'object') return null;
+  if (result.structuredContent && typeof result.structuredContent === 'object') return result.structuredContent;
+  const first = Array.isArray(result.content) ? result.content[0] : null;
+  if (first && typeof first.text === 'string') {
+    try { return JSON.parse(first.text); } catch {}
+  }
+  return null;
+}
+
+async function consoleSnapshot(sid) {
+  const [devicesReply, workspacesReply] = await Promise.all([
+    mcpRequest(sid, 'tools/call', { name: 'list_devices', arguments: {} }),
+    mcpRequest(sid, 'tools/call', { name: 'list_workspaces', arguments: {} }),
+  ]);
+  const devices = toolPayload(devicesReply) || {};
+  const workspaces = toolPayload(workspacesReply) || {};
+  return {
+    devices: Array.isArray(devices.devices) ? devices.devices : [],
+    workspaces: Array.isArray(workspaces.workspaces) ? workspaces.workspaces : [],
+  };
+}
+
+function sseWrite(res, chunk) {
+  try {
+    if (res.writableEnded || res.destroyed) return false;
+    res.write(chunk);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function stopWatcher(sid) {
+  const watcher = watchers.get(sid);
+  if (!watcher) return;
+  watcher.stopped = true;
+  if (watcher.timer) clearTimeout(watcher.timer);
+  watcher.timer = null;
+  watchers.delete(sid);
+}
+
+function broadcast(watcher, event, data) {
+  const chunk = event === null ? data : ('event: ' + event + '\ndata: ' + JSON.stringify(data) + '\n\n');
+  for (const res of Array.from(watcher.clients)) {
+    if (!sseWrite(res, chunk)) watcher.clients.delete(res);
+  }
+  if (!watcher.clients.size) stopWatcher(watcher.sid);
+}
+
+function startWatcher(sid) {
+  let watcher = watchers.get(sid);
+  if (watcher) return watcher;
+  watcher = { sid, clients: new Set(), timer: null, stopped: false, fingerprint: null, lastPing: Date.now(), busy: false };
+  watchers.set(sid, watcher);
+  const tick = async function () {
+    if (watcher.stopped) return;
+    if (!watcher.clients.size) { stopWatcher(sid); return; }
+    if (!watcher.busy) {
+      watcher.busy = true;
+      try {
+        const snapshot = await consoleSnapshot(sid);
+        if (watcher.stopped) return;
+        const body = JSON.stringify(snapshot);
+        if (body !== watcher.fingerprint) {
+          watcher.fingerprint = body;
+          broadcast(watcher, 'update', snapshot);
+        }
+        if (!watcher.stopped && Date.now() - watcher.lastPing >= SSE_PING_MS) {
+          watcher.lastPing = Date.now();
+          broadcast(watcher, null, ': ping\n\n');
+        }
+      } catch (err) {
+        if (!watcher.stopped && err instanceof HttpError && err.status === 401) {
+          broadcast(watcher, 'expired', {});
+          for (const res of Array.from(watcher.clients)) {
+            try { res.end(); } catch {}
+          }
+          watcher.clients.clear();
+          stopWatcher(sid);
+          return;
+        }
+      } finally {
+        watcher.busy = false;
+      }
+    }
+    if (!watcher.stopped && watcher.clients.size) watcher.timer = setTimeout(tick, SSE_POLL_MS);
+  };
+  watcher.timer = setTimeout(tick, 60);
+  return watcher;
+}
+
 function sendJson(res, status, value) {
   const body = JSON.stringify(value);
   res.writeHead(status, {
@@ -513,6 +609,40 @@ const server = createServer(async function (req, res) {
         createdAt: session.createdAt,
         updatedAt: session.updatedAt,
       });
+    }
+    if (req.method === 'GET' && pathname === '/api/events') {
+      const resolved = await resolveSession(req, res);
+      const headers = {
+        'Content-Type': 'text/event-stream; charset=utf-8',
+        'Cache-Control': 'no-cache, no-transform',
+        'Connection': 'keep-alive',
+        'X-Accel-Buffering': 'no',
+        'X-Content-Type-Options': 'nosniff',
+      };
+      if (!resolved.session) {
+        res.writeHead(200, headers);
+        res.end('event: expired\ndata: {}\n\n');
+        return;
+      }
+      res.writeHead(200, headers);
+      try {
+        if (res.socket) { res.socket.setTimeout(0); res.socket.setNoDelay(true); }
+      } catch {}
+      res.write('retry: 3000\n\n');
+      const watcher = startWatcher(resolved.sid);
+      watcher.clients.add(res);
+      let closed = false;
+      const cleanup = function () {
+        if (closed) return;
+        closed = true;
+        watcher.clients.delete(res);
+        if (!watcher.clients.size) stopWatcher(resolved.sid);
+      };
+      req.on('close', cleanup);
+      req.on('error', cleanup);
+      res.on('close', cleanup);
+      res.on('error', cleanup);
+      return;
     }
     if (req.method === 'GET' && pathname === '/api/login') {
       const target = await beginLogin();
