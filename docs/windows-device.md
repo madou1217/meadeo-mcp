@@ -3,7 +3,7 @@
 Windows 有两种接入方式：
 
 - **原生 Windows（推荐）**：直接在 Windows 上运行设备端，不依赖 WSL。
-- **WSL2**：在 WSL2 Linux 中运行同一设备端，适合需要 Linux 工具链/搜索能力的场景。
+- **WSL2**：在 WSL2 Linux 中运行同一设备端，适合需要 Linux 工具链或 macOS libproc 进程控制的场景。
 
 ## 原生 Windows
 
@@ -74,8 +74,8 @@ Get-Content "$env:USERPROFILE\.local\share\meadeo-device\logs\agent.log" -Tail 4
 
 - 支持：设备配对与在线状态、工作区确认、文件列表/信息/读取（含分页与大文件预览）、写入/追加、`edit_block`、创建目录、移动文件，以及对应的持久化回执与连接 drain。
 - 支持进程会话：`start_process`、`read_process_output`、`interact_with_process`、`list_sessions`、`list_processes`、`kill_process`（通过 `cmd.exe /c` 执行，停止时使用进程树终止）。
+- 支持工作区搜索：`start_search`（文件名/内容、固定字符串/正则、include/exclude、分页游标）、`get_more_search_results`、`list_searches`、`stop_search`；原生 Windows 使用进程内扫描，不依赖 ripgrep。
 - 不支持 PTY（`pty: true` 返回 `pty_unsupported`）；M9 的暂停/恢复/取消控制（依赖 macOS `libproc`）在原生 Windows 上不可用。
-- 搜索工具在原生 Windows 上不可用（返回 `search_unavailable`）；需要搜索请使用 WSL2 方式。
 - 符号链接、目录联接点和其他重解析点会被拒绝，读/写只允许工作区内普通文件。
 
 ## WSL2 方式

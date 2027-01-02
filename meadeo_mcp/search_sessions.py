@@ -517,3 +517,7 @@ class SearchManager:
                 if s.finished is not None:
                     self.release(s)
             return ok and all(s.reason != "search_cleanup_unconfirmed" for s in targets)
+
+
+if os.name == "nt":
+    from .search_sessions_win import SearchManager, ripgrep
