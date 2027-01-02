@@ -21,6 +21,9 @@ const toastStack = document.getElementById('toasts');
 const ICON = {
   grid: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>',
   monitor: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></svg>',
+  osMac: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c0-2.4 1.96-3.56 2.05-3.62-1.12-1.64-2.86-1.86-3.48-1.89-1.48-.15-2.89.87-3.64.87-.75 0-1.91-.85-3.14-.83-1.61.02-3.1.94-3.93 2.38-1.68 2.91-.43 7.2 1.2 9.56.8 1.15 1.75 2.44 3 2.39 1.2-.05 1.66-.78 3.12-.78s1.87.78 3.14.75c1.3-.02 2.12-1.18 2.91-2.34.92-1.34 1.3-2.64 1.32-2.71-.03-.01-2.53-.97-2.55-3.86zM14.1 5.4c.66-.8 1.1-1.9.98-3-.95.04-2.1.63-2.78 1.43-.61.7-1.14 1.82-1 2.89 1.06.08 2.14-.54 2.8-1.32z"/></svg>',
+  osWindows: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.4 10.4 4.4v7.3H3V5.4Zm8.6-1.2L21 3v8.7h-9.4V4.2ZM3 12.8h7.4v7.3L3 19.1v-6.3Zm8.6 0H21V21l-9.4-1.3v-6.9Z"/></svg>',
+  osLinux: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c-2.1 0-3.5 1.8-3.5 4.4 0 1.4.4 2.5.9 3.4-1 .9-1.8 2.4-2.1 4.2-.3 1.7-1 2.6-1.8 3.5-.7.8-.7 1.7-.1 2.2.5.4 1.3.4 2.2.1.8.9 2.6 1.6 4.4 1.6s3.6-.7 4.4-1.6c.9.3 1.7.3 2.2-.1.6-.5.6-1.4-.1-2.2-.8-.9-1.5-1.8-1.8-3.5-.3-1.8-1.1-3.3-2.1-4.2.5-.9.9-2 .9-3.4 0-2.6-1.4-4.4-3.5-4.4Zm-1.4 3.2c.3 0 .5.3.5.7s-.2.7-.5.7-.5-.3-.5-.7.2-.7.5-.7Zm2.8 0c.3 0 .5.3.5.7s-.2.7-.5.7-.5-.3-.5-.7.2-.7.5-.7ZM12 7.2c.7 0 1.4.6 1.4 1.3 0 .4-.6.6-1.4.6s-1.4-.2-1.4-.6c0-.7.7-1.3 1.4-1.3Z"/></svg>',
   folder: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>',
   file: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/></svg>',
   tool: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-5.9 5.9L3.4 17.6a2 2 0 1 0 2.8 2.8l5.4-5.4a4.5 4.5 0 0 0 5.9-5.9l-2.8 2.8-2.2-.6-.6-2.2Z"/></svg>',
@@ -514,14 +517,72 @@ function skeletonCards(n) {
   return html;
 }
 
+function loadDeviceOsCache() {
+  try { return JSON.parse(window.localStorage.getItem('meadeo_device_os') || '{}') || {}; } catch (e) { return {}; }
+}
+function storeDeviceOsValue(id, os) {
+  if (!id || !os) return;
+  try {
+    var cache = loadDeviceOsCache();
+    cache[id] = os;
+    window.localStorage.setItem('meadeo_device_os', JSON.stringify(cache));
+  } catch (e) {}
+}
+function deviceOsKind(os) {
+  var s = String(os || '').toLowerCase();
+  if (!s) return '';
+  if (s.indexOf('mac') >= 0 || s.indexOf('darwin') >= 0 || s.indexOf('osx') >= 0 || s.indexOf('ios') >= 0) return 'mac';
+  if (s.indexOf('win') >= 0) return 'windows';
+  if (s.indexOf('linux') >= 0 || s.indexOf('ubuntu') >= 0 || s.indexOf('wsl') >= 0) return 'linux';
+  return '';
+}
+function deviceOsLabel(kind) {
+  return { mac: 'macOS', windows: 'Windows', linux: 'Linux' }[kind] || '';
+}
+function deviceOsIcon(kind) {
+  if (kind === 'mac') return ICON.osMac;
+  if (kind === 'windows') return ICON.osWindows;
+  if (kind === 'linux') return ICON.osLinux;
+  return ICON.monitor;
+}
+function findDevice(deviceId) {
+  return (state.devices || []).filter(function (d) { return d && d.deviceId === deviceId; })[0] || null;
+}
+let deviceOsPromise = null;
+function hydrateDeviceOs() {
+  if (deviceOsPromise) return deviceOsPromise;
+  var pending = (state.devices || []).filter(function (d) {
+    return d && d.deviceId && d.status === 'online' && !d._osDone;
+  });
+  if (!pending.length) return Promise.resolve();
+  pending.forEach(function (d) { d._osLoading = true; });
+  deviceOsPromise = Promise.all(pending.map(function (d) {
+    return callTool('get_device_info', { deviceId: d.deviceId }).then(function (info) {
+      if (info && info.os) {
+        d.os = info.os;
+        storeDeviceOsValue(d.deviceId, info.os);
+      }
+    }).catch(function () {}).then(function () {
+      d._osDone = true;
+      d._osLoading = false;
+    });
+  })).then(function () {
+    deviceOsPromise = null;
+    if (state.session && state.session.authenticated &&
+        (state.view === 'overview' || state.view === 'devices' || state.view === 'workspaces')) renderCurrentView();
+  });
+  return deviceOsPromise;
+}
 function deviceCard(d, i, base) {
   base = base || 0;
   const online = d.status === 'online';
   const id = d.deviceId || '';
+  const osKind = deviceOsKind(d.os);
+  const osName = deviceOsLabel(osKind);
   return '<article class="card hover device-card stagger" style="--i:' + (base + i) + '">' +
     '<div class="device-head">' +
-      '<span class="device-icon">' + ICON.monitor + '</span>' +
-      '<div style="min-width:0"><div class="device-name">' + esc(d.name || '未命名设备') + '</div><div class="device-sub">Device · epoch ' + esc(d.epoch == null ? '—' : d.epoch) + '</div></div>' +
+      '<span class="device-icon' + (osKind ? ' os-' + osKind : '') + '"' + (osName ? ' title="' + esc(osName) + '" aria-label="' + esc(osName) + '"' : '') + '>' + deviceOsIcon(osKind) + '</span>' +
+      '<div style="min-width:0"><div class="device-name">' + esc(d.name || '未命名设备') + '</div><div class="device-sub">' + esc(osName || 'Device') + ' · epoch ' + esc(d.epoch == null ? '—' : d.epoch) + '</div></div>' +
       '<span class="badge ' + (online ? 'badge-green' : 'badge-gray') + '"><span class="dot ' + (online ? 'online' : 'offline') + '"></span>' + (online ? '在线' : '离线') + '</span>' +
     '</div>' +
     '<div class="device-rows">' +
@@ -538,6 +599,12 @@ function workspaceCard(w, i, base) {
   const path = workspacePath(w) || '—';
   const confirmed = w.rootStatus === 'confirmed';
   const canBrowse = confirmed && !!w.workspaceId;
+  const device = findDevice(w.deviceId);
+  const osKind = deviceOsKind(device && device.os);
+  const osName = deviceOsLabel(osKind);
+  const deviceVal = '<span class="os-icon' + (osKind ? ' os-' + osKind : '') + '"' + (osName ? ' title="' + esc(osName) + '" aria-label="' + esc(osName) + '"' : ' aria-hidden="true"') + '>' + deviceOsIcon(osKind) + '</span>' +
+    (device && device.name ? '<span class="device-name-mini" title="' + esc(device.name) + '">' + esc(device.name) + '</span>' : '') +
+    '<span class="mono">' + esc(shortId(w.deviceId)) + '</span>';
   return '<article class="card hover workspace-card stagger" style="--i:' + (base + i) + '">' +
     '<div class="ws-label">' + ICON.folder + '<span>' + esc(workspaceLabel(w)) + '</span>' +
       '<span class="badge ' + (confirmed ? 'badge-green' : 'badge-amber') + '" style="margin-left:auto">' + (confirmed ? '已确认' : esc(w.rootStatus || w.status || '待确认')) + '</span>' +
@@ -548,7 +615,7 @@ function workspaceCard(w, i, base) {
       (w.workspaceId ? '<span class="chip mono" style="font-size:10.5px">' + esc(shortId(w.workspaceId)) + '</span>' : '') +
     '</div>' +
     '<div class="device-rows" style="margin-top:12px">' +
-      '<div class="device-row"><span>设备</span><span class="val"><span class="mono">' + esc(shortId(w.deviceId)) + '</span></span></div>' +
+      '<div class="device-row"><span>设备</span><span class="val">' + deviceVal + '</span></div>' +
       '<div class="device-row"><span>更新时间</span><span class="val">' + formatRelative(w.updatedAt || w.registeredAt) + '</span></div>' +
     '</div>' +
     '<button class="btn-secondary ws-open-btn" data-open-workspace="' + esc(w.workspaceId || '') + '"' +
@@ -1133,7 +1200,13 @@ async function loadData(isRefresh) {
   if (!isRefresh) renderCurrentView();
   const tasks = [
     callTool('list_devices').then(function (d) {
-      state.devices = d && Array.isArray(d.devices) ? d.devices : [];
+      var cache = loadDeviceOsCache();
+      var list = d && Array.isArray(d.devices) ? d.devices : [];
+      state.devices = list.map(function (item) {
+        var device = Object.assign({}, item);
+        if (!device.os && cache[device.deviceId]) device.os = cache[device.deviceId];
+        return device;
+      });
     }).catch(function (e) { state.errors.devices = e.message; }).finally(function () { state.loading.devices = false; }),
     callTool('list_workspaces').then(function (d) {
       state.workspaces = d && Array.isArray(d.workspaces) ? d.workspaces : [];
@@ -1146,6 +1219,7 @@ async function loadData(isRefresh) {
   if (!state.session || !state.session.authenticated) return;
   const workspace = syncWorkspaceSelection();
   renderCurrentView();
+  if (!state.errors.devices) hydrateDeviceOs();
   if (state.view === 'files' && workspace && !state.files.loaded && !state.files.loading) openDir('.');
   if (isRefresh) {
     const err = state.errors.devices || state.errors.workspaces || state.errors.tools;

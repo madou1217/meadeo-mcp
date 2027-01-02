@@ -84,7 +84,16 @@ def identity(home):
 
 
 def device_info():
-    return {"hostname": socket.gethostname(), "os": platform.system(), "architecture": platform.machine(),
+    system = platform.system()
+    if system == "Linux":
+        try:
+            with open("/proc/sys/kernel/osrelease", encoding="utf-8", errors="replace") as release_file:
+                release = release_file.read().lower()
+            if "microsoft" in release or "wsl" in release:
+                system = "Windows"
+        except OSError:
+            pass
+    return {"hostname": socket.gethostname(), "os": system, "architecture": platform.machine(),
             "agentVersion": __version__, "capabilities": [
                 "get_device_info", "list_devices", "list_workspaces",
                 "list_directory", "get_file_info", "read_file", "read_multiple_files",
