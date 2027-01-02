@@ -351,6 +351,12 @@ async function callTool(name, args) {
   return data;
 }
 
+function loadedChannel() {
+  const el = document.querySelector('meta[name="meadeo-channel"]');
+  const val = el ? el.getAttribute('content') : '';
+  return val === 'canary' ? 'canary' : 'stable';
+}
+
 function readMetaFrontend() {
   const el = document.querySelector('meta[name="meadeo-frontend"]');
   return normalizeFrontend(el ? el.getAttribute('content') : '');
@@ -372,7 +378,7 @@ function normalizeFrontend(raw) {
     const plus = full.indexOf('+');
     const version = plus >= 0 ? full.slice(0, plus) : full;
     const build = plus >= 0 ? full.slice(plus + 1) : '';
-    return { version, build, full, label: 'v' + version, releasedAt: '', date: '', releases: [] };
+    return { version, build, full, label: 'v' + version, releasedAt: '', date: '', releases: [], channel: loadedChannel() };
   }
   if (typeof raw !== 'object') return null;
   const full = typeof raw.full === 'string' ? raw.full.trim() : '';
@@ -387,12 +393,15 @@ function normalizeFrontend(raw) {
     releasedAt: raw.releasedAt || '',
     date: raw.date || '',
     releases,
+    channel: raw.channel === 'canary' ? 'canary' : (raw.channel === 'stable' ? 'stable' : loadedChannel()),
   };
 }
 
 const frontendState = {
   current: readMetaFrontend(),
+  activeChannel: loadedChannel(),
   latest: null,
+  canaryMeta: null,
   lastCheckAt: 0,
   dismissedFor: '',
   reloading: false,
@@ -414,8 +423,15 @@ function frontendHasUpdate() {
 function applyFrontendInfo(raw) {
   const info = normalizeFrontend(raw && raw.frontend ? raw.frontend : raw);
   if (!info) return;
+  frontendState.activeChannel = info.channel;
   if (!frontendState.current) frontendState.current = info;
   frontendState.latest = info;
+  renderFrontendVersionUI();
+}
+
+function applyCanaryStatus(meta) {
+  if (!meta || typeof meta !== 'object') return;
+  frontendState.canaryMeta = meta;
   renderFrontendVersionUI();
 }
 
@@ -428,12 +444,20 @@ function renderFrontendVersionUI() {
   document.querySelectorAll('.js-frontend-build').forEach(function (el) { el.textContent = cur && cur.build ? cur.build : ''; });
   document.querySelectorAll('[data-version-copy]').forEach(function (el) { el.setAttribute('data-copy', cur ? cur.full : ''); });
 
+  const ch = (cur && cur.channel) || loadedChannel();
+  const canaryBadge = document.getElementById('sidebar-canary-badge');
+  if (canaryBadge) canaryBadge.hidden = ch !== 'canary';
+  const accChannelBadge = document.getElementById('account-channel-badge');
+  if (accChannelBadge) accChannelBadge.hidden = ch !== 'canary';
   const sideBtn = document.getElementById('sidebar-version');
   if (sideBtn) {
+    const sideBuild = sideBtn.querySelector('.version-chip-build');
+    if (sideBuild) sideBuild.hidden = ch === 'canary';
     sideBtn.classList.toggle('has-update', hasUpdate);
+    const chName = ch === 'canary' ? '灰度通道' : '稳定通道';
     sideBtn.title = hasUpdate
-      ? ('发现新版本 ' + latest.label + '，点击立即更新')
-      : ('前端版本 ' + label + (cur && cur.build ? ' (' + cur.build + ')' : '') + ' · 点击检查更新');
+      ? ('[' + chName + '] 发现新版本 ' + latest.label + '，点击查看')
+      : ('[' + chName + '] 前端版本 ' + label + (cur && cur.build ? ' (' + cur.build + ')' : '') + ' · 点击查看版本与更新日志');
   }
   const sideState = document.getElementById('sidebar-version-state');
   if (sideState) {
@@ -551,16 +575,42 @@ function openVersionModal() {
     }
     if (e.target.closest('#cl-check')) {
       manualCheckVersion();
+      return;
+    }
+    const varBtn = e.target.closest('[data-set-variant]');
+    if (varBtn && !varBtn.disabled) {
+      switchVariant(varBtn.getAttribute('data-set-variant'), wrap);
     }
   });
   document.body.appendChild(wrap);
   renderVersionModalContent(wrap.querySelector('.version-modal'));
+  checkFrontendVersion(true);
+}
+
+async function switchVariant(targetVariant, wrap) {
+  const variant = targetVariant === 'canary' || targetVariant === 'stable' ? targetVariant : 'auto';
+  const buttons = wrap.querySelectorAll('[data-set-variant]');
+  buttons.forEach(function (b) { b.disabled = true; });
+  try {
+    const res = await fetch('/api/variant', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ variant })
+    });
+    if (!res.ok) throw new Error('switch_failed');
+    location.reload();
+  } catch (e) {
+    buttons.forEach(function (b) { b.disabled = false; });
+    toast('切换发布通道失败，请稍后再试', 'error');
+  }
 }
 
 function renderVersionModalContent(modal) {
   if (!modal) return;
   const cur = runningFrontend();
   const latest = frontendState.latest || cur;
+  const ch = (cur && cur.channel) || loadedChannel();
   const hasUpdate = frontendHasUpdate();
   let releases = [];
   if (latest && Array.isArray(latest.releases) && latest.releases.length) {
@@ -593,10 +643,26 @@ function renderVersionModalContent(modal) {
     ? '<button type="button" class="btn-secondary cl-btn" id="cl-later">稍后</button><button type="button" class="cl-primary-btn cl-btn" id="cl-update">立即更新到 ' + esc(latest.label) + '</button>'
     : '<button type="button" class="btn-secondary cl-btn" id="cl-check">检查更新</button><button type="button" class="cl-primary-btn cl-btn" id="cl-done">完成</button>';
 
+  const cm = frontendState.canaryMeta || {};
+  const manualTag = cm.override && cm.override !== 'auto' ? '<span class="cl-channel-manual">手动</span>' : '';
+  let chAction = '';
+  if (ch === 'canary') {
+    chAction = '<button type="button" class="cl-channel-btn" data-set-variant="stable">退出灰度</button>';
+  } else if (cm.available && !cm.paused) {
+    chAction = '<button type="button" class="cl-channel-btn cl-channel-join" data-set-variant="canary">加入灰度</button>';
+  } else {
+    chAction = '<span class="cl-channel-off">' + (cm.paused ? '灰度已暂停' : '灰度未开放') + '</span>';
+  }
+  if (cm.override && cm.override !== 'auto') {
+    chAction += '<button type="button" class="cl-channel-reset" data-set-variant="auto" title="恢复自动分组">重置</button>';
+  }
+  const channelRow = '<div class="cl-channel"><div class="cl-channel-left"><span>发布通道</span><b>' + (ch === 'canary' ? '灰度通道' : '稳定通道') + '</b>' + manualTag + '</div><div class="cl-channel-actions">' + chAction + '</div></div>';
+
   modal.innerHTML =
     '<div class="cl-head"><div class="cl-head-text"><h3 class="cl-title" id="cl-title">版本与更新日志</h3><p class="cl-subtitle">Meadeo Remote 前端发布记录</p></div>' +
     '<button type="button" class="cl-close" id="cl-close-x" aria-label="关闭" title="关闭">✕</button></div>' +
     '<div class="cl-summary"><div class="cl-summary-vers">当前运行 <b class="mono">' + esc(cur ? cur.label : '—') + '</b><span class="cl-sep">·</span>线上最新 <b class="mono">' + esc(latest ? latest.label : '—') + '</b></div>' + summaryStatus + '</div>' +
+    channelRow +
     '<div class="cl-list">' + (itemsHtml || '<div class="cl-empty">暂无版本记录</div>') + '</div>' +
     '<div class="cl-foot"><span class="cl-build mono" title="当前运行完整版本标识">build ' + esc(cur && cur.build ? cur.build : '—') + '</span><div class="cl-foot-actions">' + footButtons + '</div></div>';
 }
@@ -622,6 +688,7 @@ function checkFrontendVersion(force) {
   return fetch('/api/version', { cache: 'no-store', credentials: 'same-origin' })
     .then(function (res) { return res.ok ? res.json() : null; })
     .then(function (data) {
+      if (data && data.canary) applyCanaryStatus(data.canary);
       const info = data && (data.frontend || data.full) ? (data.frontend || data.full) : null;
       if (info) applyFrontendInfo(info);
       return info;
@@ -755,6 +822,7 @@ function connectEvents() {
     let data = null;
     try { data = JSON.parse(ev.data); } catch (e) { return; }
     applyFrontendInfo(data);
+    checkFrontendVersion(true);
   });
   source.onopen = function () { checkFrontendVersion(true); };
   source.addEventListener('expired', async function () {
@@ -874,6 +942,7 @@ function renderShell() {
         <button class="version-chip" id="sidebar-version" type="button" data-open-changelog title="查看版本与更新日志">
           <span class="version-dot" aria-hidden="true"></span>
           <span class="version-chip-ver mono js-frontend-version">—</span>
+          <span class="version-chip-canary" id="sidebar-canary-badge" hidden>灰度</span>
           <span class="version-chip-build mono js-frontend-build"></span>
           <span class="version-chip-state" id="sidebar-version-state">最新</span>
         </button>
@@ -1638,6 +1707,7 @@ function renderAccount() {
             <span class="version-panel-title">前端版本</span>
             <span class="mono version-panel-ver js-frontend-version">—</span>
             <span class="badge badge-green" id="account-version-state">已是最新</span>
+            <span class="badge badge-accent" id="account-channel-badge" hidden>灰度通道</span>
           </div>
           <div class="version-panel-build mono"><span>build</span><span class="js-frontend-build"></span><button class="copy-btn" type="button" data-version-copy title="复制完整版本标识">${ICON.copy}</button></div>
         </div>
@@ -1787,6 +1857,7 @@ async function boot() {
   } catch (e) {
     state.session = { authenticated: false };
   }
+  applyCanaryStatus(state.session && state.session.canary);
   applyFrontendInfo(state.session && state.session.frontend);
   checkFrontendVersion(true);
   if (state.session && state.session.authenticated) {

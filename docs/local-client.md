@@ -90,6 +90,29 @@ MEADEO_CLIENT_HOME=/home/ubuntu/.local/share/meadeo-prod/roles/client
 - 浏览器端在 SSE 推送、SSE 重连成功、窗口聚焦、标签页可见（3s 节流）时核对版本，不使用 `setInterval` 拉接口；
 - 更新体验：可见页弹出规整的双行「新版本已发布」卡片（含更新内容条数提示与「更新日志」入口），不自动打断当前操作；后台不可见标签页（或待更新时切到后台）自动静默刷新；跳转采用 `location.replace('/?_v=' + build)` 并自动清理参数，`sessionStorage` 防重复刷新。
 
+### 灰度通道底座（Stable / Canary）
+
+客户端服务端支持在同一进程内按浏览器/账号把请求分到「稳定通道」与「灰度通道」，无需双实例，不影响 OAuth 登录状态：
+
+- **目录与配置**：
+  - 环境变量 `MEADEO_CLIENT_STABLE_DIR` 指定稳定通道 `public` 目录（默认仍是 `client/public`）；
+  - 环境变量 `MEADEO_CLIENT_CANARY_DIR` 指定灰度通道 `public` 目录（不设置或目录缺少 `index.html/app.js/version.json` 时自动只走稳定通道）；
+  - 数据目录下 `canary.json` 为灰度配置（热加载，修改后无需重启进程）：
+    - `percent`（0–100）：按用户 `sub`（或会话 `sid`）做 SHA-256 哈希分桶的比例；
+    - `subjects`（字符串数组）：直接进入灰度的账号 subject 白名单；
+    - `paused`（布尔）：为 `true` 时强制所有人走稳定通道（覆盖一切手动 Cookie 与白名单），并立即通过 SSE 通知灰度中的浏览器切回稳定版本。
+- **线上 systemd 配置方式**：在 `/etc/systemd/system/com.meadeo.prod.client.service.d/10-canary-dirs.conf` 写入 drop-in（无需改动原 unit），然后执行 `sudo systemctl daemon-reload && sudo systemctl restart com.meadeo.prod.client`：
+
+```ini
+[Service]
+Environment=MEADEO_CLIENT_STABLE_DIR=/home/ubuntu/.local/share/meadeo-prod/client/channels/stable/public
+Environment=MEADEO_CLIENT_CANARY_DIR=/home/ubuntu/.local/share/meadeo-prod/client/channels/canary/public
+```
+
+- **分组优先级**：手动 Cookie（`meadeo_fe_variant=stable|canary`，或 `POST /api/variant` 传 `{ "variant": "canary|stable|auto" }`）之外，`paused` 优先短路一切灰度；随后是显式 Cookie `canary` > 白名单 `subjects` > 哈希分桶 `percent`；Cookie `stable` 始终回到稳定通道。未登录请求默认走稳定通道（显式手动 Cookie 除外）。同一用户哈希固定，HTML/JS/CSS 请求稳定命中同一目录。
+- **版本隔离与精准 SSE**：两个目录各自独立计算内容哈希与更新日志；`/api/version`、`/api/session` 和 SSE `version` 事件均只下发当前客户端所属通道的版本（响应带 `X-Meadeo-Channel` 头，`index.html` 写入 `<meta name="meadeo-channel">`）。某通道发布新版本、调整比例、加入白名单或暂停灰度时，只有受影响连接的 SSE 会收到推送。
+- **界面入口**：灰度用户在侧栏版本胶囊和账户「前端版本」面板看到「灰度」标识；「版本与更新日志」弹窗内有一行「发布通道」栏，可手动「加入灰度」「退出灰度」或对已手动指定的选择点「重置」恢复自动分组（切换成功后会重新加载页面以加载对应通道静态文件）。
+
 ### 发布步骤
 
 1. 更新 `client/public/version.json`：修改 `version/date/notes`，并把上一版本移到 `history` 顶部。

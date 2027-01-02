@@ -10,12 +10,16 @@ import os from 'node:os';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = join(__dirname, 'public');
+const STABLE_PUBLIC_DIR = process.env.MEADEO_CLIENT_STABLE_DIR ? resolve(process.env.MEADEO_CLIENT_STABLE_DIR) : PUBLIC_DIR;
+const CANARY_PUBLIC_DIR = process.env.MEADEO_CLIENT_CANARY_DIR ? resolve(process.env.MEADEO_CLIENT_CANARY_DIR) : '';
 const PORT = Number(process.env.MEADEO_CLIENT_PORT || 9610);
 const HOST = process.env.MEADEO_CLIENT_HOST || '127.0.0.1';
 const DATA_DIR = process.env.MEADEO_CLIENT_HOME || join(os.homedir(), '.meadeo-client');
 const SESSIONS_FILE = join(DATA_DIR, 'sessions.json');
 const LEGACY_SESSION_FILE = join(DATA_DIR, 'session.json');
 const CLIENT_FILE = join(DATA_DIR, 'client.json');
+const CANARY_CONFIG_FILE = join(DATA_DIR, 'canary.json');
+const CHANNEL_COOKIE = 'meadeo_fe_variant';
 const ISSUER = (process.env.MEADEO_ISSUER || 'https://issuer.mcp.meadeo.com').replace(/\/$/, '');
 const MCP_URL = process.env.MEADEO_MCP_URL || 'https://mcp.meadeo.com/mcp';
 const RESOURCE = process.env.MEADEO_RESOURCE || MCP_URL;
@@ -447,13 +451,17 @@ function stopWatcher(sid) {
   watcher.stopped = true;
   if (watcher.timer) clearTimeout(watcher.timer);
   watcher.timer = null;
+  if (watcher.channels) watcher.channels.clear();
   watchers.delete(sid);
 }
 
 function broadcast(watcher, event, data) {
   const chunk = event === null ? data : ('event: ' + event + '\ndata: ' + JSON.stringify(data) + '\n\n');
   for (const res of Array.from(watcher.clients)) {
-    if (!sseWrite(res, chunk)) watcher.clients.delete(res);
+    if (!sseWrite(res, chunk)) {
+      watcher.clients.delete(res);
+      if (watcher.channels) watcher.channels.delete(res);
+    }
   }
   if (!watcher.clients.size) stopWatcher(watcher.sid);
 }
@@ -462,11 +470,16 @@ const FRONTEND_ASSETS = [
   'index.html', 'app.js', 'styles.css', 'preview-core.mjs',
   'workspace-core.mjs', 'os-icons.mjs', 'logo.svg', 'version.json',
 ];
-let frontendState = null;
-let frontendSig = '';
+const frontendCaches = {
+  stable: { state: null, sig: '' },
+  canary: { state: null, sig: '' },
+};
+let canaryConfig = { percent: 0, subjects: [], paused: false };
+let canaryConfigSig = '';
+let canaryDirAvailable = false;
 let frontendCheckTimer = null;
 
-function publicFrontend(info) {
+function publicFrontend(info, channel) {
   if (!info) return null;
   return {
     version: info.version,
@@ -477,6 +490,7 @@ function publicFrontend(info) {
     date: info.date,
     notes: info.notes,
     releases: info.releases,
+    channel: channel === 'canary' ? 'canary' : 'stable',
   };
 }
 
@@ -503,18 +517,21 @@ function cleanReleaseDate(value, fallback) {
   return /^\d{4}-\d{2}-\d{2}$/.test(value || '') ? value : fallback;
 }
 
-async function computeFrontend() {
+async function computeFrontendForChannel(channel) {
+  const ch = channel === 'canary' ? 'canary' : 'stable';
+  const dir = ch === 'canary' ? CANARY_PUBLIC_DIR : STABLE_PUBLIC_DIR;
+  const cache = frontendCaches[ch];
   const stats = await Promise.all(FRONTEND_ASSETS.map(function (name) {
-    return fs.stat(join(PUBLIC_DIR, name)).then(function (st) {
+    return fs.stat(join(dir, name)).then(function (st) {
       return { mtimeMs: st.mtimeMs, size: st.size };
     }, function () {
       return { mtimeMs: 0, size: 0 };
     });
   }));
   const sig = stats.map(function (st, i) { return FRONTEND_ASSETS[i] + ':' + st.mtimeMs + ':' + st.size; }).join('|');
-  if (frontendState && sig === frontendSig) return frontendState;
+  if (cache.state && sig === cache.sig) return cache.state;
   const buffers = await Promise.all(FRONTEND_ASSETS.map(function (name) {
-    return fs.readFile(join(PUBLIC_DIR, name)).catch(function () { return Buffer.alloc(0); });
+    return fs.readFile(join(dir, name)).catch(function () { return Buffer.alloc(0); });
   }));
   const hash = createHash('sha256');
   FRONTEND_ASSETS.forEach(function (name, i) {
@@ -548,53 +565,139 @@ async function computeFrontend() {
       });
     }
   }
-  frontendSig = sig;
-  frontendState = {
-    version,
-    build,
-    full: version + '+' + build,
-    label: 'v' + version,
-    releasedAt,
-    date,
-    notes,
-    releases,
-  };
-  return frontendState;
+  cache.sig = sig;
+  cache.state = { version, build, full: version + '+' + build, label: 'v' + version, releasedAt, date, notes, releases };
+  return cache.state;
 }
 
-async function refreshFrontendVersion() {
-  const prev = frontendState;
-  const next = await computeFrontend();
-  if (prev && next && prev.full !== next.full) {
-    const payload = publicFrontend(next);
-    for (const watcher of Array.from(watchers.values())) {
-      if (!watcher.stopped && watcher.clients.size) broadcast(watcher, 'version', payload);
+function normalizeCanaryConfig(raw) {
+  const cfg = { percent: 0, subjects: [], paused: false };
+  if (raw && typeof raw === 'object') {
+    const p = Number(raw.percent);
+    cfg.percent = Number.isFinite(p) ? Math.max(0, Math.min(100, Math.floor(p))) : 0;
+    cfg.paused = raw.paused === true;
+    if (Array.isArray(raw.subjects)) {
+      cfg.subjects = raw.subjects.map(function (s) { return String(s || '').trim(); }).filter(Boolean).slice(0, 500);
     }
-    console.log('Frontend version updated: ' + prev.full + ' -> ' + next.full);
   }
-  return next;
+  return cfg;
+}
+
+async function ensureChannelState() {
+  const cfgStat = await fs.stat(CANARY_CONFIG_FILE).then(function (st) { return st.mtimeMs + ':' + st.size; }, function () { return 'missing'; });
+  if (cfgStat !== canaryConfigSig) {
+    canaryConfig = normalizeCanaryConfig(await readJson(CANARY_CONFIG_FILE));
+    canaryConfigSig = cfgStat;
+  }
+  if (CANARY_PUBLIC_DIR && CANARY_PUBLIC_DIR !== STABLE_PUBLIC_DIR) {
+    const checks = await Promise.all(['index.html', 'app.js', 'version.json'].map(function (name) {
+      return fs.stat(join(CANARY_PUBLIC_DIR, name)).then(function (st) { return st.isFile() && st.size > 0; }, function () { return false; });
+    }));
+    canaryDirAvailable = checks.every(Boolean);
+  } else {
+    canaryDirAvailable = false;
+  }
+}
+
+function bucketOf(key) {
+  return createHash('sha256').update('meadeo-fe-canary:' + key).digest().readUInt32BE(0) % 100;
+}
+
+function normalizeOverride(value) {
+  return value === 'canary' || value === 'stable' ? value : 'auto';
+}
+
+function decideChannel(meta) {
+  const override = normalizeOverride(meta.override);
+  if (override === 'stable') return 'stable';
+  const available = canaryDirAvailable && !canaryConfig.paused;
+  if (!available) return 'stable';
+  if (override === 'canary') return 'canary';
+  const key = meta.authed ? (meta.sub || meta.sid) : '';
+  if (!key) return 'stable';
+  if (canaryConfig.subjects.includes(key)) return 'canary';
+  if (canaryConfig.percent > 0 && bucketOf(key) < canaryConfig.percent) return 'canary';
+  return 'stable';
+}
+
+function metaFromResolved(req, resolved) {
+  const sess = resolved && resolved.session;
+  return {
+    sid: (resolved && resolved.sid) || '',
+    sub: (sess && sess.account && sess.account.sub) || '',
+    authed: !!(sess && sess.tokens && sess.tokens.access_token),
+    override: parseCookies(req)[CHANNEL_COOKIE] || '',
+  };
+}
+
+function canaryStatus(channel, meta) {
+  return {
+    available: canaryDirAvailable,
+    paused: canaryConfig.paused,
+    percent: canaryConfig.percent,
+    channel: channel === 'canary' ? 'canary' : 'stable',
+    override: normalizeOverride(meta.override),
+  };
+}
+
+async function channelPayload(meta) {
+  await ensureChannelState();
+  const channel = decideChannel(meta);
+  const info = await computeFrontendForChannel(channel);
+  return { channel, info, canary: canaryStatus(channel, meta) };
+}
+
+async function syncSseChannels() {
+  await ensureChannelState();
+  const stableInfo = await computeFrontendForChannel('stable');
+  const canaryInfo = canaryDirAvailable ? await computeFrontendForChannel('canary') : stableInfo;
+  for (const watcher of Array.from(watchers.values())) {
+    if (watcher.stopped || !watcher.clients.size) continue;
+    for (const res of Array.from(watcher.clients)) {
+      const entry = watcher.channels.get(res);
+      if (!entry) continue;
+      const nextChannel = decideChannel(entry.meta);
+      const info = nextChannel === 'canary' ? canaryInfo : stableInfo;
+      const stateKey = nextChannel + ':' + info.full;
+      if (entry.stateKey !== stateKey) {
+        entry.channel = nextChannel;
+        entry.stateKey = stateKey;
+        if (!sseWrite(res, 'event: version\ndata: ' + JSON.stringify(publicFrontend(info, nextChannel)) + '\n\n')) {
+          watcher.clients.delete(res);
+          watcher.channels.delete(res);
+        }
+      }
+    }
+    if (!watcher.clients.size) stopWatcher(watcher.sid);
+  }
 }
 
 function scheduleFrontendCheck() {
   if (frontendCheckTimer) clearTimeout(frontendCheckTimer);
   frontendCheckTimer = setTimeout(function () {
     frontendCheckTimer = null;
-    refreshFrontendVersion().catch(function () {});
+    syncSseChannels().catch(function () {});
   }, 150);
 }
 
+try { watch(STABLE_PUBLIC_DIR, { persistent: false }, function () { scheduleFrontendCheck(); }); } catch {}
+if (CANARY_PUBLIC_DIR) {
+  try { watch(CANARY_PUBLIC_DIR, { persistent: false }, function () { scheduleFrontendCheck(); }); } catch {}
+}
 try {
-  watch(PUBLIC_DIR, { persistent: false }, function () { scheduleFrontendCheck(); });
+  watch(DATA_DIR, { persistent: false }, function (eventType, filename) {
+    if (!filename || String(filename).indexOf('canary.json') === 0) scheduleFrontendCheck();
+  });
 } catch {}
 const frontendTimer = setInterval(function () {
-  refreshFrontendVersion().catch(function () {});
+  syncSseChannels().catch(function () {});
 }, 15000);
 if (frontendTimer.unref) frontendTimer.unref();
 
 function startWatcher(sid) {
   let watcher = watchers.get(sid);
   if (watcher) return watcher;
-  watcher = { sid, clients: new Set(), timer: null, stopped: false, fingerprint: null, lastPing: Date.now(), busy: false };
+  watcher = { sid, clients: new Set(), channels: new Map(), timer: null, stopped: false, fingerprint: null, lastPing: Date.now(), busy: false };
   watchers.set(sid, watcher);
   const tick = async function () {
     if (watcher.stopped) return;
@@ -620,6 +723,7 @@ function startWatcher(sid) {
             try { res.end(); } catch {}
           }
           watcher.clients.clear();
+          watcher.channels.clear();
           stopWatcher(sid);
           return;
         }
@@ -675,20 +779,23 @@ const STATIC = {
   '/logo.svg': { file: 'logo.svg', type: 'image/svg+xml' },
 };
 
-async function serveStatic(res, pathname) {
+async function serveStatic(res, pathname, channel) {
   const entry = STATIC[pathname];
   if (!entry) return false;
+  const ch = channel === 'canary' && canaryDirAvailable ? 'canary' : 'stable';
+  const dir = ch === 'canary' ? CANARY_PUBLIC_DIR : STABLE_PUBLIC_DIR;
   try {
-    let data = await fs.readFile(resolve(PUBLIC_DIR, entry.file));
+    let data = await fs.readFile(resolve(dir, entry.file));
     if (entry.type.startsWith('text/html')) {
-      const info = await refreshFrontendVersion();
-      data = Buffer.from(data.toString('utf8').split('__FRONTEND_FULL__').join(info.full), 'utf8');
+      const info = await computeFrontendForChannel(ch);
+      data = Buffer.from(data.toString('utf8').split('__FRONTEND_FULL__').join(info.full).split('__CHANNEL__').join(ch), 'utf8');
     }
     const headers = {
       'Content-Type': entry.type,
       'Cache-Control': 'no-store',
       'Content-Length': data.length,
       'X-Content-Type-Options': 'nosniff',
+      'X-Meadeo-Channel': ch,
       'Referrer-Policy': 'no-referrer',
       'X-Frame-Options': 'DENY',
     };
@@ -716,17 +823,42 @@ const server = createServer(async function (req, res) {
   const pathname = url.pathname;
   try {
     if (req.method === 'GET' && (pathname === '/' || pathname === '/index.html')) {
-      await resolveSession(req, res);
-      if (!(await serveStatic(res, '/'))) { res.writeHead(404); res.end('Not found'); }
+      const resolved = await resolveSession(req, res);
+      const { channel } = await channelPayload(metaFromResolved(req, resolved));
+      if (!(await serveStatic(res, '/', channel))) { res.writeHead(404); res.end('Not found'); }
       return;
     }
     if (req.method === 'GET' && STATIC[pathname]) {
-      if (!(await serveStatic(res, pathname))) { res.writeHead(404); res.end('Not found'); }
+      const resolved = await resolveSession(req, res);
+      const { channel } = await channelPayload(metaFromResolved(req, resolved));
+      if (!(await serveStatic(res, pathname, channel))) { res.writeHead(404); res.end('Not found'); }
       return;
     }
     if (req.method === 'GET' && pathname === '/api/version') {
-      const info = await refreshFrontendVersion();
-      return sendJson(res, 200, { ok: true, frontend: publicFrontend(info) });
+      const resolved = await resolveSession(req, res);
+      const { channel, info, canary } = await channelPayload(metaFromResolved(req, resolved));
+      return sendJson(res, 200, { ok: true, channel, canary, frontend: publicFrontend(info, channel) });
+    }
+    if (req.method === 'POST' && pathname === '/api/variant') {
+      if (!checkOrigin(req)) return sendJson(res, 403, { ok: false, error: 'forbidden' });
+      let body;
+      try { body = JSON.parse(await readBody(req, 16384)); } catch { return sendJson(res, 400, { ok: false, error: 'invalid_json' }); }
+      const variant = body && body.variant;
+      if (variant !== 'canary' && variant !== 'stable' && variant !== 'auto') {
+        return sendJson(res, 400, { ok: false, error: 'invalid_variant' });
+      }
+      const resolved = await resolveSession(req, res);
+      const cookieParts = variant === 'auto'
+        ? [CHANNEL_COOKIE + '=', 'Path=/', 'HttpOnly', 'SameSite=Lax', 'Max-Age=0']
+        : [CHANNEL_COOKIE + '=' + variant, 'Path=/', 'HttpOnly', 'SameSite=Lax', 'Max-Age=604800'];
+      if (COOKIE_SECURE) cookieParts.push('Secure');
+      const nextCookie = cookieParts.join('; ');
+      const prevCookie = res.getHeader('Set-Cookie');
+      res.setHeader('Set-Cookie', prevCookie ? (Array.isArray(prevCookie) ? prevCookie.concat([nextCookie]) : [prevCookie, nextCookie]) : nextCookie);
+      const meta = metaFromResolved(req, resolved);
+      meta.override = variant === 'auto' ? '' : variant;
+      const result = await channelPayload(meta);
+      return sendJson(res, 200, { ok: true, variant, channel: result.channel, canary: result.canary });
     }
     if (req.method === 'GET' && pathname === '/api/session') {
       const resolved = await resolveSession(req, res);
@@ -737,11 +869,15 @@ const server = createServer(async function (req, res) {
           if (err instanceof HttpError && err.status === 401) session = null;
         }
       }
-      const frontend = publicFrontend(await refreshFrontendVersion());
-      if (!session) return sendJson(res, 200, { authenticated: false, issuer: ISSUER, mcpUrl: MCP_URL, frontend });
+      const resolvedMeta = metaFromResolved(req, { sid: resolved.sid, session });
+      const chRes = await channelPayload(resolvedMeta);
+      const frontend = publicFrontend(chRes.info, chRes.channel);
+      if (!session) return sendJson(res, 200, { authenticated: false, issuer: ISSUER, mcpUrl: MCP_URL, channel: chRes.channel, canary: chRes.canary, frontend });
       return sendJson(res, 200, {
         authenticated: true,
         frontend,
+        channel: chRes.channel,
+        canary: chRes.canary,
         account: session.account || {},
         clientId: session.clientId,
         issuer: ISSUER,
@@ -772,21 +908,23 @@ const server = createServer(async function (req, res) {
         if (res.socket) { res.socket.setTimeout(0); res.socket.setNoDelay(true); }
       } catch {}
       res.write('retry: 3000\n\n');
+      await ensureChannelState();
       const watcher = startWatcher(resolved.sid);
       watcher.clients.add(res);
+      watcher.channels.set(res, { channel: decideChannel(metaFromResolved(req, resolved)), stateKey: '', meta: metaFromResolved(req, resolved) });
       let closed = false;
       const cleanup = function () {
         if (closed) return;
         closed = true;
         watcher.clients.delete(res);
+        watcher.channels.delete(res);
         if (!watcher.clients.size) stopWatcher(resolved.sid);
       };
       req.on('close', cleanup);
       req.on('error', cleanup);
       res.on('close', cleanup);
       res.on('error', cleanup);
-      const info = await refreshFrontendVersion();
-      if (!closed) sseWrite(res, 'event: version\ndata: ' + JSON.stringify(publicFrontend(info)) + '\n\n');
+      await syncSseChannels();
       return;
     }
     if (req.method === 'GET' && pathname === '/api/login') {
@@ -861,5 +999,7 @@ server.listen(PORT, HOST, function () {
   console.log('Meadeo Remote running at http://' + HOST + ':' + PORT);
   console.log('Data dir: ' + DATA_DIR);
   console.log('Redirect URI: ' + REDIRECT_URI);
+  console.log('Stable dir: ' + STABLE_PUBLIC_DIR);
+  console.log('Canary dir: ' + (CANARY_PUBLIC_DIR || '(disabled)'));
 });
 
