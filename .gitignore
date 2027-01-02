@@ -17,21 +17,8 @@ reports/local-*
 *.sqlite*
 *.db*
 
-# M18 reviewed bundles must include the locked issuer runtime, including dist.
-!evidence/m18/artifacts/previous/issuer/node_modules/**/dist/
-!evidence/m18/artifacts/previous/issuer/node_modules/**/dist/**
-!evidence/m18/artifacts/target/issuer/node_modules/**/dist/
-!evidence/m18/artifacts/target/issuer/node_modules/**/dist/**
-!evidence/m18/artifacts/previous/issuer/node_modules/**
-!evidence/m18/artifacts/target/issuer/node_modules/**
-!evidence/m18/artifacts/operator-guide.md
+# Historical acceptance evidence is archived outside the repository.
+/evidence/
+
+# Reviewed M18 deploy notes remain tracked.
 !deploy/m18/README.md
-
-# M12 candidate bundle includes its exact, hashed issuer dependency bytes.
-!evidence/m12/artifacts/candidate/issuer/node_modules/**/dist/
-!evidence/m12/artifacts/candidate/issuer/node_modules/**/dist/**
-!evidence/m12/artifacts/candidate/issuer/node_modules/**
-
-# M12 release handoff documents are required reviewed deliverables.
-!evidence/m12/release-notes.md
-!evidence/m12/production-cutover-runbook.md
